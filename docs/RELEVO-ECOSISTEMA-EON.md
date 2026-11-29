@@ -1,4 +1,8 @@
 # Relevo común del ecosistema Motor City / Run City · 29-nov-2026
+
+> **Estado consultado el 29-nov-2026:** esta nota actualiza las referencias históricas inferiores. F2 sigue abierta y no está certificada. [Run City #42](https://github.com/juanfeliperico369-stack/Run-City/pull/42) era un borrador abierto, con cabeza [c656d19a2d56a59aefb28e8825e00d5eb574c7a2](https://github.com/juanfeliperico369-stack/Run-City/commit/c656d19a2d56a59aefb28e8825e00d5eb574c7a2). [Motor City #57](https://github.com/juanfeliperico369-stack/motorcity/pull/57) era un borrador abierto, con cabeza [df67a070673a6c51a6a411e0f95627da6b41355e](https://github.com/juanfeliperico369-stack/motorcity/commit/df67a070673a6c51a6a411e0f95627da6b41355e); [#58](https://github.com/juanfeliperico369-stack/motorcity/pull/58) se fusionó en la rama del #57, no en main. Estos SHA son una instantánea; consultar los PR para su estado posterior y exigir resultados de CI asociados al SHA efectivo.
+>
+> La aceptación conjunta de la escena única B-R1, ambiente, arquitectura, vegetación, recorrido largo y paquete offline sigue por verificar para el candidato final. Las pruebas en Android físico, incluida la certificación de un paquete instalable, permanecen pendientes. Este relevo es documental: no instala ni certifica un motor nuevo en el derivado y no autoriza a sustituir su versión jugable. Firma: **Eón**.
 Firma documental: Eón. Autorización del autor para recopilar, unir y actualizar el proyecto cuando las verificaciones estén completas.
 ## Referencias verificables
 - Motor City main f77053fb62216dcb68e94a29644cc226d54aaf05: tráfico y rasante, edificios anclados y velocidad arcade.
