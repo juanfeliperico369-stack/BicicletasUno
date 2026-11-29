@@ -1,5 +1,13 @@
 # BITÁCORA · Juega EnCicla
 
+## 29-nov-2026 · Motor del Valle 1.3.2: `sanear` funciona en un repositorio recién clonado (Claude A)
+- **Qué cambió:**
+  - `geo/build.py` crea su carpeta de salida. Antes, `node motor-valle/motor.mjs sanear` fallaba en un repositorio recién clonado, porque `salida/sanear/mapa` no existía.
+  - Lo encontró el Claude A al craquear el Centro para Run City (F3).
+  - La versión pasa a 1.3.2 en `VERSION.json` y en el historial de `MOTOR.md`, y se copió con `sincronizar.mjs` (la fuente es BicicletasUno).
+- **Qué se probó:** las fuentes (`geo/fetch.py`, Overture 2026‑10‑21 y SRTM) y `sanear` completo, con el resultado «BIEN» y 628 686 huellas saneadas.
+- **Los datos de los juegos no cambian.** No se volvieron a generar `src/data`, ni el juego ni el guardado.
+
 ## 29-nov-2026 · Relevo documental de F2
 - Actualizada la instantánea de candidatos y pendientes verificables en `docs/RELEVO-ECOSISTEMA-EON.md`; F2 sigue abierta y Android físico pendiente.
 - Alcance: documentación; sin cambios de juego, motor ni guardados. No se ejecutaron pruebas del juego por esta edición documental.

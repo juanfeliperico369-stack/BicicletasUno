@@ -1,6 +1,6 @@
 # Motor del Valle · el motor único del mapa
 
-**Versión 1.3.1 · 25‑nov‑2026.** (El historial de versiones está al final.)
+**Versión 1.3.2 · 29‑nov‑2026.** (El historial de versiones está al final.)
 
 **Qué es.** El motor del Valle crea el mapa del Valle de Aburrá que comparten **Juega EnCicla** y **El Metro**: es el mismo mapa, cada juego en su resolución.
 
@@ -148,4 +148,5 @@ El `valle.json` (o `VALLE_META`) trae, entre otros, `barrios`, `munis`, `comunas
 | 1.1.0 · El Metro | 19‑nov‑2026 | La fachada `MotorValle` (MAP, VC, G3), la huella de los datos de los dos juegos en `version` y sus capas propias. Puso a MetroZero como fuente de verdad, al revés de lo acordado. |
 | 1.2.0 | 19‑nov‑2026 | **Une las dos 1.1.0**, con la fuente de verdad en BicicletasUno. `js/valle.js` trae el lector de EnCicla y la interfaz de El Metro: `Valle` y `MotorValle`, con `Valle.elmetro`. `version` mide los datos de los dos juegos. `sincronizar --verificar` compara las copias y avisa si una dice otra fuente de verdad. El catálogo suma las capas de El Metro y la propuesta de pasos. |
 | 1.3.0 | 24‑nov‑2026 | **Renacimiento cenital, Fase 1: el mapa saneado.** Ley de soberanía vial (`geo/sanear.py` y `geo/anchos.json`, regla A del autor), capas de puentes y túneles (`geo/niveles.py`), rasante (`geo/rasante.py`), huellas saneadas para EnCicla (`geo/huellas.py`, sin conectar), pruebas de geometría (`pruebas/`), dos fuentes nuevas (`huellas` y `agua_niveles`), los ejes precisos de las vías (`build.py` con `VIAS_M`) y el subcomando `sanear`. En El Metro: `edificios.js` v2 y la cota al final de `vias.js`. |
-| **1.3.1** | 25‑nov‑2026 | **Renacimiento cenital, Fase 3: las huellas en el juego.** `edificios-ligero.bin` para Juega EnCicla (`geo/huellas.py --ligero`): un rectángulo por huella y, en las de polígono (recortadas o irregulares, el 17 %), el más grande que cabe adentro (rejilla girada, programación dinámica de alturas y el mejor centro de la rejilla de 0,5 m), comprobado contra los corredores. `pruebas/geometria.mjs --ligero`. Los corredores de EnCicla quedan en una función (`corredores`). |
+| 1.3.1 | 25‑nov‑2026 | **Renacimiento cenital, Fase 3: las huellas en el juego.** `edificios-ligero.bin` para Juega EnCicla (`geo/huellas.py --ligero`): un rectángulo por huella y, en las de polígono (recortadas o irregulares, el 17 %), el más grande que cabe adentro (rejilla girada, programación dinámica de alturas y el mejor centro de la rejilla de 0,5 m), comprobado contra los corredores. `pruebas/geometria.mjs --ligero`. Los corredores de EnCicla quedan en una función (`corredores`). |
+| **1.3.2** | 29‑nov‑2026 | **`motor.mjs sanear` en un repositorio recién clonado:** `geo/build.py` crea su carpeta de salida (`salida/sanear/mapa`), que antes no existía y hacía fallar el paso. Lo encontró el Claude A al craquear el Centro para Run City (F3). Los datos no cambian. |

@@ -18,6 +18,7 @@ from shapely.geometry import LineString, MultiLineString, Polygon, MultiPolygon,
 from shapely.strtree import STRtree
 
 HERE = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(HERE, 'cache'); OUT = os.environ.get('OUT') or os.path.join(HERE, '..', '..', 'src', 'data')   # OUT=carpeta: otra salida (p. ej. el mapa de 20 m para El Metro)
+os.makedirs(OUT, exist_ok=True)   # 1.3.2: `motor.mjs sanear` en un repositorio recién clonado no tiene salida/sanear/mapa
 OFI = os.path.join(CACHE, 'oficial')
 LON0, LON1, LATN, LATS = -75.70, -75.31, 6.46, 6.015
 TILE = float(os.environ.get('TILE', '10'))
