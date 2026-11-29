@@ -4,6 +4,8 @@
 >
 > La aceptación conjunta de la escena única B-R1, ambiente, arquitectura, vegetación, recorrido largo y paquete offline sigue por verificar para el candidato final. Las pruebas en Android físico, incluida la certificación de un paquete instalable, permanecen pendientes. Este relevo es documental: no instala ni certifica un motor nuevo en el derivado y no autoriza a sustituir su versión jugable. Firma: **Eón**.
 Firma documental: Eón. Autorización del autor para recopilar, unir y actualizar el proyecto cuando las verificaciones estén completas.
+> **CI observado para ese SHA:** [Orbe · la isla jugable, ejecución 46237374796](https://github.com/juanfeliperico369-stack/Run-City/actions/runs/46237374796) terminó con fallo para `c656d19a2d56a59aefb28e8825e00d5eb574c7a2`. Resolver y volver a comprobar el commit final; este resultado no certifica ni predice otro SHA.
+
 ## Referencias verificables
 - Motor City main f77053fb62216dcb68e94a29644cc226d54aaf05: tráfico y rasante, edificios anclados y velocidad arcade.
 - Motor City PR #57: A-P8 marco territorial norte correcto; implementación optativa, pruebas de componentes aprobadas, no exportar hasta integrar escenas de producción y verificar controles/rayos/modelos.
