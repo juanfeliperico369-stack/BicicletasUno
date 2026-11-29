@@ -1,5 +1,9 @@
 # BITÁCORA · Juega EnCicla
 
+## 29-nov-2026 · Relevo documental de F2
+- Actualizada la instantánea de candidatos y pendientes verificables en `docs/RELEVO-ECOSISTEMA-EON.md`; F2 sigue abierta y Android físico pendiente.
+- Alcance: documentación; sin cambios de juego, motor ni guardados. No se ejecutaron pruebas del juego por esta edición documental.
+
 Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 
 ## 27-nov-2026 · Plan de Reconstrucción 3D v6 («Efecto GTA · Valle de Aburrá»)
