@@ -1,0 +1,13 @@
+{
+ "llegada_rionegro": {
+  "para": "Run City: la llegada a escala real, del aeropuerto José María Córdova (Rionegro) al Alto de Las Palmas, por la Variante Las Palmas y la Conexión Vial Aburrá - Oriente hasta la terminal. Solo con `motor.mjs sanear --corredores`; el mapa de Juega EnCicla y de El Metro no cambia.",
+  "caja": [
+   -75.545,
+   6.13,
+   -75.4,
+   6.19
+  ],
+  "vias": "Variante Las Palmas|Conexión Vial Aburrá - Oriente|Rionegro - Aeropuerto|Avenida de Las Palmas|Rotonda Las Palmas|Acceso Llegadas|Departures",
+  "ancho_m": 400
+ }
+}

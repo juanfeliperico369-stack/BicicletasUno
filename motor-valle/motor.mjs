@@ -5,6 +5,7 @@
      node motor-valle/motor.mjs encicla                  casillas de 10 m → src/data de Juega EnCicla (y, saneadas, edificios.bin y vias-cota.bin)
      node motor-valle/motor.mjs elmetro RUTA_A_ELMETRO    casillas de 20 m → RUTA/src/data/valle.js (formato v3 de El Metro) y la cota de sus vías
      node motor-valle/motor.mjs sanear                   1.3: ley de soberanía vial (ninguna casa sobre la calle ni el agua), rasante y prueba exacta
+     node motor-valle/motor.mjs sanear --corredores      1.3.3: lo mismo, con las vías de los corredores de geo/corredores.json fuera de los 10 municipios (Run City)
      node motor-valle/motor.mjs fuentes                  descarga o actualiza las fuentes (Overture/OSM, relieve y capas oficiales) → motor-valle/geo/cache
      node motor-valle/motor.mjs version                  versión del motor y huella (sha1) de cada archivo de datos
    Opciones: --prueba (deja la salida en motor-valle/salida/ sin tocar los juegos).
@@ -39,7 +40,7 @@ function exportarElMetro(dir, destino) {
 function sanear(mapa) {
   if (!fs.existsSync(path.join(GEO, 'cache', 'huellas.parquet')) || !fs.existsSync(path.join(GEO, 'cache', 'agua_niveles.parquet'))) { console.error('✗ faltan fuentes de la 1.3 (huellas y agua_niveles): corre node motor-valle/motor.mjs fuentes'); process.exit(1); }
   fs.mkdirSync(SAN, { recursive: true });
-  if (!mapa) { mapa = path.join(SAN, 'mapa'); py('build.py', { TILE: '10', OUT: mapa, VIAS_M: path.join(SAN, 'vias_m.bin') }); }
+  if (!mapa) { mapa = path.join(SAN, 'mapa'); py('build.py', { TILE: '10', OUT: mapa, VIAS_M: path.join(SAN, 'vias_m.bin'), ...(args.includes('--corredores') ? { CORREDORES: path.join(GEO, 'corredores.json') } : {}) }); }   // 1.3.3: --corredores, las vías de geo/corredores.json fuera de los 10 municipios (Run City)
   py('sanear.py', { MAPA: mapa, OUT: SAN });
   py('rasante.py', { OUT: SAN });
   py('pruebas/geometria.py', { OUT: SAN });
