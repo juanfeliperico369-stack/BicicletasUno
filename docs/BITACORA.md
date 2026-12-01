@@ -1,5 +1,28 @@
 # BITÁCORA · Juega EnCicla
 
+## 1-dic-2026 · Notas del autor: el mundo jugable, para la próxima sesión (Claude)
+- **De dónde sale:** el autor jugó EnCicla y El Metro el 1‑dic: «no comprendiste lo del mundo 3D, lo cambiaste todo». En El Metro la ciudad semi‑3D ya vuelve a ser el mundo jugable (El Metro 3.13.0). En EnCicla no hay una ciudad semi‑3D que devolver:
+  - el mundo es la cenital 2D de lotes (`99y-cenital.js`, con `99zz-camara-unica.js` como cámara única);
+  - el mapa grande es de cuadritos oscuros (`84-mapa-vivo.js`).
+  Lo comprobé con capturas a 412 × 860 del modo libre y del mapa.
+- **Esta vez no cambió el código.** Rehacer el mundo a ciegas podía romper la compuerta de rendimiento (p95) y el guardado, así que quedan las notas.
+
+### Lo que falta en el mundo de EnCicla (en orden)
+1. **Llevar a EnCicla la ciudad semi‑3D de El Metro** (`MetroZero/src/js/11-ciudad2.js` y `11-edificios.js`, la de su mapa y de su Ciudad Libre 3.13.0). Los dos juegos ya comparten los datos del Motor del Valle (`motor-valle/`: las huellas, las vías saneadas y la cota), así que se porta el dibujo y no los datos:
+   - los edificios en volumen oblicuo con fachada y techo;
+   - las calles con andén y su nombre;
+   - el viaducto y las estaciones.
+   Va detrás de una bandera y se mide con la compuerta (p95 ≤ 35 ms con el CPU 4×) antes de dejarla por defecto.
+2. **Las casas fieles a Medellín:**
+   - el ladrillo a la vista;
+   - una fila de ventanas por piso;
+   - los balcones;
+   - techos de teja de barro, y terrazas con tanque de agua.
+   La arquitectura varía por zona: casas de 2 o 3 pisos en las laderas, edificios comerciales en el Centro y torres de ladrillo en El Poblado y Laureles.
+3. **El mapa grande** con la misma ciudad semi‑3D de lejos (como el de El Metro), en vez de los cuadritos oscuros.
+4. **La cámara:** la cenital gira con el rumbo y, a zoom 1, se ve muy cerca y plana. Hay que probar el acercamiento «de lejos» como punto de partida.
+5. **Más vida en la calle,** a la escala de la ciudad: peatones, carros y ciclistas.
+
 ## 29-nov-2026 · Motor del Valle 1.3.2: `sanear` funciona en un repositorio recién clonado (Claude A)
 - **Qué cambió:**
   - `geo/build.py` crea su carpeta de salida. Antes, `node motor-valle/motor.mjs sanear` fallaba en un repositorio recién clonado, porque `salida/sanear/mapa` no existía.

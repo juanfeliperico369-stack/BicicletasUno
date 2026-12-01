@@ -1,5 +1,7 @@
 # Tareas de cada IA · Juega EnCicla
 
+> **Lo primero (pedido del autor, 1‑dic‑2026):** el mundo jugable. Llevar a EnCicla la ciudad semi‑3D de El Metro (la de su mapa y su Ciudad Libre 3.13.0), con las casas fieles a Medellín y el mapa grande igual. Los pasos, en orden, están en `docs/BITACORA.md`, en la entrada del 1‑dic.
+
 > **Ronda 3.8 (24‑nov‑2026, Claude) · LO QUE SIGUE ESTÁ EN `docs/RONDA-3.8-Claude.md` § 4**, con el prompt de cada IA listo para pegar. La compuerta de `publicar.yml` ya pasa (no bajes la meta).
 > - **ChatGPT (imágenes):** C‑140 a C‑143, el arte lateral pintado de verdad. Ninguna capa trae cielo: cada modo pinta el suyo.
 > - **Codex («astra»):** K‑4, el presupuesto común en las mallas 3D; K‑5, reutilizar los lienzos de los trozos.
