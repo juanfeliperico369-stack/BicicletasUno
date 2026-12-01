@@ -619,6 +619,20 @@ for name, g in streams:   # quebradas (tipo 9): un hilo de agua con su retiro ve
     pts = tcoords(g.coords)
     if len(pts) >= 2: vias.append((9, name or '', '', 3, pts))
 from shapely.ops import linemerge
+# 1.3.3 · LOS CORREDORES fuera de los 10 municipios, solo si se piden (CORREDORES=geo/corredores.json, `motor.mjs sanear
+# --corredores`): las vías que pasan por un corredor no se descartan aunque su mitad caiga fuera del Área Metropolitana. Así Run
+# City llega del aeropuerto de Rionegro a escala real. Sin la variable, el mapa de los juegos no cambia.
+CORR = None
+if os.environ.get('CORREDORES'):
+    from shapely.prepared import prep
+    piezas = []
+    for nombre_c, cor in json.load(open(os.environ['CORREDORES'], encoding='utf-8')).items():   # (c es la conexión de duckdb)
+        (x0, y1), (x1, y0) = T(cor['caja'][0], cor['caja'][1]), T(cor['caja'][2], cor['caja'][3])   # caja: lon0, lat0, lon1, lat1
+        caja_c = shapely.box(min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)); rx = re.compile(cor['vias'])
+        guia = [LineString(pts).intersection(caja_c) for _, name, _, _, pts in vias if name and rx.search(name) and LineString(pts).intersects(caja_c)]
+        if guia: piezas.append(shapely.unary_union(guia).buffer(cor['ancho_m'] / TILE))
+        print('corredor', nombre_c, len(guia), 'vías guía')
+    if piezas: CORR = prep(shapely.unary_union(piezas))
 grp = {}
 for k, name, nom, wd, pts in vias: grp.setdefault((k, name, nom), []).append((LineString(pts), wd))
 VIAS, VIAS_M = [], []
@@ -630,7 +644,7 @@ for (k, name, nom), lw in grp.items():
         keep = np.ones(len(q), bool); keep[1:] = np.any(np.diff(q, axis=0) != 0, axis=1); q = q[keep]
         if len(q) < 2: continue
         ix, iy = (int(v) for v in q[len(q) // 2] / VQ)
-        if not (0 <= ix < MW and 0 <= iy < MH) or MUNI[iy, ix] == 0: continue
+        if not (0 <= ix < MW and 0 <= iy < MH) or (MUNI[iy, ix] == 0 and not (CORR is not None and CORR.contains(shapely.Point(ix, iy)))): continue
         for a0 in range(0, len(q) - 1, 60000): VIAS.append((k, name, nom, wd, q[a0:a0 + 60001])); VIAS_M.append(np.asarray(g.coords) * TILE)   # el eje sin simplificar ni redondear, en metros (para geo/sanear.py y geo/rasante.py)
 calles = sorted({n for _, n, _, _, _ in VIAS if n} | {n for _, _, n, _, _ in VIAS if n}); cidx = {n: i + 1 for i, n in enumerate(calles)}
 vb = bytearray(struct.pack('<I', len(VIAS)))
