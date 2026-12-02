@@ -1,5 +1,13 @@
 # BITÁCORA · Juega EnCicla
 
+## 2-dic-2026 · La adenda de la tarde noche para la IA de EnCicla: el valle fluido y el paseo en Metro (el Claude central)
+- **Qué es:** el § 2.10 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.21.0, y un paso más en el § 3.
+- **Lo nuevo para traer:**
+  - cómo se quitaron los tirones de una ciudad densa (medir con la CPU lenta, armar en varios cuadros y buscar con rejillas);
+  - el paseo en Metro, para combinarlo con la bici;
+  - el radar con el Transporte Público.
+- **Qué falta:** que la IA de EnCicla lo traiga, detrás de una bandera, con la compuerta de rendimiento y sus pruebas en verde.
+
 ## 2-dic-2026 · La adenda de la noche para la IA de EnCicla: los cables y el paseo en cable (el Claude central)
 - **Qué es:** el § 2.9 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.19.0 y 0.20.0, y un paso más en el § 3 (el orden).
 - **Lo nuevo para traer:** el mapa con el Transporte Público (lo más útil para combinar la bici con el Metro y el cable), los cables sobre las laderas y el paseo en cable como posible premio.
