@@ -130,6 +130,16 @@ Run City pasó de la 0.9.1 a la **0.11.0** (publicada: [APK](https://github.com/
 - **El paseo en cable** (`Run-City/juego/src/paseo-cable.js`): se va en la cabina viendo el valle desde arriba, y «⏭ Bajarse» lo termina antes.
   - En EnCicla podría ser un premio: subir con la bici en el cable y bajar la loma rodando.
 
+### 2.10 Adenda del 2‑dic, tarde noche: el valle fluido y el paseo en Metro (Run City 0.21.0)
+- **Cómo se quitaron los tirones del mundo denso** (lo más útil para EnCicla, que también carga la ciudad por pedazos):
+  - **medir primero:** con la CPU 4× lenta (412 × 860), en la parte más densa de la ciudad y con un recorrido fijo. En Run City, armar un sector denso tardaba de 300 a 650 ms en un solo cuadro;
+  - **armar en varios cuadros:** el armado es un generador (`function*`, `Run-City/juego/src/mundo.js`, `_obra`) que se detiene cada ~6 ms, y el bucle lo sigue dentro de su presupuesto. El trabajo por cuadro bajó a 33 ms (p95);
+  - **buscar con rejillas:** el barrio de un punto con una rejilla de las cajas de los polígonos (de 135 a 163 veces más rápido, con el mismo resultado), y lo mismo con los sectores cercanos y con lo que le estorba a la cámara;
+  - **sin cadenas en las llaves que se consultan por cada vértice:** las llaves numéricas cuestan menos.
+- **El paseo en Metro y en tranvía** (`Run-City/juego/src/paseo-riel.js`): se va en el tren por el viaducto o la calle, con «⏭ Bajarse», como el paseo en cable.
+  - En EnCicla puede servir para combinar la bici con el Metro: se sube con la bici y se baja en otra estación a seguir rodando.
+- **El radar con el Transporte Público:** las líneas y las estaciones también en el radar, no solo en el mapa (`Run-City/juego/src/gps.js`).
+
 ## 3. El orden para EnCicla
 1. **La ciudad semi‑3D** (la nota 1), detrás de una bandera y medida con la compuerta.
 2. **Las vistas de cámara de Run City** sobre esa ciudad (la nota 4: hoy, a zoom 1, se ve muy cerca y plana; se empieza de lejos, en «Maqueta»; § 2.1).
@@ -138,6 +148,7 @@ Run City pasó de la 0.9.1 a la **0.11.0** (publicada: [APK](https://github.com/
 5. **La vida en la calle** con las 20 personalidades (la nota 5; § 2.3) y **el radar** siempre en pantalla (§ 2.4).
 6. **El Olaya Herrera** y **los lugares reconocibles** con el Craqueador (§ 2.5 y § 2.6).
 7. **El mapa con el Transporte Público y los cables sobre las laderas** (§ 2.9).
+8. **La ciudad sin tirones: armarla en varios cuadros y buscar con rejillas** (§ 2.10), medido antes y después con la compuerta.
 
 **Cómo se prueba:** `node tools/build.js` y `node tests/run.js` (todo en verde; la CI `pruebas.yml` los corre en cada push), y la compuerta de rendimiento con `node tests/benchmark-2km-gpt6.mjs --cpu=4` (p95 ≤ 35 ms, sin cambiar la prueba). Para publicar: `publicar.yml`, que no publica en rojo y conserva `/metro/` y `/descargas/`.
 - Cada paso va detrás de una bandera hasta que pase las pruebas y se vea bien en el celular (412 × 860): captura antes y después.
