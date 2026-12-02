@@ -1,5 +1,21 @@
 # BITÁCORA · Juega EnCicla
 
+## 2-dic-2026 · Las actualizaciones por escrito para la IA de EnCicla (el Claude central)
+- **Qué es:** el autor pidió dejar por escrito, para la IA que desarrolla EnCicla, todo lo nuevo del ecosistema, para que lo traiga y lo implemente. Está en **`docs/ACTUALIZACION-2DIC.md`**:
+  - § 0: lo que manda;
+  - § 1: lo que ya cambió aquí;
+  - § 2: lo nuevo de Run City 0.11.0 y de Motor City para traer, con dónde está cada cosa;
+  - § 3: el orden y las pruebas;
+  - § 4: el prompt listo para pegar.
+- **Lo nuevo para traer:**
+  - las vistas de cámara de Run City (Maqueta, Justa y Rumbo cercano, con sus números);
+  - las 20 tipologías de Medellín y las 20 personalidades;
+  - el radar con la ruta;
+  - el Olaya Herrera a escala real;
+  - el Craqueador, para los lugares reconocibles.
+- **El Motor del Valle 1.3.3 (PR #16, unida el 1‑dic):** `sanear --corredores` y `geo/corredores.json`, para el camino de Run City al aeropuerto de Rionegro. Sin `--corredores`, el mapa de EnCicla no cambia. La copia de El Metro quedó igual (#17).
+- **Esta vez no cambió el código** del juego ni el guardado `juegaencicla.v1`. El punto de entrada está arriba en `TAREAS-IA.md` y en `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`.
+
 ## 1-dic-2026 · Notas del autor: el mundo jugable, para la próxima sesión (Claude)
 - **De dónde sale:** el autor jugó EnCicla y El Metro el 1‑dic: «no comprendiste lo del mundo 3D, lo cambiaste todo». En El Metro la ciudad semi‑3D ya vuelve a ser el mundo jugable (El Metro 3.13.0). En EnCicla no hay una ciudad semi‑3D que devolver:
   - el mundo es la cenital 2D de lotes (`99y-cenital.js`, con `99zz-camara-unica.js` como cámara única);

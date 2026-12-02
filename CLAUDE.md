@@ -2,6 +2,8 @@
 
 - **Pedido vigente del autor (25‑nov‑2026), manda sobre lo demás:** `motor-city/docs/PEDIDO-DEL-AUTOR-2026-11-25.md` (la fuente es motorcity). Pide el mundo 3D cenital con **una sola cámara** que se acerca hasta casi tercera persona, y las demás cámaras se eliminaron. Pide también que **nada quede pintado en el suelo** y que el 2D y el pixel queden solo en los modos ya establecidos. Léelo antes de tocar cámaras, vistas o el arte del mundo.
 
+- **Lo nuevo (2‑dic‑2026, el Claude central): `docs/ACTUALIZACION-2DIC.md`.** Trae lo nuevo del ecosistema para llevar a EnCicla (las vistas de cámara de Run City, las 20 tipologías de Medellín, las 20 personalidades, el radar con la ruta, el Olaya Herrera y el Craqueador), en orden y con el prompt listo. La decisión del autor del 1‑dic dice cómo se cumple aquí el pedido del 25‑nov: la ciudad semi‑3D vectorial es el mundo definitivo hasta que esté terminado el 3D de Run City. Está ahí y en `docs/BITACORA.md`.
+
 - **¿Te dijeron «mira el repositorio y haz tu parte»?** Abre **`TAREAS-IA.md`**.
 - El motor está en `motor-city/`. Su contexto está en `motor-city/docs/DOCUMENTO-UNICO.md` y lo nuevo en `docs/CONTEXTO-MOTOR-CITY.md`.
 - **Skills y plugins de los videos del autor (2.10; desde la 5.3.1 se integran con un comando):** Hallmark, Modern Web Guidance, find-skills y HyperFrames.
