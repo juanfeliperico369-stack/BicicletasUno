@@ -136,6 +136,9 @@ Run City pasó de la 0.9.1 a la **0.11.0** (publicada: [APK](https://github.com/
   - **armar en varios cuadros:** el armado es un generador (`function*`, `Run-City/juego/src/mundo.js`, `_obra`) que se detiene cada ~6 ms, y el bucle lo sigue dentro de su presupuesto. El trabajo por cuadro bajó a 33 ms (p95);
   - **buscar con rejillas:** el barrio de un punto con una rejilla de las cajas de los polígonos (de 135 a 163 veces más rápido, con el mismo resultado), y lo mismo con los sectores cercanos y con lo que le estorba a la cámara;
   - **sin cadenas en las llaves que se consultan por cada vértice:** las llaves numéricas cuestan menos.
+  - **soltar lo lejano, con dos cuidados** (Run City 0.21.1): el juego guardaba los datos de todos los pedazos visitados, y tras 22 km de viaje sumaba 542 pedazos y 194 MB. Ahora suelta los que quedan a más de 1,5 km y no están armados. Los dos cuidados:
+    - proteger lo que se está cargando para un salto: el jugador sigue en el origen mientras se arma el destino, y sin la protección se soltaba por lejano;
+    - no detectar cambios contando cuántos pedazos hay (la cuenta ya no solo crece): usar una revisión que suba con cada pedazo que entra o sale.
 - **El paseo en Metro y en tranvía** (`Run-City/juego/src/paseo-riel.js`): se va en el tren por el viaducto o la calle, con «⏭ Bajarse», como el paseo en cable.
   - En EnCicla puede servir para combinar la bici con el Metro: se sube con la bici y se baja en otra estación a seguir rodando.
 - **El radar con el Transporte Público:** las líneas y las estaciones también en el radar, no solo en el mapa (`Run-City/juego/src/gps.js`).
