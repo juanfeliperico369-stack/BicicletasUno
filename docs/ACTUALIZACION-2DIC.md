@@ -104,6 +104,16 @@ Run City pasó de la 0.9.1 a la **0.11.0** (publicada: [APK](https://github.com/
 - **El mundo redondeado** (un sombreador de Three.js): es solo para el 3D.
 - **La regla de Run City de cambiar los nombres de las organizaciones** («Las Bicis», «El Transporte Público»): aquí el juego se llama como se llama. Los logos oficiales van solo con licencia de sus dueños, y ninguna otra marca.
 
+### 2.8 Adenda del 2‑dic por la tarde: lo que avanzó después
+- **Run City va por la 0.17.0:** la 0.15.0 está publicada, la 0.16.0 se está publicando y la 0.17.0 está en su CI. El valle urbano queda entero en sus sectores: de Niquía a La Estrella, con el nororiente, el occidente, Belén, Itagüí, Envigado y Sabaneta, unos 476 000 edificios y las líneas A y B enteras.
+  - El río ahora se ve: se corta por sectores y lleva su cauce.
+  - El Estadio Atanasio Girardot tiene su modelo propio, y la Torre de la Aguja mide sus 175 m oficiales.
+- **El Craqueador trae la lámina** (`node motor.mjs craquear … --salidas lamina`): los seis planos de un lugar en una hoja (SVG y PNG).
+  - Son la figura‑fondo, las vías por jerarquía, las alturas por pisos, el verde y el agua, el relieve con sus curvas y el conjunto.
+  - **Para EnCicla, es la mejor base para dibujar a mano un lugar reconocible:** la figura‑fondo da la silueta exacta y las alturas dicen qué edificio sobresale.
+  - Todo está en `motorcity/docs/CRAQUEADOR.md`.
+- **Los viajes que no dejan la partida a medias** (Run City, `juego/src/vuelo-persistente.js`): antes de cambiar de mundo o de modo, el viaje se guarda como pendiente y se confirma al llegar. Si aquí hay cambios de modo que cargan datos, la idea sirve igual.
+
 ## 3. El orden para EnCicla
 1. **La ciudad semi‑3D** (la nota 1), detrás de una bandera y medida con la compuerta.
 2. **Las vistas de cámara de Run City** sobre esa ciudad (la nota 4: hoy, a zoom 1, se ve muy cerca y plana; se empieza de lejos, en «Maqueta»; § 2.1).
