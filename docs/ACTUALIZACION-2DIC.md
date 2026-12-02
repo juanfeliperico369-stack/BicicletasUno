@@ -114,6 +114,22 @@ Run City pasó de la 0.9.1 a la **0.11.0** (publicada: [APK](https://github.com/
   - Todo está en `motorcity/docs/CRAQUEADOR.md`.
 - **Los viajes que no dejan la partida a medias** (Run City, `juego/src/vuelo-persistente.js`): antes de cambiar de mundo o de modo, el viaje se guarda como pendiente y se confirma al llegar. Si aquí hay cambios de modo que cargan datos, la idea sirve igual.
 
+### 2.9 Adenda del 2‑dic por la noche: los cables, el paseo en cable y el mapa con el Transporte Público (Run City 0.19.0 y 0.20.0)
+- **Run City va por la 0.20.0.** El valle suma Copacabana, La Estrella y el centro oriente (Villa Hermosa y Buenos Aires): 3 797 sectores y unos 556 000 edificios.
+- **El mapa con el Transporte Público** (`Run-City/juego/src/gps.js`):
+  - las líneas A y B y el tranvía con su color, y los cables a trazos;
+  - las estaciones, con su nombre de cerca;
+  - los colores vienen de la red de El Metro (`MetroZero/src/data/red.js`).
+  - **Para EnCicla es lo más útil de traer:** el ciclista ve en el mapa dónde le queda la estación para combinar la bici con el Metro o el cable, como se hace en Medellín.
+- **Los cables, sobre el relieve y sin atravesar casas** (`Run-City/herramientas/cables-valle.mjs` → `mundo/valle/ciudad/cables.json`):
+  - las torres van cada 200 m como mucho; si una cae sobre una casa, se corre;
+  - el cable pasa a 10 m del suelo y a 5 m de los techos como mínimo;
+  - lo que ocupa cada estación va en `despejes`.
+  - Las cabinas son un lazo en una sola malla instanciada (`juego/src/cabinas.js`).
+  - En la ciudad semi‑3D de EnCicla, ver los cables sobre las laderas hace reconocible a Medellín al primer golpe de vista.
+- **El paseo en cable** (`Run-City/juego/src/paseo-cable.js`): se va en la cabina viendo el valle desde arriba, y «⏭ Bajarse» lo termina antes.
+  - En EnCicla podría ser un premio: subir con la bici en el cable y bajar la loma rodando.
+
 ## 3. El orden para EnCicla
 1. **La ciudad semi‑3D** (la nota 1), detrás de una bandera y medida con la compuerta.
 2. **Las vistas de cámara de Run City** sobre esa ciudad (la nota 4: hoy, a zoom 1, se ve muy cerca y plana; se empieza de lejos, en «Maqueta»; § 2.1).
@@ -121,6 +137,7 @@ Run City pasó de la 0.9.1 a la **0.11.0** (publicada: [APK](https://github.com/
 4. **El mapa grande** con la misma ciudad de lejos, en vez de los cuadritos (la nota 3).
 5. **La vida en la calle** con las 20 personalidades (la nota 5; § 2.3) y **el radar** siempre en pantalla (§ 2.4).
 6. **El Olaya Herrera** y **los lugares reconocibles** con el Craqueador (§ 2.5 y § 2.6).
+7. **El mapa con el Transporte Público y los cables sobre las laderas** (§ 2.9).
 
 **Cómo se prueba:** `node tools/build.js` y `node tests/run.js` (todo en verde; la CI `pruebas.yml` los corre en cada push), y la compuerta de rendimiento con `node tests/benchmark-2km-gpt6.mjs --cpu=4` (p95 ≤ 35 ms, sin cambiar la prueba). Para publicar: `publicar.yml`, que no publica en rojo y conserva `/metro/` y `/descargas/`.
 - Cada paso va detrás de una bandera hasta que pase las pruebas y se vea bien en el celular (412 × 860): captura antes y después.
