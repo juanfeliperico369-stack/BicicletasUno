@@ -1,0 +1,131 @@
+#!/usr/bin/env node
+/* Prueba de EnCicla 3D (dist/3d, de node tools/build-3d.mjs). Es honesta: entra por los botones del juego (▶ Jugar, 🏆 Escalafón,
+   el nivel y ▶ Jugar), maneja con el teclado, espera por estado (nunca por tiempo) y no mueve al jugador a mano.
+   Comprueba lo que pidió el autor el 9‑dic‑2026:
+   - es Juega EnCicla entero: el mismo código del juego, byte a byte, más la capa 3D; su portada con el Escalafón; su ícono;
+   - el mapa jugable es el valle 3D, y nada del 2D queda encima del jugador (el lienzo del juego es transparente donde estás);
+   - las dos carreras de las ciclorrutas corren en el valle 3D, con la cámara detrás;
+   - sin «Orbe» ni «Run City» a la vista, sin errores y con el guardado de siempre (juegaencicla.v1).
+   Uso: node tests/encicla3d.mjs [--capturas]   (antes: node tools/build.js && node tools/build-3d.mjs) */
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
+import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url), { chromium } = require('playwright');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIR = path.join(ROOT, 'dist', '3d'), WEB = path.join(ROOT, 'dist', 'web');
+const OUT = path.join(ROOT, 'tests', 'out'), CAPTURAS = process.argv.includes('--capturas'); fs.mkdirSync(OUT, { recursive: true });
+let fallas = 0; const ok = (c, m, extra) => { console.log((c ? '  ✓ ' : '  ✗ ') + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); if (!c) fallas++; };
+const t0 = Date.now(), seg = () => ((Date.now() - t0) / 1000).toFixed(0) + ' s';
+if (!fs.existsSync(path.join(DIR, 'index.html'))) { console.error('✗ falta dist/3d: node tools/build.js && node tools/build-3d.mjs'); process.exit(1); }
+
+console.log('1) La página: Juega EnCicla entero, con su título y su ícono');
+const html3 = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8'), htmlW = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
+const scripts = h => [...h.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const s3 = scripts(html3), sW = scripts(htmlW);
+ok(s3.length === sW.length && s3.every((s, i) => s === sW[i]), 'el código del juego es el de Juega EnCicla, byte a byte (' + sW.length + ' bloques, ' + (sW.join('').length / 1048576).toFixed(1) + ' MB)');
+const externos = [...html3.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map(m => m[1]);
+ok(externos.length === 1 && externos[0] === 'e3d/encicla3d.js', 'lo único que se suma es la capa 3D', externos);
+const man = JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.webmanifest'), 'utf8'));
+const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const ICONO = path.join(ROOT, 'app', 'android', 'app', 'src', 'main', 'res', 'mipmap-xxxhdpi', 'ic_launcher.png');
+ok(man.name === 'EnCicla 3D' && /<title>EnCicla 3D<\/title>/.test(html3), 'se llama «EnCicla 3D»', { manifiesto: man.name });
+ok(sha(path.join(DIR, man.icons[0].src)) === sha(ICONO), 'su ícono es el de la app de EnCicla, no el de Run City');
+const capa = fs.readdirSync(path.join(DIR, 'e3d')).map(f => fs.readFileSync(path.join(DIR, 'e3d', f), 'utf8')).join('\n');
+const textos = [...capa.matchAll(/(['"`])((?:(?!\1)[^\\\n]|\\.){3,})\1/g)].map(m => m[2]).filter(t => /\s/.test(t) && !/^[.#\w-]+[{:\s]/.test(t));
+ok(!textos.some(t => /Orbe|Run City/i.test(t)), 'la capa 3D no le muestra «Orbe» ni «Run City» al jugador', textos.filter(t => /Orbe|Run City/i.test(t)).slice(0, 3));
+
+/* un servidor de la carpeta, como GitHub Pages */
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.css': 'text/css', '.woff2': 'font/woff2' };
+const srv = http.createServer((q, r) => {
+  let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
+  const f = path.join(DIR, path.normalize(p).replace(/^(\.\.[/\\])+/, ''));
+  if (!f.startsWith(DIR)) { r.writeHead(403); r.end(); return; }
+  fs.stat(f, (e, st) => { if (e || !st.isFile()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream', 'content-length': st.size }); fs.createReadStream(f).pipe(r); });
+});
+await new Promise(res => srv.listen(0, '127.0.0.1', res));
+const URL0 = 'http://127.0.0.1:' + srv.address().port + '/';
+
+const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] });
+const ctx = await b.newContext({ viewport: { width: 412, height: 860 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+const p = await ctx.newPage(), errores = [];
+p.on('pageerror', e => errores.push('pageerror: ' + e.message)); p.on('console', m => { if (m.type() === 'error') errores.push('console: ' + m.text().slice(0, 300)); });
+const foto = async n => { if (CAPTURAS) await p.screenshot({ path: path.join(OUT, 'encicla3d-' + n + '.png') }); };
+const espera = (fn, arg, ms = 240000) => p.waitForFunction(fn, arg, { timeout: ms, polling: 250 }).then(() => true, () => false);
+const aLaVista = () => p.evaluate(() => /Orbe|Run City/i.test(document.body.innerText));
+const tam = sel => p.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), visible: !!e.offsetParent }; }, sel);
+/* salir por la pausa (⏸ → Terminar): vuelves a los menús de siempre y el valle se esconde */
+const salir = async () => {
+  await p.click('#bPause'); await p.click('#pEnd');
+  return espera(() => !ENCICLA3D.activo && !document.getElementById('sGame').offsetParent && !!(document.getElementById('sResult').offsetParent || document.getElementById('sHome').offsetParent), null, 20000);
+};
+const alEscalafon = async () => {
+  if (await p.evaluate(() => !!document.getElementById('sResult').offsetParent)) await p.click('#bEsc');
+  await p.waitForSelector('#sHome', { state: 'visible', timeout: 10000 });
+  /* la primera vez que se entra al Escalafón, el juego pide crear el personaje: se acepta como lo haría una persona */
+  if (await p.evaluate(() => !(Save.data.settings.seen && Save.data.settings.seen.profile))) { await p.click('#avOk'); await p.waitForSelector('#modal', { state: 'hidden', timeout: 10000 }); }
+  await p.click('#tabs button[data-tab="ruta"]');
+};
+const Z_NORTE = (6.46 - 6.015) * 110574;   // el norte del valle (src/3d/mundo3d.js): la escena va en metros desde ahí
+
+try {
+  console.log('2) La portada de siempre, con el Escalafón');
+  await p.goto(URL0); ok(await espera(() => window.JE && JE.ready, null, 90000), 'el juego arranca (' + seg() + ')');
+  const portada = await p.evaluate(() => ({ titulo: document.title, h1: [...document.querySelectorAll('#sCover h1')].map(h => h.textContent).join(' '), visible: !!document.getElementById('sCover').offsetParent, capa: !!window.ENCICLA3D }));
+  ok(portada.visible && portada.titulo === 'EnCicla 3D' && /EnCicla 3D/.test(portada.h1), 'la portada dice «EnCicla 3D»', portada);
+  const play = await tam('#bPlay'), esc = await tam('#bOficios');
+  ok(play && play.visible && esc && esc.visible && Math.min(play.h, esc.h) >= 44, '▶ Jugar y 🏆 Escalafón en la portada, de 44 px o más', { play, esc });
+  ok(!(await aLaVista()), 'sin «Orbe» ni «Run City» en la portada');
+  await foto('1-portada');
+
+  console.log('3) ▶ Jugar: el modo libre en el valle 3D');
+  await p.click('#bPlay');
+  const enValle = await espera(() => window.ENCICLA3D && (ENCICLA3D.error || (ENCICLA3D.estado && ENCICLA3D.estado.capa === 'ciudad' && ENCICLA3D.cuadros > 40 && !Game.paused)));
+  const e3 = await p.evaluate(() => ({ error: ENCICLA3D.error, capa: ENCICLA3D.estado && ENCICLA3D.estado.capa, cuadros: ENCICLA3D.cuadros, libre: !!(Game.meta && Game.meta.free) }));
+  ok(enValle && !e3.error && e3.capa === 'ciudad' && e3.libre, 'el modo libre se juega en el valle 3D (' + seg() + ')', e3);
+  ok(!(await aLaVista()), 'sin «Orbe» ni «Run City» mientras carga ni al jugar');
+  /* nada del 2D encima: donde estás, el lienzo del juego está vacío (el ciclista es el de 3D) */
+  const encima = await p.evaluate(Z_NORTE => {
+    const R = Game.mode.ride, q = R.w2s(R.p.x, R.p.y), cv = document.getElementById('cv'), k = cv.width / cv.clientWidth, r = Math.round(8 * k);
+    const d = cv.getContext('2d').getImageData(Math.round(q.x * k) - r, Math.round(q.y * k) - r, 2 * r, 2 * r).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 8) n++;
+    const J = ENCICLA3D.actores.jug, pos = J && J.modelo.raiz.position, kk = typeof PXM !== 'undefined' ? PXM : 1.6;
+    return { px: n, x: Math.round(q.x), y: Math.round(q.y), jugador3D: !!(J && J.modelo.raiz.visible && J.modelo.raiz.parent), pos: pos && [pos.x, pos.z].map(Math.round), esperado: [R.p.x / kk, R.p.y / kk - Z_NORTE].map(Math.round), llamadas: ENCICLA3D.mundo.render.info.render.calls };
+  }, Z_NORTE);
+  ok(encima.px === 0 && encima.x > 0 && encima.x < 412 && encima.y > 0 && encima.y < 860, 'nada del 2D pintado encima de ti: el lienzo del juego está vacío donde estás', encima);
+  ok(encima.jugador3D && Math.hypot(encima.pos[0] - encima.esperado[0], encima.pos[1] - encima.esperado[1]) <= 2 && encima.llamadas > 15, 'tú eres el ciclista 3D, donde dice el juego', { pos: encima.pos, esperado: encima.esperado, llamadas: encima.llamadas });
+  await foto('2-libre');
+  /* manejar con el teclado: el juego te mueve, y el ciclista 3D va contigo */
+  const antes = await p.evaluate(() => ({ x: Game.mode.ride.p.x, y: Game.mode.ride.p.y }));
+  await p.keyboard.down('ArrowUp');
+  const anduvo = await espera(a => { const P = Game.mode.ride.p; return Math.hypot(P.x - a.x, P.y - a.y) > 24; }, antes, 30000);
+  await p.keyboard.up('ArrowUp');
+  const sigue = await p.evaluate(Z_NORTE => { const R = Game.mode.ride, J = ENCICLA3D.actores.jug.modelo.raiz.position, k = typeof PXM !== 'undefined' ? PXM : 1.6; return { m: +Math.hypot(J.x - R.p.x / k, J.z - (R.p.y / k - Z_NORTE)).toFixed(2) }; }, Z_NORTE);
+  ok(anduvo && sigue.m < 2, 'con ⬆ el ciclista avanza por el valle y el 3D lo sigue (menos de 2 m de diferencia)', sigue);
+  await foto('3-manejando');
+  ok(await salir(), 'al terminar vuelves a los menús de siempre y el valle se esconde');
+
+  for (const [rol, nombre, tipo] of [['run3d', 'Run EnCicla 3D', 'Carrera 3D'], ['ciclovia', 'Carrera de la ciclorruta', 'Carrera de la ciclorruta']]) {
+    console.log('4) ' + nombre + ', desde el Escalafón');
+    await alEscalafon();
+    const boton = `button[data-juego="${rol}"][data-lv="1"]`, seccion = '#tab-ruta details.ruta-sec[data-sec="accion"]';
+    if (!(await p.isVisible(boton)) && (await p.$(seccion)) && !(await p.$eval(seccion, d => d.open))) await p.click(seccion + ' > summary');   // «🏁 Carreras y acción», plegada
+    await p.click(boton); await p.click('#bGo');
+    const corre = await espera(t => window.ENCICLA3D && ENCICLA3D.estado.capa === 'carrera' && ENCICLA3D.carrera && ENCICLA3D.carrera.tipo === t && ENCICLA3D.carrera.d > 25 && !Game.paused, tipo);
+    const c = await p.evaluate(() => Object.assign({ jugador3D: !!(ENCICLA3D.actores.jug && ENCICLA3D.actores.jug.modelo.raiz.visible) }, ENCICLA3D.carrera));
+    ok(corre && c.ruta >= 2 && c.largo > 100 && c.jugador3D, nombre + ': corre en el valle 3D por su ruta, contigo en 3D (' + seg() + ')', c);
+    const carril0 = await p.evaluate(() => { const s = Game.mode.sub; return s.lane != null ? s.lane : s.carril; });
+    await p.keyboard.press(carril0 > -1 ? 'ArrowLeft' : 'ArrowRight');
+    ok(await espera(c0 => { const s = Game.mode.sub, c = s.lane != null ? s.lane : s.carril; return c !== c0; }, carril0, 10000), nombre + ': con ⬅ ➡ cambias de carril');
+    const lejos = await p.evaluate(() => ENCICLA3D.carrera.d);
+    ok(await espera(d => ENCICLA3D.carrera.d > d + 20, lejos, 60000), nombre + ': la carrera avanza por la ciclorruta');
+    await foto('4-' + rol);
+    ok(await salir(), nombre + ': al salir, el valle se esconde');
+  }
+
+  console.log('5) Sin errores y con el guardado de siempre');
+  const fin = await p.evaluate(() => ({ je: (JE.errors || []).slice(0, 6), claves: Object.keys(localStorage), guardado: (() => { try { return !!JSON.parse(localStorage.getItem('juegaencicla.v1')); } catch { return false; } })(), ms: +ENCICLA3D.ms.toFixed(1) }));
+  ok(!errores.length && !fin.je.length, 'sin errores en la consola ni en el juego', errores.slice(0, 6).concat(fin.je));
+  ok(fin.guardado && fin.claves.every(k => k.startsWith('juegaencicla')), 'el guardado es juegaencicla.v1, el de EnCicla (nada nuevo en el almacenamiento)', fin.claves);
+  console.log('     cuadro 3D de la ciudad: ' + fin.ms + ' ms en promedio (WebGL por software)');
+} catch (e) { ok(false, 'la prueba se detuvo: ' + e.message.split('\n')[0]); await foto('error').catch(() => {}); }
+await b.close(); srv.close();
+console.log(fallas ? '\n✗ ' + fallas + ' FALLAS (' + seg() + ')' : '\n✓ EnCicla 3D: todo en verde (' + seg() + ')');
+process.exit(fallas ? 1 : 0);

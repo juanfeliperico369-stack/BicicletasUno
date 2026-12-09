@@ -1,5 +1,35 @@
 # BITÁCORA · Juega EnCicla
 
+## 9-dic-2026 · EnCicla 3D: el juego original entero, con su mapa jugable en el valle 3D (el Claude central)
+- **Qué es:** el pedido del autor del 9‑dic, que rechazó el puente (el personaje 2D con el mundo 3D encima): el juego original, byte a byte, y solo cambia el mapa jugable.
+- **Cómo se hizo:**
+  - la página es `dist/web/index.html` con el código del juego idéntico, más un módulo, `e3d/encicla3d.js` (`src/3d/`);
+  - en la ciudad, el mapa 2D no se dibuja y el lienzo queda transparente; debajo va el valle de Run City en 3D, con todo lo que se mueve en 3D (tú, con tu ropa de «Mi ciclista» y tu bici, los carros, la gente, las estaciones con sus bicis, los semáforos, los trenes, el tranvía, el Metroplús y las cabinas);
+  - las dos carreras del Escalafón (Run EnCicla 3D y la Carrera de la ciclorruta) corren por la ciclorruta de verdad, con la cámara detrás;
+  - la cámara es la única de EnCicla, desde arriba a 38°, y el pellizco la acerca hasta casi la tercera persona;
+  - el mundo se toma de Run City en un commit fijo (`src/3d/run-city.json`).
+- **Los archivos:**
+  - `tools/build-3d.mjs` arma `dist/3d`, con el título «EnCicla 3D», el ícono de la APK de EnCicla y un service worker propio;
+  - `tools/app-3d.mjs` arma la app «EnCicla 3D» (`com.juanfeliperico.juegaencicla3d`), que se instala al lado de Juega EnCicla, sin llaves;
+  - `android-3d.yml` saca la APK;
+  - `publicar.yml` construye, prueba y publica `/3d/` junto con la página.
+- **La prueba:** `node tests/encicla3d.mjs` da todo en verde.
+  - comprueba el código idéntico;
+  - nada 2D encima del jugador;
+  - el jugador 3D en la posición exacta del juego;
+  - las dos carreras con cambio de carril;
+  - sin «Orbe» ni «Run City» a la vista;
+  - el guardado `juegaencicla.v1`;
+  - unos 3 ms por cuadro 3D.
+- **También en verde:** `node tests/run.js`.
+- **Qué falta** (lo que el autor vio mal en el valle, en `run-city/docs/RELEVO-SABADO-12DIC.md`, § 2):
+  - las ciclorrutas cortadas;
+  - la estación de Parque Explora sobre una cancha;
+  - la cancha mal construida;
+  - las vallas, puertas y porterías de colegios, universidades y unidades deportivas;
+  - el estilo de los controles.
+  Se arregla en Run City y se sube el commit fijo.
+
 ## 2-dic-2026 · La adenda de la tarde noche para la IA de EnCicla: el valle fluido y el paseo en Metro (el Claude central)
 - **Qué es:** el § 2.10 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.21.0, y un paso más en el § 3.
 - **Lo nuevo para traer:**

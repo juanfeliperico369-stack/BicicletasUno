@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.11.1 · compilado el 2026-11-27.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v3.11.1 · compilado el 2026-12-09.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-11-27 | Claude Code | documento creado (v3.11.1) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-09 | Claude Code | documento creado (v3.11.1) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2264,6 +2264,71 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 
 ## BITÁCORA · Juega EnCicla
 
+### 2-dic-2026 · La adenda de la tarde noche para la IA de EnCicla: el valle fluido y el paseo en Metro (el Claude central)
+- **Qué es:** el § 2.10 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.21.0, y un paso más en el § 3.
+- **Lo nuevo para traer:**
+  - cómo se quitaron los tirones de una ciudad densa (medir con la CPU lenta, armar en varios cuadros y buscar con rejillas);
+  - el paseo en Metro, para combinarlo con la bici;
+  - el radar con el Transporte Público.
+- **Qué falta:** que la IA de EnCicla lo traiga, detrás de una bandera, con la compuerta de rendimiento y sus pruebas en verde.
+
+### 2-dic-2026 · La adenda de la noche para la IA de EnCicla: los cables y el paseo en cable (el Claude central)
+- **Qué es:** el § 2.9 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.19.0 y 0.20.0, y un paso más en el § 3 (el orden).
+- **Lo nuevo para traer:** el mapa con el Transporte Público (lo más útil para combinar la bici con el Metro y el cable), los cables sobre las laderas y el paseo en cable como posible premio.
+- **Dónde está cada cosa** (en Run City): `herramientas/cables-valle.mjs` y `mundo/valle/ciudad/cables.json`; `juego/src/cabinas.js`, `juego/src/paseo-cable.js` y `juego/src/gps.js`; las pruebas, `pruebas/cables-valle.mjs` y `juego/pruebas/cable.mjs`.
+- **Qué falta:** que la IA de EnCicla lo traiga, detrás de una bandera y con sus pruebas en verde.
+
+### 2-dic-2026 · Las actualizaciones por escrito para la IA de EnCicla (el Claude central)
+- **Qué es:** el autor pidió dejar por escrito, para la IA que desarrolla EnCicla, todo lo nuevo del ecosistema, para que lo traiga y lo implemente. Está en **`docs/ACTUALIZACION-2DIC.md`**:
+  - § 0: lo que manda;
+  - § 1: lo que ya cambió aquí;
+  - § 2: lo nuevo de Run City 0.11.0 y de Motor City para traer, con dónde está cada cosa;
+  - § 3: el orden y las pruebas;
+  - § 4: el prompt listo para pegar.
+- **Lo nuevo para traer:**
+  - las vistas de cámara de Run City (Maqueta, Justa y Rumbo cercano, con sus números);
+  - las 20 tipologías de Medellín y las 20 personalidades;
+  - el radar con la ruta;
+  - el Olaya Herrera a escala real;
+  - el Craqueador, para los lugares reconocibles.
+- **El Motor del Valle 1.3.3 (PR #16, unida el 1‑dic):** `sanear --corredores` y `geo/corredores.json`, para el camino de Run City al aeropuerto de Rionegro. Sin `--corredores`, el mapa de EnCicla no cambia. La copia de El Metro quedó igual (#17).
+- **Esta vez no cambió el código** del juego ni el guardado `juegaencicla.v1`. El punto de entrada está arriba en `TAREAS-IA.md` y en `CLAUDE.md`, `AGENTS.md` y `GEMINI.md`.
+
+### 1-dic-2026 · Notas del autor: el mundo jugable, para la próxima sesión (Claude)
+- **De dónde sale:** el autor jugó EnCicla y El Metro el 1‑dic: «no comprendiste lo del mundo 3D, lo cambiaste todo». En El Metro la ciudad semi‑3D ya vuelve a ser el mundo jugable (El Metro 3.13.0). En EnCicla no hay una ciudad semi‑3D que devolver:
+  - el mundo es la cenital 2D de lotes (`99y-cenital.js`, con `99zz-camara-unica.js` como cámara única);
+  - el mapa grande es de cuadritos oscuros (`84-mapa-vivo.js`).
+  Lo comprobé con capturas a 412 × 860 del modo libre y del mapa.
+- **Esta vez no cambió el código.** Rehacer el mundo a ciegas podía romper la compuerta de rendimiento (p95) y el guardado, así que quedan las notas.
+
+#### Lo que falta en el mundo de EnCicla (en orden)
+1. **Llevar a EnCicla la ciudad semi‑3D de El Metro** (`MetroZero/src/js/11-ciudad2.js` y `11-edificios.js`, la de su mapa y de su Ciudad Libre 3.13.0). Los dos juegos ya comparten los datos del Motor del Valle (`motor-valle/`: las huellas, las vías saneadas y la cota), así que se porta el dibujo y no los datos:
+   - los edificios en volumen oblicuo con fachada y techo;
+   - las calles con andén y su nombre;
+   - el viaducto y las estaciones.
+   Va detrás de una bandera y se mide con la compuerta (p95 ≤ 35 ms con el CPU 4×) antes de dejarla por defecto.
+2. **Las casas fieles a Medellín:**
+   - el ladrillo a la vista;
+   - una fila de ventanas por piso;
+   - los balcones;
+   - techos de teja de barro, y terrazas con tanque de agua.
+   La arquitectura varía por zona: casas de 2 o 3 pisos en las laderas, edificios comerciales en el Centro y torres de ladrillo en El Poblado y Laureles.
+3. **El mapa grande** con la misma ciudad semi‑3D de lejos (como el de El Metro), en vez de los cuadritos oscuros.
+4. **La cámara:** la cenital gira con el rumbo y, a zoom 1, se ve muy cerca y plana. Hay que probar el acercamiento «de lejos» como punto de partida.
+5. **Más vida en la calle,** a la escala de la ciudad: peatones, carros y ciclistas.
+
+### 29-nov-2026 · Motor del Valle 1.3.2: `sanear` funciona en un repositorio recién clonado (Claude A)
+- **Qué cambió:**
+  - `geo/build.py` crea su carpeta de salida. Antes, `node motor-valle/motor.mjs sanear` fallaba en un repositorio recién clonado, porque `salida/sanear/mapa` no existía.
+  - Lo encontró el Claude A al craquear el Centro para Run City (F3).
+  - La versión pasa a 1.3.2 en `VERSION.json` y en el historial de `MOTOR.md`, y se copió con `sincronizar.mjs` (la fuente es BicicletasUno).
+- **Qué se probó:** las fuentes (`geo/fetch.py`, Overture 2026‑10‑21 y SRTM) y `sanear` completo, con el resultado «BIEN» y 628 686 huellas saneadas.
+- **Los datos de los juegos no cambian.** No se volvieron a generar `src/data`, ni el juego ni el guardado.
+
+### 29-nov-2026 · Relevo documental de F2
+- Actualizada la instantánea de candidatos y pendientes verificables en `docs/RELEVO-ECOSISTEMA-EON.md`; F2 sigue abierta y Android físico pendiente.
+- Alcance: documentación; sin cambios de juego, motor ni guardados. No se ejecutaron pruebas del juego por esta edición documental.
+
 Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 
 ### 27-nov-2026 · Plan de Reconstrucción 3D v6 («Efecto GTA · Valle de Aburrá»)
@@ -2275,6 +2340,17 @@ Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 - **Publicado:** `docs/AUDITORIA-CRITICA-2026-11-27.md` con capturas reales `412 × 860` en `docs/capturas/auditoria-2026-11-27/`.
 - **Hallazgos críticos:** 28 parches ejecutándose después de `99-boot.js` (`tools/build.js:10`); `Ride.prototype.update` envuelto 16 veces; 4+ reflows DOM por cuadro en `60-ui.js:430-442`; mundo 100 % 2D plano con estación «Parque Explora» sobre una cancha de fútbol y bloques `8×8` borrosos; 13 botones zombis de cámaras en `Más` + `⬢ Maqueta 2:1` vivo; teclado pegado en `MGMetro2D`/`MGPalmas`; 50 MB muertos de `motor-city/`; P10 (0 %) y P13 sin ruta hacia el sitio turístico; compuerta `benchmark-2km-gpt6.mjs` sin exigir `terminados > 0`.
 - **Código tocado:** ninguno.
+
+### 27-nov-2026 · v3.11.1 (versionCode 31101) · Los árboles de las montañas vuelven y la interfaz deja de recalcularse en cada cuadro (Claude)
+- **De dónde sale:** las auditorías del 27‑nov (Gemini/Antigravity en `docs/AUDITORIA-CRITICA-2026-11-27.md` y Codex) y el OK del autor para arreglar antes de la muestra.
+- **Qué cambió:**
+  - `75-graficos.js:450`: **los árboles de los andenes y de las montañas no se dibujaban desde el 18‑nov.** Dos casos del `if` habían quedado dentro de un comentario de línea. Ya volvieron.
+  - `60-ui.js`: el HUD llamaba a `layout()` en cada cuadro, y eso obligaba al navegador a recalcular la interfaz 60 veces por segundo. Ahora solo corre cuando cambia algo que la mueve (la pantalla, las metas, los botones, el tamaño o el lado del control), y cada 0,5 s por si acaso.
+  - `tools/comentarios-tragados.mjs` (nuevo, en `tests/run.js`): busca código tragado por un comentario de línea en `src/js`.
+- **Revisado:** «Más» no muestra al jugador ningún botón de cámara vieja; solo quedan la cámara única 🎥 y la foto 📷.
+- **Qué se probó:**
+  - `node tests/run.js`: todas las pruebas pasaron, incluida la nueva;
+  - la compuerta de 2 km con el CPU 4×: META CUMPLIDA. En la Carrera 43A, p95 de 35,3 ms; en Las Palmas, p95 de 33,6 ms. Ningún cuadro pasó de 50 ms.
 
 ### 26-nov-2026 · v3.11.0 (versionCode 31100) · 🧭 Modo turismo por el valle (Claude)
 - **Lo que pidió el autor:** «Agrega a El Metro y EnCicla un modo turismo de la ciudad y las estaciones para todos aquellos que no conozcan los sistemas del Valle de Aburrá».
