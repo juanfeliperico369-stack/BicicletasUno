@@ -1,0 +1,101 @@
+# La APK de EnCicla 3D: la app de Juega EnCicla (su ícono, su pantalla de inicio y sus permisos) con el juego de dist/3d,
+# instalable al lado de Juega EnCicla (com.juanfeliperico.juegaencicla3d). Se lanza a mano o con una etiqueta v*, como la
+# APK de Juega EnCicla (android.yml), y se adjunta a la misma release v<versión>.
+name: Android APK · EnCicla 3D
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  apk3d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: El commit de Run City para EnCicla 3D
+        id: rc
+        run: echo "commit=$(node -p "require('./src/3d/run-city.json').commit")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          repository: juanfeliperico369-stack/run-city
+          ref: ${{ steps.rc.outputs.commit }}
+          path: .run-city
+          fetch-depth: 1
+          sparse-checkout: |
+            juego
+            comun
+            motor
+            contenido/run-city
+            mundo/valle/ciudad
+
+      - name: Construir EnCicla 3D y su app (dist/app-3d)
+        run: |
+          node tools/build.js
+          node tools/build-3d.mjs
+          node tools/app-3d.mjs
+
+      - name: Install Capacitor
+        working-directory: dist/app-3d
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+
+      - name: Capacitor sync
+        working-directory: dist/app-3d
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: dist/app-3d/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Name APK
+        id: apk
+        run: |
+          VERSION=$(node -p "require('./dist/build.json').version")
+          NAME="EnCicla3D-v${VERSION}-debug.apk"
+          cp dist/app-3d/android/app/build/outputs/apk/debug/app-debug.apk "dist/${NAME}"
+          ls -l "dist/${NAME}"
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+          echo "path=dist/${NAME}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.apk.outputs.name }}
+          path: ${{ steps.apk.outputs.path }}
+          if-no-files-found: error
+
+      - name: Attach APK to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ steps.apk.outputs.path }}
+
+      # a mano (workflow_dispatch) también va a la release v<versión del juego>, junto a la de Juega EnCicla
+      - name: Release al lanzarlo a mano
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$(node -p "require('./dist/build.json').version")"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "Juega EnCicla $TAG" --notes "APK de depuración de Juega EnCicla y de EnCicla 3D."
+          gh release upload "$TAG" "${{ steps.apk.outputs.path }}" --clobber

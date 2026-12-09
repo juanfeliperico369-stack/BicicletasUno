@@ -80,7 +80,7 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   const p = new URL(r.url).pathname, base = new URL('./', location).pathname;
-  if (p.startsWith(base + 'metro/')) return;   // El Metro (en /metro/) tiene su propio service worker
+  if (p.startsWith(base + 'metro/') || p.startsWith(base + '3d/')) return;   // El Metro (/metro/) y EnCicla 3D (/3d/) tienen su propio service worker
   // el juego (./ o index.html) sale de la caché; las demás páginas (pagina.html, privacidad.html) van a la red primero
   if (r.mode === 'navigate' && (p === base || p === base + 'index.html')) { e.respondWith(caches.match('./index.html').then(c => c || fetch(r)).catch(() => caches.match('./index.html'))); return; }
   if (r.mode === 'navigate' || /\\.apk$/.test(p)) { e.respondWith(fetch(r).catch(() => caches.match(r, { ignoreSearch: true }))); return; }

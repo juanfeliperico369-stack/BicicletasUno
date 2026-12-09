@@ -1,5 +1,6 @@
 # K-3 · OpenAI GPT-6 / Codex · EnCicla.
 # main -> gh-pages tras pruebas; ramas -> gh-pages-ensayo; /metro y /descargas intocables.
+# Desde la 3.11.1 publica también EnCicla 3D en /3d/ (tools/build-3d.mjs y tests/encicla3d.mjs).
 name: Publicar EnCicla con pruebas
 on:
   push:
@@ -13,7 +14,7 @@ concurrency:
 jobs:
   comprobar:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +26,23 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Compilar HTML independiente y web PWA
         run: node tools/build.js
+      # EnCicla 3D (/3d/): el mismo juego con el mapa jugable en el valle 3D. Su mundo se toma de Run City (público), del
+      # commit fijo de src/3d/run-city.json; tools/build-3d.mjs comprueba que sea ese
+      - name: El commit de Run City para EnCicla 3D
+        id: rc
+        run: echo "commit=$(node -p "require('./src/3d/run-city.json').commit")" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        with:
+          repository: juanfeliperico369-stack/run-city
+          ref: ${{ steps.rc.outputs.commit }}
+          path: .run-city
+          fetch-depth: 1
+          sparse-checkout: |
+            juego
+            comun
+            motor
+            contenido/run-city
+            mundo/valle/ciudad
       - name: Geometría y chunks progresivos
         run: |
           node tests/prueba-gpt6-ciclorrutas.mjs
@@ -33,12 +51,20 @@ jobs:
         run: node tests/run.js
       - name: Exigir p95 menor que 50ms y peor cuadro menor que 120ms en 2km CPU×4
         run: node tests/benchmark-2km-gpt6.mjs --cpu=4 --km=2 --step=12 --assert
+      - name: EnCicla 3D, construida y probada (el juego entero, el valle 3D, las dos carreras y su ícono)
+        run: |
+          node tools/build-3d.mjs
+          node tests/encicla3d.mjs
+          cp -a dist/3d dist/web/3d
       - name: Comprobar salida web
         run: |
           test -s dist/web/index.html
           test -f dist/web/.nojekyll
           test -s dist/web/manifest.webmanifest
           test ! -e dist/web/metro
+          test -s dist/web/3d/index.html
+          test -s dist/web/3d/sw.js
+          grep -q '<title>EnCicla 3D</title>' dist/web/3d/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: encicla-web-validado
@@ -48,7 +74,7 @@ jobs:
   publicar:
     needs: comprobar
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:

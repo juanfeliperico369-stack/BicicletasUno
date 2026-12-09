@@ -1,0 +1,23 @@
+{
+ "nota": "EnCicla 3D toma de Run City solo su mundo 3D del valle (el motor three.js, el valle, el acabado y los modelos de personas y vehículos), de este commit fijo de su main. tools/build-3d.mjs lo copia a dist/3d/rc/ y comprueba que la copia de Run City que usa sea este commit. Para traer uno nuevo: cambia el commit, vuelve a construir y prueba (node tests/encicla3d.mjs).",
+ "repo": "juanfeliperico369-stack/run-city",
+ "commit": "44f47f510153af4ebb90583cae097f006b38d889",
+ "modulos": [
+  "juego/src/motor.js",
+  "juego/src/mundo.js",
+  "juego/src/valle-compartido.js",
+  "juego/src/acabado.js",
+  "comun/modelos/personaje.js",
+  "comun/modelos/vehiculos.js",
+  "comun/modelos/ciudad.js",
+  "comun/modelos/bus-alimentador.js",
+  "comun/modelos/malla.js"
+ ],
+ "datos": [
+  "contenido/run-city/zonas.json",
+  "contenido/run-city/hitos-valle.json",
+  "contenido/run-city/tipologias-medellin.json",
+  "contenido/run-city/arte-barrios-valle.json",
+  "mundo/valle/ciudad"
+ ]
+}
