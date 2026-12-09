@@ -1,5 +1,17 @@
 # BITÁCORA · Juega EnCicla
 
+## 9-dic-2026 (noche) · EnCicla 3D con el valle que vio el autor (el Claude central)
+- **Qué cambió:** el valle de Run City 0.35.1 (`src/3d/run-city.json`), con lo que el autor vio mal:
+  - las ciclorrutas y las calles ya no se ven cortadas;
+  - la cancha ya no se hunde;
+  - los colegios, las universidades, los hospitales, los cementerios y las unidades deportivas tienen su reja, su portón y su portería.
+- **Las estaciones mandan sobre las canchas.** EnCicla 3D le pasa al mundo sus 133 estaciones (`JE.map.stations`) al abrirlo: `src/3d/encicla3d.js` → `Mundo3D.abrir(…, estorbos)` → `mundo.sumarEstorbos`. Así, la estación de Parque Explora ya no queda encima de la cancha auxiliar del Cincuentenario.
+- **Cómo se prueba, antes de unir:**
+  - `node tests/run.js`;
+  - `node tools/build.js && node tools/build-3d.mjs && node tests/encicla3d.mjs`;
+  - capturas de día a 412 × 860 de Berrío, de la cancha del Cincuentenario y de los portones de colegios y de la Universidad de Antioquia. Ya se tomaron con el valle nuevo copiado a mano.
+- **Qué falta:** la pregunta D‑12 de Run City. Con la física 2D del original, la bici atraviesa las rejas, que solo están en el 3D.
+
 ## 9-dic-2026 · EnCicla 3D: el juego original entero, con su mapa jugable en el valle 3D (el Claude central)
 - **Qué es:** el pedido del autor del 9‑dic, que rechazó el puente (el personaje 2D con el mundo 3D encima): el juego original, byte a byte, y solo cambia el mapa jugable.
 - **Cómo se hizo:**

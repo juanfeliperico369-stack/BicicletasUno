@@ -32,7 +32,10 @@ function instalar() {
   const estado = E3D.estado = { capa: null };   // la capa 3D de este cuadro: 'ciudad', 'carrera' o ninguna
   estilos(); const carga = cargador();
   let ultimoT = performance.now(), focoActual = null, esperando = false, pausaMia = false, avisado = false;
-  const abierto = M3.abrir(...BERRIO, p => carga.avance(p)).then(() => { E3D.listo = M3.listo; E3D.error = M3.error && String(M3.error.message || M3.error); });
+  /* (9‑dic, noche; el autor: «la estación sigue en la cancha») las estaciones de EnCicla mandan sobre las canchas del valle: cada
+     una con su largo (los puestos y el tótem) y 1,5 m de holgura por lado; la cancha que las pisa se corre o se achica */
+  const estaciones = async () => { for (let i = 0; i < 200 && !(window.JE && JE.map && JE.map.stations && JE.map.stations.length); i++) await new Promise(r => setTimeout(r, 50)); return ((window.JE && JE.map && JE.map.stations) || []).map(st => { const L = Math.max(4, (st.cap || 10) * 0.62 + 1.4) + 2.4; return { c: aValle(st.x, st.y), frente: st.v ? [0, 1] : [1, 0], largo: L + 3, ancho: 2.6 + 3 }; }); };
+  const abierto = M3.abrir(...BERRIO, p => carga.avance(p), estaciones).then(() => { E3D.listo = M3.listo; E3D.error = M3.error && String(M3.error.message || M3.error); });
 
   /* cada cuadro empieza sin capa 3D; al final, si nadie la pidió, el valle se esconde */
   const draw0 = Game.draw;
