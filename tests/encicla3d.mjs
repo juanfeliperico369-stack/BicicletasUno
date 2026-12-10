@@ -117,6 +117,16 @@ try {
     const lejos = await p.evaluate(() => ENCICLA3D.carrera.d);
     ok(await espera(d => ENCICLA3D.carrera.d > d + 20, lejos, 60000), nombre + ': la carrera avanza por la ciclorruta');
     await foto('4-' + rol);
+    if (rol === 'ciclovia') {
+      /* (10‑dic) si el valle falla mientras la carrera espera su tramo, la carrera sigue en 2D y no queda en pausa para siempre: se
+         simula que el tramo no ha llegado (la carrera se pausa y espera) y que después el valle falla */
+      await p.evaluate(() => { const M3 = ENCICLA3D.mundo; M3._armado0 = M3.armado; M3._asegurar0 = M3.asegurar; M3.armado = () => false; M3.asegurar = () => new Promise(r => { window.__soltarValle = r; }); });
+      const pausada = await espera(() => Game.paused, null, 10000);
+      await p.evaluate(() => { ENCICLA3D.mundo.error = new Error('prueba: el valle falló'); });
+      const suelta = await espera(() => { const c = document.getElementById('e3dCarga'); return !Game.paused && (!c || c.style.display === 'none'); }, null, 10000);
+      await p.evaluate(() => { const M3 = ENCICLA3D.mundo; M3.armado = M3._armado0; M3.asegurar = M3._asegurar0; M3.error = null; if (window.__soltarValle) window.__soltarValle(); });
+      ok(pausada && suelta, nombre + ': si el valle falla mientras espera su tramo, la carrera sigue (sin quedar en pausa)', { pausada, suelta });
+    }
     ok(await salir(), nombre + ': al salir, el valle se esconde');
   }
 

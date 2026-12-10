@@ -1,5 +1,22 @@
 # BITÁCORA · Juega EnCicla
 
+## 10-dic-2026 · EnCicla 3D con el valle de Run City 0.35.1, ya unido (el Claude central)
+- **Qué cambió:**
+  - **El valle:** `src/3d/run-city.json` fija el commit de la unión del PR #165 de Run City (0.35.1 «El valle que vio el autor»). Trae:
+    - las ciclorrutas y las calles sin cortes, que suben en rampa y sin escalones en los cruces;
+    - la cancha que ya no se hunde;
+    - las rejas y los portones de colegios, universidades, hospitales, cementerios y unidades deportivas;
+    - el puente que ya no frena en seco sobre el agua.
+
+    De Run City solo cambió `juego/src/mundo.js`.
+  - **La carrera ya no queda en pausa para siempre** (`src/3d/carrera3d.js`). Si el valle fallaba mientras la carrera esperaba su tramo, la carrera seguía en 2D pero la pausa que había puesto esa espera nadie la soltaba. En el modo libre ya se soltaba.
+- **Qué se probó:**
+  - `node tests/run.js`: en verde.
+  - `node tools/build.js && node tools/build-3d.mjs && node tests/encicla3d.mjs`: todo en verde.
+    - **La comprobación nueva:** si el valle falla mientras la carrera espera su tramo, la carrera sigue. Sin el arreglo falla.
+    - **Una corrida, en la máquina cargada, se quedó en la Carrera de la ciclorruta** (Ciclorruta Carabobo). Las tres siguientes pasaron por la misma ruta, así que no es un error fijo del valle. Queda anotado por si vuelve.
+- **Qué falta:** la pregunta D‑12 de Run City. Con la física 2D del original, la bici atraviesa las rejas, que solo están en el 3D.
+
 ## 9-dic-2026 (noche) · EnCicla 3D con el valle que vio el autor (el Claude central)
 - **Qué cambió:** el valle de Run City 0.35.1 (`src/3d/run-city.json`), con lo que el autor vio mal:
   - las ciclorrutas y las calles ya no se ven cortadas;
