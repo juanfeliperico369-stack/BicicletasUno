@@ -57,6 +57,24 @@ const salir = async () => {
   await p.click('#bPause'); await p.click('#pEnd');
   return espera(() => !ENCICLA3D.activo && !document.getElementById('sGame').offsetParent && !!(document.getElementById('sResult').offsetParent || document.getElementById('sHome').offsetParent), null, 20000);
 };
+/* esquivar como una persona: mira lo que viene por su carril en la Carrera de la ciclorruta (lo malo: todo salvo hojas, regalos y
+   rampas) y, si algo viene a menos de 18 m, se pasa con ⬅ o ➡ a un carril libre. Solo oprime teclas */
+let esquivando = false;
+const esquivar = async () => {
+  esquivando = true;
+  while (esquivando) {
+    const k = await p.evaluate(() => {
+      const s = Game.mode && Game.mode.sub; if (!s || s.done || !Array.isArray(s.objetos) || Game.paused) return null;
+      const yo = s.carril, m = s.metros, malo = o => !o.resuelto && !['hoja', 'regalo', 'rampa'].includes(o.k);
+      const viene = c => s.objetos.some(o => malo(o) && Math.abs(o.c - c) < 0.5 && o.z > m && o.z < m + 18);
+      if (!viene(yo)) return null;
+      for (const c of [yo - 1, yo + 1]) if (c >= -1 && c <= 1 && !viene(c)) return c < yo ? 'ArrowLeft' : 'ArrowRight';
+      return null;
+    }).catch(() => null);
+    if (k) await p.keyboard.press(k);
+    await p.waitForTimeout(80);
+  }
+};
 const alEscalafon = async () => {
   if (await p.evaluate(() => !!document.getElementById('sResult').offsetParent)) await p.click('#bEsc');
   await p.waitForSelector('#sHome', { state: 'visible', timeout: 10000 });
@@ -114,6 +132,9 @@ try {
     const carril0 = await p.evaluate(() => { const s = Game.mode.sub; return s.lane != null ? s.lane : s.carril; });
     await p.keyboard.press(carril0 > -1 ? 'ArrowLeft' : 'ArrowRight');
     ok(await espera(c0 => { const s = Game.mode.sub, c = s.lane != null ? s.lane : s.carril; return c !== c0; }, carril0, 10000), nombre + ': con ⬅ ➡ cambias de carril');
+    /* (10‑dic) en la Carrera de la ciclorruta el bot esquiva como una persona, con ⬅ ➡: la carrera se acaba al perder las 3 vidas, y
+       sin esquivar, según los obstáculos que salieran, a veces terminaba antes de las comprobaciones (y el botón de pausa ya no estaba) */
+    const esquiva = rol === 'ciclovia' ? esquivar() : null;
     const lejos = await p.evaluate(() => ENCICLA3D.carrera.d);
     ok(await espera(d => ENCICLA3D.carrera.d > d + 20, lejos, 60000), nombre + ': la carrera avanza por la ciclorruta');
     await foto('4-' + rol);
@@ -127,6 +148,7 @@ try {
       await p.evaluate(() => { const M3 = ENCICLA3D.mundo; M3.armado = M3._armado0; M3.asegurar = M3._asegurar0; M3.error = null; if (window.__soltarValle) window.__soltarValle(); });
       ok(pausada && suelta, nombre + ': si el valle falla mientras espera su tramo, la carrera sigue (sin quedar en pausa)', { pausada, suelta });
     }
+    if (esquiva) { esquivando = false; await esquiva; ok(await p.evaluate(() => !Game.mode.sub || !Game.mode.sub.done), nombre + ': esquivando, la carrera sigue hasta salir'); }
     ok(await salir(), nombre + ': al salir, el valle se esconde');
   }
 

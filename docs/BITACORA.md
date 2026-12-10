@@ -14,7 +14,9 @@
   - `node tests/run.js`: en verde.
   - `node tools/build.js && node tools/build-3d.mjs && node tests/encicla3d.mjs`: todo en verde.
     - **La comprobación nueva:** si el valle falla mientras la carrera espera su tramo, la carrera sigue. Sin el arreglo falla.
-    - **Una corrida, en la máquina cargada, se quedó en la Carrera de la ciclorruta** (Ciclorruta Carabobo). Las tres siguientes pasaron por la misma ruta, así que no es un error fijo del valle. Queda anotado por si vuelve.
+    - **A veces fallaba la Carrera de la ciclorruta** (Ciclorruta Carabobo), y no era del valle. La carrera se acaba al perder las 3 vidas, y el bot no esquivaba. Según los obstáculos que salieran, terminaba antes de las comprobaciones, y entonces el botón de pausa ya no estaba.
+    - **El arreglo:** ahora el bot esquiva como una persona. Mira lo que viene por su carril y se pasa con ⬅ o ➡ a uno libre. Solo oprime teclas.
+    - **Una comprobación nueva:** la carrera sigue viva hasta salir. Pasó dos veces seguidas.
 - **Qué falta:** la pregunta D‑12 de Run City. Con la física 2D del original, la bici atraviesa las rejas, que solo están en el 3D.
 
 ## 9-dic-2026 (noche) · EnCicla 3D con el valle que vio el autor (el Claude central)
