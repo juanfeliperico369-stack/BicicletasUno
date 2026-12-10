@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.11.1 · compilado el 2026-12-09.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v3.11.1 · compilado el 2026-12-10.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-09 | Claude Code | documento creado (v3.11.1) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-10 | Claude Code | documento creado (v3.11.1) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2263,6 +2263,67 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 # Anexo C · Bitácora de desarrollo
 
 ## BITÁCORA · Juega EnCicla
+
+### 10-dic-2026 · EnCicla 3D con el valle de Run City 0.35.1, ya unido (el Claude central)
+- **Qué cambió:**
+  - **El valle:** `src/3d/run-city.json` fija el commit de la unión del PR #165 de Run City (0.35.1 «El valle que vio el autor»). Trae:
+    - las ciclorrutas y las calles sin cortes, que suben en rampa y sin escalones en los cruces;
+    - la cancha que ya no se hunde;
+    - las rejas y los portones de colegios, universidades, hospitales, cementerios y unidades deportivas;
+    - el puente que ya no frena en seco sobre el agua.
+
+    De Run City solo cambió `juego/src/mundo.js`.
+  - **La carrera ya no queda en pausa para siempre** (`src/3d/carrera3d.js`). Si el valle fallaba mientras la carrera esperaba su tramo, la carrera seguía en 2D pero la pausa que había puesto esa espera nadie la soltaba. En el modo libre ya se soltaba.
+- **Qué se probó:**
+  - `node tests/run.js`: en verde.
+  - `node tools/build.js && node tools/build-3d.mjs && node tests/encicla3d.mjs`: todo en verde.
+    - **La comprobación nueva:** si el valle falla mientras la carrera espera su tramo, la carrera sigue. Sin el arreglo falla.
+    - **A veces fallaba la Carrera de la ciclorruta** (Ciclorruta Carabobo), y no era del valle. La carrera se acaba al perder las 3 vidas, y el bot no esquivaba. Según los obstáculos que salieran, terminaba antes de las comprobaciones, y entonces el botón de pausa ya no estaba.
+    - **El arreglo:** ahora el bot esquiva como una persona. Mira lo que viene por su carril y se pasa con ⬅ o ➡ a uno libre. Solo oprime teclas.
+    - **Una comprobación nueva:** la carrera sigue viva hasta salir. Pasó dos veces seguidas.
+- **Qué falta:** la pregunta D‑12 de Run City. Con la física 2D del original, la bici atraviesa las rejas, que solo están en el 3D.
+
+### 9-dic-2026 (noche) · EnCicla 3D con el valle que vio el autor (el Claude central)
+- **Qué cambió:** el valle de Run City 0.35.1 (`src/3d/run-city.json`), con lo que el autor vio mal:
+  - las ciclorrutas y las calles ya no se ven cortadas;
+  - la cancha ya no se hunde;
+  - los colegios, las universidades, los hospitales, los cementerios y las unidades deportivas tienen su reja, su portón y su portería.
+- **Las estaciones mandan sobre las canchas.** EnCicla 3D le pasa al mundo sus 133 estaciones (`JE.map.stations`) al abrirlo: `src/3d/encicla3d.js` → `Mundo3D.abrir(…, estorbos)` → `mundo.sumarEstorbos`. Así, la estación de Parque Explora ya no queda encima de la cancha auxiliar del Cincuentenario.
+- **Cómo se prueba, antes de unir:**
+  - `node tests/run.js`;
+  - `node tools/build.js && node tools/build-3d.mjs && node tests/encicla3d.mjs`;
+  - capturas de día a 412 × 860 de Berrío, de la cancha del Cincuentenario y de los portones de colegios y de la Universidad de Antioquia. Ya se tomaron con el valle nuevo copiado a mano.
+- **Qué falta:** la pregunta D‑12 de Run City. Con la física 2D del original, la bici atraviesa las rejas, que solo están en el 3D.
+
+### 9-dic-2026 · EnCicla 3D: el juego original entero, con su mapa jugable en el valle 3D (el Claude central)
+- **Qué es:** el pedido del autor del 9‑dic, que rechazó el puente (el personaje 2D con el mundo 3D encima): el juego original, byte a byte, y solo cambia el mapa jugable.
+- **Cómo se hizo:**
+  - la página es `dist/web/index.html` con el código del juego idéntico, más un módulo, `e3d/encicla3d.js` (`src/3d/`);
+  - en la ciudad, el mapa 2D no se dibuja y el lienzo queda transparente; debajo va el valle de Run City en 3D, con todo lo que se mueve en 3D (tú, con tu ropa de «Mi ciclista» y tu bici, los carros, la gente, las estaciones con sus bicis, los semáforos, los trenes, el tranvía, el Metroplús y las cabinas);
+  - las dos carreras del Escalafón (Run EnCicla 3D y la Carrera de la ciclorruta) corren por la ciclorruta de verdad, con la cámara detrás;
+  - la cámara es la única de EnCicla, desde arriba a 38°, y el pellizco la acerca hasta casi la tercera persona;
+  - el mundo se toma de Run City en un commit fijo (`src/3d/run-city.json`).
+- **Los archivos:**
+  - `tools/build-3d.mjs` arma `dist/3d`, con el título «EnCicla 3D», el ícono de la APK de EnCicla y un service worker propio;
+  - `tools/app-3d.mjs` arma la app «EnCicla 3D» (`com.juanfeliperico.juegaencicla3d`), que se instala al lado de Juega EnCicla, sin llaves;
+  - `android-3d.yml` saca la APK;
+  - `publicar.yml` construye, prueba y publica `/3d/` junto con la página.
+- **La prueba:** `node tests/encicla3d.mjs` da todo en verde.
+  - comprueba el código idéntico;
+  - nada 2D encima del jugador;
+  - el jugador 3D en la posición exacta del juego;
+  - las dos carreras con cambio de carril;
+  - sin «Orbe» ni «Run City» a la vista;
+  - el guardado `juegaencicla.v1`;
+  - unos 3 ms por cuadro 3D.
+- **También en verde:** `node tests/run.js`.
+- **Qué falta** (lo que el autor vio mal en el valle, en `run-city/docs/RELEVO-SABADO-12DIC.md`, § 2):
+  - las ciclorrutas cortadas;
+  - la estación de Parque Explora sobre una cancha;
+  - la cancha mal construida;
+  - las vallas, puertas y porterías de colegios, universidades y unidades deportivas;
+  - el estilo de los controles.
+  Se arregla en Run City y se sube el commit fijo.
 
 ### 2-dic-2026 · La adenda de la tarde noche para la IA de EnCicla: el valle fluido y el paseo en Metro (el Claude central)
 - **Qué es:** el § 2.10 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.21.0, y un paso más en el § 3.
