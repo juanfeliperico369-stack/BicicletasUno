@@ -137,7 +137,9 @@ export function instalarCarrera({ E3D, M3, act, carga, estado }) {
     if (!Clase || !Clase.prototype || !Clase.prototype.render) return;
     const render0 = Clase.prototype.render;
     Clase.prototype.render = function (V) {
-      if (!M3.listo || M3.error) { if (R) for (const k in R) R[k].count = 0; return render0.call(this, V); }
+      /* sin valle, la carrera de siempre en 2D. Si el valle falló mientras la carrera esperaba su tramo, se suelta la pausa que puso
+         esa espera: sin esto, el juego quedaba en pausa para siempre (10‑dic) */
+      if (!M3.listo || M3.error) { if (R) for (const k in R) R[k].count = 0; if (pausaMia) { pausaMia = false; Game.paused = false; Game.last = performance.now(); carga.ocultar(); } return render0.call(this, V); }
       if (this._ruta3d === undefined) this._ruta3d = L.ruta(this) || null;
       const ruta = this._ruta3d; if (!ruta) return render0.call(this, V);
       const t0 = performance.now(), dt = Math.min(0.1, Math.max(0.001, (t0 - ult) / 1000)); ult = t0;
