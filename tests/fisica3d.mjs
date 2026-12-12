@@ -1,10 +1,11 @@
 /* La física del valle en EnCicla 3D (B1, 12‑dic‑2026), para tests/encicla3d.mjs. Es honesta:
    - nada mueve al jugador a mano: se maneja con el dedo, con el joystick del juego (toques reales por el protocolo del navegador:
      poner el dedo, arrastrarlo hacia donde se quiere ir y soltarlo), como lo haría una persona;
-   - la ruta sale de las calles del valle (rejVia de Run City): se busca, cerca de donde arranca el modo libre, un recorrido que pase
-     por las calles angostas (de 8 m o menos, andenes incluidos) y otro que suba por una ladera (tramos de más del 8 %);
+   - la ruta sale de las calles del valle (rejVia de Run City): se busca, cerca de donde se está (el valle cargado), un recorrido que
+     pase por las calles angostas (de 8 m o menos, andenes incluidos) y otro que suba por una ladera (tramos de más del 8 %);
    - se espera por estado: se mide el avance a lo largo de la ruta, y la prueba falla si en 8 s no avanza un metro (atascado);
-   - la reja de un colegio, una universidad o una unidad deportiva: se llega frente a ella y se empuja contra ella; nunca se pasa.
+   - la reja de un colegio, una universidad o una unidad deportiva (la primera que haya cerca, al arrancar o al final de un
+     recorrido): se llega frente a ella y se empuja contra ella; nunca se pasa.
    Además, sin manejar: en las calles angostas, ¿cuántos puntos del eje de la calle tapa el choque 2D del original (sus casillas de
    10 m) y cuántos el del valle? */
 
@@ -65,16 +66,19 @@ function planear({ Z, objetivo, maxD }) {
     /* una reja (de un colegio, una universidad, una unidad deportiva o un cementerio): un tramo de 3 m o más, con su frente libre a
        3,5 m, a la altura de la calle, y una vía a la vista desde ese frente. Su n (mundo.js, _cerramiento) es la del perímetro del lote
        antes de correr la reja detrás del andén: puede apartarse mucho del tramo. El frente es la perpendicular del tramo, del lado de n */
-    const vb = new Set();
+    const vb = new Set(), cuenta = { rejas: 0, cerca: 0, frente: 0, aNivel: 0 };
     for (const l of m.rejBaranda.values()) for (const b of l) {
       if (vb.has(b) || !((b.alto || 0) >= 2)) continue; vb.add(b);
       const L = Math.hypot(b.b[0] - b.a[0], b.b[1] - b.a[1]); if (L < 3) continue;
       const tx = (b.b[0] - b.a[0]) / L, tz = (b.b[1] - b.a[1]) / L; let pn = [-tz, tx]; const cn = pn[0] * b.n[0] + pn[1] * b.n[1]; if (Math.abs(cn) < 0.3) continue; if (cn < 0) pn = [tz, -tx];
-      const mx = (b.a[0] + b.b[0]) / 2, mz = (b.a[1] + b.b[1]) / 2, o = [mx + pn[0] * 3.5, mz + pn[1] * 3.5]; if (Math.hypot(o[0] - X0, o[1] - Z0) > maxD || ocupa(o[0], o[1])) continue;
-      const hb = (b.ha + b.hb) / 2, yo2 = M3.suelo(o[0], o[1]); if (!(Math.abs(yo2 - hb) < 1)) continue;
+      cuenta.rejas++;
+      const mx = (b.a[0] + b.b[0]) / 2, mz = (b.a[1] + b.b[1]) / 2, o = [mx + pn[0] * 3.5, mz + pn[1] * 3.5]; if (Math.hypot(o[0] - X0, o[1] - Z0) > maxD) continue; cuenta.cerca++;
+      if (ocupa(o[0], o[1])) continue; cuenta.frente++;
+      const hb = (b.ha + b.hb) / 2, yo2 = M3.suelo(o[0], o[1]); if (!(Math.abs(yo2 - hb) < 1)) continue; cuenta.aNivel++;
       let mejor = -1, dm = 30; for (let i = 0; i < N; i++) { if (!(dist[i] < Infinity)) continue; const d = Math.hypot(P[i][0] - o[0], P[i][1] - o[1]); if (d < dm && libre(P[i], o)) { dm = d; mejor = i; } }
       if (mejor < 0) continue; const v = -(dist[mejor] + dm); if (v > mv) { mv = v; fin = mejor; extra = { o, a: b.a, b: b.b, n: pn, t: [tx, tz], alto: b.alto, hb, largo: +L.toFixed(1) }; }
     }
+    if (fin < 0) return { error: 'sin destino para reja', ...cuenta, desde: [Math.round(X0), Math.round(Z0)] };
   } else {
     for (let i = 0; i < N; i++) { if (!(dist[i] < maxD)) continue; const v = objetivo === 'ladera' ? Math.min(160, emp[i]) - 0.04 * dist[i] : Math.min(160, ang[i]) - 0.04 * dist[i]; if (v > mv) { mv = v; fin = i; } }
   }
@@ -152,7 +156,7 @@ export async function probarFisica({ p, ctx, ok, espera, foto, Z_NORTE, log = co
      - si se perdió (a más de 9 m de la ruta) o lleva 2,5 s sin avanzar, mira el mapa: busca el camino libre de vuelta a la ruta y lo
        maneja (volverALaRuta); si por ese camino lleva 3 s sin avanzar, lo mira otra vez (12 veces a lo sumo). Nada lo mueve a mano.
      Devuelve si llegó, cuánto tardó, los choques y el peor rato sin avanzar */
-  async function manejar(plan, nombre, { maxS = 150, llegar = 4 } = {}) {
+  async function manejar(plan, nombre, { maxS = 150, llegar = 4, tope = 20 } = {}) {
     const R = plan.ruta, acum = [0]; for (let i = 1; i < R.length; i++) acum.push(acum[i - 1] + Math.hypot(R[i][0] - R[i - 1][0], R[i][1] - R[i - 1][1]));
     const total = acum[acum.length - 1];
     const sobre = (P, A) => s => { s = Math.max(0, Math.min(A[A.length - 1], s)); let i = 1; while (i < P.length - 1 && A[i] < s) i++; const t = (s - A[i - 1]) / Math.max(1e-6, A[i] - A[i - 1]); return [P[i - 1][0] + (P[i][0] - P[i - 1][0]) * t, P[i - 1][1] + (P[i][1] - P[i - 1][1]) * t]; };
@@ -187,7 +191,7 @@ export async function probarFisica({ p, ctx, ok, espera, foto, Z_NORTE, log = co
         /* hacia dónde: un punto adelante (más lejos cuanto más rápido); y cuánto dedo: menos si en lo que alcanza a ver viene una curva */
         const la = Math.max(4, Math.min(12, 3 + e.v * 0.25)), D = Math.max(20, e.v * 1.2), h0 = rumboEn(s); let curva = 0, cerca = 0;
         for (let d = 3; d <= D; d += 3) { const g = difA(h0, rumboEn(s + d)); curva = Math.max(curva, g); if (d <= 12) cerca = Math.max(cerca, g); }
-        [tx, tz] = punto(s + la); L = cerca > 0.8 || total - s < 12 ? 11 : curva > 0.8 ? 13 : curva > 0.35 ? 16 : 20;
+        [tx, tz] = punto(s + la); L = Math.min(tope, cerca > 0.8 || total - s < 12 ? 11 : curva > 0.8 ? 13 : curva > 0.35 ? 16 : 20);
         perdido = q.d > 9 || (Date.now() - tMejor) / 1000 > 2.5;
       }
       /* perdido: a mirar el mapa */
@@ -218,22 +222,17 @@ export async function probarFisica({ p, ctx, ok, espera, foto, Z_NORTE, log = co
     return r;
   }
 
-  /* 1 · las calles angostas cerca del arranque */
-  const plan1 = await p.evaluate(planear, { Z: Z_NORTE, objetivo: 'angosto', maxD: 700 });
-  ok(!plan1.error && plan1.angosto >= 40, 'una ruta que pasa por calles angostas (' + (plan1.angosto || 0) + ' m de ' + (plan1.largo || 0) + ' m)', plan1.error || { largo: plan1.largo, angosto: plan1.angosto, puntos: plan1.ruta.length });
-  if (!plan1.error) {
-    const r1 = await manejar(plan1, 'calles angostas');
-    ok(r1.toma && r1.llego && r1.peorSinAvanzar < 8, 'con el dedo, la bici recorre las calles angostas hasta el final sin quedar atrapada (' + r1.seg + ' s)', r1);
-    await foto('5-angostas');
-  }
-  /* 2 · la reja: llegar frente a ella y empujar contra ella; nunca se pasa (cerca de las calles angostas del Centro; si no hay una a
-     600 m, a 1.000 m) */
-  let plan3 = await p.evaluate(planear, { Z: Z_NORTE, objetivo: 'reja', maxD: 600 });
-  if (plan3.error) plan3 = await p.evaluate(planear, { Z: Z_NORTE, objetivo: 'reja', maxD: 1000 });
-  ok(!plan3.error, 'hay una reja de un cerramiento (colegio, universidad o unidad deportiva) cerca, con su frente en la calle', plan3.error || plan3.reja);
-  if (!plan3.error) {
-    const r3 = await manejar(plan3, 'hasta la reja', { llegar: 2.5 });
-    ok(r3.llego, 'llega frente a la reja', r3);
+  /* la reja: llegar frente a ella y empujar contra ella; nunca se pasa. El mapa solo tiene cargado el valle alrededor de donde vas: se
+     busca una al arrancar y, si no hay ninguna a 1.000 m, otra vez al final de cada recorrido */
+  let reja = null; const buscadas = [];
+  async function probarReja() {
+    if (reja) return;
+    let plan3 = await p.evaluate(planear, { Z: Z_NORTE, objetivo: 'reja', maxD: 600 });
+    if (plan3.error) plan3 = await p.evaluate(planear, { Z: Z_NORTE, objetivo: 'reja', maxD: 1000 });
+    if (plan3.error) { buscadas.push(plan3); return; }
+    reja = plan3;
+    const r3 = await manejar(plan3, 'hasta la reja', { llegar: 2.5, tope: 16 });
+    ok(r3.llego, 'llega frente a la reja de un cerramiento (colegio, universidad, unidad deportiva o cementerio)', { reja: plan3.reja, ...r3 });
     const B = plan3.reja, rm = plan3.rm, c0 = await estado();
     /* el dedo empuja de frente contra la reja (hacia adentro del lote) mientras el juego corre 3 s de su reloj. Se mide a qué lado de
        la reja queda la bici mientras está frente al tramo, y si el camino cruza alguna reja (el desatasque del original buscaba un
@@ -252,7 +251,20 @@ export async function probarFisica({ p, ctx, ok, espera, foto, Z_NORTE, log = co
     ok(golpe && cruces === 0 && enTramo >= 3 && menor >= rm - 0.15, 'contra la reja la bici choca y no la atraviesa (frente al tramo queda a ' + (enTramo ? menor.toFixed(2) : '–') + ' m de ella, radio ' + rm + ' m; cruces: ' + cruces + ')', { menor: enTramo ? +menor.toFixed(2) : null, enTramo, cruces, golpe: c1.golpe, alto: B.alto, desatascos: c1.desatascos - c0.desatascos });
     await foto('7-reja');
   }
-  /* 3 · una ladera: la ruta con más tramos de más del 8 % */
+  await probarReja();
+
+  /* 1 · las calles angostas cerca de donde estás: con calma (el dedo, a lo sumo a 16 px del centro, unos 20 m/s), como quien
+     maneja por el Centro */
+  const plan1 = await p.evaluate(planear, { Z: Z_NORTE, objetivo: 'angosto', maxD: 700 });
+  ok(!plan1.error && plan1.angosto >= 40, 'una ruta que pasa por calles angostas (' + (plan1.angosto || 0) + ' m de ' + (plan1.largo || 0) + ' m)', plan1.error || { largo: plan1.largo, angosto: plan1.angosto, puntos: plan1.ruta.length });
+  if (!plan1.error) {
+    const r1 = await manejar(plan1, 'calles angostas', { tope: 16 });
+    ok(r1.toma && r1.llego && r1.peorSinAvanzar < 8, 'con el dedo, la bici recorre las calles angostas hasta el final sin quedar atrapada (' + r1.seg + ' s)', r1);
+    await foto('5-angostas');
+  }
+  await probarReja();
+
+  /* 2 · una ladera: la ruta con más tramos de más del 8 % */
   const plan2 = await p.evaluate(planear, { Z: Z_NORTE, objetivo: 'ladera', maxD: 900 });
   ok(!plan2.error && plan2.empinado >= 30, 'una ruta que sube o baja por una ladera (' + (plan2.empinado || 0) + ' m de más del 8 %, ' + (plan2.sube || 0) + ' m de desnivel)', plan2.error || { largo: plan2.largo, empinado: plan2.empinado, sube: plan2.sube });
   if (!plan2.error) {
@@ -260,6 +272,8 @@ export async function probarFisica({ p, ctx, ok, espera, foto, Z_NORTE, log = co
     ok(r2.toma && r2.llego && r2.peorSinAvanzar < 8, 'por la ladera también llega, con la pendiente del relieve 3D (' + r2.seg + ' s)', r2);
     await foto('6-ladera');
   }
+  await probarReja();
+  ok(!!reja, 'hay una reja de un cerramiento cerca de alguno de los recorridos, con su frente en la calle', reja ? reja.reja : buscadas);
   const fin = await estado();
   ok(fin.liberados <= 1, 'nadie tuvo que sacar al jugador de una fachada mientras manejaba (a lo sumo al llegar a la ciudad)', { liberados: fin.liberados, empujes: fin.empujes, desatascos: fin.desatascos, choques: fin.choques, muros: fin.muros, saltos: fin.saltos });
   await cdp.detach().catch(() => {});
