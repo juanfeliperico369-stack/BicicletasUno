@@ -20,7 +20,19 @@
   - el techo translúcido sobre postes de acero, con su viga verde;
   - el tótem con su pantalla y su luz de estado, el panel con el mapa y el letrero con el pictograma de la bici (no el logo).
 - **El tamaño del ciclista sigue al zoom:** 1,5 veces lejos, 1,3 en la vista de siempre y 1,0 bien cerca (`Actores._escalas`).
-- **Qué se probó:** PENDIENTE
+- **Qué se probó:**
+  - **La física, con el dedo:** `node tests/encicla3d.mjs --solo-fisica --capturas` (lo nuevo está en `tests/fisica3d.mjs`). Nada mueve al jugador a mano: maneja el joystick del juego con toques reales y, si se pierde, mira el mapa como una persona. Todo en verde:
+    - **Las calles angostas:** el choque 2D del original tapaba 28 de los 265 puntos del eje de las calles de 8 m o menos; el del valle, ninguno.
+    - **Una ruta de 721 m, con 122 m de calles angostas:** llega en 77 s y nunca pasa más de 1,9 s sin avanzar.
+    - **La reja de un colegio (2,4 m de alto):** llega frente a ella y empuja 3 s contra ella. La bici queda a 0,56 m (su radio es de 0,5 m) y el camino no cruza ninguna reja. El desatasque actuó una vez, sin saltarla.
+    - **Una ladera de 493 m, con 163 m de más del 8 % y 33 m de desnivel:** llega en 44 s.
+    - **Sin rescates:** nadie tuvo que sacar al jugador de una fachada, y el muro de pendiente no frenó a nadie.
+    - **Sin errores,** con el guardado de siempre (`juegaencicla.v1`) y el cuadro 3D en 2 ms (WebGL por software).
+  - **La prueba completa:** `node tests/encicla3d.mjs --capturas`, con las dos carreras del Escalafón, todo en verde (273 s).
+  - **El juego original:** `node tests/run.js` en verde en la CI de esta rama (Pruebas de EnCicla). Su código no cambió.
+  - **Las capturas a 412 × 860:**
+    - de la estación nueva: de arriba, bien cerca y ladeada;
+    - de la bici contra la reja del colegio.
 - **Qué falta:**
   - el B2 al B8 del bloque B;
   - llevar esta estación a «Las Bicis» de Run City (el A5 del Claude A);
