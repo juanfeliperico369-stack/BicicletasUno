@@ -9,11 +9,13 @@
    - Ride.render: en la ciudad no se dibuja el mapa 2D; se deja lista la cuenta de la cámara que usa el tablero.
    - View.present: con una capa 3D, el lienzo del juego queda transparente (debajo se ve el valle).
    - Ride.renderTop: el cuadro 3D de la ciudad (el valle, tú y todo lo demás) y, si llueve, la lluvia.
-   - Ride.w2s y Ride.s2w: de un punto del mapa a la pantalla y al revés, con la cámara 3D. */
+   - Ride.w2s y Ride.s2w: de un punto del mapa a la pantalla y al revés, con la cámara 3D.
+   - Ride.blocked, mover, tileAt y la pendiente: en la ciudad 3D se choca con el valle, no con las casillas del 2D (fisica3d.js). */
 import { Mundo3D, Z_NORTE } from './mundo3d.js';
 import { CamaraE3D } from './camara.js';
 import { Actores, aValle } from './actores.js';
 import { instalarCarrera } from './carrera3d.js';
+import { instalarFisica } from './fisica3d.js';
 
 const BERRIO = [14563, 26007];   // Parque Berrío en el valle: se empieza a cargar mientras se está en la portada
 const hayWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
@@ -32,7 +34,10 @@ function instalar() {
   const estado = E3D.estado = { capa: null };   // la capa 3D de este cuadro: 'ciudad', 'carrera' o ninguna
   estilos(); const carga = cargador();
   let ultimoT = performance.now(), focoActual = null, esperando = false, pausaMia = false, avisado = false;
-  const abierto = M3.abrir(...BERRIO, p => carga.avance(p)).then(() => { E3D.listo = M3.listo; E3D.error = M3.error && String(M3.error.message || M3.error); });
+  /* (9‑dic, noche; el autor: «la estación sigue en la cancha») las estaciones de EnCicla mandan sobre las canchas del valle: cada
+     una con su largo (los puestos y el tótem) y 1,5 m de holgura por lado; la cancha que las pisa se corre o se achica */
+  const estaciones = async () => { for (let i = 0; i < 200 && !(window.JE && JE.map && JE.map.stations && JE.map.stations.length); i++) await new Promise(r => setTimeout(r, 50)); return ((window.JE && JE.map && JE.map.stations) || []).map(st => { const L = Math.max(4, (st.cap || 10) * 0.62 + 1.4) + 2.4; return { c: aValle(st.x, st.y), frente: st.v ? [0, 1] : [1, 0], largo: L + 3, ancho: 2.6 + 3 }; }); };
+  const abierto = M3.abrir(...BERRIO, p => carga.avance(p), estaciones).then(() => { E3D.listo = M3.listo; E3D.error = M3.error && String(M3.error.message || M3.error); });
 
   /* cada cuadro empieza sin capa 3D; al final, si nadie la pidió, el valle se esconde */
   const draw0 = Game.draw;
@@ -128,6 +133,9 @@ function instalar() {
 
   /* la Carrera 3D por las ciclorrutas, en el valle */
   instalarCarrera({ E3D, M3, act, carga, estado });
+
+  /* (12‑dic, B1) en la ciudad 3D se choca con el valle: sus fachadas y rejas, a la escala real de cada vehículo (fisica3d.js) */
+  instalarFisica({ E3D, M3, ciudad3D });
 
   /* el valle sigue cargando hacia donde vas aunque el cuadro aún no lo pida (en la portada se queda con Berrío) */
   setInterval(() => { const R = Game.mode && Game.mode.ride; if (M3.listo && R && R.p && !esperando && !estado.capa) { const [x, zv] = aValle(R.p.x, R.p.y); M3.mundo.actualizar(x, zv, 3); } }, 500);

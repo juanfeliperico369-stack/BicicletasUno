@@ -46,7 +46,7 @@ export class Mundo3D {
   }
   mostrar(si) { const d = si ? 'block' : 'none'; if (this.lienzo.style.display !== d) this.lienzo.style.display = d; }
   /* el valle: los datos de Run City y los sectores alrededor del primer punto (x, zValle) */
-  async abrir(x, zv, progreso) {
+  async abrir(x, zv, progreso, estorbos) {
     try {
       const C = RAIZ + 'contenido/run-city/';
       const [zonas, hitos, tipologias, arte] = await Promise.all([json(C + 'zonas.json'), json(C + 'hitos-valle.json').catch(() => null), json(C + 'tipologias-medellin.json').catch(() => null), json(C + 'arte-barrios-valle.json').catch(() => null)]);
@@ -56,6 +56,8 @@ export class Mundo3D {
       m.sinSemaforos = true;
       m.decoradoHasta = this.calidad === 'alta' ? 260 : 190; m.sombraHasta = 220; m.detalleExtra = 140;
       await m.iniciar();
+      /* (9‑dic, noche) lo que las canchas no pueden pisar, además del viaducto y los rieles: las estaciones de EnCicla */
+      if (estorbos && m.sumarEstorbos) { const lista = typeof estorbos === 'function' ? await estorbos() : estorbos; this.estorbos = m.sumarEstorbos(lista); }
       if (m.mar) m.mar.visible = false; m.conMar = false;
       await m.asegurar(x, zv, progreso);
       this.listo = true;
