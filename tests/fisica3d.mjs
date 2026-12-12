@@ -63,13 +63,13 @@ function planear({ Z, objetivo, maxD }) {
   const camino = j => { const out = []; for (let i = j; i >= 0; i = prev[i]) out.push(P[i]); return out.reverse(); };
   let fin = -1, extra = null, mv = -Infinity;
   if (objetivo === 'reja') {
-    /* una reja (de un colegio, una universidad, una unidad deportiva o un cementerio): un tramo de 3 m o más, con su frente libre a
+    /* una reja (de un colegio, una universidad, una unidad deportiva o un cementerio): un tramo de 1,5 m o más, con su frente libre a
        3,5 m, a la altura de la calle, y una vía a la vista desde ese frente. Su n (mundo.js, _cerramiento) es la del perímetro del lote
        antes de correr la reja detrás del andén: puede apartarse mucho del tramo. El frente es la perpendicular del tramo, del lado de n */
     const vb = new Set(), cuenta = { rejas: 0, cerca: 0, frente: 0, aNivel: 0 };
     for (const l of m.rejBaranda.values()) for (const b of l) {
       if (vb.has(b) || !((b.alto || 0) >= 2)) continue; vb.add(b);
-      const L = Math.hypot(b.b[0] - b.a[0], b.b[1] - b.a[1]); if (L < 3) continue;
+      const L = Math.hypot(b.b[0] - b.a[0], b.b[1] - b.a[1]); if (L < 1.5) continue;   // la reja va de poste a poste: 3 m o menos
       const tx = (b.b[0] - b.a[0]) / L, tz = (b.b[1] - b.a[1]) / L; let pn = [-tz, tx]; const cn = pn[0] * b.n[0] + pn[1] * b.n[1]; if (Math.abs(cn) < 0.3) continue; if (cn < 0) pn = [tz, -tx];
       cuenta.rejas++;
       const mx = (b.a[0] + b.b[0]) / 2, mz = (b.a[1] + b.b[1]) / 2, o = [mx + pn[0] * 3.5, mz + pn[1] * 3.5]; if (Math.hypot(o[0] - X0, o[1] - Z0) > maxD) continue; cuenta.cerca++;
@@ -113,14 +113,19 @@ function volverALaRuta({ Z, ruta, desde }) {
   return { camino: out.map(q => [+q[0].toFixed(2), +q[1].toFixed(2)]), vuelve: fin[2] };
 }
 
-/* ¿el camino recorrido cruza alguna reja de un cerramiento (de 2 m o más)? Cuenta los cruces de cada tramo del camino con cada reja */
-function cruzaRejas({ camino }) {
-  const m = ENCICLA3D.mundo.mundo, lado = (u, v, w) => (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0]); let n = 0;
-  for (let i = 1; i < camino.length; i++) {
-    const p = camino[i - 1], q = camino[i], L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L < 1e-4) continue;
-    for (const b of m._cerca(m.rejBaranda, p[0], p[1], L + 2)) { if ((b.alto || 0) < 2) continue; if (lado(b.a, b.b, p) * lado(b.a, b.b, q) < 0 && lado(p, q, b.a) * lado(p, q, b.b) < 0) n++; }
+/* el camino recorrido contra las rejas de los cerramientos (de 2 m o más): cuántas veces cruza alguna (cada tramo del camino con cada
+   reja), lo más cerca que pasa el centro de la bici de alguna y cuántas muestras quedan a menos de rm + 1 m (pegada a la reja) */
+function contraRejas({ camino, rm }) {
+  const m = ENCICLA3D.mundo.mundo, lado = (u, v, w) => (v[0] - u[0]) * (w[1] - u[1]) - (v[1] - u[1]) * (w[0] - u[0]); let cruces = 0, menor = Infinity, pegada = 0;
+  const dSeg = (q, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz; let t = l2 ? ((q[0] - a[0]) * dx + (q[1] - a[1]) * dz) / l2 : 0; t = Math.max(0, Math.min(1, t)); return Math.hypot(a[0] + dx * t - q[0], a[1] + dz * t - q[1]); };
+  for (let i = 0; i < camino.length; i++) {
+    const q = camino[i]; let d = Infinity;
+    for (const b of m._cerca(m.rejBaranda, q[0], q[1], 4)) if ((b.alto || 0) >= 2) d = Math.min(d, dSeg(q, b.a, b.b));
+    menor = Math.min(menor, d); if (d < rm + 1) pegada++;
+    if (!i) continue; const p = camino[i - 1], L = Math.hypot(q[0] - p[0], q[1] - p[1]); if (L < 1e-4) continue;
+    for (const b of m._cerca(m.rejBaranda, p[0], p[1], L + 2)) { if ((b.alto || 0) < 2) continue; if (lado(b.a, b.b, p) * lado(b.a, b.b, q) < 0 && lado(p, q, b.a) * lado(p, q, b.b) < 0) cruces++; }
   }
-  return n;
+  return { cruces, menor: Number.isFinite(menor) ? +menor.toFixed(2) : null, pegada };
 }
 
 /* sin manejar: los puntos del eje de las calles angostas (8 m o menos), cada 2 m, que tapa cada choque */
@@ -234,21 +239,16 @@ export async function probarFisica({ p, ctx, ok, espera, foto, Z_NORTE, log = co
     const r3 = await manejar(plan3, 'hasta la reja', { llegar: 2.5, tope: 16 });
     ok(r3.llego, 'llega frente a la reja de un cerramiento (colegio, universidad, unidad deportiva o cementerio)', { reja: plan3.reja, ...r3 });
     const B = plan3.reja, rm = plan3.rm, c0 = await estado();
-    /* el dedo empuja de frente contra la reja (hacia adentro del lote) mientras el juego corre 3 s de su reloj. Se mide a qué lado de
-       la reja queda la bici mientras está frente al tramo, y si el camino cruza alguna reja (el desatasque del original buscaba un
-       hueco hacia donde se empuja, y del otro lado de la reja lo hay) */
+    /* el dedo empuja de frente contra la reja (hacia adentro del lote) mientras el juego corre 3 s de su reloj. Se mide lo más cerca
+       que pasa la bici de la reja (de cualquiera de sus tramos), cuánto rato queda pegada a ella y si el camino cruza alguna reja (el
+       desatasque del original buscaba un hueco hacia donde se empuja, y del otro lado de la reja lo hay) */
     let dx = -B.n[0], dy = B.n[1]; if (c0.rot) { const c = Math.cos(-c0.rot), n = Math.sin(-c0.rot); [dx, dy] = [dx * c - dy * n, dx * n + dy * c]; }
     await dedo('touchStart', 150, 560); await dedo('touchMove', 150 + dx * 30, 560 + dy * 30);
-    let menor = Infinity, enTramo = 0; const tFin = c0.t + 3, camino = [[c0.x, c0.z]];
-    for (let i = 0; i < 400; i++) {
-      const e = await estado(); if (!e) break; camino.push([e.x, e.z]);
-      const rx = e.x - B.a[0], rz = e.z - B.a[1], t = (rx * B.t[0] + rz * B.t[1]) / B.largo;
-      if (t >= 0 && t <= 1) { enTramo++; menor = Math.min(menor, rx * B.n[0] + rz * B.n[1]); }
-      if (e.t >= tFin && !e.pausa) break; await p.waitForTimeout(50);
-    }
+    const tFin = c0.t + 3, camino = [[c0.x, c0.z]];
+    for (let i = 0; i < 400; i++) { const e = await estado(); if (!e) break; camino.push([e.x, e.z]); if (e.t >= tFin && !e.pausa) break; await p.waitForTimeout(50); }
     await dedo('touchEnd');
-    const c1 = await estado(), golpe = c1.golpe && c1.golpe.t > c0.t, cruces = await p.evaluate(cruzaRejas, { camino });
-    ok(golpe && cruces === 0 && enTramo >= 3 && menor >= rm - 0.15, 'contra la reja la bici choca y no la atraviesa (frente al tramo queda a ' + (enTramo ? menor.toFixed(2) : '–') + ' m de ella, radio ' + rm + ' m; cruces: ' + cruces + ')', { menor: enTramo ? +menor.toFixed(2) : null, enTramo, cruces, golpe: c1.golpe, alto: B.alto, desatascos: c1.desatascos - c0.desatascos });
+    const c1 = await estado(), golpe = c1.golpe && c1.golpe.t > c0.t, { cruces, menor, pegada } = await p.evaluate(contraRejas, { camino, rm });
+    ok(golpe && cruces === 0 && pegada >= 3 && menor >= rm - 0.15, 'contra la reja la bici choca y no la atraviesa (lo más cerca: ' + menor + ' m de ella, radio ' + rm + ' m; cruces: ' + cruces + ')', { menor, pegada, cruces, golpe: c1.golpe, alto: B.alto, desatascos: c1.desatascos - c0.desatascos });
     await foto('7-reja');
   }
   await probarReja();
