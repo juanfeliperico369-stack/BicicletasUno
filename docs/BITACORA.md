@@ -1,5 +1,31 @@
 # BITÁCORA · Juega EnCicla
 
+## 12-dic-2026 · B1: EnCicla 3D con la física del valle, y la estación de Run City (el Claude B)
+- **El pedido:**
+  - el B1 del plan del Claude A (`Run-City/docs/PEDIDO-DEL-AUTOR-12DIC.md`, la pregunta D‑12). El autor: «en muchas calles angostas se queda atrapado el jugador, esto es problema de que el personaje sigue estando en 2D y no 3D»;
+  - y, con su captura de la estación del Parque Explora: «coloca y adapta con otro diseño el que ya tenemos en Run City».
+- **La física del valle** (`src/3d/fisica3d.js`, nuevo; se instala en `src/3d/encicla3d.js`). Vale solo en la ciudad 3D y con el valle de ese punto armado; si no, todo sigue como el original.
+  - **Se choca con lo que se ve:** las fachadas, los zócalos de las piezas y las rejas, a la altura a la que vas (`MundoOrbe.resolver`), con el radio real de cada vehículo. La bici mide 0,5 m de radio; la casilla del original le daba 1,6 m.
+  - **El choque que desliza del original** (v2.1), con la normal de la pared 3D y en pasos más cortos que el radio: a toda marcha no se atraviesa una reja delgada.
+  - **El muro de pendiente de Run City** (motor 5.9.0), con un tope de 70 % en EnCicla 3D: la cámara de arriba no deja ver una ladera del 40 %.
+  - **El suelo que pisas:** la ciclorruta 3D rinde como ciclorruta, una calle 3D nunca da rapidez cero y la pendiente es la del relieve 3D.
+  - **Si al llegar quedas dentro de una fachada,** sales a la calle libre más cercana, como en el arranque del original. Si solo la rozas, te aparta un empuje corto, sin saltos.
+  - **El desatasque del original** solo vale hacia un hueco al que se llega derecho. Antes, con cuadros lentos, su empujón saltaba una reja.
+  - **La altura tiene memoria,** como el jugador de Run City: la losa de una plaza, de una cancha o de la placa de un parqueadero se pisa si ya ibas en ella o si subes a ella desde 1,2 m o menos por debajo. Antes, una placa 1,3 m sobre la calle se pisaba donde la calle sube y era pared donde baja: la bici quedaba adentro y había que sacarla 6 m.
+  - **La media vuelta pegado a una pared** gira por el lado libre. Antes, el giro corto daba contra la pared y la bici se iba raspándola.
+  - **La lógica del juego no cambia:** las mismas cuentas de velocidad, giro, golpes, rachas, semáforos, oficios y guardado.
+- **La estación** (`src/3d/actores.js`): el diseño de Run City (`comun/modelos/hitos.js · estacion_bicis`), adaptado a EnCicla:
+  - la plataforma a nivel, con su zócalo y su bordillo verde. Se asienta a la altura del suelo más alto que cubre, para no hundirse en la ladera;
+  - un anclaje por puesto, con la bici de estación a escala real: cuadro bajo verde y canasta, sin la caja de reparto de Run City, que desde arriba parecía un casco;
+  - el techo translúcido sobre postes de acero, con su viga verde;
+  - el tótem con su pantalla y su luz de estado, el panel con el mapa y el letrero con el pictograma de la bici (no el logo).
+- **El tamaño del ciclista sigue al zoom:** 1,5 veces lejos, 1,3 en la vista de siempre y 1,0 bien cerca (`Actores._escalas`).
+- **Qué se probó:** PENDIENTE
+- **Qué falta:**
+  - el B2 al B8 del bloque B;
+  - llevar esta estación a «Las Bicis» de Run City (el A5 del Claude A);
+  - la velocidad mínima con el dedo puesto es de unos 13,5 m/s (el 18 % del joystick, del original). En las calles angostas eso exige frenar apuntando de lado o soltando, y quien prueba con el dedo tiene que mirar el mapa a veces. No se cambia: los relojes y los oficios del original cuentan con ella.
+
 ## 10-dic-2026 · EnCicla 3D con el valle de Run City 0.35.1, ya unido (el Claude central)
 - **Qué cambió:**
   - **El valle:** `src/3d/run-city.json` fija el commit de la unión del PR #165 de Run City (0.35.1 «El valle que vio el autor»). Trae:
