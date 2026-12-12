@@ -6,7 +6,8 @@
    - Los carros, los taxis, las motos, los camiones, los buses y los ciclistas del tráfico de EnCicla; los rivales de la carrera
      y los ciclistas de la ciudad; la gente de los andenes.
    - Las estaciones de EnCicla con sus bicis de verdad (las de la simulación: llena, a medias o vacía) y su tótem con la luz
-     del estado (verde, ámbar, rojo o azul si está llena).
+     del estado (verde, ámbar, rojo o azul si está llena). (12‑dic) Su diseño es el de Run City (hitos.js · estacion_bicis)
+     llevado a EnCicla: la losa nivelada, los anclajes, la cubierta translúcida que deja ver las bicis desde arriba, el panel y la señal.
    - Los semáforos de EnCicla, en poste, con la luz de su fase (y un halo para verla desde arriba).
    - Las metas: una columna de luz del color de la meta (el destino, además, con una flecha que baja). Nada se pinta en el suelo.
    - Las hojas que se recogen, los conos de la ciclovía, los trenes del metro y el tranvía, el Metroplús y las cabinas del cable.
@@ -55,20 +56,85 @@ function vagon(largo, ancho, franja) {
   for (const s of [-1, 1]) m.caja(0, 2.4, s * (L / 2 + 0.02), W - 0.6, 1.0, 0.04, '#2b3640');
   return m;
 }
-/* la estación de EnCicla: la barra de anclajes (un puesto por bici), el techo liviano y el tótem; las bicis van aparte */
+/* la estación de EnCicla (12‑dic, el autor vio una losa verde: «coloca y adapta el que ya tenemos en Run City»). Es la de Run City
+   (comun/modelos/hitos.js · estacion_bicis: la losa, los postes de acero, la cubierta con su remate claro y los tótems en las puntas)
+   llevada a EnCicla y pensada para la cámara de arriba: la cubierta es un marco verde con lámina translúcida (policarbonato), así que
+   se ven las bicis de la simulación en sus anclajes; la losa va nivelada sobre su zócalo, como lo que se construye en ladera.
+   Ejes locales: z a lo largo (los puestos), x de través; los anclajes en −x (el frente de cada bici) y el paso de la gente en +x */
+const EST = { xa: -0.85, xb: 0.18, x0: -1.45, x1: 1.75, hT: 2.85, xt0: -1.3, xt1: 1.42, piso: 0.14 };
+const largoEstacion = cap => Math.max(4, cap * 0.62 + 1.4);
 function estacionBase(cap) {
-  const m = new Malla(), largo = Math.max(4, cap * 0.62 + 1.4), verde = '#7ab800';
-  m.caja(0, 0.06, 0, 1.8, 0.12, largo, '#c9c6bb');
-  m.caja(-0.35, 0.55, 0, 0.12, 0.9, largo - 1.2, '#59606c');
-  m.caja(-0.35, 1.02, 0, 0.2, 0.06, largo - 1.0, verde);
-  for (let z = -largo / 2 + 0.9; z <= largo / 2 - 0.9; z += 1.2) m.caja(0.4, 2.35, z, 0.05, 0.05, 0.05, '#59606c');
-  m.caja(0.45, 2.45, 0, 2.2, 0.08, largo - 0.4, '#e8f1df');
-  m.caja(0.45, 2.52, 0, 2.3, 0.05, largo - 0.2, verde);
-  for (const z of [-largo / 2 + 0.5, largo / 2 - 0.5]) m.caja(1.4, 1.25, z, 0.1, 2.4, 0.1, '#59606c');
+  const m = new Malla(), largo = largoEstacion(cap), verde = '#7ab800', acero = '#d9e2ec', grafito = '#3b424c', concreto = '#c9d1d9', zocalo = '#a3abb3';
+  const { xa, x0, x1, hT, xt0, xt1, piso } = EST, Lp = largo + 2.6, xc = (x0 + x1) / 2, W = x1 - x0;
+  /* la losa de Run City sobre su zócalo (en la ladera no flota: el zócalo baja 1,6 m) y el bordillo verde que la remata */
+  m.caja(xc, -0.8, 0, W + 0.16, 1.6, Lp + 0.16, zocalo);
+  m.caja(xc, piso / 2, 0, W, piso, Lp, concreto);
+  for (const x of [x0 + 0.06, x1 - 0.06]) m.caja(x, piso + 0.025, 0, 0.12, 0.05, Lp, verde, 0.25);
+  for (const z of [-Lp / 2 + 0.06, Lp / 2 - 0.06]) m.caja(xc, piso + 0.025, z, W - 0.24, 0.05, 0.12, verde, 0.25);
+  /* los módulos de anclaje, uno por puesto: el poste gris con su tapa verde y la horquilla que toma la rueda de adelante */
+  const paso = (largo - 1.4) / cap;
+  m.caja(xa, piso + 0.04, 0, 0.36, 0.08, largo - 1.0, grafito);
+  for (let k = 0; k < cap; k++) {
+    const z = -largo / 2 + 0.7 + paso * (k + 0.5);
+    m.caja(xa, piso + 0.5, z, 0.16, 0.84, 0.2, grafito);
+    m.caja(xa, piso + 0.96, z, 0.2, 0.08, 0.24, verde, 0.45);
+    m.caja(xa + 0.17, piso + 0.24, z + 0.075, 0.34, 0.07, 0.05, grafito);
+  }
+  /* la cubierta: los postes de acero (los de atrás cada 5 m o menos; adelante solo en las puntas, para sacar la bici), el marco verde,
+     las costillas y el remate claro del centro, como el de Run City. La lámina translúcida va aparte (techoEstacion) */
+  const Lt = largo + 0.8, nT = Math.max(1, Math.ceil(Lt / 5)), xm = (xt0 + xt1) / 2, Wt = xt1 - xt0;
+  for (let i = 0; i <= nT; i++) m.cilindro(xt0 + 0.12, piso, -Lt / 2 + 0.25 + (Lt - 0.5) * i / nT, 0.075, hT - piso, 8, acero);
+  for (const z of [-Lt / 2 + 0.25, Lt / 2 - 0.25]) m.cilindro(xt1 - 0.12, piso, z, 0.075, hT - piso, 8, acero);
+  for (const x of [xt0, xt1]) m.caja(x, hT + 0.1, 0, 0.14, 0.26, Lt, verde, 0.3);
+  for (const z of [-Lt / 2, Lt / 2]) m.caja(xm, hT + 0.1, z, Wt - 0.14, 0.26, 0.14, verde, 0.3);
+  for (let z = -Lt / 2 + 1.25; z < Lt / 2 - 0.6; z += 1.25) m.caja(xm, hT + 0.05, z, Wt - 0.14, 0.08, 0.07, verde, 0.3);
+  m.caja(xm, hT + 0.25, 0, 0.34, 0.07, Lt - 0.3, '#f2f6ee', 0.3);
+  /* en la punta de atrás, el panel con el mapa de la red (sin letras ni logos), de cara al paso de la gente */
+  const zp = -(largo / 2 + 0.7);
+  for (const dz of [-0.5, 0.5]) m.caja(xa - 0.04, piso + 0.7, zp + dz, 0.08, 1.4, 0.08, grafito);
+  m.caja(xa - 0.04, piso + 1.35, zp, 0.06, 0.95, 1.1, verde, 0.3);
+  m.caja(xa, piso + 1.35, zp, 0.04, 0.82, 0.96, '#f4f7f2', 0.5);
+  m.caja(xa + 0.025, piso + 1.42, zp, 0.01, 0.05, 0.8, verde, 0.6);
+  m.caja(xa + 0.025, piso + 1.3, zp - 0.12, 0.01, 0.5, 0.05, '#1f6fb5', 0.6);
+  m.caja(xa + 0.025, piso + 1.22, zp + 0.18, 0.01, 0.05, 0.4, '#e04f5f', 0.6);
+  /* en la punta de adelante, la señal: un poste con el cuadro verde y la bici dibujada en las dos caras (un pictograma, no un logo) */
+  const xs = xa - 0.45, zs = largo / 2 + 0.95, ys = piso + 3.4;
+  m.cilindro(xs, piso, zs, 0.05, ys - piso, 8, acero);
+  m.caja(xs, ys, zs, 0.05, 0.9, 0.9, '#ffffff', 0.4);
+  m.caja(xs, ys, zs, 0.07, 0.8, 0.8, verde, 0.45);
+  for (const lado of [-1, 1]) {
+    const xf = xs + lado * 0.045, yr = ys - 0.12;
+    for (const dz of [-0.2, 0.2]) { m.rueda(xf, yr, zs + dz, 0.15, 0.012, '#ffffff', 12); m.rueda(xf, yr, zs + dz, 0.11, 0.016, verde, 12); }
+    for (const [y0, z0, y1, z1] of [[yr, zs + 0.2, yr, zs], [yr, zs, ys + 0.1, zs + 0.06], [ys + 0.1, zs + 0.06, yr, zs + 0.2], [ys + 0.1, zs + 0.06, ys + 0.1, zs - 0.13], [ys + 0.1, zs - 0.13, yr, zs - 0.2], [yr, zs, ys + 0.1, zs - 0.13]]) m.barra(xf, y0, z0, y1, z1, 0.035, '#ffffff');
+  }
   return { malla: m, largo };
 }
-function totem() { const m = new Malla(); m.caja(0, 0.9, 0, 0.5, 1.8, 0.35, '#1d2c44'); m.caja(0, 1.86, 0, 0.56, 0.12, 0.41, '#e9eef3'); m.caja(0, 1.3, -0.18, 0.36, 0.42, 0.02, '#9fb8cf'); return m; }
-function pantallaTotem() { const m = new Malla(); m.caja(0, 1.3, -0.2, 0.34, 0.4, 0.03, '#ffffff', 1); m.caja(0, 2.15, 0, 0.3, 0.3, 0.3, '#ffffff', 1); return m; }
+/* la bici de EnCicla parqueada, a tamaño real: el cuadro verde de paso bajo, los guardabarros, el cubrecadena, el sillín y la canasta
+   de adelante vacía y verde, para que desde arriba se lea (la bici de Run City lleva la caja de los domicilios, que desde arriba
+   parecía un casco). Su frente mira a −z */
+function biciEstacion() {
+  const m = new Malla(), v = '#7ab800', g = '#2b3138', gris = '#a3acb4', llanta = '#22272d';
+  for (const z of [0.52, -0.52]) { m.rueda(0, 0.34, z, 0.34, 0.045, llanta, 14); m.rueda(0, 0.34, z, 0.1, 0.06, gris, 8); m.caja(0, 0.71, z, 0.07, 0.02, 0.46, v, 0.2); }
+  for (const [y0, z0, y1, z1] of [[0.34, 0.52, 0.3, 0.02], [0.3, 0.02, 0.8, 0.14], [0.8, 0.14, 0.34, 0.52], [0.3, 0.02, 0.38, -0.25], [0.38, -0.25, 0.62, -0.42], [0.6, -0.43, 0.92, -0.38], [0.6, -0.43, 0.34, -0.52]]) m.barra(0, y0, z0, y1, z1, 0.05, v, 0.2);
+  m.barra(0, 0.92, -0.38, 0.99, -0.34, 0.04, g); m.caja(0, 0.99, -0.34, 0.56, 0.035, 0.035, g); for (const sx of [-1, 1]) m.caja(sx * 0.26, 0.99, -0.34, 0.08, 0.05, 0.05, llanta);
+  m.barra(0, 0.8, 0.14, 0.86, 0.16, 0.035, gris); m.caja(0, 0.88, 0.17, 0.15, 0.05, 0.26, g);
+  m.caja(0.05, 0.31, 0.26, 0.02, 0.12, 0.48, g);
+  m.caja(0, 0.82, -0.68, 0.38, 0.025, 0.3, gris); for (const sx of [-1, 1]) m.caja(sx * 0.18, 0.91, -0.68, 0.025, 0.18, 0.3, v, 0.2);
+  for (const dz of [-0.15, 0.15]) m.caja(0, 0.91, -0.68 + dz, 0.38, 0.18, 0.025, v, 0.2);
+  m.caja(0, 0.78, -0.86, 0.08, 0.06, 0.04, '#fff3c4', 1);
+  return m;
+}
+/* la lámina de la cubierta (translúcida: deja ver las bicis desde arriba) */
+function techoEstacion(cap) { const m = new Malla(), Lt = largoEstacion(cap) + 0.8, { hT, xt0, xt1 } = EST; m.caja((xt0 + xt1) / 2, hT + 0.12, 0, xt1 - xt0 - 0.1, 0.03, Lt - 0.1, '#e6f4ff', 0.5); return m; }
+/* el tótem de préstamo, como los de Run City pero con la cara de EnCicla: el cuerpo claro, la franja verde, la pantalla, el lector de
+   la tarjeta y la luz del estado arriba (pantallaTotem). Su cara mira a −z */
+function totem() {
+  const m = new Malla();
+  m.caja(0, 0.1, 0, 0.72, 0.2, 0.6, '#59606c'); m.caja(0, 1.1, 0, 0.56, 1.8, 0.44, '#eef1f3'); m.caja(0, 1.55, 0, 0.6, 0.62, 0.48, '#7ab800', 0.3);
+  m.caja(0, 1.45, -0.245, 0.4, 0.46, 0.02, '#1d2c44'); m.caja(0, 0.95, -0.235, 0.22, 0.14, 0.02, '#59606c'); m.caja(0, 2.04, 0, 0.62, 0.08, 0.5, '#59606c');
+  return m;
+}
+function pantallaTotem() { const m = new Malla(); m.caja(0, 1.45, -0.26, 0.34, 0.38, 0.02, '#ffffff', 1); m.caja(0, 2.2, 0, 0.3, 0.24, 0.3, '#ffffff', 1); return m; }
 /* un vehículo de Run City con sus ruedas en la misma geometría (en Run City van aparte para girar; aquí, quietas, en una sola) */
 function conRuedas(m) {
   const gs = [m.geometria()];
@@ -118,8 +184,9 @@ export class Actores {
     this.ciclistas = R(g(ciclistaTrafico(1)), 60, { color: true, nombre: 'ciclistas' });
     this.gente = [0, 1, 2, 3].map(v => R(g(CIUDAD.persona(v)), 70, { nombre: 'gente' + v }));
     /* las estaciones: la base por tamaño (los puestos), el tótem y su luz, y las bicis parqueadas */
-    this.bases = new Map(); this.totems = R(g(totem()), 80, { nombre: 'totems' }); this.luzTotem = R(g(pantallaTotem()), 80, { color: true, sombra: false, brillo: true, nombre: 'luz-totem' });
-    this.bicis = R(conRuedas(vehiculo('bike', '#7ab800')), 900, { nombre: 'bicis' });
+    this.bases = new Map(); this.yEst = new WeakMap(); this.matVidrio = materialPlano({ emision: 0.5, transparente: true }); this.matVidrio.opacity = 0.3; this.matVidrio.depthWrite = false;
+    this.totems = R(g(totem()), 80, { nombre: 'totems' }); this.luzTotem = R(g(pantallaTotem()), 80, { color: true, sombra: false, brillo: true, nombre: 'luz-totem' });
+    this.bicis = R(g(biciEstacion()), 900, { nombre: 'bicis' });
     /* los semáforos: el poste y sus tres luces (encendida o apagada por instancia) */
     this.postes = R(g(semaforoE3D()), 160, { nombre: 'semaforos' });
     this.lamparas = R(g(lampara()), 480, { color: true, sombra: false, brillo: true, nombre: 'lamparas' });
@@ -140,8 +207,15 @@ export class Actores {
     this.todos = [this.carros, this.taxis, this.buses, this.brt, this.motos, this.camiones, this.ciclistas, ...this.gente, this.totems, this.luzTotem, this.bicis, this.postes, this.lamparas, this.halos, this.columnas, this.flechas, this.hojas, this.conos, this.vagones, this.tranvia, this.cabinas, this.franjas, this.palomas];
     this.jug = null; this.jugY = null; this.otros = new Map();
     /* la ciudad va a tamaño real; la gente, un poco más grande para que se lea desde arriba (como en los juegos de mundo abierto
-       vistos desde arriba): tú y los otros ciclistas con cuerpo 1,6 veces; la gente de los andenes y los ciclistas del tráfico 1,3 */
-    this.escalaJugador = 1.6; this.escalaGente = 1.3;
+       vistos desde arriba): tú y los otros ciclistas con cuerpo 1,3 veces (1,5 con la cámara alejada y 1 bien cerca); la gente de los
+       andenes y los ciclistas del tráfico, 1,15 (de 1,3 a 1). Lo ajusta _escalas cada cuadro */
+    this.escalaJugador = 1.3; this.escalaGente = 1.15;
+  }
+  /* (12‑dic) de lejos el cuerpo se agranda para leerse; al acercar la cámara vuelve a su tamaño real, junto a las estaciones y las bicis,
+     que van a escala real como la física (fisica3d.js). El acercamiento es el de EnCicla (View.zf: 0,72 a 2,7) */
+  _escalas() {
+    const z = typeof View !== 'undefined' && View.zf ? View.zf : 1, lejos = Math.max(0, Math.min(1, (1 - z) / 0.28)), cerca = Math.max(0, Math.min(1, (z - 1) / 1.2));
+    this.escalaJugador = 1.3 + 0.2 * lejos - 0.3 * cerca; this.escalaGente = 1.15 + 0.15 * lejos - 0.15 * cerca;
   }
   /* la altura del suelo en un punto del mapa de EnCicla (en la calle; o en el puente si va arriba) */
   /* lo que cae en un sector aún sin armar (lejos) toma la altura del jugador: así nada queda 1 400 m bajo el valle */
@@ -175,7 +249,7 @@ export class Actores {
   /* nada de la ciudad (en la Carrera 3D la calle es de la carrera) */
   vaciar() { for (const r of this.todos) { r.empezar(); r.terminar(); } for (const O of this.otros.values()) O.modelo.raiz.visible = false; }
   _jugador(R, dt) {
-    const P = R.p, veh = VEH[P.veh] || 'bike', J = this._modelo(veh), [x, zv] = aValle(P.x, P.y), arriba = (P.lvl || 0) > 0, y0 = this.y(x, zv, arriba);
+    const P = R.p, veh = VEH[P.veh] || 'bike', J = this._modelo(veh), [x, zv] = aValle(P.x, P.y), arriba = (P.lvl || 0) > 0 || !!R._puente3D, y0 = typeof R.alturaValle === 'function' ? R.alturaValle() : this.y(x, zv, arriba);   // (12‑dic) la altura de la física: el puente del valle o la losa de una pieza (fisica3d.js)
     this.jugY = this.jugY == null || Math.abs(this.jugY - y0) > 6 ? y0 : this.jugY + (y0 - this.jugY) * Math.min(1, dt * 14);
     const v = Math.max(0, P.v || 0) / PX(); J.fase += v * dt;
     /* la inclinación en las curvas, como la de EnCicla (99d): física, un poco exagerada para que se lea en el celular */
@@ -198,7 +272,7 @@ export class Actores {
 
   /* ---------- cada cuadro ---------- */
   actualizar(R, dt) {
-    this.t += dt; this.matColumna.uniforms.uT.value = this.t;
+    this.t += dt; this.matColumna.uniforms.uT.value = this.t; this._escalas();
     for (const r of this.todos) r.empezar();
     let foco = null;
     try { foco = this._jugador(R, dt); } catch (e) { this._err('el jugador', e); }
@@ -265,24 +339,42 @@ export class Actores {
   }
   _estaciones(R, cerca, alc) {
     const M = R.map; if (!M || !M.stations) return;
-    const t = performance.now() / 1000;
+    const t = performance.now() / 1000, { xa, xb, piso } = EST;
     for (const s of M.stations) {
       if (!cerca(s.x, s.y, alc)) continue;
-      const ss = R.sim ? R.sim.st[s.i] : null, cap = s.cap || 10, bicis = ss ? ss.bikes : Math.round(cap * 0.55), [x, zv] = aValle(s.x, s.y), y = this.y(x, zv);
-      /* la estación va a lo largo del lado mayor de su huella en el mapa (de pie, s.v, o acostada) */
-      const ry = s.v ? 0 : Math.PI / 2, base = this._base(cap); base.poner(x, y, -zv, ry);
-      const L = base.largo, ux = Math.sin(ry), uz = Math.cos(ry), px = Math.cos(ry), pz = -Math.sin(ry);
-      this.totems.poner(x + ux * (L / 2 + 0.6) + px * 0.6, y, -zv + uz * (L / 2 + 0.6) + pz * 0.6, ry);
+      const ss = R.sim ? R.sim.st[s.i] : null, cap = s.cap || 10, bicis = ss ? ss.bikes : Math.round(cap * 0.55), [x, zv] = aValle(s.x, s.y);
+      /* la estación va a lo largo del lado mayor de su huella en el mapa (de pie, s.v, o acostada), nivelada sobre su zócalo */
+      const ry = s.v ? 0 : Math.PI / 2, base = this._base(cap), L = base.largo, y = this._alturaEstacion(s, x, zv, ry, L), z = -zv;
+      base.poner(x, y, z, ry); base.techo.poner(x, y, z, ry);
+      const ux = Math.sin(ry), uz = Math.cos(ry), px = Math.cos(ry), pz = -Math.sin(ry), yp = y + piso;
+      /* el tótem en la punta de adelante, en la línea de los anclajes, con la pantalla hacia el paso de la gente (+x) */
+      const dT = L / 2 + 0.7, tx = x + ux * dT + px * xa, tz = z + uz * dT + pz * xa, rt = ry - Math.PI / 2;
+      this.totems.poner(tx, yp, tz, rt);
       const col = R.sim && R.sim.ratioCol && ss ? R.sim.ratioCol(ss) : '#7ab800', apagada = ss && (ss.broken || !ss.open);
-      this.luzTotem.poner(x + ux * (L / 2 + 0.6) + px * 0.6, y, -zv + uz * (L / 2 + 0.6) + pz * 0.6, ry, 1, apagada && (t * 3 | 0) % 2 ? '#3a3f44' : col);
+      this.luzTotem.poner(tx, yp, tz, rt, 1, apagada && (t * 3 | 0) % 2 ? '#3a3f44' : col);
+      /* las bicis de la simulación, cada una con la rueda de adelante en su anclaje */
       const paso = (L - 1.4) / cap;
-      for (let k = 0; k < Math.min(bicis, cap); k++) { const d = -L / 2 + 0.7 + paso * (k + 0.5); this.bicis.poner(x + ux * d - px * 0.15, y + 0.02, -zv + uz * d - pz * 0.15, ry + Math.PI / 2, K.bike * 0.92); }
+      for (let k = 0; k < Math.min(bicis, cap); k++) { const d = -L / 2 + 0.7 + paso * (k + 0.5); this.bicis.poner(x + ux * d + px * xb, yp, z + uz * d + pz * xb, ry + Math.PI / 2, 1); }
     }
-    for (const b of this.bases.values()) b.terminar();
+    for (const b of this.bases.values()) { b.terminar(); b.techo.terminar(); }
+  }
+  /* la altura de la losa: la más alta del suelo bajo la estación (sus puntas y sus lados), hasta 1 m sobre el centro; el zócalo llena lo
+     que cae. Se calcula una vez, cuando su sector está armado */
+  _alturaEstacion(s, x, zv, ry, L) {
+    const c = this.yEst.get(s); if (c != null) return c;
+    const yc = this.m3.suelo(x, zv); if (!Number.isFinite(yc)) return this.y(x, zv);
+    const ux = Math.sin(ry), uzv = -Math.cos(ry), px = Math.cos(ry), pzv = Math.sin(ry), D = L / 2 + 1.2;
+    let alta = yc;
+    for (const [a, b] of [[D, 0], [-D, 0], [0, EST.x0], [0, EST.x1], [D, EST.x1], [-D, EST.x1]]) { const h = this.m3.suelo(x + ux * a + px * b, zv + uzv * a + pzv * b); if (!Number.isFinite(h)) return yc; alta = Math.max(alta, h); }
+    const y = Math.min(alta, yc + 1.0); this.yEst.set(s, y); return y;
   }
   _base(cap) {
     let b = this.bases.get(cap);
-    if (!b) { const e = estacionBase(cap); b = new Rebano(this.escena, e.malla.geometria(), this.mat, 60, { nombre: 'estacion' + cap }); b.largo = e.largo; this.bases.set(cap, b); this.todos.push(b); b.empezar(); }
+    if (!b) {
+      const e = estacionBase(cap); b = new Rebano(this.escena, e.malla.geometria(), this.mat, 60, { nombre: 'estacion' + cap }); b.largo = e.largo;
+      b.techo = new Rebano(this.escena, techoEstacion(cap).geometria(), this.matVidrio, 60, { sombra: false, nombre: 'estacion-techo' + cap }); b.techo.m.renderOrder = 3;
+      this.bases.set(cap, b); this.todos.push(b, b.techo); b.empezar(); b.techo.empezar();
+    }
     return b;
   }
   _semaforos(R, cerca, alc) {

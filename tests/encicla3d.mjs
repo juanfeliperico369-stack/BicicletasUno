@@ -6,13 +6,16 @@
    - el mapa jugable es el valle 3D, y nada del 2D queda encima del jugador (el lienzo del juego es transparente donde estás);
    - las dos carreras de las ciclorrutas corren en el valle 3D, con la cámara detrás;
    - sin «Orbe» ni «Run City» a la vista, sin errores y con el guardado de siempre (juegaencicla.v1).
-   Uso: node tests/encicla3d.mjs [--capturas]   (antes: node tools/build.js && node tools/build-3d.mjs) */
+   - (12‑dic, B1) en la ciudad se choca con el valle: las calles angostas y las laderas se recorren con el dedo sin quedar
+     atrapado, y una reja de colegio no se atraviesa (tests/fisica3d.mjs).
+   Uso: node tests/encicla3d.mjs [--capturas] [--solo-fisica]   (antes: node tools/build.js && node tools/build-3d.mjs) */
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
 import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
+import { probarFisica } from './fisica3d.mjs';
 
 const require = createRequire(import.meta.url), { chromium } = require('playwright');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIR = path.join(ROOT, 'dist', '3d'), WEB = path.join(ROOT, 'dist', 'web');
-const OUT = path.join(ROOT, 'tests', 'out'), CAPTURAS = process.argv.includes('--capturas'); fs.mkdirSync(OUT, { recursive: true });
+const OUT = path.join(ROOT, 'tests', 'out'), CAPTURAS = process.argv.includes('--capturas'), SOLO_FISICA = process.argv.includes('--solo-fisica'); fs.mkdirSync(OUT, { recursive: true });
 let fallas = 0; const ok = (c, m, extra) => { console.log((c ? '  ✓ ' : '  ✗ ') + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); if (!c) fallas++; };
 const t0 = Date.now(), seg = () => ((Date.now() - t0) / 1000).toFixed(0) + ' s';
 if (!fs.existsSync(path.join(DIR, 'index.html'))) { console.error('✗ falta dist/3d: node tools/build.js && node tools/build-3d.mjs'); process.exit(1); }
@@ -118,9 +121,10 @@ try {
   const sigue = await p.evaluate(Z_NORTE => { const R = Game.mode.ride, J = ENCICLA3D.actores.jug.modelo.raiz.position, k = typeof PXM !== 'undefined' ? PXM : 1.6; return { m: +Math.hypot(J.x - R.p.x / k, J.z - (R.p.y / k - Z_NORTE)).toFixed(2) }; }, Z_NORTE);
   ok(anduvo && sigue.m < 2, 'con ⬆ el ciclista avanza por el valle y el 3D lo sigue (menos de 2 m de diferencia)', sigue);
   await foto('3-manejando');
+  await probarFisica({ p, ctx, ok, espera, foto, Z_NORTE });
   ok(await salir(), 'al terminar vuelves a los menús de siempre y el valle se esconde');
 
-  for (const [rol, nombre, tipo] of [['run3d', 'Run EnCicla 3D', 'Carrera 3D'], ['ciclovia', 'Carrera de la ciclorruta', 'Carrera de la ciclorruta']]) {
+  for (const [rol, nombre, tipo] of SOLO_FISICA ? [] : [['run3d', 'Run EnCicla 3D', 'Carrera 3D'], ['ciclovia', 'Carrera de la ciclorruta', 'Carrera de la ciclorruta']]) {
     console.log('4) ' + nombre + ', desde el Escalafón');
     await alEscalafon();
     const boton = `button[data-juego="${rol}"][data-lv="1"]`, seccion = '#tab-ruta details.ruta-sec[data-sec="accion"]';
