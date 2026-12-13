@@ -17,6 +17,7 @@ import { Actores, aValle } from './actores.js';
 import { instalarCarrera } from './carrera3d.js';
 import { instalarFisica } from './fisica3d.js';
 import { CalleViva } from '../rc/juego/src/calle-viva.js';
+import { Personas } from '../rc/juego/src/personas.js';
 
 const BERRIO = [14563, 26007];   // Parque Berrío en el valle: se empieza a cargar mientras se está en la portada
 const hayWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
@@ -43,6 +44,12 @@ function instalar() {
     /* (13‑dic, B4) la calle viva de Run Scooter: los quioscos, las ventas y las carretas, la gente que trota, patina y monta en bici
        por las ciclorrutas, y los perros. Solo se ve: la interfaz de EnCicla no cambia (sin pregones ni avisos) */
     if (M3.listo && M3.mundo) try { E3D.calle = new CalleViva({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 23, estaciones: M3.mundo.indice?.estaciones || [] }); } catch (e) { console.warn('EnCicla 3D, la calle viva:', e); }
+    /* (13‑dic, B5) la gente con sentido de Run City, quieta: la que se sienta en las bancas de los parques y las plazas, espera en los
+       paraderos de las avenidas, compra en las ventas, conversa en las esquinas y ve el partido. La que camina y cruza sigue siendo la
+       de EnCicla, con sus semáforos; esta no cruza (andan: false). Solo se ve: la interfaz no cambia */
+    if (M3.listo && M3.mundo) fetch('rc/contenido/run-city/personalidades-valle.json').then(r => r.ok ? r.json() : null).catch(() => null).then(P => {
+      if (P) try { E3D.personas = new Personas({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 31, personalidades: P, calleViva: E3D.calle, andan: false }); } catch (e) { console.warn('EnCicla 3D, la gente:', e); }
+    });
   });
 
   /* cada cuadro empieza sin capa 3D; al final, si nadie la pidió, el valle se esconde */
@@ -112,6 +119,7 @@ function instalar() {
       const min = this.min || (this.mode && this.mode.clock) || 600, cie = Art.sky ? Art.sky(min) : null;
       M3.luz(cie && cie[0], cie && cie[1], Art.night ? Art.night(min) : 0);
       if (E3D.calle) { const [jx, jzv] = aValle(this.p.x, this.p.y); E3D.calle.paso(Game.paused ? 0 : dt, { x: jx, z: jzv, velocidad: Math.max(0, this.p.v || 0) / (typeof PXM !== 'undefined' ? PXM : 1.6), enSuelo: true }, { hora: (min / 60) % 24, lluvia: this.mode.mods && this.mode.mods.rain ? 1 : 0 }, { hablar: false }); }
+      if (E3D.personas) { const [jx, jzv] = aValle(this.p.x, this.p.y); E3D.personas.paso(Game.paused ? 0 : dt, { x: jx, z: jzv, velocidad: 0 }, { hora: (min / 60) % 24, lluvia: this.mode.mods && this.mode.mods.rain ? 1 : 0 }); }
       M3.dibujar([fx, focoActual[1], fzv], jug); M3.mostrar(true); E3D.cuadros++;
       lluvia(this, V);
     } catch (e) { if (!E3D._err) { E3D._err = 1; JE.errors.push('EnCicla 3D: ' + e.message); console.error(e); } }

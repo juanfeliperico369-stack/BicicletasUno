@@ -1,5 +1,16 @@
 # BITÁCORA · Juega EnCicla
 
+## 13-dic-2026 · v3.15.0 (versionCode 31500) · EnCicla 3D con la gente con sentido de Run City (el Claude B)
+El B5 del pedido del autor del 12‑dic, llevado a EnCicla 3D sin tocar su interfaz, su GPS ni su guardado. Se fija Run City en `c0631ba8`.
+- **La gente de los andenes con cuerpo con huesos** (`src/3d/actores.js`, `Multitud` de Run City): la de la simulación de EnCicla, que hace lo mismo que antes, ahora camina con un paso que sigue a lo que avanza, o se queda quieta. Lleva su camisa y su piel de EnCicla, y el pantalón, el pelo, la falda o el bolso salen de su semilla. Toda va en una malla instanciada.
+- **La gente quieta de Run City** (`src/3d/encicla3d.js`, `Personas` con `andan: false`): se sienta en las bancas de los parques y las plazas, espera en los paraderos de las avenidas, compra en las ventas de la calle viva, conversa en las esquinas y ve el partido en las canchas. No cruza la calle, así que no choca con los semáforos de EnCicla. Solo se ve.
+- **Qué se probó:**
+  - `node --check`;
+  - `node tools/build.js`;
+  - `RUN_CITY=<Run City en c0631ba8> node tools/build-3d.mjs` (36 módulos de Run City);
+  - las importaciones de lo nuevo existen en la copia.
+  - La prueba en el navegador va a la auditoría final (pedido del autor del 13‑dic).
+
 ## 13-dic-2026 · v3.14.0 (versionCode 31400) · EnCicla 3D con la calle viva de Run Scooter y los semáforos de dos fases (el Claude B)
 - **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. Es el B4 del pedido (los quioscos, los vendedores, los deportistas y los perros de Run Scooter).
 - **EnCicla 3D toma de Run City** el commit `0ff56eb1` de su `main` (`src/3d/run-city.json`). Trae dos cosas:
