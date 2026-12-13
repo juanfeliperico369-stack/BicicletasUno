@@ -99,6 +99,20 @@ function instalar() {
     Game[k] = function () { try { return f.apply(this, arguments); } finally { estado.capa = null; M3.mostrar(false); carga.ocultar(); pausaMia = false; E3D.activo = false; document.body.classList.remove('e3d-on'); } };
   }
 
+  /* (13‑dic, N3) la cámara arranca cenital y solo se inclina cuando el jugador quiere (camara.js). El ⬆ la devuelve al norte y a
+     cenital, y se ve también cuando está inclinada sin girar (el original lo muestra solo girada): mientras el original arma sus
+     botones, la cámara inclinada cuenta como girada, y nada más cambia */
+  const Cm = window.JE && JE.cam;
+  if (Cm && typeof Cm.norte === 'function' && typeof Cm.barra === 'function' && typeof Cm.cfg === 'function') {
+    const norte0 = Cm.norte, barra0 = Cm.barra;
+    Cm.norte = function () { if (E3D.activo) this.cfg().t = 0; return norte0.apply(this, arguments); };
+    Cm.barra = function () {
+      const C = E3D.activo && this.d3() ? this.cfg() : null, s = C ? C.sigue : 0, marca = !!C && !s && (C.t || 0) > 0.03;
+      if (marca) C.sigue = 1;
+      try { return barra0.apply(this, arguments); } finally { if (marca) C.sigue = s; }
+    };
+  }
+
   const present0 = View.present;
   View.present = function () {
     if (!estado.capa) return present0.apply(this, arguments);

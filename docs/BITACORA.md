@@ -1,5 +1,16 @@
 # BITÁCORA · Juega EnCicla
 
+## 13-dic-2026 · v3.16.0 (versionCode 31600) · EnCicla 3D cenital y ajustable (el Claude B)
+Es el N3 del pedido del autor del 13‑dic («en EnCiCla naturalmente la cámara sea cenital, pero que también se pueda mover y ajustar con casualidad como la de Run City»). Ver `Run-City/docs/PEDIDO-DEL-AUTOR-13DIC.md`, § 4.3. El juego original no cambia, y Run City sigue fijo en `c0631ba8`.
+- **`src/3d/camara.js`:** la cámara arranca cenital, mirando derecho hacia abajo, y ya no se inclina sola al acercarse.
+  - Con dos dedos o con el 🎥, el jugador la inclina cuando quiere, hasta casi la tercera persona: 72° con la inclinación toda.
+  - De cenital, «arriba» sigue siendo el arriba de la pantalla (la cámara toma el arriba del giro de EnCicla).
+- **`src/3d/encicla3d.js`:** el ⬆ la devuelve al norte y a cenital. Se ve también cuando la cámara está inclinada sin girar; el original lo muestra solo cuando está girada.
+- **El tráfico vivo de Run City (B6) no se suma aquí:** el tráfico de EnCicla 3D es el del juego original, que es su jugabilidad, y el de Run City lo atravesaría. Queda como la pregunta M‑27 de Run City.
+- **Qué se probó:**
+  - `node --check`, `node tools/build.js` y `RUN_CITY=<Run City en c0631ba8> node tools/build-3d.mjs`;
+  - una prueba corta en Chromium (412 × 860): arranca a 0°; el 🎥 la lleva a 10° y luego a 45°, y aparece el ⬆; el ⬆ la vuelve a 0°. La cámara queda siempre finita y no hay errores.
+
 ## 13-dic-2026 · v3.15.0 (versionCode 31500) · EnCicla 3D con la gente con sentido de Run City (el Claude B)
 El B5 del pedido del autor del 12‑dic, llevado a EnCicla 3D sin tocar su interfaz, su GPS ni su guardado. Se fija Run City en `c0631ba8`.
 - **La gente de los andenes con cuerpo con huesos** (`src/3d/actores.js`, `Multitud` de Run City): la de la simulación de EnCicla, que hace lo mismo que antes, ahora camina con un paso que sigue a lo que avanza, o se queda quieta. Lleva su camisa y su piel de EnCicla, y el pantalón, el pelo, la falda o el bolso salen de su semilla. Toda va en una malla instanciada.
