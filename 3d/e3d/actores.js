@@ -16,6 +16,7 @@ import { THREE, Z_NORTE } from './mundo3d.js';
 import { crearPersonaje, VESTUARIO_BASE } from '../rc/comun/modelos/personaje.js';
 import { vehiculo, motoTrafico, ciclistaTrafico } from '../rc/comun/modelos/vehiculos.js';
 import { CIUDAD } from '../rc/comun/modelos/ciudad.js';
+import { Multitud } from '../rc/comun/modelos/cuerpo.js';
 import { busAlimentador } from '../rc/comun/modelos/bus-alimentador.js';
 import { Malla, materialPlano, mallaRueda, unir } from '../rc/comun/modelos/malla.js';
 import { ESCALA_REAL } from '../rc/comun/modelos/vehiculos.js';
@@ -183,7 +184,9 @@ export class Actores {
     this.motos = R(g(motoTrafico(0)), 40, { nombre: 'motos' });
     this.camiones = R(conRuedas(vehiculo('camion', '#d8dde3')), 16, { nombre: 'camiones' });
     this.ciclistas = R(g(ciclistaTrafico(1)), 60, { color: true, nombre: 'ciclistas' });
-    this.gente = [0, 1, 2, 3].map(v => R(g(CIUDAD.persona(v)), 70, { nombre: 'gente' + v }));
+    /* (13‑dic, B5) la gente de los andenes con el cuerpo con huesos de Run City: camina con su paso o se queda quieta, con su camisa y su
+       piel; toda en una malla instanciada. Lo que hace es lo de EnCicla */
+    this.gente = new Multitud(escena, 280, { emision: 0.35, nombre: 'e3d-gente' }); this.pasoPed = new WeakMap();
     /* las estaciones: la base por tamaño (los puestos), el tótem y su luz, y las bicis parqueadas */
     this.bases = new Map(); this.yEst = new WeakMap(); this.matVidrio = materialPlano({ emision: 0.5, transparente: true }); this.matVidrio.opacity = 0.3; this.matVidrio.depthWrite = false;
     this.totems = R(g(totem()), 80, { nombre: 'totems' }); this.luzTotem = R(g(pantallaTotem()), 80, { color: true, sombra: false, brillo: true, nombre: 'luz-totem' });
@@ -204,8 +207,8 @@ export class Actores {
     this.tranvia = R(g(vagon(cl.tram.carL - 0.6, cl.tram.W * 0.9, '#59AB42')), 12, { nombre: 'tranvia' });
     this.cabinas = R(g(cabina()), 120, { nombre: 'cabinas' }); this.franjas = R(g(franjaCabina()), 120, { color: true, sombra: false, nombre: 'cabinas-franja' });
     this.palomas = R(g(paloma()), 120, { sombra: false, nombre: 'palomas' });
-    this.varPed = new WeakMap();
-    this.todos = [this.carros, this.taxis, this.buses, this.brt, this.motos, this.camiones, this.ciclistas, ...this.gente, this.totems, this.luzTotem, this.bicis, this.postes, this.lamparas, this.halos, this.columnas, this.flechas, this.hojas, this.conos, this.vagones, this.tranvia, this.cabinas, this.franjas, this.palomas];
+
+    this.todos = [this.carros, this.taxis, this.buses, this.brt, this.motos, this.camiones, this.ciclistas, this.gente, this.totems, this.luzTotem, this.bicis, this.postes, this.lamparas, this.halos, this.columnas, this.flechas, this.hojas, this.conos, this.vagones, this.tranvia, this.cabinas, this.franjas, this.palomas];
     this.jug = null; this.jugY = null; this.otros = new Map();
     /* la ciudad va a tamaño real; la gente, un poco más grande para que se lea desde arriba (como en los juegos de mundo abierto
        vistos desde arriba): tú y los otros ciclistas con cuerpo 1,3 veces (1,5 con la cámara alejada y 1 bien cerca); la gente de los
@@ -273,7 +276,7 @@ export class Actores {
 
   /* ---------- cada cuadro ---------- */
   actualizar(R, dt) {
-    this.t += dt; this.matColumna.uniforms.uT.value = this.t; this._escalas();
+    this.t += dt; this._dt = dt; this.matColumna.uniforms.uT.value = this.t; this.gente.uT.value = this.t; this._escalas();
     for (const r of this.todos) r.empezar();
     let foco = null;
     try { foco = this._jugador(R, dt); } catch (e) { this._err('el jugador', e); }
@@ -311,9 +314,13 @@ export class Actores {
     let i = 0;
     for (const q of R.peds || []) {
       if (!cerca(q.x, q.y, alc * 0.7)) continue; i++;
-      let vi = this.varPed.get(q); if (vi == null) { vi = hashTxt((q.col || '') + (q.skin || '') + i) & 3; this.varPed.set(q, vi); }
-      const [x, zv] = aValle(q.x, q.y), y = this.y(x, zv), a = q.a != null ? q.a : Math.atan2(q.dy || 0, q.dx || 1), paso = (q.spd || q.v || 0) > 1 ? Math.abs(Math.sin(this.t * 7 + i)) * 0.05 : 0;
-      this.gente[vi].poner(x, y + paso, -zv, giroDe(a), (q.kid ? 0.72 : 1) * this.escalaGente);
+      const [x, zv] = aValle(q.x, q.y), y = this.y(x, zv), a = q.a != null ? q.a : Math.atan2(q.dy || 0, q.dx || 1);
+      /* el paso sigue a lo que de verdad avanzó (una zancada de 1,4 m), y se suaviza la rapidez */
+      let w = this.pasoPed.get(q); if (!w) { w = { x, z: zv, v: 0, fase: (i * 1.7) % 6.28, s: hashTxt((q.col || '') + (q.skin || '') + i) }; this.pasoPed.set(q, w); }
+      const d = Math.hypot(x - w.x, zv - w.z), dt = Math.max(1e-3, this._dt || 1 / 60); w.x = x; w.z = zv;
+      if (d < 3) { w.v += (d / dt - w.v) * Math.min(1, dt * 6); w.fase += d * 4.4; } else w.v = 0;
+      const anda = w.v > 0.15;
+      this.gente.poner(x, y, -zv, giroDe(a), (q.kid ? 0.72 : 1) * this.escalaGente, { semilla: w.s, clip: anda ? 'caminar' : 'quieto', fase: w.fase, cantidad: anda ? Math.min(1.15, Math.max(0.3, w.v / 1.35)) : 0, camisa: q.col, piel: q.skin });
     }
     /* las palomas de las plazas y los parques: picotean en el suelo y vuelan cuando llegas */
     for (const f of R.palomas || []) {
