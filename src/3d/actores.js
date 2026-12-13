@@ -23,9 +23,10 @@ import { MUNDO_CURVO } from '../rc/juego/src/motor.js';
 
 const PX = () => (typeof PXM !== 'undefined' ? PXM : 1.6);   // px del mapa de EnCicla por metro (74-sistema.js)
 export const aValle = (x, y) => [x / PX(), Z_NORTE - y / PX()];
+export const aMapa = (x, zv) => [x * PX(), (Z_NORTE - zv) * PX()];   // del valle al mapa de EnCicla (px)
 /* el rumbo de EnCicla (a: 0 al este, crece hacia el sur) al giro en y de un modelo de Run City (su frente mira a −Z) */
 const giroDe = a => Math.atan2(-Math.cos(a), -Math.sin(a));
-const VEH = { bike: 'bike', ebike: 'ebike', scooter: 'scooter', emonopatin: 'escooter', skate: 'skate', patines: 'inline', walk: 'foot', truck: 'camion' };
+export const VEH = { bike: 'bike', ebike: 'ebike', scooter: 'scooter', emonopatin: 'escooter', skate: 'skate', patines: 'inline', walk: 'foot', truck: 'camion' };
 const PELO = ['corto', 'largo', 'gorra', 'rapado', 'afro', 'coleta', 'mono', 'trenzas', 'crespo'];
 const K = ESCALA_REAL;   // los vehículos de Run City están a la escala de Run Scooter: así quedan a tamaño real
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(0, 0, 0, 'YXZ'), _p = new THREE.Vector3(), _s = new THREE.Vector3(), _c = new THREE.Color();
