@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.12.0 · compilado el 2026-12-13.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v3.13.0 · compilado el 2026-12-13.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v3.12.0)
+## 2.3 Estado actual (v3.13.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-13 | Claude Code | documento creado (v3.12.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-13 | Claude Code | documento creado (v3.13.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2263,6 +2263,27 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 # Anexo C · Bitácora de desarrollo
 
 ## BITÁCORA · Juega EnCicla
+
+### 13-dic-2026 · v3.12.0 (versionCode 31200) · EnCicla 3D con las calles a ras de Run City 0.38.0, y la Carrera 3D sin fin (el Claude A)
+- **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. También: «espero los links, y apks, todo publicado y verificado».
+- **EnCicla 3D toma el valle de Run City 0.38.0 «Calles a ras»** (`src/3d/run-city.json`, fijada al commit `c8250c9d`, con el que la 0.38.0 entró a `main` de Run City):
+  - **las calles a ras:** el relieve se corta bajo cada vía, ciclorruta y cruce, en la tubería del valle. La calzada va plana de lado a lado y el cruce, a una sola altura; ya no hay lomos de relieve sobre las ciclorrutas;
+  - **los apoyos de los cables**, rehechos sobre el suelo nuevo;
+  - **el sin fin común de Run Scooter** (`comun/sin-fin`), ya en `main`.
+- **La Carrera 3D es el sin fin de Run Scooter** (el B2 de Claude B, su #25, va adentro; su entrada está abajo).
+- **La versión sube a 3.12.0** (`src/js/00-core.js` y `app/android/app/build.gradle`, versionCode 31200) para que el APK nuevo de EnCicla 3D sea uno solo por versión. **El juego original no cambia:** solo su número de versión. Su GPS, sus interfaces y su guardado (`juegaencicla.v1`) siguen iguales.
+- **Qué se probó:**
+  - **`node tests/encicla3d.mjs --capturas`**, con Run City en `c8250c9d`: todo en verde, 39 comprobaciones en 115 s:
+    - el modo libre en el valle 3D, sin nada del 2D pintado encima del jugador;
+    - la física del valle: las calles angostas sin quedar atrapado, la reja de un colegio que no se atraviesa y la ladera;
+    - Run EnCicla 3D como el sin fin de Run Scooter, por la «Ciclorruta La 65», con sus 4 carriles;
+    - la Carrera de la ciclorruta;
+    - sin errores, sin «Orbe» ni «Run City» a la vista, y con el guardado de siempre.
+  - **`node tests/run.js`:** todas las pruebas del juego original en verde (181, en 161 s).
+  - **Las capturas a 412 × 860:** Run EnCicla 3D por la ciclovía verde de 4 carriles, en 3.ª persona, y la ladera de noche, con su muro y su baranda al borde de la vía.
+- **Los links:** al unir a `main`, la web sale en https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ (con `publicar.yml`), y los dos APK (`EnCicla3D-v3.12.0-debug.apk` y `JuegaEnCicla-v3.12.0-debug.apk`) van a la release v3.12.0, con `android-3d.yml` y `android.yml` lanzados a mano.
+- **Qué falta:** el B3 al B8 del bloque B y lo que siga del bloque A; cada vez que Run City saque una versión del valle, EnCicla 3D se fija a su commit de `main`.
+- **Firma:** — Claude A
 
 ### 13-dic-2026 · B2: la Carrera 3D es el sin fin de Run Scooter, y el valle de Run City 0.37.0 (el Claude B)
 - **El pedido:** el B2 del plan del Claude A (`Run-City/docs/PEDIDO-DEL-AUTOR-12DIC.md`). El autor: «El [modo sin fin] de EnCicla no es como el de Run Scooter, y debe serlo». El runner de Run Scooter se lleva entero a un módulo común de Run City (`comun/sin-fin/`), y con él se reemplaza «Run EnCicla 3D». Se queda lo mejor de cada uno.

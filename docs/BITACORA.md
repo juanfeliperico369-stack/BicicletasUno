@@ -1,5 +1,21 @@
 # BITÁCORA · Juega EnCicla
 
+## 13-dic-2026 · v3.13.0 (versionCode 31300) · EnCicla 3D con el valle de Run City 0.39.0 «El valle entero» (el Claude A)
+- **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe.
+- **EnCicla 3D toma el valle de Run City 0.39.0** (`src/3d/run-city.json`, fijada al commit `1a120354`, con el que la 0.39.0 entró a `main` de Run City):
+  - **las veredas, rurales:** 73 barrios del índice del valle que en realidad son veredas (La Veta, El Noral, Piedras Blancas, Las Palmas…) pasan a rurales por lo que se mide en sus sectores. Su suelo es monte, con más árboles y sin la utilería de las calles de la ciudad, y ya no salen como manchas beige sobre los cerros. Sus casas, sus vías y su relieve no cambian;
+  - **el monte sin cuadrícula:** los cerros tenían una rejilla gris cada 250 m, porque el borde de cada sector medía la pendiente con un vértice de otra fila. El pasto empinado ahora es monte verde oscuro y no roca gris.
+- **Lo lejano de Run City (la ciudad desde los cerros) no entra aquí:** la cámara de EnCicla 3D es casi cenital y no lo necesita. No se copia nada nuevo de Run City.
+- **La versión sube a 3.13.0** (`src/js/00-core.js` y `app/android/app/build.gradle`, versionCode 31300) para que el APK nuevo de EnCicla 3D sea uno solo por versión. **El juego original no cambia:** solo su número. Su GPS, sus interfaces y su guardado (`juegaencicla.v1`) siguen iguales.
+- **Qué se probó:**
+  - **El armado** (`node tools/build.js` y `node tools/build-3d.mjs`, con Run City en `1a120354`): comprueba que la copia de Run City sea ese commit y esté limpia, y que sus 31 módulos y los 7 de la capa 3D se conecten. 5 832 archivos.
+  - **El autor, 13‑dic: sin auditorías entre los dos Claude hasta el final.** Se comprueba la sintaxis y que los archivos se conecten, y se une. Lo que alcancé a correr antes, con la 0.39:
+    - `node tests/encicla3d.mjs --solo-fisica`: las calles angostas y la ladera llegan, y la reja no se atraviesa (0,56 m, pegada 5 veces). Una vez, con la máquina ocupada, la reja quedó pegada 2 veces y la prueba pide 3: depende de la carga, y con la 0.38 en la misma máquina pasó igual (0,56 m, 4 veces);
+    - `node tests/run.js`, con la máquina ocupada: solo «mapa fluido en CPU lenta» en rojo (mediana de 50 ms; pide menos de 40). Mide el mapa 2D del original, que no cambia. Va a la auditoría del final.
+- **Los links:** al unir a `main`, la web sale en https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ (con `publicar.yml`), y los dos APK (`EnCicla3D-v3.13.0-debug.apk` y `JuegaEnCicla-v3.13.0-debug.apk`) van a la release `v3.13.0`.
+- **Qué falta:** lo que siga de los bloques A y B. Cada vez que Run City saque una versión del valle, EnCicla 3D se fija a su commit de `main`.
+- **Firma:** — Claude A
+
 ## 13-dic-2026 · v3.12.0 (versionCode 31200) · EnCicla 3D con las calles a ras de Run City 0.38.0, y la Carrera 3D sin fin (el Claude A)
 - **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. También: «espero los links, y apks, todo publicado y verificado».
 - **EnCicla 3D toma el valle de Run City 0.38.0 «Calles a ras»** (`src/3d/run-city.json`, fijada al commit `c8250c9d`, con el que la 0.38.0 entró a `main` de Run City):
