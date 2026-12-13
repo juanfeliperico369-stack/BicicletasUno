@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.11.1 · compilado el 2026-12-10.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v3.12.0 · compilado el 2026-12-13.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v3.11.1)
+## 2.3 Estado actual (v3.12.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-10 | Claude Code | documento creado (v3.11.1) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-13 | Claude Code | documento creado (v3.12.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2263,6 +2263,82 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 # Anexo C · Bitácora de desarrollo
 
 ## BITÁCORA · Juega EnCicla
+
+### 13-dic-2026 · B2: la Carrera 3D es el sin fin de Run Scooter, y el valle de Run City 0.37.0 (el Claude B)
+- **El pedido:** el B2 del plan del Claude A (`Run-City/docs/PEDIDO-DEL-AUTOR-12DIC.md`). El autor: «El [modo sin fin] de EnCicla no es como el de Run Scooter, y debe serlo». El runner de Run Scooter se lleva entero a un módulo común de Run City (`comun/sin-fin/`), y con él se reemplaza «Run EnCicla 3D». Se queda lo mejor de cada uno.
+- **La Carrera 3D** (`src/3d/sinfin3d.js`, nuevo; lo instala `src/3d/carrera3d.js`). Run EnCicla 3D del Escalafón (`ModoRun3D`), la del modo libre y la de la trama corren ahora la lógica entera de Run Scooter. Esa lógica es `comun/sin-fin/run-scooter.js`, traída tal cual de RunRunZero, y corre sobre la ciclorruta de verdad del valle:
+  - la ciclovía de 4 carriles del original, de 6,4 m, del verde de las ciclorrutas y con sus líneas, puesta sobre la ruta mientras dura la carrera (la ciclorruta del valle mide de 2,5 a 3 m: sin ella, los carriles de las orillas caían en el andén);
+  - los obstáculos y lo que piden (saltar, agacharse, rampa), el salto a pie (parkour), la velocidad que sube, el impulso y el «jugo» de cada evento (sonido, vibración, aviso, temblor y chispas);
+  - la ruta sigue la red de ciclorrutas del valle tramo a tramo, y la calle donde la ciclorruta se acaba;
+  - las esquinas son de verdad: el carril 1 dobla a la izquierda, el 4 a la derecha y el medio sigue. El letrero de giros del original dice adónde lleva cada salida;
+  - los semáforos son los del valle, con el ciclo de EnCicla (11 s: 5,5 en verde y 1,5 en ámbar);
+  - vas en tu vehículo de EnCicla 3D con la postura de Run Scooter (el alabeo al cambiar de carril, el cabeceo en el aire y el aplaste al caer), y con la cámara de persecución de Run Scooter. La primera persona sigue en 🎥;
+  - el valle se carga adelante. La carrera se pone en pausa, con la carga a la vista, solo si llega al borde de lo armado; nunca hay un hueco.
+- **Lo de EnCicla se queda, porque es mejor o porque es suyo:**
+  - **las hojas (🍃) en vez de las monedas,** con el puntaje del original (2 más el combo dividido entre 4, hasta 6 por hoja). Un golpe borra el combo;
+  - **las mismas cuentas:** las metas, el guardado (`stats.runnerM`, `runner500` y los logros), el Escalafón, el modo libre y la trama;
+  - **el timbre 🔔:** aparta hacia el andén a la gente de la ciclovía y a los animales que cruzan, y da puntos de «¡Vía libre!»;
+  - **los mismos controles:** los 5 botones (◀, Salto, Agacha, Timbre y ▶), las flechas, Shift para el impulso y el deslizar. Un toque corto sin deslizar es el impulso;
+  - **▼ agacha y frena** 0,2 s. Frente a un semáforo en ámbar o en rojo, a 35 m o menos, frena 0,65 s: nada se siente lento, y el rojo se puede respetar;
+  - el barrio sale del mapa del original, y el tablero del original muestra el nombre de la ciclorruta;
+  - **cuándo termina:** al caerte, en la meta en la trama, o a 2,5 veces la meta en la sin fin (el Escalafón y el modo libre). No hay tiempo límite.
+- **La Carrera de la ciclorruta**, la otra del Escalafón, no cambia.
+- **El valle de Run City 0.37.0:** las ciclorrutas enteras y verdes (120 km), los cruces de verdad y el choque que se repite. La fijación (`src/3d/run-city.json`) apunta al último commit de la rama del B2 de Run City (`2e3efc54`), que ya trae el `main` de la 0.37.0 y la ciclovía de 4 carriles. Cuando se una el PR del B2 en Run City, se mueve al commit de `main`.
+- **`src/3d/mundo3d.js`:** los semáforos del valle se marcan (`semaforoValle`) para que la carrera los use. Afuera de la carrera, EnCicla 3D sigue con sus cebras y sus semáforos.
+- **Qué se probó:**
+  - **Las carreras, con teclas reales:** `node tests/encicla3d.mjs --solo-carreras --capturas` (la opción `--solo-carreras` es nueva). Todo en verde, en 30 s:
+    - Run EnCicla 3D corre como sin fin por la «Ciclorruta La 65», con 4 carriles;
+    - cambia de carril y avanza;
+    - esquiva con el bot de Run Scooter (`ENCICLA3D.sinFin.pensar()`), que oprime las flechas y Shift como una persona, y la carrera sigue;
+    - al salir se esconde el valle;
+    - la Carrera de la ciclorruta pasa igual que antes, incluida la pausa que se suelta si el valle falla;
+    - sin errores, y el guardado es solo `juegaencicla.v1`.
+  - **La prueba completa:** `node tests/encicla3d.mjs --capturas`, con el modo libre, la física del valle y las dos carreras del Escalafón: todo en verde (139 s, con el valle de la 0.37.0). Después, con la ciclovía de 4 carriles, otra vez `--solo-carreras`: en verde (25 s).
+  - **El juego original:** `node tests/run.js`, con todas las pruebas en verde. Su código (`src/js`) no cambió.
+  - **En Run City:** `node pruebas/sin-fin.mjs`, con 16 949 comprobaciones. Las 35 partidas del bot de Run Scooter dan lo mismo que el original, cifra por cifra, y la fuente del valle hace 2 928 m con 11 esquinas, 4 vueltas y 9 semáforos.
+  - **La captura a 412 × 860:** Run EnCicla 3D por la «Ciclorruta La 65», en 3.ª persona, con la ciclovía de 4 carriles. La primera captura mostró la ciclovía casi negra: el color estaba en lineal y la cara de arriba quedaba de espaldas. Ya está corregido, y la prueba de Run City lo comprueba.
+- **Qué falta:**
+  - mover la fijación al `main` de Run City cuando se una su PR del B2;
+  - el B3 al B8 del bloque B.
+- **Firma:** — Claude B
+
+### 12-dic-2026 · B1: EnCicla 3D con la física del valle, y la estación de Run City (el Claude B)
+- **El pedido:**
+  - el B1 del plan del Claude A (`Run-City/docs/PEDIDO-DEL-AUTOR-12DIC.md`, la pregunta D‑12). El autor: «en muchas calles angostas se queda atrapado el jugador, esto es problema de que el personaje sigue estando en 2D y no 3D»;
+  - y, con su captura de la estación del Parque Explora: «coloca y adapta con otro diseño el que ya tenemos en Run City».
+- **La física del valle** (`src/3d/fisica3d.js`, nuevo; se instala en `src/3d/encicla3d.js`). Vale solo en la ciudad 3D y con el valle de ese punto armado; si no, todo sigue como el original.
+  - **Se choca con lo que se ve:** las fachadas, los zócalos de las piezas y las rejas, a la altura a la que vas (`MundoOrbe.resolver`), con el radio real de cada vehículo. La bici mide 0,5 m de radio; la casilla del original le daba 1,6 m.
+  - **El choque que desliza del original** (v2.1), con la normal de la pared 3D y en pasos más cortos que el radio: a toda marcha no se atraviesa una reja delgada.
+  - **El muro de pendiente de Run City** (motor 5.9.0), con un tope de 70 % en EnCicla 3D: la cámara de arriba no deja ver una ladera del 40 %.
+  - **El suelo que pisas:** la ciclorruta 3D rinde como ciclorruta, una calle 3D nunca da rapidez cero y la pendiente es la del relieve 3D.
+  - **Si al llegar quedas dentro de una fachada,** sales a la calle libre más cercana, como en el arranque del original. Si solo la rozas, te aparta un empuje corto, sin saltos.
+  - **El desatasque del original** solo vale hacia un hueco al que se llega derecho. Antes, con cuadros lentos, su empujón saltaba una reja.
+  - **La altura tiene memoria,** como el jugador de Run City: la losa de una plaza, de una cancha o de la placa de un parqueadero se pisa si ya ibas en ella o si subes a ella desde 1,2 m o menos por debajo. Antes, una placa 1,3 m sobre la calle se pisaba donde la calle sube y era pared donde baja: la bici quedaba adentro y había que sacarla 6 m.
+  - **La media vuelta pegado a una pared** gira por el lado libre. Antes, el giro corto daba contra la pared y la bici se iba raspándola.
+  - **La lógica del juego no cambia:** las mismas cuentas de velocidad, giro, golpes, rachas, semáforos, oficios y guardado.
+- **La estación** (`src/3d/actores.js`): el diseño de Run City (`comun/modelos/hitos.js · estacion_bicis`), adaptado a EnCicla:
+  - la plataforma a nivel, con su zócalo y su bordillo verde. Se asienta a la altura del suelo más alto que cubre, para no hundirse en la ladera;
+  - un anclaje por puesto, con la bici de estación a escala real: cuadro bajo verde y canasta, sin la caja de reparto de Run City, que desde arriba parecía un casco;
+  - el techo translúcido sobre postes de acero, con su viga verde;
+  - el tótem con su pantalla y su luz de estado, el panel con el mapa y el letrero con el pictograma de la bici (no el logo).
+- **El tamaño del ciclista sigue al zoom:** 1,5 veces lejos, 1,3 en la vista de siempre y 1,0 bien cerca (`Actores._escalas`).
+- **Qué se probó:**
+  - **La física, con el dedo:** `node tests/encicla3d.mjs --solo-fisica --capturas` (lo nuevo está en `tests/fisica3d.mjs`). Nada mueve al jugador a mano: maneja el joystick del juego con toques reales y, si se pierde, mira el mapa como una persona. Todo en verde:
+    - **Las calles angostas:** el choque 2D del original tapaba 28 de los 265 puntos del eje de las calles de 8 m o menos; el del valle, ninguno.
+    - **Una ruta de 721 m, con 122 m de calles angostas:** llega en 77 s y nunca pasa más de 1,9 s sin avanzar.
+    - **La reja de un colegio (2,4 m de alto):** llega frente a ella y empuja 3 s contra ella. La bici queda a 0,56 m (su radio es de 0,5 m) y el camino no cruza ninguna reja. El desatasque actuó una vez, sin saltarla.
+    - **Una ladera de 493 m, con 163 m de más del 8 % y 33 m de desnivel:** llega en 44 s.
+    - **Sin rescates:** nadie tuvo que sacar al jugador de una fachada, y el muro de pendiente no frenó a nadie.
+    - **Sin errores,** con el guardado de siempre (`juegaencicla.v1`) y el cuadro 3D en 2 ms (WebGL por software).
+  - **La prueba completa:** `node tests/encicla3d.mjs --capturas`, con las dos carreras del Escalafón, todo en verde (273 s).
+  - **El juego original:** `node tests/run.js` en verde en la CI de esta rama (Pruebas de EnCicla). Su código no cambió.
+  - **Las capturas a 412 × 860:**
+    - de la estación nueva: de arriba, bien cerca y ladeada;
+    - de la bici contra la reja del colegio.
+- **Qué falta:**
+  - el B2 al B8 del bloque B;
+  - llevar esta estación a «Las Bicis» de Run City (el A5 del Claude A);
+  - la velocidad mínima con el dedo puesto es de unos 13,5 m/s (el 18 % del joystick, del original). En las calles angostas eso exige frenar apuntando de lado o soltando, y quien prueba con el dedo tiene que mirar el mapa a veces. No se cambia: los relojes y los oficios del original cuentan con ella.
 
 ### 10-dic-2026 · EnCicla 3D con el valle de Run City 0.35.1, ya unido (el Claude central)
 - **Qué cambió:**
