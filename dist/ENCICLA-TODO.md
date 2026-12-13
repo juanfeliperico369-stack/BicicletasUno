@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.13.0 · compilado el 2026-12-13.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v3.14.0 · compilado el 2026-12-13.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v3.13.0)
+## 2.3 Estado actual (v3.14.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-13 | Claude Code | documento creado (v3.13.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-13 | Claude Code | documento creado (v3.14.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2263,6 +2263,39 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 # Anexo C · Bitácora de desarrollo
 
 ## BITÁCORA · Juega EnCicla
+
+### 13-dic-2026 · v3.14.0 (versionCode 31400) · EnCicla 3D con la calle viva de Run Scooter y los semáforos de dos fases (el Claude B)
+- **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. Es el B4 del pedido (los quioscos, los vendedores, los deportistas y los perros de Run Scooter).
+- **EnCicla 3D toma de Run City** el commit `0ff56eb1` de su `main` (`src/3d/run-city.json`). Trae dos cosas:
+  - **la calle viva** (`juego/src/calle-viva.js` y `comun/modelos/gente-calle.js`, el #172 de Run City):
+    - los quioscos de las estaciones del metro, las ventas de los parques y las plazas y la carreta de raspao que camina, cada uno con su vendedor y a veces un cliente. Abren y cierran por la hora del juego;
+    - la gente que trota, patina y monta en bici por las ciclorrutas, más en la mañana y en la tarde;
+    - los perros que acompañan a algunos y los que duermen echados al lado de los puestos;
+  - **los semáforos de dos fases** de Claude A (el #173 de Run City): la avenida y la calle que la cruza se turnan el verde. La Carrera 3D sigue con la fase larga de la ciclorruta, como antes.
+- **Solo se ve:** aquí la calle viva no habla ni avisa (`hablar: false`), así que la interfaz de EnCicla no cambia. Tampoco su GPS ni su guardado (`juegaencicla.v1`).
+- **La versión sube a 3.14.0** (`src/js/00-core.js` y `app/android/app/build.gradle`, versionCode 31400), para que el APK nuevo de EnCicla 3D sea uno solo por versión. El juego original no cambia: solo su número.
+- **Qué se probó** (el autor, 13‑dic: sin auditorías hasta el final; se comprueba la sintaxis y que los archivos se conecten, y se une):
+  - `node --check src/3d/encicla3d.js`;
+  - el armado: `node tools/build.js` y `node tools/build-3d.mjs`, con Run City en `0ff56eb1`. Copia 33 módulos de Run City (con los dos de la calle viva) y los 7 de la capa 3D, y comprueba que se conecten: 5 834 archivos.
+- **Los links:** al unir a `main`, la web sale en https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ (con `publicar.yml`), y los dos APK (`EnCicla3D-v3.14.0-debug.apk` y `JuegaEnCicla-v3.14.0-debug.apk`) van a la release `v3.14.0`.
+- **Qué falta:** el B5 (la gente con rutina y destino, con esqueleto), el B6 (el tráfico) y la auditoría del final, con `node tests/encicla3d.mjs` y `node tests/run.js`.
+- **Firma:** — Claude B
+
+### 13-dic-2026 · v3.13.0 (versionCode 31300) · EnCicla 3D con el valle de Run City 0.39.0 «El valle entero» (el Claude A)
+- **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe.
+- **EnCicla 3D toma el valle de Run City 0.39.0** (`src/3d/run-city.json`, fijada al commit `1a120354`, con el que la 0.39.0 entró a `main` de Run City):
+  - **las veredas, rurales:** 73 barrios del índice del valle que en realidad son veredas (La Veta, El Noral, Piedras Blancas, Las Palmas…) pasan a rurales por lo que se mide en sus sectores. Su suelo es monte, con más árboles y sin la utilería de las calles de la ciudad, y ya no salen como manchas beige sobre los cerros. Sus casas, sus vías y su relieve no cambian;
+  - **el monte sin cuadrícula:** los cerros tenían una rejilla gris cada 250 m, porque el borde de cada sector medía la pendiente con un vértice de otra fila. El pasto empinado ahora es monte verde oscuro y no roca gris.
+- **Lo lejano de Run City (la ciudad desde los cerros) no entra aquí:** la cámara de EnCicla 3D es casi cenital y no lo necesita. No se copia nada nuevo de Run City.
+- **La versión sube a 3.13.0** (`src/js/00-core.js` y `app/android/app/build.gradle`, versionCode 31300) para que el APK nuevo de EnCicla 3D sea uno solo por versión. **El juego original no cambia:** solo su número. Su GPS, sus interfaces y su guardado (`juegaencicla.v1`) siguen iguales.
+- **Qué se probó:**
+  - **El armado** (`node tools/build.js` y `node tools/build-3d.mjs`, con Run City en `1a120354`): comprueba que la copia de Run City sea ese commit y esté limpia, y que sus 31 módulos y los 7 de la capa 3D se conecten. 5 832 archivos.
+  - **El autor, 13‑dic: sin auditorías entre los dos Claude hasta el final.** Se comprueba la sintaxis y que los archivos se conecten, y se une. Lo que alcancé a correr antes, con la 0.39:
+    - `node tests/encicla3d.mjs --solo-fisica`: las calles angostas y la ladera llegan, y la reja no se atraviesa (0,56 m, pegada 5 veces). Una vez, con la máquina ocupada, la reja quedó pegada 2 veces y la prueba pide 3: depende de la carga, y con la 0.38 en la misma máquina pasó igual (0,56 m, 4 veces);
+    - `node tests/run.js`, con la máquina ocupada: solo «mapa fluido en CPU lenta» en rojo (mediana de 50 ms; pide menos de 40). Mide el mapa 2D del original, que no cambia. Va a la auditoría del final.
+- **Los links:** al unir a `main`, la web sale en https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ (con `publicar.yml`), y los dos APK (`EnCicla3D-v3.13.0-debug.apk` y `JuegaEnCicla-v3.13.0-debug.apk`) van a la release `v3.13.0`.
+- **Qué falta:** lo que siga de los bloques A y B. Cada vez que Run City saque una versión del valle, EnCicla 3D se fija a su commit de `main`.
+- **Firma:** — Claude A
 
 ### 13-dic-2026 · v3.12.0 (versionCode 31200) · EnCicla 3D con las calles a ras de Run City 0.38.0, y la Carrera 3D sin fin (el Claude A)
 - **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. También: «espero los links, y apks, todo publicado y verificado».
