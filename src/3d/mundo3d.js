@@ -15,10 +15,11 @@ export const Z_NORTE = (6.46 - 6.015) * 110574;   // 49 205,43 m: el borde norte
 const RAIZ = 'rc/';
 const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 
-/* los semáforos del valle se vuelven cruces con cebra (los de EnCicla los pone actores.js donde el juego los tiene) */
+/* los semáforos del valle se vuelven cruces con cebra (los de EnCicla los pone actores.js donde el juego los tiene). Quedan marcados
+   (semaforoValle): la Carrera 3D, que es el sin fin de Run Scooter, sí para en ellos y dibuja los suyos (sinfin3d.js) */
 const indexar0 = MundoOrbe.prototype._indexar;
 MundoOrbe.prototype._indexar = function (s, agregar) {
-  if (agregar && this.sinSemaforos && s && s.nodos) for (const n of s.nodos) if (n.cruce === 'semaforo') n.cruce = 'cebra';
+  if (agregar && this.sinSemaforos && s && s.nodos) for (const n of s.nodos) if (n.cruce === 'semaforo') { n.cruce = 'cebra'; n.semaforoValle = true; }   // la Carrera 3D sí los usa (sinfin3d.js)
   return indexar0.call(this, s, agregar);
 };
 

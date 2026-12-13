@@ -5,17 +5,18 @@
    - es Juega EnCicla entero: el mismo código del juego, byte a byte, más la capa 3D; su portada con el Escalafón; su ícono;
    - el mapa jugable es el valle 3D, y nada del 2D queda encima del jugador (el lienzo del juego es transparente donde estás);
    - las dos carreras de las ciclorrutas corren en el valle 3D, con la cámara detrás;
+   - (13‑dic, B2) la Carrera 3D es el sin fin de Run Scooter: sus 4 carriles, sus obstáculos y su bot, en la calle de verdad;
    - sin «Orbe» ni «Run City» a la vista, sin errores y con el guardado de siempre (juegaencicla.v1).
    - (12‑dic, B1) en la ciudad se choca con el valle: las calles angostas y las laderas se recorren con el dedo sin quedar
      atrapado, y una reja de colegio no se atraviesa (tests/fisica3d.mjs).
-   Uso: node tests/encicla3d.mjs [--capturas] [--solo-fisica]   (antes: node tools/build.js && node tools/build-3d.mjs) */
+   Uso: node tests/encicla3d.mjs [--capturas] [--solo-fisica | --solo-carreras]   (antes: node tools/build.js && node tools/build-3d.mjs) */
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
 import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
 import { probarFisica } from './fisica3d.mjs';
 
 const require = createRequire(import.meta.url), { chromium } = require('playwright');
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIR = path.join(ROOT, 'dist', '3d'), WEB = path.join(ROOT, 'dist', 'web');
-const OUT = path.join(ROOT, 'tests', 'out'), CAPTURAS = process.argv.includes('--capturas'), SOLO_FISICA = process.argv.includes('--solo-fisica'); fs.mkdirSync(OUT, { recursive: true });
+const OUT = path.join(ROOT, 'tests', 'out'), CAPTURAS = process.argv.includes('--capturas'), SOLO_FISICA = process.argv.includes('--solo-fisica'), SOLO_CARRERAS = process.argv.includes('--solo-carreras'); fs.mkdirSync(OUT, { recursive: true });
 let fallas = 0; const ok = (c, m, extra) => { console.log((c ? '  ✓ ' : '  ✗ ') + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); if (!c) fallas++; };
 const t0 = Date.now(), seg = () => ((Date.now() - t0) / 1000).toFixed(0) + ' s';
 if (!fs.existsSync(path.join(DIR, 'index.html'))) { console.error('✗ falta dist/3d: node tools/build.js && node tools/build-3d.mjs'); process.exit(1); }
@@ -78,8 +79,20 @@ const esquivar = async () => {
     await p.waitForTimeout(80);
   }
 };
+/* (13‑dic) la Carrera 3D es el sin fin de Run Scooter: un choque te tumba y la carrera se acaba. Se juega como una persona que mira la
+   calle: lo que haría el bot de Run Scooter (ENCICLA3D.sinFin.pensar) se oprime con las teclas de siempre (⬅ ➡ ⬆ ⬇ y Shift, el ⚡) */
+const esquivarRS = async () => {
+  esquivando = true;
+  const TECLA = { L: 'ArrowLeft', R: 'ArrowRight', U: 'ArrowUp', D: 'ArrowDown', K: 'ArrowDown', B: 'ShiftLeft' };
+  while (esquivando) {
+    const k = await p.evaluate(() => { const s = Game.mode && Game.mode.sub; return !s || s.done || Game.paused || !ENCICLA3D.sinFin ? null : ENCICLA3D.sinFin.pensar(); }).catch(() => null);
+    if (TECLA[k]) await p.keyboard.press(TECLA[k]);
+    await p.waitForTimeout(60);
+  }
+};
 const alEscalafon = async () => {
   if (await p.evaluate(() => !!document.getElementById('sResult').offsetParent)) await p.click('#bEsc');
+  if (await p.evaluate(() => !!document.getElementById('sCover').offsetParent)) await p.click('#bOficios');   // desde la portada (--solo-carreras)
   await p.waitForSelector('#sHome', { state: 'visible', timeout: 10000 });
   /* la primera vez que se entra al Escalafón, el juego pide crear el personaje: se acepta como lo haría una persona */
   if (await p.evaluate(() => !(Save.data.settings.seen && Save.data.settings.seen.profile))) { await p.click('#avOk'); await p.waitForSelector('#modal', { state: 'hidden', timeout: 10000 }); }
@@ -97,6 +110,7 @@ try {
   ok(!(await aLaVista()), 'sin «Orbe» ni «Run City» en la portada');
   await foto('1-portada');
 
+  if (!SOLO_CARRERAS) {
   console.log('3) ▶ Jugar: el modo libre en el valle 3D');
   await p.click('#bPlay');
   const enValle = await espera(() => window.ENCICLA3D && (ENCICLA3D.error || (ENCICLA3D.estado && ENCICLA3D.estado.capa === 'ciudad' && ENCICLA3D.cuadros > 40 && !Game.paused)));
@@ -123,6 +137,7 @@ try {
   await foto('3-manejando');
   await probarFisica({ p, ctx, ok, espera, foto, Z_NORTE });
   ok(await salir(), 'al terminar vuelves a los menús de siempre y el valle se esconde');
+  }
 
   for (const [rol, nombre, tipo] of SOLO_FISICA ? [] : [['run3d', 'Run EnCicla 3D', 'Carrera 3D'], ['ciclovia', 'Carrera de la ciclorruta', 'Carrera de la ciclorruta']]) {
     console.log('4) ' + nombre + ', desde el Escalafón');
@@ -133,12 +148,13 @@ try {
     const corre = await espera(t => window.ENCICLA3D && ENCICLA3D.estado.capa === 'carrera' && ENCICLA3D.carrera && ENCICLA3D.carrera.tipo === t && ENCICLA3D.carrera.d > 25 && !Game.paused, tipo);
     const c = await p.evaluate(() => Object.assign({ jugador3D: !!(ENCICLA3D.actores.jug && ENCICLA3D.actores.jug.modelo.raiz.visible) }, ENCICLA3D.carrera));
     ok(corre && c.ruta >= 2 && c.largo > 100 && c.jugador3D, nombre + ': corre en el valle 3D por su ruta, contigo en 3D (' + seg() + ')', c);
+    const esquivaRS = rol === 'run3d' ? esquivarRS() : null;
     const carril0 = await p.evaluate(() => { const s = Game.mode.sub; return s.lane != null ? s.lane : s.carril; });
     await p.keyboard.press(carril0 > -1 ? 'ArrowLeft' : 'ArrowRight');
     ok(await espera(c0 => { const s = Game.mode.sub, c = s.lane != null ? s.lane : s.carril; return c !== c0; }, carril0, 10000), nombre + ': con ⬅ ➡ cambias de carril');
     /* (10‑dic) en la Carrera de la ciclorruta el bot esquiva como una persona, con ⬅ ➡: la carrera se acaba al perder las 3 vidas, y
        sin esquivar, según los obstáculos que salieran, a veces terminaba antes de las comprobaciones (y el botón de pausa ya no estaba) */
-    const esquiva = rol === 'ciclovia' ? esquivar() : null;
+    const esquiva = rol === 'ciclovia' ? esquivar() : esquivaRS;
     const lejos = await p.evaluate(() => ENCICLA3D.carrera.d);
     ok(await espera(d => ENCICLA3D.carrera.d > d + 20, lejos, 60000), nombre + ': la carrera avanza por la ciclorruta');
     await foto('4-' + rol);
