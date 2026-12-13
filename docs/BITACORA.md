@@ -1,5 +1,22 @@
 # BITÁCORA · Juega EnCicla
 
+## 13-dic-2026 · v3.14.0 (versionCode 31400) · EnCicla 3D con la calle viva de Run Scooter y los semáforos de dos fases (el Claude B)
+- **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. Es el B4 del pedido (los quioscos, los vendedores, los deportistas y los perros de Run Scooter).
+- **EnCicla 3D toma de Run City** el commit `0ff56eb1` de su `main` (`src/3d/run-city.json`). Trae dos cosas:
+  - **la calle viva** (`juego/src/calle-viva.js` y `comun/modelos/gente-calle.js`, el #172 de Run City):
+    - los quioscos de las estaciones del metro, las ventas de los parques y las plazas y la carreta de raspao que camina, cada uno con su vendedor y a veces un cliente. Abren y cierran por la hora del juego;
+    - la gente que trota, patina y monta en bici por las ciclorrutas, más en la mañana y en la tarde;
+    - los perros que acompañan a algunos y los que duermen echados al lado de los puestos;
+  - **los semáforos de dos fases** de Claude A (el #173 de Run City): la avenida y la calle que la cruza se turnan el verde. La Carrera 3D sigue con la fase larga de la ciclorruta, como antes.
+- **Solo se ve:** aquí la calle viva no habla ni avisa (`hablar: false`), así que la interfaz de EnCicla no cambia. Tampoco su GPS ni su guardado (`juegaencicla.v1`).
+- **La versión sube a 3.14.0** (`src/js/00-core.js` y `app/android/app/build.gradle`, versionCode 31400), para que el APK nuevo de EnCicla 3D sea uno solo por versión. El juego original no cambia: solo su número.
+- **Qué se probó** (el autor, 13‑dic: sin auditorías hasta el final; se comprueba la sintaxis y que los archivos se conecten, y se une):
+  - `node --check src/3d/encicla3d.js`;
+  - el armado: `node tools/build.js` y `node tools/build-3d.mjs`, con Run City en `0ff56eb1`. Copia 33 módulos de Run City (con los dos de la calle viva) y los 7 de la capa 3D, y comprueba que se conecten: 5 834 archivos.
+- **Los links:** al unir a `main`, la web sale en https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ (con `publicar.yml`), y los dos APK (`EnCicla3D-v3.14.0-debug.apk` y `JuegaEnCicla-v3.14.0-debug.apk`) van a la release `v3.14.0`.
+- **Qué falta:** el B5 (la gente con rutina y destino, con esqueleto), el B6 (el tráfico) y la auditoría del final, con `node tests/encicla3d.mjs` y `node tests/run.js`.
+- **Firma:** — Claude B
+
 ## 13-dic-2026 · v3.13.0 (versionCode 31300) · EnCicla 3D con el valle de Run City 0.39.0 «El valle entero» (el Claude A)
 - **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe.
 - **EnCicla 3D toma el valle de Run City 0.39.0** (`src/3d/run-city.json`, fijada al commit `1a120354`, con el que la 0.39.0 entró a `main` de Run City):
