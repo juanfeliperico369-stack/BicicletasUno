@@ -1,55 +1,24 @@
-/* EnCicla 3D · las carreras de las ciclorrutas en el valle de verdad: la Carrera 3D (la carrera sin fin de EnCicla, MGRunner3D
-   en 91-runner.js, con lo que le suman 99p, 99r y 94-revolucion) y la Carrera de la ciclorruta (CarreraCiclovia, 92-ciclovia.js).
-   Su juego no cambia: los tres carriles, el salto, agacharse, el timbre que aparta al perro y a la chaza, las hojas, el tinto,
-   los regalos, la rampa, los choques, las vidas, la meta, los puntos y sus botones. Lo que cambia es dónde se corre y cómo se ve:
-   - Se corre por la ciclorruta de verdad: el trazado vectorial de EnCicla (TramoCiclista), desde donde estás (99r). Si no hay
-     una cerca, el corredor (CORREDORES_3D) se recorre por las calles con la ruta del GPS de la bici (map.flow), suavizada:
-     nunca a través de un edificio.
-   - Tú, en tu vehículo de EnCicla, con el cuerpo articulado de Run City; la cámara va detrás (3.ª persona) o a la altura de
-     los ojos (1.ª persona), como el 🎥 de la carrera.
-   - Los obstáculos son objetos 3D sobre la calle: el hueco con su borde roto, el cono, la rama baja del guayacán, el perro, la
-     chaza con su sombrilla, el charco, la moto y la rampa; las hojas y el tinto flotan donde se recogen. Nada se pinta en el
-     suelo: ni flechas ni rayas.
-   Si el valle no se pudo abrir, la carrera se ve como siempre (su dibujo de píxel). */
+/* EnCicla 3D · las carreras de las ciclorrutas en el valle de verdad.
+   - La Carrera 3D (MGRunner3D, en 91-runner.js, con lo que le suman 99p, 99r y 94-revolucion) es desde el 13‑dic el sin fin de Run
+     Scooter, con la interfaz, las hojas y el timbre de EnCicla: está en sinfin3d.js (B2 del pedido del autor del 12‑dic).
+   - La Carrera de la ciclorruta (CarreraCiclovia, 92-ciclovia.js) sigue aquí. Su juego no cambia: los tres carriles, el salto,
+     agacharse, las hojas, el tinto, los regalos, la rampa, los choques, las vidas, la meta, los puntos y sus botones. Lo que cambia
+     es dónde se corre y cómo se ve:
+     · se corre por la ciclorruta de verdad: el trazado vectorial de EnCicla (TramoCiclista) donde empieza la carrera;
+     · tú, en tu vehículo de EnCicla, con el cuerpo articulado de Run City; la cámara va detrás (3.ª persona) o a la altura de los
+       ojos (1.ª persona), como el 🎥 de la carrera;
+     · los obstáculos son objetos 3D sobre la calle: el hueco con su borde roto, el cono, la rama baja del guayacán, el perro, la
+       chaza con su sombrilla, el charco, la moto y la rampa; las hojas y el tinto flotan donde se recogen. Nada se pinta en el
+       suelo: ni flechas ni rayas.
+   Si el valle no se pudo abrir, las dos carreras se ven como siempre (su dibujo de píxel). */
 import { THREE } from './mundo3d.js';
 import { aValle } from './actores.js';
 import { Malla, materialPlano } from '../rc/comun/modelos/malla.js';
 import { CIUDAD } from '../rc/comun/modelos/ciudad.js';
 import { motoTrafico, ESCALA_REAL } from '../rc/comun/modelos/vehiculos.js';
+import { instalarSinFin } from './sinfin3d.js';
 
 const CARRIL = 1.3;   // m entre carriles
-
-/* ---------- la ruta del corredor ---------- */
-function trazar(C) {
-  const M = JE.map, via = typeof vehVia === 'function' ? vehVia('bike') : undefined;
-  let celdas = [];
-  try {
-    const x0 = Math.round(C.x0), y0 = Math.round(C.y0), x1 = Math.round(C.x1), y1 = Math.round(C.y1), D = M.flow(x1, y1, via, x0, y0);
-    let c = { x: x0, y: y0 }; if (M.fv && M.fv(D, c.x, c.y) >= 1e9 && M.nearestOpen) c = M.nearestOpen(c.x, c.y, via);
-    celdas.push([c.x, c.y]);
-    for (let i = 0; i < 4000; i++) { const n = M.nextStep(D, c.x, c.y, 0); if (!n || (n.x === c.x && n.y === c.y)) break; c = n; celdas.push([c.x, c.y]); if (n.x === x1 && n.y === y1) break; }
-  } catch (e) { celdas = []; }
-  if (celdas.length < 6) celdas = [[C.x0, C.y0], [C.x1, C.y1]];
-  let P = celdas.map(([tx, ty]) => aValle((tx + 0.5) * TS, (ty + 0.5) * TS));
-  /* la escalera de las celdas se vuelve curva: un promedio móvil y dos pasadas de Chaikin */
-  if (P.length > 6) P = P.map((p, i) => { let sx = 0, sz = 0, n = 0; for (let k = Math.max(0, i - 3); k <= Math.min(P.length - 1, i + 3); k++) { sx += P[k][0]; sz += P[k][1]; n++; } return [sx / n, sz / n]; });
-  for (let pasada = 0; pasada < 2 && P.length > 2; pasada++) { const Q = [P[0]]; for (let i = 0; i < P.length - 1; i++) { const a = P[i], b = P[i + 1]; Q.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25], [a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]); } Q.push(P[P.length - 1]); P = Q; }
-  const acum = [0]; for (let i = 1; i < P.length; i++) acum.push(acum[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]));
-  const largo = Math.max(1, acum[acum.length - 1]);
-  /* el punto a d metros (ida y vuelta si la carrera es más larga que el corredor) y el rumbo, promediado en ±4 m */
-  const punto = d => {
-    d = ((d % (2 * largo)) + 2 * largo) % (2 * largo); const vuelta = d > largo; if (vuelta) d = 2 * largo - d;
-    let lo = 0, hi = acum.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (acum[m] <= d) lo = m; else hi = m; }
-    const a = P[lo], b = P[hi], t = (d - acum[lo]) / Math.max(1e-6, acum[hi] - acum[lo]);
-    return { x: a[0] + (b[0] - a[0]) * t, z: a[1] + (b[1] - a[1]) * t, vuelta };
-  };
-  const en = d => {
-    const p = punto(d), q0 = punto(d - 4), q1 = punto(d + 4); let hx = q1.x - q0.x, hz = q1.z - q0.z; const l = Math.hypot(hx, hz) || 1; hx /= l; hz /= l;
-    if (p.vuelta) { hx = -hx; hz = -hz; }
-    return { x: p.x, z: p.z, hx, hz };   // (hx, hz): adelante, en coordenadas del valle (x este, z norte)
-  };
-  return { en, largo, puntos: P.length };
-}
 
 /* la ruta de un tramo de ciclorruta de EnCicla (TramoCiclista.punto: px y rumbo, ida y vuelta al llegar al final), suavizada */
 function rutaDeTramo(T) {
@@ -61,15 +30,6 @@ function rutaDeTramo(T) {
   };
   return { en, largo: T.largo || 0, puntos: T.p ? T.p.length / 2 : 0, nombre: T.nombre };
 }
-/* la ciclorruta donde estás, para la Carrera 3D (como la busca 99r para dejarla empezar) */
-function tramoAqui(R) {
-  try {
-    const G = JE.cicloGeoGPT6; if (!G || !R || !R.p || typeof TramoCiclista === 'undefined') return null;
-    const q = G.cercana(JE.map, R.p); if (!q || q.distanciaMetros > 60) return null;
-    const T = new TramoCiclista(q.via); T.inicioMetros = q.inicioMetros; return T;
-  } catch { return null; }
-}
-
 /* ---------- los objetos de la carrera ---------- */
 function modelos() {
   const g = m => m.geometria(), M = {};
@@ -107,13 +67,8 @@ function modelos() {
   return M;
 }
 
-/* lo que cada carrera sabe de sí misma, leído igual para las dos */
+/* lo que la carrera sabe de sí misma */
 const LEER = {
-  runner: {
-    d: g => g.distM, lat: g => g.lx, carril: g => g.lane, alto: g => g.z, veh: g => g.veh, primera: g => !!g.fp, agachado: g => g.duckT > 0, golpe: g => g.hitT > 0,
-    rapidez: g => g.spd, reloj: g => g.p.clock, objetos: g => g.items,
-    ruta: g => { const T = tramoAqui(g.p && g.p.ride); return T ? rutaDeTramo(T) : g.corr ? trazar(g.corr) : null; }
-  },
   ciclovia: {
     d: g => g.metros, lat: g => g.lateral, carril: g => g.carril, alto: g => g.altura, veh: g => (g.vehiculo === 'bici' ? 'bike' : g.vehiculo), primera: g => g.camara === 'primera', agachado: () => false, golpe: g => g.flash > 0,
     rapidez: g => g.rapidez(), reloj: g => g.p.clock, objetos: g => g.objetos.filter(o => !o.resuelto).map(o => ({ d: o.z, lane: o.c, kind: o.k })),
@@ -190,9 +145,9 @@ export function instalarCarrera({ E3D, M3, act, carga, estado }) {
       const min = L.reloj(this) || 540, cie = Art.sky ? Art.sky(min) : null; M3.luz(cie && cie[0], cie && cie[1], Art.night ? Art.night(min) : 0);
       const f = M3.escena.fog; f.near = 140; f.far = 430;
       M3.dibujar([px, yJ, pz], [px, yJ + alto, -pz]); M3.mostrar(true); E3D.cuadros++;
-      E3D.carrera = { tipo: L === LEER.runner ? 'Carrera 3D' : 'Carrera de la ciclorruta', ruta: ruta.puntos, largo: Math.round(ruta.largo), tramo: ruta.nombre || null, d: Math.round(D) };
+      E3D.carrera = { tipo: 'Carrera de la ciclorruta', ruta: ruta.puntos, largo: Math.round(ruta.largo), tramo: ruta.nombre || null, d: Math.round(D) };
     };
   }
-  envolver(typeof JE !== 'undefined' && JE.MGRunner3D, LEER.runner);
+  instalarSinFin({ E3D, M3, act, carga, estado });   // la Carrera 3D: el sin fin de Run Scooter
   envolver(typeof CarreraCiclovia !== 'undefined' ? CarreraCiclovia : null, LEER.ciclovia);
 }
