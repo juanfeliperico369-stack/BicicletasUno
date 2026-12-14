@@ -27,9 +27,13 @@ const calidad = (() => {
 })();
 
 const E3D = window.ENCICLA3D = { activo: false, listo: false, error: null, cuadros: 0, calidad, ms: 0, version: 2 };
-if (typeof Ride === 'undefined' || typeof View === 'undefined' || typeof Game === 'undefined') console.warn('EnCicla 3D: no encontré el juego');
-else if (!hayWebGL) { E3D.error = 'sin WebGL'; addEventListener('load', () => { try { UI.toast('Este celular no tiene WebGL: EnCicla 3D sigue con el mapa de siempre'); } catch { } }); }
-else instalar();
+/* (14‑dic) la puerta de la portada (tools/build-3d.mjs) se abre aquí: con la capa instalada (o sin poder instalarla) ▶ Jugar ya entra */
+try {
+  if (typeof Ride === 'undefined' || typeof View === 'undefined' || typeof Game === 'undefined') console.warn('EnCicla 3D: no encontré el juego');
+  else if (!hayWebGL) { E3D.error = 'sin WebGL'; addEventListener('load', () => { try { UI.toast('Este celular no tiene WebGL: EnCicla 3D sigue con el mapa de siempre'); } catch { } }); }
+  else instalar();
+} catch (e) { E3D.error = String((e && e.message) || e); console.error('EnCicla 3D:', e); }
+finally { document.documentElement.setAttribute('data-e3d', E3D.error ? 'no' : 'si'); }
 
 function instalar() {
   const M3 = E3D.mundo = new Mundo3D({ calidad }), cam = E3D.camara = new CamaraE3D(M3.camara), act = E3D.actores = new Actores(M3.escena, M3);
@@ -80,17 +84,27 @@ function instalar() {
   }
 
   const render0 = Ride.prototype.render;
+  let entrada = 0;   // (14‑dic) desde cuándo se espera a que el valle de aquí esté vestido (0: ya lo está)
   Ride.prototype.render = function (V, min) {
     if (!enCiudad(this)) return render0.call(this, V, min);
     if (M3.error) { if (!avisado) { avisado = true; try { UI.toast('No se pudo abrir el valle 3D: sigues con el mapa de siempre'); } catch { } } return render0.call(this, V, min); }
+    const llega = !E3D.activo;   // el primer cuadro en la ciudad (al empezar, o al volver del mapa grande, un minijuego o la vista panorámica)
     M3.montar(V.cv); estado.capa = 'ciudad';
     loDelDibujo(this, min); cuentaDeLaVista(this, V);
     const [x, zv] = aValle(this.p.x, this.p.y);
+    if (llega) entrada = performance.now();
     /* si el valle de aquí aún no está armado (al empezar lejos de donde se cargó), se espera con el juego en pausa: nunca un hueco */
     if (!M3.armado(x, zv)) {
-      carga.mostrar();
-      if (!esperando) { esperando = true; if (!Game.paused && !(Game.meta && Game.meta.net)) { Game.paused = true; pausaMia = true; } abierto.then(() => M3.asegurar(x, zv, p => carga.avance(p))).catch(e => { M3.error = M3.error || e; }).finally(() => { esperando = false; }); }
-    } else soltarPausa();
+      entrada = performance.now(); carga.mostrar();
+      if (!esperando) { esperando = true; if (!Game.paused && !(Game.meta && Game.meta.net)) { Game.paused = true; pausaMia = true; } abierto.then(() => M3.asegurar(x, zv, p => carga.avance(p * 0.8))).catch(e => { M3.error = M3.error || e; }).finally(() => { esperando = false; }); }
+    } else if (entrada && performance.now() - entrada < 7000 && !(Game.meta && Game.meta.net) && !M3.vestido(x, zv)) {
+      /* (14‑dic) armado pero aún sin vestir (las fachadas y el decorado se hacen por partes): la espera sigue, ahora con todo el
+         tiempo del cuadro para vestirlo, y debajo el 3D ya se dibuja (así sus sombreadores están listos cuando la espera se va).
+         Con un tope de 7 s, por si un sector no llega */
+      carga.mostrar(); carga.avance(0.8 + 0.2 * (M3.vestidos || 0));
+      if (!Game.paused) { Game.paused = true; pausaMia = true; }
+      try { M3.mundo.actualizar(x, zv, 34); } catch (e) { console.warn('EnCicla 3D, vestir el valle:', e); entrada = 0; }
+    } else { entrada = 0; soltarPausa(); }
   };
   function soltarPausa() { if (pausaMia && !esperando) { pausaMia = false; Game.paused = false; Game.last = performance.now(); } if (!esperando) carga.ocultar(); }
   /* al terminar o dejar una partida el juego deja de dibujar: el valle se esconde ya, sin esperar otro cuadro */
@@ -171,7 +185,7 @@ function instalar() {
 }
 
 /* los estilos de la capa 3D: la espera y el «3D» del título de la portada */
-function estilos() { const st = document.createElement('style'); st.id = 'e3dEstilos'; st.textContent = '#e3dCarga{position:absolute;inset:0;display:none;place-items:center;background:#0a2342e6;z-index:30;pointer-events:auto}#e3dCarga .e3d-c{display:grid;gap:10px;justify-items:center;padding:22px 26px;border-radius:18px;background:#0e2d55;border:2px solid #7ab800;color:#fff;font:600 16px Cuerpo,system-ui,sans-serif;min-width:220px}#e3dCarga b{font:700 22px Titulos,system-ui,sans-serif;color:#9bd341}#e3dCarga i{display:block;width:180px;height:8px;border-radius:4px;background:#ffffff22;overflow:hidden}#e3dCarga u{display:block;height:100%;width:8%;background:#7ab800;transition:width .2s}.e3d-marca{color:#ffc93c}body.e3d-on #hud .chip,body.e3d-on #hud .ttl{background:#0a2342b8;-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2);box-shadow:0 1px 0 #ffffff1f inset,0 2px 8px #0a234240}body.e3d-on #hud .ttl{border-color:#ffffff55}body.e3d-on #bPause{background:#0a2342b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #camBar button{background:#0a2342a8;border-color:#ffffff70;box-shadow:0 2px 8px #0a234240;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #camBar button.on{background:var(--vd);color:var(--az)}body.e3d-on .abtn{background:#0a2342b0;border-color:#ffffffb0;box-shadow:0 3px 10px #0a234255;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #goalsMini div{background:#0a2342b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:0 8px 8px 0}body.e3d-on #coach.mini{background:#f6efd9d9;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}@media (prefers-reduced-transparency:reduce){body.e3d-on #hud .chip,body.e3d-on #hud .ttl,body.e3d-on #camBar button,body.e3d-on .abtn,body.e3d-on #goalsMini div{background:#0a2342f2;-webkit-backdrop-filter:none;backdrop-filter:none}}'; document.head.appendChild(st); }
+function estilos() { const st = document.createElement('style'); st.id = 'e3dEstilos'; st.textContent = '#e3dCarga{position:absolute;inset:0;display:none;place-items:center;background:#0a2342e6;z-index:30;pointer-events:auto;transition:opacity .25s ease-out}#e3dCarga.e3d-sale{opacity:0;pointer-events:none}#e3dCarga .e3d-c{display:grid;gap:10px;justify-items:center;padding:22px 26px;border-radius:18px;background:#0e2d55;border:2px solid #7ab800;color:#fff;font:600 16px Cuerpo,system-ui,sans-serif;min-width:220px}#e3dCarga b{font:700 22px Titulos,system-ui,sans-serif;color:#9bd341}#e3dCarga i{display:block;width:180px;height:8px;border-radius:4px;background:#ffffff22;overflow:hidden}#e3dCarga u{display:block;height:100%;width:8%;background:#7ab800;transition:width .2s}.e3d-marca{color:#ffc93c}body.e3d-on #hud .chip,body.e3d-on #hud .ttl{background:#0a2342b8;-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2);box-shadow:0 1px 0 #ffffff1f inset,0 2px 8px #0a234240}body.e3d-on #hud .ttl{border-color:#ffffff55}body.e3d-on #bPause{background:#0a2342b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #camBar button{background:#0a2342a8;border-color:#ffffff70;box-shadow:0 2px 8px #0a234240;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #camBar button.on{background:var(--vd);color:var(--az)}body.e3d-on .abtn{background:#0a2342b0;border-color:#ffffffb0;box-shadow:0 3px 10px #0a234255;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #goalsMini div{background:#0a2342b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:0 8px 8px 0}body.e3d-on #coach.mini{background:#f6efd9d9;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}@media (prefers-reduced-transparency:reduce){body.e3d-on #hud .chip,body.e3d-on #hud .ttl,body.e3d-on #camBar button,body.e3d-on .abtn,body.e3d-on #goalsMini div{background:#0a2342f2;-webkit-backdrop-filter:none;backdrop-filter:none}}'; document.head.appendChild(st); }
 
 /* la espera, con la cara de EnCicla (azul de noche y verde EnCicla), solo si al entrar a jugar el valle de ese punto aún no está */
 function cargador() {
@@ -182,9 +196,11 @@ function cargador() {
     barra = caja.querySelector('u');
     const g = document.getElementById('sGame') || document.body; g.appendChild(caja);
   };
+  /* (14‑dic) la espera se va con un fundido de un cuarto de segundo (antes se cortaba de golpe) */
+  let fundido = 0;
   return {
-    mostrar() { armar(); if (caja.style.display !== 'grid') { n = 0; caja.style.display = 'grid'; } },
-    ocultar() { if (caja && caja.style.display !== 'none') caja.style.display = 'none'; },
+    mostrar() { armar(); if (fundido) { clearTimeout(fundido); fundido = 0; caja.classList.remove('e3d-sale'); } if (caja.style.display !== 'grid') { n = 0; caja.style.display = 'grid'; } },
+    ocultar() { if (!caja || caja.style.display === 'none' || fundido) return; caja.classList.add('e3d-sale'); fundido = setTimeout(() => { fundido = 0; caja.classList.remove('e3d-sale'); caja.style.display = 'none'; }, 260); },
     avance(p) { if (!barra) return; n = Math.max(n, typeof p === 'number' ? p : (p && (p.hechos / Math.max(1, p.total))) || 0); barra.style.width = Math.round(8 + 92 * Math.min(1, n)) + '%'; }
   };
 }

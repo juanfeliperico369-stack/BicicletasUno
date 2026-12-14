@@ -1,5 +1,24 @@
 # BITÁCORA · Juega EnCicla
 
+## 14-dic-2026 · v3.16.0 (versionCode 31600) · EnCicla 3D: el 2D ya no se asoma antes del 3D (el Claude B)
+El autor, 14‑dic: «al entrar en EnCiCla, cuando se inicia el mundo, inicialmente aparece el 2D, y luego carga el 3D, eso deja en evidencia que todo fue colocado encima». Va en la misma 3.16.0, que aún no se publica.
+- **La causa, medida en Chromium a 412 × 860:**
+  - la capa 3D es un módulo con 43 archivos que el navegador pedía solo al terminar de leer la página (10 MB);
+  - el juego ya se podía jugar antes: ▶ Jugar estaba listo a los 2,46 s, y la capa se instalaba a los 2,57 s (con la CPU 4× más lenta, 9,65 s y 10,0 s). En un celular, por la red, la diferencia es de segundos;
+  - ▶ Jugar abría la ciudad 2D del original, y el 3D la tapaba después.
+- **El arreglo, en tres partes:**
+  - **la puerta** (`tools/build-3d.mjs`):
+    - los 43 módulos se piden desde el `<head>` (`modulepreload`), en paralelo con la página;
+    - mientras la capa no se instala, una capa transparente no deja tocar nada, y abajo un aviso dice «Preparando el valle 3D…»;
+    - es solo CSS: no hay scripts nuevos. La capa marca `<html data-e3d>` al instalarse, o al no poder (sin WebGL, o si el módulo no llega). Si nunca la marca, la puerta se abre sola a los 30 s;
+  - **la espera hasta que el valle esté vestido** (`src/3d/mundo3d.js`, `vestido`): al entrar a la ciudad, a la Carrera 3D o a Run EnCicla, la espera dura hasta que el sector donde estás y los que tienen el centro a menos de 240 m estén armados con sus fachadas y su decorado, con un tope de 7 s. Antes el valle se veía pelado y los edificios aparecían encima. Mientras tanto:
+    - el valle se viste con todo el tiempo del cuadro;
+    - debajo de la espera el 3D ya se dibuja, y así sus sombreadores están listos cuando la espera se va;
+  - **la espera se va con un fundido** de un cuarto de segundo; antes se cortaba de golpe.
+- **Qué se probó:**
+  - `node --check`, `node tools/build.js` y `RUN_CITY=<Run City en c0631ba8> node tools/build-3d.mjs`;
+  - `node tests/encicla3d.mjs`: todo en verde (166 s), con la puerta puesta. ▶ Jugar entra cuando la capa ya está.
+
 ## 13-dic-2026 · v3.16.0 (versionCode 31600) · EnCicla 3D cenital y ajustable (el Claude B)
 Es el N3 del pedido del autor del 13‑dic («en EnCiCla naturalmente la cámara sea cenital, pero que también se pueda mover y ajustar con casualidad como la de Run City»). Ver `Run-City/docs/PEDIDO-DEL-AUTOR-13DIC.md`, § 4.3. El juego original no cambia, y Run City sigue fijo en `c0631ba8`.
 - **`src/3d/camara.js`:** la cámara arranca cenital, mirando derecho hacia abajo, y ya no se inclina sola al acercarse.

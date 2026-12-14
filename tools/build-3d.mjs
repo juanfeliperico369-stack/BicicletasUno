@@ -68,7 +68,22 @@ html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical
 /* la capa 3D: un módulo después de los scripts del juego (sus objetos ya existen cuando corre); el lienzo 3D va debajo del
    lienzo del juego, que queda para la interfaz. Mientras el valle no está listo, la portada y los menús siguen como siempre */
 const fin = html.lastIndexOf('</body>'); if (fin < 0) falla('la página no tiene </body>');
-html = html.slice(0, fin) + `<script type="module" src="e3d/encicla3d.js"></script>\n` + html.slice(fin);
+html = html.slice(0, fin) + `<script type="module" src="e3d/encicla3d.js" onerror="document.documentElement.setAttribute('data-e3d','no')"></script>\n` + html.slice(fin);
+/* (14‑dic; el autor: «al entrar en EnCicla, inicialmente aparece el 2D, y luego carga el 3D») la puerta. La capa 3D es un módulo con
+   decenas de importaciones que el navegador pedía solo al terminar de leer la página (10 MB): en un celular ▶ Jugar ya abría la
+   ciudad 2D y el 3D llegaba después. Ahora (1) los módulos se piden desde el <head>, en paralelo con la página (modulepreload), y
+   (2) mientras la capa no se instala, una capa transparente no deja tocar nada y un aviso dice que se prepara el valle. La capa marca
+   <html data-e3d> al instalarse (o al no poder: sin WebGL, o si el módulo no llega); si nunca la marca, la puerta se abre sola a los
+   30 s y el juego sigue como siempre. Sin scripts nuevos: es solo CSS */
+const cab = html.indexOf('</head>'); if (cab < 0) falla('la página no tiene </head>');
+const precarga = [...propios.map(f => 'e3d/' + f), ...[...rcVistos].sort().map(r => 'rc/' + r)].map(u => `<link rel="modulepreload" href="${u}">`).join('\n');
+const puerta = '<style id="e3dPuerta">'
+  + 'html:not([data-e3d]) body::after{content:"";position:fixed;inset:0;z-index:2147483000;background:transparent;animation:e3dAbre 0s linear 30s forwards}'
+  + 'html:not([data-e3d]) body::before{content:"Preparando el valle 3D…";position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483001;padding:10px 18px;border-radius:999px;background:#0e2d55;border:2px solid #7ab800;color:#fff;font:600 14px/1.2 Cuerpo,system-ui,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px #0006;animation:e3dLate 1.1s ease-in-out infinite alternate,e3dAbre 0s linear 30s forwards}'
+  + '@keyframes e3dAbre{to{visibility:hidden}}@keyframes e3dLate{from{opacity:1}to{opacity:.62}}'
+  + '@media (prefers-reduced-motion:reduce){html:not([data-e3d]) body::before{animation:e3dAbre 0s linear 30s forwards}}'
+  + '</style>';
+html = html.slice(0, cab) + precarga + '\n' + puerta + '\n' + html.slice(cab);
 fs.writeFileSync(path.join(OUT, 'index.html'), html); bytes += html.length; archivos++;
 
 /* 6 · instalable: el manifiesto con el ícono de EnCicla (el de su APK) y un service worker propio de /3d/ */
