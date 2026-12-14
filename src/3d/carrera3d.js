@@ -86,7 +86,7 @@ export function instalarCarrera({ E3D, M3, act, carga, estado }) {
   };
   const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
   const giro = (hx, hz) => Math.atan2(-hx, hz);   // un modelo de Run City (que mira a −Z de la escena) hacia (hx, hz) del valle
-  let pausaMia = false, esperando = false, ult = performance.now(), camPos = null;
+  let pausaMia = false, esperando = false, ult = performance.now(), camPos = null, entrada = 0;
 
   function envolver(Clase, L) {
     if (!Clase || !Clase.prototype || !Clase.prototype.render) return;
@@ -99,15 +99,22 @@ export function instalarCarrera({ E3D, M3, act, carga, estado }) {
       const ruta = this._ruta3d; if (!ruta) return render0.call(this, V);
       const t0 = performance.now(), dt = Math.min(0.1, Math.max(0.001, (t0 - ult) / 1000)); ult = t0;
       const D = L.d(this), aqui = ruta.en(D), nx = aqui.hz, nz = -aqui.hx, lat = L.lat(this) * CARRIL, px = aqui.x + nx * lat, pz = aqui.z + nz * lat;   // (nx, nz): a la derecha
-      M3.montar(V.cv); estado.capa = 'carrera';
+      const llega = !E3D.activo; M3.montar(V.cv); estado.capa = 'carrera';
+      if (llega) entrada = performance.now();
       /* el valle de este tramo aún no está: se espera con la carrera en pausa (nunca un hueco) */
       if (!M3.armado(px, pz)) {
-        M3.mostrar(false); carga.mostrar();
+        entrada = performance.now(); M3.mostrar(false); carga.mostrar();
         if (!Game.paused && !(Game.meta && Game.meta.net)) { Game.paused = true; pausaMia = true; }
-        if (!esperando) { esperando = true; M3.asegurar(px, pz, p => carga.avance(p)).catch(e => { M3.error = M3.error || e; }).finally(() => { esperando = false; }); }
+        if (!esperando) { esperando = true; M3.asegurar(px, pz, p => carga.avance(p * 0.8)).catch(e => { M3.error = M3.error || e; }).finally(() => { esperando = false; }); }
         return;
       }
-      if (pausaMia) { pausaMia = false; Game.paused = false; Game.last = performance.now(); } carga.ocultar();
+      /* (14‑dic) y al salir, con el tramo ya vestido (fachadas y decorado): la espera sigue hasta eso, con un tope de 7 s, y debajo la
+         carrera ya se dibuja (así los sombreadores están listos cuando se va). Nunca el valle pelado y luego vestido */
+      if (entrada && performance.now() - entrada < 7000 && !(Game.meta && Game.meta.net) && !M3.vestido(px, pz)) {
+        carga.mostrar(); carga.avance(0.8 + 0.2 * (M3.vestidos || 0));
+        if (!Game.paused) { Game.paused = true; pausaMia = true; }
+        try { M3.mundo.actualizar(px, pz, 34); } catch (e) { console.warn('EnCicla 3D, vestir el tramo:', e); entrada = 0; }
+      } else { entrada = 0; if (pausaMia) { pausaMia = false; Game.paused = false; Game.last = performance.now(); } carga.ocultar(); }
       armar(); act.vaciar();
       const suelo = (x, z) => { const h = M3.suelo(x, z); return Number.isFinite(h) ? h : (act.jugY != null ? act.jugY : 0); };
       const yJ = suelo(px, pz), alto = L.alto(this), primera = L.primera(this), agachado = L.agachado(this), golpe = L.golpe(this) ? Math.sin(performance.now() / 22) * 0.12 : 0;

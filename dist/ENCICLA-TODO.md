@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.15.0 · compilado el 2026-12-13.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v3.16.0 · compilado el 2026-12-14.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v3.15.0)
+## 2.3 Estado actual (v3.16.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-13 | Claude Code | documento creado (v3.15.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-14 | Claude Code | documento creado (v3.16.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2263,6 +2263,28 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 # Anexo C · Bitácora de desarrollo
 
 ## BITÁCORA · Juega EnCicla
+
+### 13-dic-2026 · v3.16.0 (versionCode 31600) · EnCicla 3D cenital y ajustable (el Claude B)
+Es el N3 del pedido del autor del 13‑dic («en EnCiCla naturalmente la cámara sea cenital, pero que también se pueda mover y ajustar con casualidad como la de Run City»). Ver `Run-City/docs/PEDIDO-DEL-AUTOR-13DIC.md`, § 4.3. El juego original no cambia, y Run City sigue fijo en `c0631ba8`.
+- **`src/3d/camara.js`:** la cámara arranca cenital, mirando derecho hacia abajo, y ya no se inclina sola al acercarse.
+  - Con dos dedos o con el 🎥, el jugador la inclina cuando quiere, hasta casi la tercera persona: 72° con la inclinación toda.
+  - De cenital, «arriba» sigue siendo el arriba de la pantalla (la cámara toma el arriba del giro de EnCicla).
+- **`src/3d/encicla3d.js`:** el ⬆ la devuelve al norte y a cenital. Se ve también cuando la cámara está inclinada sin girar; el original lo muestra solo cuando está girada.
+- **El tráfico vivo de Run City (B6) no se suma aquí:** el tráfico de EnCicla 3D es el del juego original, que es su jugabilidad, y el de Run City lo atravesaría. Queda como la pregunta M‑27 de Run City.
+- **Qué se probó:**
+  - `node --check`, `node tools/build.js` y `RUN_CITY=<Run City en c0631ba8> node tools/build-3d.mjs`;
+  - una prueba corta en Chromium (412 × 860): arranca a 0°; el 🎥 la lleva a 10° y luego a 45°, y aparece el ⬆; el ⬆ la vuelve a 0°. La cámara queda siempre finita y no hay errores.
+
+### 13-dic-2026 · v3.15.0 (versionCode 31500) · EnCicla 3D con la gente con sentido de Run City (el Claude B)
+El B5 del pedido del autor del 12‑dic, llevado a EnCicla 3D sin tocar su interfaz, su GPS ni su guardado. Se fija Run City en `c0631ba8`.
+- **La gente de los andenes con cuerpo con huesos** (`src/3d/actores.js`, `Multitud` de Run City): la de la simulación de EnCicla, que hace lo mismo que antes, ahora camina con un paso que sigue a lo que avanza, o se queda quieta. Lleva su camisa y su piel de EnCicla, y el pantalón, el pelo, la falda o el bolso salen de su semilla. Toda va en una malla instanciada.
+- **La gente quieta de Run City** (`src/3d/encicla3d.js`, `Personas` con `andan: false`): se sienta en las bancas de los parques y las plazas, espera en los paraderos de las avenidas, compra en las ventas de la calle viva, conversa en las esquinas y ve el partido en las canchas. No cruza la calle, así que no choca con los semáforos de EnCicla. Solo se ve.
+- **Qué se probó:**
+  - `node --check`;
+  - `node tools/build.js`;
+  - `RUN_CITY=<Run City en c0631ba8> node tools/build-3d.mjs` (36 módulos de Run City);
+  - las importaciones de lo nuevo existen en la copia.
+  - La prueba en el navegador va a la auditoría final (pedido del autor del 13‑dic).
 
 ### 13-dic-2026 · v3.14.0 (versionCode 31400) · EnCicla 3D con la calle viva de Run Scooter y los semáforos de dos fases (el Claude B)
 - **El pedido:** el autor, 12‑dic: «todas las actualizaciones pasan también para EnCicla y El Metro», sin cambiar la forma de su GPS ni sus interfaces, y sin Orbe. Es el B4 del pedido (los quioscos, los vendedores, los deportistas y los perros de Run Scooter).

@@ -90,7 +90,10 @@ export function instalarSinFin({ E3D, M3, act, carga, estado }) {
     while (B.i < B.L.length) {
       const d = B.L[B.i], [x, zv] = aValle(d.x, d.y);
       if (!M3.mundo.idSector(x, zv)) { B.i++; continue; }   // fuera del valle
-      if (!M3.armado(x, zv) || falta(x, zv)) { pausar(); asegurar(x, zv); return 'espera'; }
+      if (!M3.armado(x, zv) || falta(x, zv)) { pausar(); asegurar(x, zv); B.vt = 0; return 'espera'; }
+      /* (14‑dic) y vestido (fachadas y decorado), con un tope de 7 s: la carrera nunca sale por un valle pelado que se viste después */
+      if (!B.vt) B.vt = performance.now();
+      if (performance.now() - B.vt < 7000 && !(Game.meta && Game.meta.net) && !M3.vestido(x, zv)) { pausar(); carga.avance(0.8 + 0.2 * (M3.vestidos || 0)); try { M3.mundo.actualizar(x, zv, 34); } catch (e) { B.vt = -1e9; } return 'espera'; }
       const c = M3.mundo.ciclovíaCerca ? M3.mundo.ciclovíaCerca(x, zv, d.r) : null;
       const rumbo = Math.atan2(Math.cos(d.a), -Math.sin(d.a));   // el ángulo de EnCicla (con y hacia el sur) en el rumbo del valle
       if (c && c.tramo) {
