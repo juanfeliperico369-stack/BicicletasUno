@@ -37,7 +37,7 @@ export class Mundo3D {
     const sol = this.sol = new THREE.DirectionalLight('#fff3d6', 2.4); sol.castShadow = calidad !== 'baja'; sol.shadow.mapSize.set(calidad === 'alta' ? 2048 : 1024, calidad === 'alta' ? 2048 : 1024);
     Object.assign(sol.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 10, far: 900 }); sol.shadow.bias = -0.0008; e.add(sol, sol.target);
     this.camara = new THREE.PerspectiveCamera(36, 1, 2, 2600);
-    this.acabado = new Acabado(r, { calidad: calidad === 'baja' ? 'baja' : 'media' });
+    this.acabado = new Acabado(r, { calidad: calidad === 'baja' ? 'baja' : 'media', firma: 'encicla' });   // la firma de EnCicla en el acabado de Run City (14‑dic)
   }
   /* el lienzo va justo antes del lienzo del juego, en su mismo contenedor: queda debajo de la interfaz */
   montar(lienzoJuego) {
