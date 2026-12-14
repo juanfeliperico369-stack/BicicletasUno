@@ -1,5 +1,23 @@
 # BITÁCORA · Juega EnCicla
 
+## 14-dic-2026 · v3.16.0 (versionCode 31600) · EnCicla 3D con su firma y las ciclorrutas de Run City 0.44.0 (el Claude B)
+El autor, 14‑dic: «Mucho cuidado con la ciclovías que se cortan en su dibujado… hay que mejorar la identidad visual de EnCiCla, El Metro, y Run City por una estética más única y original». Va en la misma 3.16.0, que aún no se publica. El juego original no cambia.
+- **Run City pasa de `c0631ba8` a `5ee823da`** (`src/3d/run-city.json`), su 0.44.0 «Con su firma». Trae:
+  - **las ciclorrutas encima de la calle:**
+    - antes, donde la cinta de una calle iba más de 3 m sobre la ciclorruta, la tapaba. En el Paseo Bolívar quedaban 25 m bajo la Carrera 51;
+    - ahora la ciclorruta sigue a la calle paralela por su borde, en su propia rampa;
+    - bajo los pasos elevados junto a un puente pasa por debajo, con los 2,5 m que hacen falta para pasar en bici: la Calle 4 Sur en Las Vegas y la Calle 77 Sur en Sabaneta;
+  - **la firma de cada juego en el acabado.**
+- **La firma de EnCicla** (`src/3d/mundo3d.js`: `new Acabado(r, { …, firma: 'encicla' })`). Va en el mismo pase del acabado que ya había, sin un pase más:
+  - la tinta en el azul de noche de la interfaz de EnCicla, más gruesa, como el trazo de su mapa 2D;
+  - las sombras azules y las luces de ámbar;
+  - la luz en cinco bandas, como su mapa vectorial;
+  - la bruma por capas desde el foco, con el cielo de la mañana, que de noche se apaga sola.
+  - **El mundo no cambia:** el suelo, las calles y los edificios tienen sus colores. No lleva nada de Run City: la firma sale de la paleta de EnCicla.
+- **Qué se probó:**
+  - `node --check`, `node tools/build.js` y `RUN_CITY=<Run City en 5ee823da> node tools/build-3d.mjs` (37 módulos de Run City);
+  - `node tests/encicla3d.mjs --capturas` y `node tests/run.js`.
+
 ## 14-dic-2026 · v3.16.0 (versionCode 31600) · EnCicla 3D: el 2D ya no se asoma antes del 3D (el Claude B)
 El autor, 14‑dic: «al entrar en EnCiCla, cuando se inicia el mundo, inicialmente aparece el 2D, y luego carga el 3D, eso deja en evidencia que todo fue colocado encima». Va en la misma 3.16.0, que aún no se publica.
 - **La causa, medida en Chromium a 412 × 860:**
