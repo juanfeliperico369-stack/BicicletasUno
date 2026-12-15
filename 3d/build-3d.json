@@ -1,10 +1,10 @@
 {
  "version": "3.16.0",
  "edicion": "EnCicla 3D",
- "cache": "encicla-3d-v3.16.0-1a3c7fb4",
+ "cache": "encicla-3d-v3.16.0-435e9198",
  "runCity": {
   "repo": "juanfeliperico369-stack/run-city",
-  "commit": "c0631ba849ef833a84618d3aeaba6f715d1cad21"
+  "commit": "5ee823da29617594ce452cc1670bd44e6e546fe7"
  },
  "capa3d": [
   "actores.js",
@@ -15,7 +15,7 @@
   "mundo3d.js",
   "sinfin3d.js"
  ],
- "modulosRunCity": 36,
- "archivos": 5838,
- "bytes": 181445353
+ "modulosRunCity": 37,
+ "archivos": 5931,
+ "bytes": 183323928
 }
