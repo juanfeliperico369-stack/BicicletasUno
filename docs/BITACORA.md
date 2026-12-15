@@ -1,5 +1,13 @@
 # BITÁCORA · Juega EnCicla
 
+## 15-dic-2026 · sin versión nueva · el Claude central: la seguridad y la nota de la reorganización
+- **El pedido del autor (15‑dic):** cada proyecto queda con su sección. La de EnCicla sigue aquí y termina su versión 3D; Run City pasa a la suya y el Claude central vuelve al motor y a Turno Cero.
+- **Qué se agregó:**
+  - `SECURITY.md`: la revisión de seguridad, lo que solo puede hacer el titular en GitHub y las reglas;
+  - `docs/NOTA-DEL-CLAUDE-CENTRAL-15DIC.md`: lo que cambió y lo nuevo de Run City 0.47.0 que les toca (casi nada: no copian los módulos que cambiaron).
+- **No cambia el juego:** ni el código, ni el guardado, ni el commit fijo de Run City (`5ee823da`).
+- **Firma:** — el Claude central
+
 ## 14-dic-2026 · v3.16.0 (versionCode 31600) · EnCicla 3D con su firma y las ciclorrutas de Run City 0.44.0 (el Claude B)
 El autor, 14‑dic: «Mucho cuidado con la ciclovías que se cortan en su dibujado… hay que mejorar la identidad visual de EnCiCla, El Metro, y Run City por una estética más única y original». Va en la misma 3.16.0, que aún no se publica. El juego original no cambia.
 - **Run City pasa de `c0631ba8` a `5ee823da`** (`src/3d/run-city.json`), su 0.44.0 «Con su firma». Trae:
