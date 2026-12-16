@@ -1,7 +1,7 @@
 {
- "version": "3.16.0",
+ "version": "3.17.1",
  "edicion": "EnCicla 3D",
- "cache": "encicla-3d-v3.16.0-435e9198",
+ "cache": "encicla-3d-v3.17.1-27f4f2b6",
  "runCity": {
   "repo": "juanfeliperico369-stack/run-city",
   "commit": "5ee823da29617594ce452cc1670bd44e6e546fe7"
@@ -17,5 +17,5 @@
  ],
  "modulosRunCity": 37,
  "archivos": 5931,
- "bytes": 183323928
+ "bytes": 183325373
 }

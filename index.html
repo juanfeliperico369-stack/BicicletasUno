@@ -489,7 +489,7 @@ body.mg3d21 #coach{top:auto!important;bottom:calc(var(--sab) + 112px)!important}
 #hoy21 .hoyE{font-size:calc(18px*var(--u))}
 #hoy21 small{opacity:.8;font-weight:500;white-space:nowrap}
 #camBar #bHoy{font-size:calc(18px*var(--u));background:#0a2342d0}
-/* v3.3 · Ronda 3.0+ (Gemini/Antigravity): horizontal 860x412 limpio, selector de cámaras 3D/2D/Pixel y tarjetas RPG/Actividades */
+/* v3.3: horizontal 860x412 limpio, selector de cámaras 3D/2D/Pixel y tarjetas RPG/Actividades */
 #camBar button{text-shadow:0 0 4px rgba(255,255,255,.45)}
 #camBar button svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #goalsMini .more{background:#0a2342cc;color:#c4ec7c;opacity:1;padding:2px 6px;border-radius:8px;width:fit-content}
@@ -592,7 +592,7 @@ const RED_M = {"fuente":"El Metro (MetroZero/src/data/red.js 2026-11 y rutas_cal
 /* =====================================================================
    JUEGA EN CICLA · núcleo (utilidades, guardado, sonido, entrada, vista)
    ===================================================================== */
-const JE = window.JE = { version: '3.16.0', errors: [], headless: false, arranque: { codigo: Math.round(performance.now()) } };   /* arranque: los tiempos del inicio en ms (3.9.1, 99-boot.js) */
+const JE = window.JE = { version: '3.17.1', errors: [], headless: false, arranque: { codigo: Math.round(performance.now()) } };   /* arranque: los tiempos del inicio en ms (3.9.1, 99-boot.js) */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -849,7 +849,7 @@ const View = JE.view = {
 
 /* ---- 00b-sonido-guardian.js ---- */
 /* =====================================================================
-   GUARDIÁN DEL SONIDO (Juega EnCicla 3.9.1 · Claude, 25‑nov‑2026)
+   GUARDIÁN DEL SONIDO (Juega EnCicla 3.9.1)
    El autor: «cuando se sale de la app aún sigue sonando la música» (El Metro, EnCicla y Turno Cero).
    Al salir de la app (o cambiar de pestaña, bloquear la pantalla o cerrar), todo el sonido se calla de una, en cualquier
    pantalla del juego:
@@ -2559,7 +2559,7 @@ class Ride {
     let made = 0;
     for (let cy = Math.floor(oy / S); cy <= Math.floor((oy + BH) / S); cy++) for (let cx = Math.floor(ox / S); cx <= Math.floor((ox + BW) / S); cx++) {
       if (cx < 0 || cy < 0 || cx * CH >= MW || cy * CH >= MH) continue;
-      if (!this.map.hasG(cx, cy)) { if (made && this.dibujado) { if (JE.chunksGPT6 && JE.chunksGPT6.boceto) JE.chunksGPT6.boceto(this.map, b, cx, cy, cx * S - ox, cy * S - oy, S, S); else { b.fillStyle = '#cfc9bc'; b.fillRect(cx * S - ox, cy * S - oy, S, S); } made++; continue; } made++; }   // 3.10.1: lo que aún no se pide se ve en baja resolución, con los colores del suelo   // a lo sumo un trozo nuevo por cuadro (sin tirones); el resto llega en los cuadros siguientes
+      if (!this.map.hasG(cx, cy)) { if (made && this.dibujado) { if (JE.chunks && JE.chunks.boceto) JE.chunks.boceto(this.map, b, cx, cy, cx * S - ox, cy * S - oy, S, S); else { b.fillStyle = '#cfc9bc'; b.fillRect(cx * S - ox, cy * S - oy, S, S); } made++; continue; } made++; }   // 3.10.1: lo que aún no se pide se ve en baja resolución, con los colores del suelo   // a lo sumo un trozo nuevo por cuadro (sin tirones); el resto llega en los cuadros siguientes
       b.drawImage(this.map.chunkG(cx, cy), cx * S - ox, cy * S - oy, S, S);
     }
     this.dibujado = true;
@@ -2661,10 +2661,13 @@ class Ride {
   /* aviso del próximo giro: la flecha va dibujada, no como letra (hay celulares sin ↰ ↱ ◎ en sus fuentes y se veía un cuadro vacío) */
   chipGiro(c, x, y, k, t) {
     const fs = Math.round(13 * (Save.data.settings.big ? 1.15 : 1)); c.font = '700 ' + fs + 'px Cuerpo,system-ui,sans-serif';
-    const tw = c.measureText(t).width, W = Math.round(tw + fs + 22), H = fs + 12, x0 = Math.round(x - W / 2), y0 = Math.round(y - H / 2), ax = x0 + 9 + fs / 2, ay = y0 + H / 2, r = fs * .45;
+    const tw = c.measureText(t).width, W = Math.round(tw + fs + 22), H = fs + 12;
+    if (typeof Ctrl !== 'undefined' && Ctrl.pad && Ctrl.pad()) { const A = Ctrl.anchor(), RJ = 40 + 46 * Ctrl.size(); if (Math.abs(y - A.y) < RJ + H) x = Ctrl.side() === 'der' ? Math.min(x, A.x - RJ - 10 - W / 2) : Math.max(x, A.x + RJ + 10 + W / 2); }   // (16‑dic) nunca encima del joystick
+    x = Math.max(W / 2 + 6, Math.min(View.w - W / 2 - 6, x)); const x0 = Math.round(x - W / 2), y0 = Math.round(y - H / 2), ax = x0 + 9 + fs / 2, ay = y0 + H / 2, r = fs * .45;
     c.fillStyle = '#0a2342'; c.beginPath(); c.roundRect(x0, y0, W, H, H / 2); c.fill();
     c.strokeStyle = c.fillStyle = '#fff'; c.lineWidth = 2; c.lineCap = c.lineJoin = 'round';
-    if (k === 'llega') { c.beginPath(); c.arc(ax, ay, r, 0, TAU); c.stroke(); c.beginPath(); c.arc(ax, ay, r * .38, 0, TAU); c.fill(); }
+    if (k === 'recto') { c.beginPath(); c.moveTo(ax, ay + r); c.lineTo(ax, ay - r * .2); c.stroke(); c.beginPath(); c.moveTo(ax, ay - r * 1.1); c.lineTo(ax - r * .6, ay - r * .2); c.lineTo(ax + r * .6, ay - r * .2); c.closePath(); c.fill(); }
+    else if (k === 'llega') { c.beginPath(); c.arc(ax, ay, r, 0, TAU); c.stroke(); c.beginPath(); c.arc(ax, ay, r * .38, 0, TAU); c.fill(); }
     else { const s = k < 0 ? -1 : 1; c.beginPath(); c.moveTo(ax - s * r * .45, ay + r); c.lineTo(ax - s * r * .45, ay - r * .05); c.quadraticCurveTo(ax - s * r * .45, ay - r * .55, ax + s * r * .1, ay - r * .55); c.stroke();
       c.beginPath(); c.moveTo(ax + s * r * .95, ay - r * .55); c.lineTo(ax + s * r * .1, ay - r * 1.12); c.lineTo(ax + s * r * .1, ay + r * .02); c.closePath(); c.fill(); }
     c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t, ax + fs / 2 + 7, ay + 1);
@@ -2729,7 +2732,11 @@ class Ride {
       }
     }
     // próximo giro: un aviso pequeño y translúcido, abajo al centro (solo si hay un giro cerca)
-    if (T && !this.big && this.gps.length > 3) { const g = this.giro(); if (g) { c.save(); c.globalAlpha = .78; this.chipGiro(c, V.w / 2, V.h - 122, g.k, g.m + ' m'); c.restore(); } }
+    // (16‑dic) y si no hay giro cerca, la meta y cuánto falta, con la flecha de seguir derecho: la guía siempre a la vista
+    if (T && !this.big && this.gps.length > 3) { const g = this.giro(); c.save(); c.globalAlpha = .82;
+      if (g) this.chipGiro(c, V.w / 2, V.h - 122, g.k, g.m + ' m');
+      else { const dT = dist(this.p.x, this.p.y, T.x, T.y) * M_PER_PX, nm = String(T.label || '').replace(/^\S+\s(?=\S)/u, m => /\p{Extended_Pictographic}/u.test(m) ? '' : m).slice(0, 20); this.chipGiro(c, V.w / 2, V.h - 122, 'recto', (nm ? nm + ' · ' : '') + (dT >= 1000 ? (dT / 1000).toFixed(1).replace('.', ',') + ' km' : Math.max(10, Math.round(dT / 10) * 10) + ' m')); }
+      c.restore(); }
     // minimapa
     if (!opts.noMini) {
       // radar: ventana del mapa alrededor del jugador (el valle completo se ve tocándolo)
@@ -4102,7 +4109,7 @@ class MGLlamadas extends MG {
    MODOS DE JUEGO (escalafón EnCicla) + novedades + mejoras
    ===================================================================== */
 const ROLES = [
-  { id: 'usuario', name: 'Usuario', tier: 'Ciudadanía', icon: 'usuario', vista: 'Cenital · mundo libre', unlock: 0, desc: 'Toma una bici y recorre el valle por las ciclorrutas. Devuélvela antes de 60 minutos.', how: ['Arrastra el dedo para pedalear (o usa las flechas).', 'Sigue la línea punteada y la flecha amarilla.', 'Recoge hojas verdes y postales de la ciudad.'] },
+  { id: 'usuario', name: 'Usuario', tier: 'Ciudadanía', icon: 'usuario', vista: 'Cenital · mundo libre', unlock: 0, desc: 'Toma una bici y recorre el valle por las ciclorrutas. Devuélvela antes de 60 minutos.', how: ['Arrastra el dedo para pedalear (o usa las flechas).', 'Sigue las flechas verdes y la flecha amarilla.', 'Recoge hojas verdes y postales de la ciudad.'] },
   { id: 'anfitrion', name: 'Anfitrión', tier: 'Operación de estación', icon: 'anfitrion', vista: 'Panorámica · arcade', unlock: 1, desc: 'Atiende la ventanilla: presta, recibe, revisa tarjetas y organiza las bicis.', how: ['Toca al usuario de la fila.', 'Revisa la tarjeta y elige una bici con luz verde.', 'Las bicis dañadas van al TALLER (caja roja).'] },
   { id: 'mecanico', name: 'Mecánico', tier: 'Taller', icon: 'mecanico', vista: 'Lateral · puzzle de rapidez', unlock: 3, desc: 'Repara bicis contra el reloj: cada falla tiene su herramienta.', how: ['Mira la falla que parpadea en la bici.', 'Toca la herramienta del MISMO COLOR.', 'Con la bomba, toca ¡YA! en la zona verde.'] },
   { id: 'bodega', name: 'Bodega', tier: 'Taller', icon: 'bodega', vista: 'Lateral · organización rápida', unlock: 5, desc: 'Clasifica los repuestos y carga las bicis nuevas al camión.', how: ['Espera que la pieza llegue al ESCÁNER.', 'Toca la caja de su mismo color.', 'Llena el camión con 10 bicis nuevas.'] },
@@ -4290,7 +4297,7 @@ class ModeUsuario extends MapMode {
       else if (T === 2) this.goal('Respeta los semáforos (0 en rojo)', false, () => this.ride.stats.reds === 0, () => this.ride.stats.reds + ' en rojo');
       else this.goal('8 hojas y máximo 2 choques', false, () => this.leavesGot >= 8 && this.ride.stats.crashes <= 2, () => this.leavesGot + ' hojas');
     }
-    this.coach = 'Arrastra el dedo para pedalear y sigue la línea punteada.';
+    this.coach = 'Arrastra el dedo para pedalear y sigue las flechas verdes.';
     this.takeBike(this.st0);
   }
   takeBike(s) { const st = this.sim.st[s.i]; if (st.bikes > 0) st.bikes--; else this.sim.depot--; this.sim.held++; const eOk = !!s.e && this.clock < E_HASTA; this.ride.ebike = eOk; if (s.e && JE.ui && !this.eTold) { this.eTold = 1; JE.ui.toast(eOk ? '⚡ Corredor eléctrico: tu bici tiene asistencia en las subidas (servicio hasta las 7 p. m.).' : '⚡ El servicio eléctrico terminó a las 7 p. m.: sales en bici normal.'); } }
@@ -5718,7 +5725,7 @@ const UI = JE.ui = {
   confirm(q, yes) { this.modal(`<h2>¿Seguro?</h2><p class="m">${esc(q)}</p><div class="col"><button class="btn amb" id="mYes">Sí</button><button class="btn gh" id="mClose">No</button></div>`, () => { $('#mYes').onclick = () => { this.closeModal(); yes(); }; }); },
   howto() {
     this.modal(`<h2>Cómo jugar</h2><div class="howto">
-    <div><b>1</b><span><b>Pedalear:</b> arrastra el dedo en cualquier parte de la pantalla hacia donde quieres ir (o usa flechas/WASD). La línea punteada te guía.</span></div>
+    <div><b>1</b><span><b>Pedalear:</b> arrastra el dedo en cualquier parte de la pantalla hacia donde quieres ir (o usa flechas/WASD). Las flechas verdes te guían.</span></div>
     <div><b>2</b><span><b>Ciclorrutas verdes:</b> son más rápidas y seguras. Evita los carros: ¡usa el timbre!</span></div>
     <div><b>3</b><span><b>Minimapa:</b> tócalo para ver la vista general del valle.</span></div>
     <div><b>4</b><span><b>Turnos:</b> cada oficio tiene 3 turnos con 3 metas. La primera es obligatoria. Gana estrellas para ascender.</span></div>
@@ -5816,7 +5823,7 @@ const Game = JE.game = {
   applyView() { const a = this.mode.sub || this.mode, v = a.view || { kind: 'map' }, S = Save.data.settings, k = v.kind + v.dw + v.dh + (S.gfx || '') + (S.vista || ''); if (this._vk !== k) { this._vk = k; View.setMode(v.kind, v.dw, v.dh); } },
   loop(t) {
     if (!this.mode) return;
-    /* 3.0.1 (Claude, pendiente 3 de GPT-6): antes el paso se topaba en 50 ms y, a pocos cuadros por segundo, todo iba en cámara lenta.
+    /* 3.0.1 : antes el paso se topaba en 50 ms y, a pocos cuadros por segundo, todo iba en cámara lenta.
        Ahora el tiempo real del cuadro (hasta 200 ms) se reparte en subpasos de 50 ms: va al ritmo del reloj a cualquier FPS. */
     const real = Math.min(.2, Math.max(0, (t - this.last) / 1000)), n = Math.max(1, Math.ceil(real / .05)), dt = real / n; this.last = t;
     try {
@@ -7032,7 +7039,7 @@ const Tutor = JE.tutor = {
     add('hola', '¡Hola, ' + Save.data.profile.name + '! Soy ' + C[0] + ', ' + C[1] + '. ' + r.desc, () => this.t > .6);
     if (map) {
       add('mover', 'Arrastra el dedo en cualquier parte para moverte (o usa las flechas). Yo voy a tu lado.', () => this.t > 1);
-      add('ruta', 'La línea punteada te lleva a la siguiente tarea. Cada número del mapa es una tarea.', () => M.ride.stats.dist > 30 * WK || this.t > 14);
+      add('ruta', 'Las flechas verdes te llevan a la siguiente tarea. Cada número del mapa es una tarea.', () => M.ride.stats.dist > 30 * WK || this.t > 14);
     }
     add('extra', TUT_EXTRA[roleId] || r.how[1], () => this.t > (map ? 8 : 3));
     add('mg', 'Esta es la tarea. El título de arriba y el aviso de abajo te dicen qué hacer. ' + (r.how[1] || ''), () => this.subSeen);
@@ -8139,7 +8146,7 @@ Object.assign(CityMap, {
     const key = cx + ',' + cy, C0 = this.lotC, R = C0.get(key); if (R) { C0.delete(key); C0.set(key, R); return R; }
     const it = this.lotesEtapas(cx, cy); let r; while (!(r = it.next()).done); return r.value;   /* 3.8: el mismo cálculo, de una vez */
   },
-  /* 3.8 (Claude) · los lotes POR PARTES: el cálculo cede (yield) cuando lleva ~3 ms, para que el iterador de los trozos (K-1,
+  /* 3.8 · los lotes POR PARTES: el cálculo cede (yield) cuando lleva ~3 ms, para que el iterador de los trozos (K-1,
      99w) y la cola de 99v-rendimiento repartan un trozo pesado (de 12 a 58 ms con la CPU 4× lenta) en varios cuadros.
      El resultado es idéntico al de antes: solo cambia cuándo se calcula. */
   *lotesEtapas(cx, cy) {
@@ -8443,7 +8450,7 @@ Ride.prototype.draw3D = function (c, ox, oy, vw, vh) {
     const AP = M.altG && M.altG.get(cx + ',' + cy); if (AP) for (const b of AP) { const x = b.x - ox, y = b.y - oy; if (x > vw + mg + 40 || y > vh + mg + 40 || x < -mg - 40 || y < -mg - 40) continue; b.dd = (x - px) * (x - px) + (y - py) * (y - py); L.push(b); }   /* lo que va en alto: viaducto del metro, estaciones elevadas y puentes (76-altura.js) */
     const ST = M.sitTrozo(cx, cy); if (ST) for (const b of ST.e) { if (b.oculto || (b.fl < 3 && !b.P) || Math.floor(b.x / S) !== cx || Math.floor(b.y / S) !== cy) continue; const x = b.x - ox, y = b.y - oy, m2 = ((b.zt || b.z) > .6 ? mg + 200 : mg) + (b.bb[2] - b.bb[0]) / 2; if (x > vw + m2 || y > vh + m2 || x < -m2 || y < -m2) continue; b.dd = (x - px) * (x - px) + (y - py) * (y - py); L.push(b); }   /* edificios reales de los sitios (22-sitios.js) */
   }
-  /* 3.8 (Claude): las líneas de los pisos y del borde del techo miden medio px del mundo; si eso queda en menos de 1,6 px de
+  /* 3.8: las líneas de los pisos y del borde del techo miden medio px del mundo; si eso queda en menos de 1,6 px de
      la pantalla (celulares de densidad 1), se dibujan de 1 px exacto: Skia las traza por su camino rápido («hairline»), unas
      6 veces más barato con la CPU lenta, y se ven igual. En pantallas densas no cambia nada. */
   const Tm = c.getTransform(), kz = Math.hypot(Tm.a, Tm.b) || 1, lw = .5 * kz <= 1.6 ? .99 / kz : .5;
@@ -10755,7 +10762,7 @@ const PLACAS = [
   ['metrocable', 'El cable que es metro', 6.29350, -75.54260, 'La línea K del Metrocable (2004) llevó el cable aéreo al transporte público de la ciudad, conectado con el metro.'],
   ['escaleras', 'Escaleras al aire libre', 6.25680, -75.62190, 'Las escaleras eléctricas de la Comuna 13 abrieron en 2011 y cambiaron la forma de subir la ladera.'],
   ['encicla', 'Así empezó EnCicla', 6.20017, -75.57858, 'EnCicla nació en 2011 como un piloto que conectaba universidades con el metro.'],
-  /* 3.8 · de las fichas de los 30 sitios icónicos del motor 5.3 (Gemini) y fuentes públicas; solo lo comprobable */
+  /* 3.8 · de las fichas de los 30 sitios icónicos del motor 5.3 y fuentes públicas; solo lo comprobable */
   ['luces', 'Un bosque de luz', 6.246047, -75.572301, 'El Parque de las Luces, en la Plaza de Cisneros, es un bosque de unos 300 postes altos: de día dan sombra y de noche se ve como una constelación.'],
   ['carre', 'El arquitecto de la Catedral', 6.245966, -75.571389, 'El Edificio Carré, junto al Vásquez, lleva el apellido del francés Charles Émile Carré, el mismo que diseñó la Catedral Metropolitana.'],
   ['pies', 'Para caminar descalzo', 6.244676, -75.576876, 'En el Parque de los Pies Descalzos la idea es quitarse los zapatos: arena, agua y un bosque de guaduas para sentir el suelo.'],
@@ -11562,7 +11569,7 @@ class MGRunner3D extends MG {
   hud(V) {
     this.btns = [];
     const pct = Math.min(100, Math.round(this.distM / this.metaM * 100));
-    const kmh = Math.round(this.spd * 3.6); // GPT-6: m/s → km/h, coherente con distM += spd * dt
+    const kmh = Math.round(this.spd * 3.6); // m/s → km/h, coherente con distM += spd * dt
     V.text('🏁 ' + this.corr.name + ' · ' + this.barrio, 12, Math.max((View.hudB || 50) + 18, (View.top || 0) + 12),   /* debajo de las metas, si las hay */ { size: 13, color: '#c4ec7c', bg: '#0a2342dd', pad: 4 });
     V.text(Math.round(this.distM) + ' / ' + this.metaM + ' m (' + pct + ' %) · ' + kmh + ' km/h · 🍃 ' + this.hojas, 12, Math.max((View.hudB || 50) + 42, (View.top || 0) + 36), { size: 13, color: '#fff', bg: '#0a2342cc', pad: 4 });
     /* Botón de cambio instantáneo entre 1.ª y 3.ª persona */
@@ -12752,9 +12759,9 @@ LOGROS.push(
 /* ---- 94-revolucion.js ---- */
 /* =====================================================================
    LA REVOLUCIÓN v2.0: las dos entregas del plan único, en un solo juego
-   - De Gemini (código): Run EnCicla 3D (91-runner.js), los 7 vehículos con su física (92-vehiculos.js),
+   - Del código: Run EnCicla 3D (91-runner.js), los 7 vehículos con su física (92-vehiculos.js),
      la trama «Ruedas y Rieles» (93-trama.js), los túneles y el GPS de dos niveles.
-   - De ChatGPT (arte): TallerValle (91-taller-arte.js), la carrera de la ciclorruta de 3 carriles (92-ciclovia.js)
+   - Del arte: TallerValle (91-taller-arte.js), la carrera de la ciclorruta de 3 carriles (92-ciclovia.js)
      y «El boleto de Rosalba» (contenido/guion/fragmentos.json).
    Aquí se juntan:
    1) las dos carreras sin fin en el menú, con tres niveles cada una (JE.modos, 91-modos.js);
@@ -13007,9 +13014,9 @@ Ride.prototype.renderTop0 = function (V, sw, sh) { _top97.call(this, V, sw, sh);
 
 /* ---- 98n-abierto.js ---- */
 /* =====================================================================
-   MUNDO ABIERTO PRIMERO (Claude, 21‑nov‑2026) · regla del autor para todos los juegos de Motor City:
+   MUNDO ABIERTO PRIMERO · regla del autor para todos los juegos de Motor City:
    «mundo abierto desde el principio; el tutorial y el contexto de la historia son opcionales y nunca bloquean».
-   Antigravity lo midió en su auditoría G‑H28 (motor-city/reportes/2026-11-21-gemini-clasicos-4.1.md):
+   Se midió en la auditoría G‑H28:
    aquí ▶ Jugar abría «BIENVENIDA 1 DE 4» y luego «Crea tu personaje» (4 toques o más y desplazar).
    - ▶ Jugar entra DIRECTO al modo libre: pedaleando por el valle con un ciclista listo (1 toque).
      Con EnCicla abierta sale en bici de EnCicla; de noche o con suspensión, en su bici.
@@ -13042,7 +13049,7 @@ Ride.prototype.renderTop0 = function (V, sw, sh) { _top97.call(this, V, sw, sh);
 
 /* ---- 98o-arreglos.js ---- */
 /* =====================================================================
-   ARREGLOS DE ENCICLA (Claude, 21‑nov‑2026) · los que Codex describió en coord/buzon/20261120-2121-codex-relevo.md
+   ARREGLOS DE ENCICLA · los del relevo del 20‑nov
    y nunca llegaron a GitHub. El autor pidió resolverlos. Reproducidos y comprobados en tests/regresion-encicla.js.
    1) Bici prestada: al cambiar de la bici de EnCicla a otro vehículo, la bici quedaba guardada en el modo (M.parked) y no
       en la vía (R.parked): no contaba como abandonada y se podía volver a montar desde cualquier lugar del mapa.
@@ -13638,7 +13645,7 @@ const Caras = JE.caras = {
 
 /* ---- 98v-claves.js ---- */
 /* =====================================================================
-   REGISTRO DE CLAVES DEL GUARDADO (v2.1) · tarea 10 de TAREAS-IA.md, traída de la rama `revolucion-v2` (82b242d)
+   REGISTRO DE CLAVES DEL GUARDADO (v2.1) · tarea 10 de la lista, traída de la rama `revolucion-v2` (82b242d)
    y puesta al día con las claves de hoy. El guardado es 'juegaencicla.v1' y no cambia.
    Cada módulo que guarde algo nuevo en Save.data lo declara aquí (o con Save.registrar) con su TIPO y su DUEÑO.
    tests/run.js falla si, al final de la batería, aparece una clave sin registrar o con otro tipo: así no se repite
@@ -14191,7 +14198,7 @@ const icoSVG = id => ICO21[id] ? `<svg class="ico21" viewBox="0 0 24 24" aria-hi
 
 /* ---- 98z-portada-viva.js ---- */
 /* =====================================================================
-   PORTADA VIVA (3.9.1 · Claude, 25‑nov‑2026): el panel animado de la portada sale en el primer instante
+   PORTADA VIVA (3.9.1): el panel animado de la portada sale en el primer instante
    El autor: «EnCicla tiene un bug en la pantalla de inicio y es que no carga el panel de la animación».
    La causa: el mapa del Valle se arma de un solo tirón antes de UI.init (8,6 s medidos con el CPU 4×, como un celular modesto)
    y la animación de la portada solo arrancaba al final, así que el panel quedaba en blanco todo ese rato.
@@ -14269,7 +14276,7 @@ const PortadaViva = JE.portadaViva = {
 
 /* ---- 99a-fluidez.js ---- */
 /* =====================================================================
-   FLUIDEZ Y CONTROLES (ronda 3.0, Claude) · el autor: «hay modos donde todo está roto y es injugable: los vehículos no se
+   FLUIDEZ Y CONTROLES (v3.0) · el autor: «hay modos donde todo está roto y es injugable: los vehículos no se
    mueven, van muy lento, los controles son engorrosos». Lo que midió tests/auditoria-modos.js (CPU 4× lenta, como un celular
    modesto): la bici a 14 cuadros por segundo con picos de 165 ms, y como cada paso se topaba en 50 ms, el juego perdía el
    30 % del tiempo real: todo en cámara lenta y a tirones. Aquí:
@@ -14356,7 +14363,7 @@ const Crucero = JE.crucero = {
 
 /* ---- 99b-actividades.js ---- */
 /* =====================================================================
-   LOS MÓDULOS DENTRO DEL MUNDO ABIERTO (ronda 3.0, Claude) · regla del autor: «todo módulo de juego debe estar presente en el
+   LOS MÓDULOS DENTRO DEL MUNDO ABIERTO (v3.0) · regla del autor: «todo módulo de juego debe estar presente en el
    mundo abierto y, cuando se desee jugar allí, debe ser la misma experiencia que en el módulo cerrado».
    - Cada oficio tiene su LUGAR REAL en el valle: en cualquier estación EnCicla se atiende (Anfitrión), se repara el tótem
      (Técnico), se limpia (Limpieza) y se apoya la zona (Apoyo); en Casa EnCicla (la bodega) están Bodega, Mecánico, Balance,
@@ -14420,7 +14427,7 @@ const Actividades = JE.actividades = {
 
 /* ---- 99c-trucos.js ---- */
 /* =====================================================================
-   CARRERA SIN FIN EN CICLOVÍAS Y ZONAS DE TRUCOS (ronda 3.0, Claude) · el autor: «el endless runner solo aplica en ciclovías:
+   CARRERA SIN FIN EN CICLOVÍAS Y ZONAS DE TRUCOS (v3.0) · el autor: «el endless runner solo aplica en ciclovías:
    hay cambios de dirección, las calles cambian de grandes a estrechas, hay obstáculos y lugares tipo skating para hacer paradas
    o trucos, hasta parkour; estas zonas también deben estar en el mundo abierto».
    A) LA CARRERA DE LA CICLORRUTA (92-ciclovia.js), que ya va por una ciclorruta real, suma:
@@ -14527,7 +14534,7 @@ const Trucos = JE.trucos = {
 
 /* ---- 99d-mundo3d.js ---- */
 /* =====================================================================
-   UN SOLO MUNDO 3D (ronda 3.0, Claude) · el autor: «el mundo debe ser 3D, pero no debes crear otro cuando pases a primera o
+   UN SOLO MUNDO 3D (v3.0) · el autor: «el mundo debe ser 3D, pero no debes crear otro cuando pases a primera o
    tercera persona: el mismo mundo que se ve en cenital se debe aplicar igual. El 2D es para diseñar el entorno y detallar».
    Así se hizo: la vista 3D (WebGL, sin librerías) usa EL MISMO MAPA Y EL MISMO ARTE que la cenital:
    - el PISO es el dibujo 2D de cada trozo de 160 m (calles, andenes, cebras, parques, ríos…: CityMap.chunkG), puesto como
@@ -14665,7 +14672,7 @@ const Mundo3D = JE.mundo3d = {
       this.caja(o, c.x, c.y, c.ang, Lg, Wd, h * .55, z0, col); this.caja(o, c.x - Math.cos(c.ang) * Lg * .08, c.y - Math.sin(c.ang) * Lg * .08, c.ang, Lg * .58, Wd * .9, h * .42, z0 + h * .55, col.map(v => v * .55)); }
     for (const q of R.peds || []) { if (Math.abs(q.x - P.x) > 400 || Math.abs(q.y - P.y) > 400) continue; this.caja(o, q.x, q.y, 0, .9, .9, 2.8, 0, this.rgb(q.col)); }
     const me = Art.me(), v = P.veh, alto = (P.lvl > 0 ? (P.z || 0) : 0) * this.ZA, ca = P.a;
-    { const S0 = R.stats_(), veq = clamp(P.v / Math.max(1, S0.max), 0, 1.2) * 7, obj = v === 'walk' || v === 'truck' ? 0 : clamp(-Math.atan(veq * (P.w || 0) / 9.81) * 1.8, -.65, .65); this.lad = (this.lad || 0) + (obj - (this.lad || 0)) * Math.min(1, (this._dt || .016) * 12); }   /* 3.6 GPT-6: ángulo físico escalado 1.8x SOLO visualmente para legibilidad móvil; suavizado más responsivo sin cambiar física ni choque */
+    { const S0 = R.stats_(), veq = clamp(P.v / Math.max(1, S0.max), 0, 1.2) * 7, obj = v === 'walk' || v === 'truck' ? 0 : clamp(-Math.atan(veq * (P.w || 0) / 9.81) * 1.8, -.65, .65); this.lad = (this.lad || 0) + (obj - (this.lad || 0)) * Math.min(1, (this._dt || .016) * 12); }   /* 3.6: ángulo físico escalado 1.8x SOLO visualmente para legibilidad móvil; suavizado más responsivo sin cambiar física ni choque */
     if (v === 'truck') { this.caja(o, P.x, P.y, ca, 12, 4, 4.5, alto, this.rgb('#9bd341')); this.caja(o, P.x + Math.cos(ca) * 4.6, P.y + Math.sin(ca) * 4.6, ca, 3, 3.8, 3, alto + 4.5, this.rgb('#e9eef3')); }
     else { if (v !== 'walk') { this.cajaL(o, P.x, P.y, ca, 3, .35, 1.6, alto, [.1, .1, .12], alto); this.cajaL(o, P.x, P.y, ca, 2.4, .3, .5, alto + 1.4, this.rgb(PAL.vd), alto); }
       const z1 = alto + (v === 'walk' ? 0 : 1.6); this.cajaL(o, P.x, P.y, ca, .9, .9, 1.5, z1, this.rgb(me.pants || '#2a3b5c'), alto); this.cajaL(o, P.x, P.y, ca, 1.1, 1.3, 1.6, z1 + 1.5, this.rgb(me.shirt || PAL.vd), alto); this.cajaL(o, P.x, P.y, ca, .8, .8, .8, z1 + 3.1, this.rgb(me.cap || '#ffffff'), alto); }
@@ -14697,7 +14704,7 @@ const Mundo3D = JE.mundo3d = {
 
 /* ---- 99e-pulido.js ---- */
 /* =====================================================================
-   PULIDO DE LOS MODOS «A MEDIAS» (ronda 3.2, Claude) · lo que marcaron la auditoría (tests/auditoria-modos.js) y las capturas:
+   PULIDO DE LOS MODOS «A MEDIAS» (v3.2) · lo que marcaron la auditoría (tests/auditoria-modos.js) y las capturas:
    1) RUN 3D: arrancaba sin nada que recoger en los primeros 26 m (0 puntos en 4 s). Ahora sale con una fila de hojas en tu
       carril, como las monedas de salida de los corredores sin fin, y el piloto de pruebas también junta hojas (no solo esquiva).
    2) BODEGA en el celular vertical: el estante quedaba bajo la barra de arriba y medio celular era piso vacío. Ahora el estante
@@ -14815,7 +14822,7 @@ const Mundo3D = JE.mundo3d = {
 
 /* ---- 99f-mundo3d-transporte.js ---- */
 /* =====================================================================
-   EL TRANSPORTE EN EL MUNDO 3D (ronda 3.2, Claude) · lo que la cenital ya tenía (76-altura.js, 74-sistema.js y 35-life.js),
+   EL TRANSPORTE EN EL MUNDO 3D (v3.2) · lo que la cenital ya tenía (76-altura.js, 74-sistema.js y 35-life.js),
    ahora en volumen y con LOS MISMOS DATOS (un solo mundo):
    - el VIADUCTO del metro (líneas A y B) con su tablero, sus barandas y sus columnas cada 30 m; las ESTACIONES elevadas con
      su andén ancho, la cubierta con la franja del color de la línea, sus columnas y el edificio de acceso debajo;
@@ -14928,7 +14935,7 @@ const Mundo3D = JE.mundo3d = {
 
 /* ---- 99g-freerun.js ---- */
 /* =====================================================================
-   FREERUN EN LA COMUNA 13 Y TRUCOS CON GESTO (ronda 3.2, Claude) · el autor: «lugares tipo skating para hacer paradas o trucos,
+   FREERUN EN LA COMUNA 13 Y TRUCOS CON GESTO (v3.2) · el autor: «lugares tipo skating para hacer paradas o trucos,
    hasta parkour», «el 2D para los modos laterales (carreras, side-scrolling)», y el plan (§ 6.3): «trucos con gesto y más zonas:
    las escaleras de la Comuna 13 con freerun lateral».
    A) FREERUN (2D de lado, en pixel): subes por las escaleras eléctricas, las de cemento, los techos y los callejones de la
@@ -15197,7 +15204,7 @@ if (JE.modos && JE.modos.registrar) JE.modos.registrar({ id: 'freerun', name: 'F
 
 /* ---- 99h-valle-vivo.js ---- */
 /* =====================================================================
-   EL VALLE QUE RECUERDA (ronda 3.2, Claude) · lo 🔜 pequeño del plan (§ 4.2, 4.4 y 4.5) para que el mundo abierto tenga
+   EL VALLE QUE RECUERDA (v3.2) · lo 🔜 pequeño del plan (§ 4.2, 4.4 y 4.5) para que el mundo abierto tenga
    historia propia («subtramas a la manera de un RPG o un MMO»), diversión y contemplación:
    1) 📸 RADARES en las ciclorrutas más largas del valle (a más de 1 km uno de otro): al pasar se mide tu velocidad, la
       equivalente a la real de tu vehículo (una bici a fondo ≈ 24 km/h), y queda tu récord. 🛹 SALTOS con récord en las
@@ -15282,7 +15289,7 @@ const Mirador = JE.mirador = {
   const _up = Ride.prototype.update;
   Ride.prototype.update = function (dt, dir) {
     const yo = Habil.yo(this), P = this.p, x0 = P.x, y0 = P.y, rpg = JE.rpg && JE.rpg.nivel, nR = yo && HUMANOS3.has(P.veh) ? (rpg ? JE.rpg.nivel('resistencia') : Habil.nivel('resistencia')) : 1, M = this.map; let r;
-    if (nR > 1 && M && M.slope) { const f = M.slope, k = 1 - (rpg ? Math.min(.27, .03 * (nR - 1)) : .05 * (nR - 1));   /* 3.5: una sola Resistencia (la del RPG de Gemini, 1–10) */ M.slope = function (x, y, a) { const s = f.call(this, x, y, a); return s > 0 ? s * k : s; }; try { r = _up.call(this, dt, dir); } finally { M.slope = f; } }
+    if (nR > 1 && M && M.slope) { const f = M.slope, k = 1 - (rpg ? Math.min(.27, .03 * (nR - 1)) : .05 * (nR - 1));   /* 3.5: una sola Resistencia (la del RPG, 1–10) */ M.slope = function (x, y, a) { const s = f.call(this, x, y, a); return s > 0 ? s * k : s; }; try { r = _up.call(this, dt, dir); } finally { M.slope = f; } }
     else r = _up.call(this, dt, dir);
     if (yo) try { this.valleVivo(dt, x0, y0); } catch (e) { JE.errors.push('valle vivo: ' + e.message); }
     return r;
@@ -15364,7 +15371,7 @@ const Mirador = JE.mirador = {
     const RPGS = [['resistencia', '⛰️', 'Resistencia', n => n > 1 ? '−' + Math.min(27, 3 * (n - 1)) + ' % de lo que frena la loma y menos cansancio' : 'sube lomas y rueda por las ciclorrutas'], ['tecnica', '🛹', 'Técnica y trucos', n => n > 1 ? '+' + (n - 1) + ' puntos por truco en las plazas; bonos en skateparks y freerun' : 'haz trucos en plazas y skateparks'], ['mecanica', '🔧', 'Oficio y estrategia', n => n > 1 ? '+' + 8 * (n - 1) + ' % en oficios, puzles, Monitoreo 911 y el Planeador' : 'juega oficios y puzles'], ['civismo', '🌿', 'Cultura cívica', n => n > 1 ? 'más reputación en tu comuna y bonos en los encargos' : 'ayuda a los vecinos y a los mentores']];
     const barraRpg = ([id, ic, nom, ef]) => { const R2 = JE.rpg, E = R2.estado(), n = R2.nivel(id), xp = E.sk[id] | 0, a = (n - 1) * (n - 1) * 25, z = n * n * 25, f = n >= 10 ? 1 : clamp((xp - a) / Math.max(1, z - a), 0, 1);
       return `<div class="opt"><span>${ic} ${nom} · nivel ${n}<br><small class="m">${esc(ef(n))}</small></span><span style="flex:0 0 96px;height:10px;border-radius:5px;background:#0a234233;overflow:hidden;display:block"><i style="display:block;height:100%;width:${Math.round(f * 100)}%;background:${PAL.vd}"></i></span></div>`; };
-    const filas = JE.rpg && JE.rpg.estado ? HAB.filter(h => h.id === 'pedaleo' || h.id === 'valle').map(barra).join('') + RPGS.map(barraRpg).join('') : HAB.map(barra).join('');   /* 3.5: un solo panel con las habilidades de las dos IA, sin repetir */
+    const filas = JE.rpg && JE.rpg.estado ? HAB.filter(h => h.id === 'pedaleo' || h.id === 'valle').map(barra).join('') + RPGS.map(barraRpg).join('') : HAB.map(barra).join('');   /* 3.5: un solo panel con las habilidades de los dos sistemas, sin repetir */
     this.modal(`<h2>📔 Mi diario y habilidades</h2><p class="m">Suben solas: al rodar, al subir lomas, con los trucos, los oficios, los encargos y conociendo barrios.</p>${filas}
       <p class="pag">Récords</p>${rad.length || sal.length ? rad.map(r => `<p class="m" style="margin:4px 0">📸 ${esc(r.nombre)}: <b>${H.radares[r.id]} km/h</b></p>`).join('') + sal.map(([id, m]) => `<p class="m" style="margin:4px 0">🛹 ${esc((LM[id] || {}).name || id)}: <b>${String(m).replace('.', ',')} m</b></p>`).join('') : '<p class="m">Pasa por un 📸 radar de ciclorruta o salta en una 🛹 zona de trucos.</p>'}
       <p class="pag">Lo que has vivido</p>${L.length ? L.map(e => `<p class="m" style="margin:4px 0">${e.i || '📝'} <small>${fecha(e.t)}</small> · ${esc(e.d)}</p>`).join('') : '<p class="m">Todavía nada: sal al valle. Lo que hagas quedará aquí.</p>'}
@@ -15376,7 +15383,7 @@ const Mirador = JE.mirador = {
 
 /* ---- 99i-perdon.js ---- */
 /* =====================================================================
-   EL PERDÓN EN LOS SALTOS (ronda 3.3, Claude) · como en Celeste («Celeste & Forgiveness», Maddy Thorson): el juego hace lo que
+   EL PERDÓN EN LOS SALTOS (v3.3) · como en Celeste («Celeste & Forgiveness», Maddy Thorson): el juego hace lo que
    quisiste, no lo que tu dedo alcanzó a hacer. Si tocas «saltar» un instante ANTES de caer, el salto se guarda y sale justo al
    tocar el piso (antes ese toque se perdía en Run 3D y en la carrera de la ciclorruta, y en el freerun se volvía un truco).
    - Run 3D: guardado 0,16 s si vas cayendo.
@@ -15408,7 +15415,7 @@ const Mirador = JE.mirador = {
 
 /* ---- 99j-primer-minuto.js ---- */
 /* =====================================================================
-   EL PRIMER MINUTO FLUIDO (ronda 3.3, Claude) · medido con el perfilador de Chromium y la CPU 4× lenta: cada trozo de ciudad
+   EL PRIMER MINUTO FLUIDO (v3.3) · medido con el perfilador de Chromium y la CPU 4× lenta: cada trozo de ciudad
    (160 m) tarda de 24 a 89 ms en dibujarse (mediana ~45 ms; un cuarto de eso son los lotes de los edificios) y el PRIMER cuadro
    del valle dibujaba todos los trozos visibles de una vez: un tirón de varios cientos de ms justo al empezar.
    1) PRECALENTAR: mientras estás en el menú (o leyendo el briefing), se dibujan los trozos de tu estación de salida, uno por
@@ -15457,7 +15464,7 @@ const Precalentar = JE.precalentar = {
 
 /* ---- 99k-hoy-valle.js ---- */
 /* =====================================================================
-   HOY EN EL VALLE (ronda 3.3, Claude) · un solo «siguiente» claro, sin cerrar nada. En el valle compiten por tu atención muchos
+   HOY EN EL VALLE (v3.3) · un solo «siguiente» claro, sin cerrar nada. En el valle compiten por tu atención muchos
    sistemas de objetivos: las misiones del día, la trama «Ruedas y Rieles», el boleto de Rosalba, «Un día del valle», los
    oficios, los vecinos con encargos, los radares, los miradores, las zonas de trucos, el freerun y la carrera de la ciclorruta.
    Un metaanálisis de 50 experimentos (Scheibehenne, Greifeneder y Todd, 2010) encontró que, en promedio, tener muchas opciones
@@ -15546,7 +15553,7 @@ const Hoy = JE.hoy = {
 
 /* ---- 99l-vecinos.js ---- */
 /* =====================================================================
-   LOS ENCARGOS DE LOS VECINOS (ronda 3.3, Claude) · del plan § 4.5: «vecinos con encargos encadenados, 3 a 5 encargos cada
+   LOS ENCARGOS DE LOS VECINOS (v3.3) · del plan § 4.5: «vecinos con encargos encadenados, 3 a 5 encargos cada
    uno, con su final». Los vecinos son los personajes que ya viven en el valle (EnCicla y El Metro, 93-trama.js); las historias
    están en contenido/guion/encargos.json (texto aparte del código: se pueden escribir más sin programar).
    - Cuando un vecino tiene un encargo, sobre su nombre sale ❗; al acercarte, la acción «💬 Encargo» lo empieza.
@@ -15632,7 +15639,7 @@ LOGROS.push({ id: 'vallevecino', name: 'El valle es mi barrio', desc: 'Termina t
 
 /* ---- 99m-modo-prueba.js ---- */
 /* =====================================================================
-   🧪 MODO PRUEBA (ronda 3.3, Claude) · para probar el juego con personas reales (niños, abuelos, amigos) sin internet y sin
+   🧪 MODO PRUEBA (v3.3) · para probar el juego con personas reales (niños, abuelos, amigos) sin internet y sin
    datos personales. Nielsen («Why You Only Need to Test with 5 Users», 2000): con 5 personas parecidas se ven la mayoría de
    los problemas, pero grupos distintos (niños y adultos) se prueban APARTE, y rinden más tres rondas de 5 que una de 15.
    Prendido en Más → «🧪 Modo prueba», cada partida guarda, solo en este celular:
@@ -15706,8 +15713,8 @@ const Prueba = JE.prueba = {
 
 /* ---- 99n-controles-liberado.js ---- */
 /* =====================================================================
-   CONTROLES ÁGILES, TODO LIBERADO, 5 MODOS INFINITY Y TURNO ROGUELITE (v3.3 · Gemini/Antigravity)
-   Armonizado 100 % con 99a-fluidez.js (Claude):
+   CONTROLES ÁGILES, TODO LIBERADO, 5 MODOS INFINITY Y TURNO ROGUELITE (v3.3)
+   Armonizado 100 % con 99a-fluidez.js:
    1) Reutiliza #bCrucero (JE.crucero) sin duplicar botones, añadiendo atajos E / Shift e
       imán suave de calle/ciclorruta al rodar con manos libres, + ×2 Turbo en VELS y giro ágil del camión.
    2) Permite probar directamente los 16 capítulos de «Un día del valle» conservando la marca .lock
@@ -16118,7 +16125,7 @@ const Prueba = JE.prueba = {
 
 /* ---- 99o-mundo3d-camaras.js ---- */
 /* =====================================================================
-   UN SOLO MUNDO 3D + CÁMARAS COHERENTES + ARTE 3D/2D/PIXEL (v2.2 · Ronda 3.0 · Gemini/Antigravity)
+   UN SOLO MUNDO 3D + CÁMARAS COHERENTES + ARTE 3D/2D/PIXEL (v2.2)
    Unifica TODAS las vistas sobre el MISMO mapa real del Valle de Aburrá (JE.map, M.lotes, M.chains,
    M.stations, R.cars, R.trains, R.markers, R.leaves, M.elev):
    1) 3D Cenital       · vista superior con edificios 3D, fachadas y luz del valle
@@ -17078,11 +17085,11 @@ const Prueba = JE.prueba = {
 
 /* ---- 99p-ciclovia-skate-runner.js ---- */
 /* =====================================================================
-   MODOS EVOLUCIÓN 3.3 + 5 SKATEPARKS ABIERTOS + RUNNER EN CICLORRUTA (Gemini · Antigravity)
-   Armonizado con 99c-trucos.js (Claude), 99h-valle-vivo.js (Claude) y 99r-ciclo-geometria-gpt6.js (OpenAI GPT-6).
-   Incluye los 6 modos clave pedidos por el autor y el plan multi-IA (§ 4–6):
+   MODOS EVOLUCIÓN 3.3 + 5 SKATEPARKS ABIERTOS + RUNNER EN CICLORRUTA
+   Armonizado con 99c-trucos.js, 99h-valle-vivo.js y 99r-ciclo-geometria.js.
+   Incluye los 6 modos clave pedidos por el autor y el plan (§ 4–6):
    1) 🏆 Copa del Valle (Super Arcade Racing · referente #1): 3 circuitos callejeros reales en JE.map,
-      3 rivales IA, rebufo (slipstream), flechas de vértice en el asfalto y banderas en el mundo abierto.
+      3 rivales, rebufo (slipstream), flechas de vértice en el asfalto y banderas en el mundo abierto.
    2) 🍔 Domicilio Sostenible (Crazy Taxi / Parcel Corps / #DRIVE): entregas contrarreloj de sabores paisas
       en JE.map con flecha diegética, recarga de reloj por racha y bono de frescura.
    3) 📡 Monitoreo 911 del Valle (911 Operator / CityRT): despacho táctico en tiempo real de camiones,
@@ -17165,10 +17172,10 @@ const Prueba = JE.prueba = {
       if (JE.rpg && JE.rpg.ganarSkill) JE.rpg.ganarSkill('tecnica', 4 + R._trCombo * 2, nombre);
       return true;
     },
-    /* Respeta la proyección exacta por segmentos de 99r-ciclo-geometria-gpt6.js cuando está cargada */
+    /* Respeta la proyección exacta por segmentos de 99r-ciclo-geometria.js cuando está cargada */
     enCiclovia(R) {
       if (!R || !R.map) return false;
-      if (JE.cicloGeoGPT6 && R.mode && JE.cicloGeoGPT6.enCiclovia) return JE.cicloGeoGPT6.enCiclovia(R.mode);
+      if (JE.cicloGeo && R.mode && JE.cicloGeo.enCiclovia) return JE.cicloGeo.enCiclovia(R.mode);
       if (R.tileAt() === TT.CICLO) return true;
       const P = R.p, near = R.map.chainsNear ? R.map.chainsNear(P.x - 16, P.y - 16, 32, 32) : [];
       for (let i = 0; i < near.length; i++) {
@@ -17545,7 +17552,7 @@ const Prueba = JE.prueba = {
   }
   JE.modos.registrar({ id: 'copa', name: 'Copa del Valle', cls: ModeCopa, emoji: '🏆', icon: 'estrella',
     niveles: ['Circuito Laureles', 'Sprint Ciudad del Río', 'Circuito Atanasio'],
-    desc: 'Carreras callejeras arcade (estilo Super Arcade Racing) sobre calles reales de Medellín con rivales IA y rebufo.',
+    desc: 'Carreras callejeras arcade (estilo Super Arcade Racing) sobre calles reales de Medellín con rivales y rebufo.',
     how: ['Sigue los chevrons verdes hacia cada vértice del circuito.', 'Pégate detrás de un rival para activar ¡Rebufo! y adelantar.', 'Completa las vueltas en el podio y rompe tu récord.'] });
 
   /* ---------- 2) 🍔 DOMICILIO SOSTENIBLE CONTRARRELOJ (Crazy Taxi / Parcel Corps / #DRIVE) ---------- */
@@ -18146,8 +18153,8 @@ const Prueba = JE.prueba = {
 
 /* ---- 99q-mundo-vivo-rpg.js ---- */
 /* =====================================================================
-   MUNDO ABIERTO VIVO + HUB DE 22+ ACTIVIDADES + REPUTACIÓN + ARCOS DE MENTORES (v3.3 · Gemini/Antigravity)
-   Armonizado 100 % con 99b-actividades.js (Claude), 99h-valle-vivo.js (Claude) y 99r-ciclo-geometria-gpt6.js (GPT-6):
+   MUNDO ABIERTO VIVO + HUB DE 22+ ACTIVIDADES + REPUTACIÓN + ARCOS DE MENTORES (v3.3)
+   Armonizado 100 % con 99b-actividades.js, 99h-valle-vivo.js y 99r-ciclo-geometria.js:
    1) Registra SOLO la clave 'rpg' (objeto) en Save.registrar y escribe directo en JE.diario (99h)
       para cero colisiones de claves del guardado y una única crónica del Valle.
    2) Hub «🗺️ Valle Vivo» en Más y Pausa con 22+ actividades jugables desde Modo Libre con regreso exacto:
@@ -18435,7 +18442,7 @@ const Prueba = JE.prueba = {
         body += `<div class="pag">🏆 Copa del Valle (circuitos callejeros reales)</div><div class="act-grid">` +
           copas.map((cp, i) => {
             const rec = E.copas[cp.id];
-            return `<div class="act-card"><b>🏁 ${esc(cp.n)}</b><small>${rec ? 'Récord: ' + rec.seg + ' s (' + rec.pos + '.°)' : '2 vueltas · 3 rivales IA · rebufo'}</small><div class="row" style="margin-top:6px"><button class="btn sm pri" data-cpgo="${i}">🏁 Correr</button></div></div>`;
+            return `<div class="act-card"><b>🏁 ${esc(cp.n)}</b><small>${rec ? 'Récord: ' + rec.seg + ' s (' + rec.pos + '.°)' : '2 vueltas · 3 rivales · rebufo'}</small><div class="row" style="margin-top:6px"><button class="btn sm pri" data-cpgo="${i}">🏁 Correr</button></div></div>`;
           }).join('') + `</div><div class="pag" style="margin-top:8px">🛹 5 Skateparks y Parkour abiertos</div><div class="act-grid">` +
           spots.map((s, i) => `<div class="act-card"><b>🛹 ${esc(s.n)}</b><small>${esc(s.barrio)} · ${esc(s.tipo)}</small><div class="row" style="margin-top:6px"><button class="btn sm pri" data-skgo="${i}">📍 Ir ahora</button><button class="btn sm" data-skgps="${i}">🧭 GPS</button></div></div>`).join('') + `</div>`;
       } else {
@@ -18519,16 +18526,16 @@ const Prueba = JE.prueba = {
   };
 })();
 
-/* ---- 99r-ciclo-geometria-gpt6.js ---- */
-/* OpenAI GPT-6 · Geometría de ciclorrutas y acceso situado al runner (22-11-2026).
- * Parche aditivo: no sustituye el mundo ni los módulos de otras IA.
+/* ---- 99r-ciclo-geometria.js ---- */
+/* Geometría de ciclorrutas y acceso situado al runner (22-11-2026).
+ * Parche aditivo: no sustituye el mundo ni otros módulos.
  * Sólo consulta la red cuando alguien quiere iniciar una actividad, nunca en cada frame.
  */
 (function () {
   'use strict';
   const umbralMetros = 12;
 
-  const CicloGeo = JE.cicloGeoGPT6 = {
+  const CicloGeo = JE.cicloGeo = JE.cicloGeoGPT6 = {
     /* Distancia real a segmentos y progresiva: la primera coordenada NO basta para hallar la vía próxima. */
     proyectar(via, pos) {
       const p = via && via.p;
@@ -18628,7 +18635,7 @@ const Prueba = JE.prueba = {
 
 /* ---- 99s-ciudad-responde.js ---- */
 /* =====================================================================
-   LA CIUDAD TE RESPONDE (ronda 3.5, Claude) · traído de Motor City 5.2 «Ciudad viva» (MC.CiudadViva con tono 'familia') y
+   LA CIUDAD TE RESPONDE (v3.5) · traído de Motor City 5.2 «Ciudad viva» (MC.CiudadViva con tono 'familia') y
    adaptado a EnCicla. Del motor se toma la idea, no el código: las «reglas de respuesta» (como los diálogos de Left 4 Dead 2,
    de Valve): cada frase trae condiciones y se dice la MÁS ESPECÍFICA que cumpla, sin repetir lo dicho hace poco.
    - QUÉ OYE la gente: el TIMBRE, un CHOQUE, que le pases muy cerca a un PEATÓN, que te pases un SEMÁFORO en rojo, un TRUCO en
@@ -18706,12 +18713,12 @@ const Dichos = JE.dichos = {
 
 /* ---- 99t-medir-y-saltar.js ---- */
 /* =====================================================================
-   📏 MEDIR ESTE CELULAR Y 🚀 LLEGAR YA (ronda 3.5, Claude) · de Motor City: la página de medición de la 5.2 (`?medir`) y el
+   📏 MEDIR ESTE CELULAR Y 🚀 LLEGAR YA (v3.5) · de Motor City: la página de medición de la 5.2 (`?medir`) y el
    🚀 Ir del mapa grande de la 4.8.
-   1) 📏 MEDIR: lo que más falta es probar en un celular real (el autor tiene el suyo; las IA solo un Chromium con la CPU 4×
+   1) 📏 MEDIR: lo que más falta es probar en un celular real (aquí solo hay un Chromium con la CPU 4×
       lenta). En Más → «📏 Medir este celular» (o abriendo el juego con ?medir al final de la dirección), el juego pedalea
       solo 10 s por una avenida en la cenital y, si hay WebGL, 10 s en el mundo 3D; luego muestra un informe para copiar y
-      mandarle a las IA: cuadros por segundo, la mediana y el p95 de cada cuadro, los cuadros lentos, la pantalla, los núcleos,
+      compartir: cuadros por segundo, la mediana y el p95 de cada cuadro, los cuadros lentos, la pantalla, los núcleos,
       la memoria y la tarjeta gráfica. No sale nada de este celular: el informe solo se copia si tú lo copias.
    2) 🚀 LLEGAR YA: en el mapa grande del modo libre, con un destino marcado, te lleva de una vez (para explorar el valle sin
       pedalear 20 km). La ciudad del destino se dibuja por adelantado.
@@ -18751,7 +18758,7 @@ const Medir = JE.medir = {
   mostrar(r) {
     const json = JSON.stringify(r, null, 1), bien = r.cenital && r.cenital.mediana <= 34 && r.cenital.p95 <= 60;
     UI.modal(`<h2>📏 Este celular</h2><p class="m">${bien ? '✅ El juego va fluido en este equipo.' : '⚠️ Hay tirones: comparte el informe para que lo arreglemos.'}</p><pre style="white-space:pre-wrap;font:13px var(--fm);background:#ffffff14;padding:8px;border-radius:8px">${esc(this.informe(r))}</pre>
-      <p class="pag">Para mandarle a las IA</p><textarea id="medirJSON" readonly style="width:100%;height:150px;font:12px var(--fm);border-radius:8px;padding:6px;box-sizing:border-box">${esc(json)}</textarea>
+      <p class="pag">Para compartir el informe</p><textarea id="medirJSON" readonly style="width:100%;height:150px;font:12px var(--fm);border-radius:8px;padding:6px;box-sizing:border-box">${esc(json)}</textarea>
       <div class="col" style="display:flex;flex-direction:column;gap:10px;margin-top:10px"><button class="btn pri" id="medirCopiar">📋 Copiar</button><button class="btn" id="mClose">Listo</button></div>`, () => {
       $('#medirCopiar').onclick = async () => { try { await navigator.clipboard.writeText(json); UI.toast('📋 Copiado'); } catch (e) { const t = $('#medirJSON'); t.select(); try { document.execCommand('copy'); UI.toast('📋 Copiado'); } catch (e2) { UI.toast('Selecciona el texto y cópialo'); } } };
     });
@@ -18763,7 +18770,7 @@ const Medir = JE.medir = {
   const _mas = UI.renderMas;
   UI.renderMas = function () {
     _mas.apply(this, arguments); const ancla = $('#tab-mas [data-tamopt]'); if (!ancla || $('#tab-mas [data-medir]')) return; const d = document.createElement('div'); d.className = 'opt';
-    d.innerHTML = `<span>📏 Medir este celular<br><small class="m">20 s pedaleando solo; da un informe para mandarle a las IA</small></span><button class="btn sm" data-medir="1">Medir</button>`;
+    d.innerHTML = `<span>📏 Medir este celular<br><small class="m">20 s pedaleando solo; da un informe para compartir</small></span><button class="btn sm" data-medir="1">Medir</button>`;
     (ancla.closest('.opt') || ancla).after(d); d.querySelector('[data-medir]').onclick = () => { Snd.sfx('tap'); Medir.empezar(); };
   };
   /* ?medir en la dirección: mide al cargar */
@@ -18783,9 +18790,8 @@ const Medir = JE.medir = {
 
 /* ---- 99u-todo-junto.js ---- */
 /* =====================================================================
-   TODO JUNTO (ronda 3.5, Claude) · como el «Todo junto» de Motor City 5.1: lo que hicieron las tres IA, en una sola experiencia.
-   En la 3.4 quedaron dos sistemas que hacían lo mismo, con los mismos vecinos: las habilidades (las de Claude y el RPG de
-   Gemini, con dos «Resistencia») y los encargos (los de los vecinos en el valle y los arcos de mentores del «Valle Vivo»). Y
+   TODO JUNTO (v3.5) · como el «Todo junto» de Motor City 5.1: todo en una sola experiencia.
+   En la 3.4 quedaron dos sistemas que hacían lo mismo, con los mismos vecinos: las habilidades (las del valle y el RPG, con dos «Resistencia») y los encargos (los de los vecinos en el valle y los arcos de mentores del «Valle Vivo»). Y
    tres puertas a las actividades: «Oficios aquí», el hub «🗺️ Valle Vivo» y «🧭 Hoy en el valle». Aquí:
    1) HABILIDADES: un solo panel (📔 Mi diario y habilidades): Pedaleo y Conocer el valle, y las cuatro del RPG (Resistencia,
       Técnica y trucos, Oficio y estrategia, Cultura cívica). Las subidas y los trucos de las plazas suman a las del RPG
@@ -18838,12 +18844,12 @@ const Medir = JE.medir = {
       b.onclick = e => { e.stopPropagation(); this.cerrar(); RPG.abrirHub(M, 'act'); }; el.append(b); return r;
     };
   }
-  /* ---------- 4) LA PESTAÑA «MÁS», EN SEIS SECCIONES (3.8 · propuesta de la auditoría A-4 de Gemini, § 3). Medía 3.085 px
+  /* ---------- 4) LA PESTAÑA «MÁS», EN SEIS SECCIONES (3.8 · propuesta de la auditoría A-4, § 3). Medía 3.085 px
      (más de 3,5 pantallas) y once módulos le iban agregando filas donde cabían: «Música» arriba y «Estilo musical» casi al
      final; «Medir» arriba y «Diagnóstico» abajo. Ahora, después de que TODOS los módulos arman la pestaña (se instala al
      terminar de cargar, así queda por fuera de todos), cada fila se lleva a su sección <details> nativa (teclado y lector de
      pantalla sin nada extra). No se quita ni se cambia ninguna opción: los mismos nodos, con sus manejadores. Lo que no
-     esté en el mapa (una opción nueva de otra IA) cae en la primera sección, nunca desaparece. «Controles» y «⚙️
+     esté en el mapa (una opción nueva) cae en la primera sección, nunca desaparece. «Controles» y «⚙️
      Flexibilidad» abrían la misma ventana: quedan en una sola fila. ---------- */
   const SECC = [
     { id: 'manejo', t: '🎮 Manejo, ritmo y controles', abre: true, sel: ['#mCtrl', '[data-asist]', '[data-pace]', '[data-vel]', '[data-sw="hints"]', '[data-sw="vib"]'] },
@@ -18961,10 +18967,10 @@ const Medir = JE.medir = {
 
 /* ---- 99v-rendimiento.js ---- */
 /* =====================================================================
-   RENDIMIENTO QUE SE NOTA (ronda 3.8, Claude) · para pasar la compuerta de publicar.yml (la prueba de GPT-6: 2 km por una
+   RENDIMIENTO QUE SE NOTA (v3.8) · para pasar la compuerta de publicar.yml (la prueba: 2 km por una
    vía real con la CPU 4× lenta, p95 < 50 ms y ningún cuadro > 120 ms). Medido con el perfilador de Chromium en ese recorrido:
-   1) LA CICLORRUTA MÁS CERCANA, EN CADA CUADRO. El botón «Runner» (99p, Gemini) pregunta en cada cuadro si estás en una
-      ciclorruta, y la respuesta (99r, GPT-6) proyectaba la posición sobre TODOS los segmentos de TODAS las ciclorrutas del
+   1) LA CICLORRUTA MÁS CERCANA, EN CADA CUADRO. El botón «Runner» (99p) pregunta en cada cuadro si estás en una
+      ciclorruta, y la respuesta (99r) proyectaba la posición sobre TODOS los segmentos de TODAS las ciclorrutas del
       valle: más del 4 % del tiempo de CPU del recorrido. Ahora hay un ÍNDICE ESPACIAL (celdas de 256 px): solo se miden las
       vías que tienen un segmento cerca. El resultado es el mismo (la vía más cercana dentro del radio está, por fuerza, en
       esas celdas); para «la más cercana del valle» se busca en anillos crecientes y, si no aparece, como antes.
@@ -18989,7 +18995,7 @@ const Medir = JE.medir = {
     paso(quien) { this.ult[quien] = this.n; }
   };
   /* ---------- 1) índice espacial de las ciclorrutas ---------- */
-  const G = JE.cicloGeoGPT6;
+  const G = JE.cicloGeo;
   if (G && G.proyectar) {
     const CELDA = 256; let idx = null, mapaIdx = null;
     const indexar = mapa => {
@@ -19111,7 +19117,7 @@ const Medir = JE.medir = {
 })();
 
 /* ---- 99w-chunks-progresivos.js ---- */
-/* K-1 · OpenAI GPT-6 + Codex · EnCicla 3.6
+/* K-1 · EnCicla 3.6
  * Un trozo de ciudad deja de construirse íntegro dentro del cuadro que lo solicita.
  * Cada etapa se reanuda en rAF con presupuesto de 6 ms. Si falta Canvas, mantiene
  * el render original; el terreno base se ve mientras se completa.
@@ -19124,7 +19130,7 @@ const Medir = JE.medir = {
   const previa = CityMap.chunkG;
   const cola = [], muestras = [], limiteMuestras = 240, presupuesto = 6;
   let activo = false;
-  const P = JE.chunksGPT6 = {
+  const P = JE.chunks = JE.chunksGPT6 = {
     version: '3.10.1', presupuestoMs: presupuesto, creados: 0, terminados: 0,
     cancelados: 0, errores: 0, maxEtapaMs: 0, maxCuadroMs: 0, latencias: [],   /* 3.10.1: ms desde que se pide un trozo hasta que queda completo */
     muestras, get pendientes() { return cola.length; },
@@ -19137,7 +19143,7 @@ const Medir = JE.medir = {
   const reloj = () => (typeof performance !== 'undefined' && performance.now)
     ? performance.now() : Date.now();
   const valido = trabajo => trabajo.map.chunks2.get(trabajo.key) === trabajo.canvas;
-  /* 3.10.1 · FASE A, LA CARGA SIN HUECOS (Claude, 25‑nov‑2026; el autor: «El mundo en tercera persona no carga en totalidad ni
+  /* 3.10.1 · FASE A, LA CARGA SIN HUECOS (el autor: «El mundo en tercera persona no carga en totalidad ni
    * aunque avances más»). Medido con la compuerta de 2 km y CPU 4×: de 32 a 40 trozos pedidos, 0 terminados y 21 a 40 cancelados.
    * La cola iba en ronda (una etapa de cada trozo por turno): ninguno terminaba, y al moverse se botaban a medio hacer.
    * Ahora:
@@ -19180,7 +19186,7 @@ const Medir = JE.medir = {
   function reanudar(ts) {
     activo = false;
     const inicio = reloj(); let n = 0; ordenar();
-    /* 3.8 (Claude): un solo presupuesto por cuadro para todo el trabajo de fondo (JE.fondo, 99v): si el cuadro ya va
+    /* 3.8: un solo presupuesto por cuadro para todo el trabajo de fondo (JE.fondo, 99v): si el cuadro ya va
      * cargado, se hace una sola etapa (siempre al menos una, para no detenerse). */
     const F = JE.fondo, lim = F && F.limite ? F.limite(ts, presupuesto) : presupuesto;
     if (F && F.turno && cola.length) { if (lim <= 0 && !F.turno(ts, 'suelo', 0)) { pedir(); return; } F.paso('suelo'); }
@@ -19193,7 +19199,7 @@ const Medir = JE.medir = {
       let paso;
       if (!t.it) { const w = typeof t.ctx.drawImage === 'function' ? document.createElement('canvas') : null; if (w) w.width = w.height = t.tam; const wc = w && w.getContext('2d', { alpha: false }); if (!wc) { t.obra = null; t.it = t.fab(t.ctx); } else { wc.imageSmoothingEnabled = false; t.obra = w; t.it = t.fab(wc); } }   /* 3.10.1: el lienzo de obra nace cuando le toca (sin drawImage, se pinta directo) */
       try { paso = t.it.next(); }
-      catch (e) { cola.shift(); P.errores++; P.cancelados++; if (typeof console !== 'undefined') console.error('Chunk GPT-6', e); continue; }
+      catch (e) { cola.shift(); P.errores++; P.cancelados++; if (typeof console !== 'undefined') console.error('Trozo de ciudad', e); continue; }
       const ms = reloj() - a;
       P.maxEtapaMs = Math.max(P.maxEtapaMs, ms);
       if (muestras.length >= limiteMuestras) muestras.shift();
@@ -19243,7 +19249,7 @@ const Medir = JE.medir = {
 })();
 
 /* ---- 99x-capas-laterales.js ---- */
-/* K-2 · OpenAI GPT-6/Codex · fondos laterales opcionales. Sin red. */
+/* K-2 · fondos laterales opcionales. Sin red. */
 (function () {
   'use strict';
   const paquetes = typeof CAPAS_EMBEBIDAS !== 'undefined' ? CAPAS_EMBEBIDAS : {};
@@ -19275,7 +19281,7 @@ const Medir = JE.medir = {
   }
   JE.capas = {
     tiene(id) { return Array.isArray(paquetes[id]) && paquetes[id].length === 4 && [0,1,2,3].every(k => carga[id + ':' + k]); },
-    /* 3.8 (Claude, revisión de las capturas de 412×860 que pide CLAUDE.md): la capa 1 es un cielo OPACO de franjas planas
+    /* 3.8 (revisión de las capturas de 412×860): la capa 1 es un cielo OPACO de franjas planas
      * (crema/azul, rojo/naranja); estirada al alto del celular tapaba el cielo degradado que ya pinta cada modo y dejaba
      * un borde duro a media pantalla. Por defecto se dibujan las capas 2 a 4 (con transparencia) sobre el cielo del modo;
      * quien no tenga cielo propio pide { conCielo: true }. */
@@ -19309,7 +19315,7 @@ const Medir = JE.medir = {
 
 /* ---- 99y-cenital.js ---- */
 /* =====================================================================
-   99y · EL CENITAL NUEVO EN EL MODO LIBRE (renacimiento cenital, Fase 2 · Claude, 24‑nov‑2026)
+   99y · EL CENITAL NUEVO EN EL MODO LIBRE (renacimiento cenital, fase 2)
    Solo en el paseo libre (Usuario → modo libre, mode.free), detrás de una bandera (decisión 3 del autor). Los 9 oficios
    (incluidos los cenitales: Usuario, Apoyo, Técnico, Balance y Supervisor), los turnos y los minijuegos siguen con el render
    de hoy: este archivo solo envuelve funciones y mira la bandera.
@@ -19393,7 +19399,7 @@ const Medir = JE.medir = {
 
 /* ---- 99z-huellas.js ---- */
 /* =====================================================================
-   99z · LAS HUELLAS REALES EN EL MODO LIBRE (renacimiento cenital, Fase 3 · Claude, 25‑nov‑2026)
+   99z · LAS HUELLAS REALES EN EL MODO LIBRE (renacimiento cenital, fase 3)
    Con la bandera del cenital (99y-cenital.js) y solo en el paseo libre, los lotes inventados (CityMap.lotesEtapas: casas
    repartidas a lo largo de las calles con medidas de catastro) se cambian por las huellas reales saneadas del Motor del Valle
    1.3: 626.140 edificios de OpenStreetMap, Microsoft y Google, sin ninguna casa sobre la calle ni sobre el agua.
@@ -19495,7 +19501,7 @@ const Medir = JE.medir = {
 
 /* ---- 99zz-camara-unica.js ---- */
 /* =====================================================================
-   LA CÁMARA ÚNICA (3.10.0 · Claude, 25‑nov‑2026)
+   LA CÁMARA ÚNICA (3.10.0)
    El autor: «Hay que eliminar las cámaras, la de maqueta, la de panorámica 2D, etc. Ya dije que debe prevalecer» el mundo
    «enteramente en un 3D, para jugarse en vista cenital de cámara más bien centrada y que se puede mover al gusto, acercarse y
    alejarse, y así añadiría un poco la forma de tercera persona».
@@ -19561,7 +19567,7 @@ const Medir = JE.medir = {
 
 /* ---- 99zz2-turismo.js ---- */
 /* =====================================================================
-   MODO TURISMO (3.11.0 · Claude, 26‑nov‑2026)
+   MODO TURISMO (3.11.0)
    El autor: «Agrega a El Metro y EnCicla un modo turismo de la ciudad y las estaciones para todos aquellos que no conozcan los
    sistemas del Valle de Aburrá».
    - Un botón en la portada: «🧭 Turismo por el valle».
