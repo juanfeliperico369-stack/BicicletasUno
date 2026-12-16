@@ -158,6 +158,8 @@ function materialColumna() {
 }
 /* la flecha que baja sobre el destino: la punta abajo (en y = 0) */
 function flecha() { const m = new Malla(); m.en(0, 1.0, 0, 0, Math.PI, 0, 1, 1, 1, q => q.cilindro(0, 0, 0, 0.95, 1.0, 4, '#ffffff', 0.9, 0)); m.cilindro(0, 1.0, 0, 0.34, 1.3, 8, '#ffffff', 0.9); return m; }
+/* (16‑dic) la guía del camino de Juega EnCicla en 3D: un chevrón que flota sobre la ruta del GPS (no se pinta en el suelo), con la punta hacia adelante (−z) */
+function chevron() { const m = new Malla(); m.en(-0.3, 0, -0.12, 0, -0.72, 0, 1, 1, 1, q => q.caja(0, 0, 0, 0.26, 0.14, 0.95, '#ffffff', 1)); m.en(0.3, 0, -0.12, 0, 0.72, 0, 1, 1, 1, q => q.caja(0, 0, 0, 0.26, 0.14, 0.95, '#ffffff', 1)); return m; }
 /* el halo de un semáforo, para leer su luz desde arriba: un disco delgado sobre la caja */
 function halo() { const m = new Malla(); m.cilindro(0, 0, 0, 0.6, 0.04, 16, '#ffffff', 1); return m; }
 function hoja() { const m = new Malla(); m.quad([0, 0.02, -0.55], [0.3, 0.02, 0], [0, 0.02, 0.55], [-0.3, 0.02, 0], '#7cc242', 0.6); m.caja(0, 0.03, 0.15, 0.04, 0.03, 0.8, '#3f7a1f', 0.3); return m; }
@@ -199,6 +201,7 @@ export class Actores {
     this.matColumna = materialColumna();
     this.columnas = new Rebano(escena, columnaLuz(), this.matColumna, 40, { color: true, sombra: false, nombre: 'metas' }); this.columnas.m.renderOrder = 5;
     this.flechas = R(g(flecha()), 6, { color: true, sombra: false, brillo: true, nombre: 'flecha-destino' });
+    this.guia = R(g(chevron()), 16, { color: true, sombra: false, brillo: true, nombre: 'guia-camino' });
     this.hojas = R(g(hoja()), 120, { sombra: false, brillo: true, nombre: 'hojas' });
     this.conos = R(g(CIUDAD.cono()), 200, { nombre: 'conos' });
     const cl = typeof SIS !== 'undefined' ? SIS : { metro: { carL: 22, W: 3 }, tram: { carL: 19.5, W: 3 }, cable: { z: 14 } };
@@ -208,7 +211,7 @@ export class Actores {
     this.cabinas = R(g(cabina()), 120, { nombre: 'cabinas' }); this.franjas = R(g(franjaCabina()), 120, { color: true, sombra: false, nombre: 'cabinas-franja' });
     this.palomas = R(g(paloma()), 120, { sombra: false, nombre: 'palomas' });
 
-    this.todos = [this.carros, this.taxis, this.buses, this.brt, this.motos, this.camiones, this.ciclistas, this.gente, this.totems, this.luzTotem, this.bicis, this.postes, this.lamparas, this.halos, this.columnas, this.flechas, this.hojas, this.conos, this.vagones, this.tranvia, this.cabinas, this.franjas, this.palomas];
+    this.todos = [this.carros, this.taxis, this.buses, this.brt, this.motos, this.camiones, this.ciclistas, this.gente, this.totems, this.luzTotem, this.bicis, this.postes, this.lamparas, this.halos, this.columnas, this.flechas, this.guia, this.hojas, this.conos, this.vagones, this.tranvia, this.cabinas, this.franjas, this.palomas];
     this.jug = null; this.jugY = null; this.otros = new Map();
     /* la ciudad va a tamaño real; la gente, un poco más grande para que se lea desde arriba (como en los juegos de mundo abierto
        vistos desde arriba): tú y los otros ciclistas con cuerpo 1,3 veces (1,5 con la cámara alejada y 1 bien cerca); la gente de los
@@ -288,6 +291,7 @@ export class Actores {
       ['las estaciones', () => this._estaciones(R, cerca, alc)],
       ['los semáforos', () => this._semaforos(R, cerca, alc)],
       ['las metas', () => this._metas(R, cerca)],
+      ['la guía del camino', () => this._guia(R)],
       ['las hojas y los conos', () => this._cosas(R, cerca, alc)],
       ['el transporte', () => this._transporte(R, cerca, alc)]
     ];
@@ -410,6 +414,17 @@ export class Actores {
       const [x, zv] = aValle(m.x, m.y), y = this.y(x, zv), r = Math.max(1.6, Math.min(9, ((m.r || 14) * 0.62) / PX())), col = m.col || '#ffc93c';
       this.columnas.poner(x, y, -zv, 0, r, col, 0, 0, m === R.target || m === R.way ? 26 : 14);
       if (m === R.target || m === R.way) { const b = Math.abs(Math.sin(this.t * 2.6)) * 1.2; this.flechas.poner(x, y + 5.5 + b, -zv, this.t * 1.6, 1.2, col); }
+    }
+  }
+  /* la guía del camino: chevrones verdes que flotan a 1,5 m sobre la ruta del GPS (cada 20 m, hasta unos 280 m), con una ola de luz
+     que corre hacia adelante. Como en Juega EnCicla, pero en el aire: nada se pinta en el suelo */
+  _guia(R) {
+    const G = R.gps, T = R.way || R.target; if (!T || !G || G.length < 2 || R.big || (R.libre && R.libre.on)) return;
+    const P = R.p, k = PX(); let n = 0;
+    for (let i = 0; i + 1 < G.length && n < 14; i++) {
+      const q = G[i], s = G[i + 1]; if (Math.hypot(q.x - P.x, q.y - P.y) < 9 * k) continue;
+      const [x, zv] = aValle(q.x, q.y), y = this.y(x, zv), ola = 0.5 + 0.5 * Math.sin(this.t * 5 - n * 0.8);
+      this.guia.poner(x, y + 2.2 + ola * 0.3, -zv, giroDe(Math.atan2(s.y - q.y, s.x - q.x)), 2.6 + ola * 0.4, n < 2 ? '#c4ec7c' : '#9bd341'); n++;
     }
   }
   _cosas(R, cerca, alc) {

@@ -368,10 +368,13 @@ class Ride {
   /* aviso del próximo giro: la flecha va dibujada, no como letra (hay celulares sin ↰ ↱ ◎ en sus fuentes y se veía un cuadro vacío) */
   chipGiro(c, x, y, k, t) {
     const fs = Math.round(13 * (Save.data.settings.big ? 1.15 : 1)); c.font = '700 ' + fs + 'px Cuerpo,system-ui,sans-serif';
-    const tw = c.measureText(t).width, W = Math.round(tw + fs + 22), H = fs + 12, x0 = Math.round(x - W / 2), y0 = Math.round(y - H / 2), ax = x0 + 9 + fs / 2, ay = y0 + H / 2, r = fs * .45;
+    const tw = c.measureText(t).width, W = Math.round(tw + fs + 22), H = fs + 12;
+    if (typeof Ctrl !== 'undefined' && Ctrl.pad && Ctrl.pad()) { const A = Ctrl.anchor(), RJ = 40 + 46 * Ctrl.size(); if (Math.abs(y - A.y) < RJ + H) x = Ctrl.side() === 'der' ? Math.min(x, A.x - RJ - 10 - W / 2) : Math.max(x, A.x + RJ + 10 + W / 2); }   // (16‑dic) nunca encima del joystick
+    x = Math.max(W / 2 + 6, Math.min(View.w - W / 2 - 6, x)); const x0 = Math.round(x - W / 2), y0 = Math.round(y - H / 2), ax = x0 + 9 + fs / 2, ay = y0 + H / 2, r = fs * .45;
     c.fillStyle = '#0a2342'; c.beginPath(); c.roundRect(x0, y0, W, H, H / 2); c.fill();
     c.strokeStyle = c.fillStyle = '#fff'; c.lineWidth = 2; c.lineCap = c.lineJoin = 'round';
-    if (k === 'llega') { c.beginPath(); c.arc(ax, ay, r, 0, TAU); c.stroke(); c.beginPath(); c.arc(ax, ay, r * .38, 0, TAU); c.fill(); }
+    if (k === 'recto') { c.beginPath(); c.moveTo(ax, ay + r); c.lineTo(ax, ay - r * .2); c.stroke(); c.beginPath(); c.moveTo(ax, ay - r * 1.1); c.lineTo(ax - r * .6, ay - r * .2); c.lineTo(ax + r * .6, ay - r * .2); c.closePath(); c.fill(); }
+    else if (k === 'llega') { c.beginPath(); c.arc(ax, ay, r, 0, TAU); c.stroke(); c.beginPath(); c.arc(ax, ay, r * .38, 0, TAU); c.fill(); }
     else { const s = k < 0 ? -1 : 1; c.beginPath(); c.moveTo(ax - s * r * .45, ay + r); c.lineTo(ax - s * r * .45, ay - r * .05); c.quadraticCurveTo(ax - s * r * .45, ay - r * .55, ax + s * r * .1, ay - r * .55); c.stroke();
       c.beginPath(); c.moveTo(ax + s * r * .95, ay - r * .55); c.lineTo(ax + s * r * .1, ay - r * 1.12); c.lineTo(ax + s * r * .1, ay + r * .02); c.closePath(); c.fill(); }
     c.textAlign = 'left'; c.textBaseline = 'middle'; c.fillText(t, ax + fs / 2 + 7, ay + 1);
@@ -436,7 +439,11 @@ class Ride {
       }
     }
     // próximo giro: un aviso pequeño y translúcido, abajo al centro (solo si hay un giro cerca)
-    if (T && !this.big && this.gps.length > 3) { const g = this.giro(); if (g) { c.save(); c.globalAlpha = .78; this.chipGiro(c, V.w / 2, V.h - 122, g.k, g.m + ' m'); c.restore(); } }
+    // (16‑dic) y si no hay giro cerca, la meta y cuánto falta, con la flecha de seguir derecho: la guía siempre a la vista
+    if (T && !this.big && this.gps.length > 3) { const g = this.giro(); c.save(); c.globalAlpha = .82;
+      if (g) this.chipGiro(c, V.w / 2, V.h - 122, g.k, g.m + ' m');
+      else { const dT = dist(this.p.x, this.p.y, T.x, T.y) * M_PER_PX, nm = String(T.label || '').replace(/^\S+\s(?=\S)/u, m => /\p{Extended_Pictographic}/u.test(m) ? '' : m).slice(0, 20); this.chipGiro(c, V.w / 2, V.h - 122, 'recto', (nm ? nm + ' · ' : '') + (dT >= 1000 ? (dT / 1000).toFixed(1).replace('.', ',') + ' km' : Math.max(10, Math.round(dT / 10) * 10) + ' m')); }
+      c.restore(); }
     // minimapa
     if (!opts.noMini) {
       // radar: ventana del mapa alrededor del jugador (el valle completo se ve tocándolo)

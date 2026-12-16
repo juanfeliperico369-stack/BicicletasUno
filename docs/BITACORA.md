@@ -1,5 +1,25 @@
 # BITÁCORA · Juega EnCicla
 
+## 16-dic-2026 · v3.17.0 (versionCode 31700) · La guía del camino de Juega EnCicla, en EnCicla 3D (para la presentación)
+
+**Qué cambió:**
+- **En EnCicla 3D, chevrones verdes flotando sobre la ruta del GPS:**
+  - están a unos 2 m del suelo, cada 20 m, hasta unos 280 m hacia adelante;
+  - una ola de luz corre hacia adelante;
+  - es la guía del 2D, pero en el aire: nada se pinta en el suelo (`src/3d/actores.js`, `_guia` y `chevron`).
+- **La guía siempre a la vista, en los dos juegos:**
+  - si hay un giro a menos de 200 m, sale el aviso de giro de siempre;
+  - si no, una tarjeta con la flecha de «sigue derecho», el nombre de la meta y cuánto falta («↑ Alumbrados del río · 4,5 km»).
+
+  Está en `src/js/30-ride.js`: `chipGiro`, ahora con `'recto'`.
+- **El aviso ya no tapa el joystick:** se corre a su lado.
+
+**Qué se probó:**
+- en Chromium a 412 × 860: la tarjeta se dibuja en cada cuadro del valle 3D y los chevrones se colocan (14 en la ruta);
+- `node tests/run.js`.
+
+**Para el relevo:** los APK salen de GitHub Actions con la etiqueta `v3.17.0` (`android.yml` y `android-3d.yml`), y la web de `publicar.yml` al hacer push a `main`.
+
 ## 15-dic-2026 · sin versión nueva · el Claude central: la seguridad y la nota de la reorganización
 - **El pedido del autor (15‑dic):** cada proyecto queda con su sección. La de EnCicla sigue aquí y termina su versión 3D; Run City pasa a la suya y el Claude central vuelve al motor y a Turno Cero.
 - **Qué se agregó:**
