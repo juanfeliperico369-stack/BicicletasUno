@@ -1,10 +1,10 @@
 /* =====================================================================
-   📏 MEDIR ESTE CELULAR Y 🚀 LLEGAR YA (ronda 3.5, Claude) · de Motor City: la página de medición de la 5.2 (`?medir`) y el
+   📏 MEDIR ESTE CELULAR Y 🚀 LLEGAR YA (v3.5) · de Motor City: la página de medición de la 5.2 (`?medir`) y el
    🚀 Ir del mapa grande de la 4.8.
-   1) 📏 MEDIR: lo que más falta es probar en un celular real (el autor tiene el suyo; las IA solo un Chromium con la CPU 4×
+   1) 📏 MEDIR: lo que más falta es probar en un celular real (aquí solo hay un Chromium con la CPU 4×
       lenta). En Más → «📏 Medir este celular» (o abriendo el juego con ?medir al final de la dirección), el juego pedalea
       solo 10 s por una avenida en la cenital y, si hay WebGL, 10 s en el mundo 3D; luego muestra un informe para copiar y
-      mandarle a las IA: cuadros por segundo, la mediana y el p95 de cada cuadro, los cuadros lentos, la pantalla, los núcleos,
+      compartir: cuadros por segundo, la mediana y el p95 de cada cuadro, los cuadros lentos, la pantalla, los núcleos,
       la memoria y la tarjeta gráfica. No sale nada de este celular: el informe solo se copia si tú lo copias.
    2) 🚀 LLEGAR YA: en el mapa grande del modo libre, con un destino marcado, te lleva de una vez (para explorar el valle sin
       pedalear 20 km). La ciudad del destino se dibuja por adelantado.
@@ -44,7 +44,7 @@ const Medir = JE.medir = {
   mostrar(r) {
     const json = JSON.stringify(r, null, 1), bien = r.cenital && r.cenital.mediana <= 34 && r.cenital.p95 <= 60;
     UI.modal(`<h2>📏 Este celular</h2><p class="m">${bien ? '✅ El juego va fluido en este equipo.' : '⚠️ Hay tirones: comparte el informe para que lo arreglemos.'}</p><pre style="white-space:pre-wrap;font:13px var(--fm);background:#ffffff14;padding:8px;border-radius:8px">${esc(this.informe(r))}</pre>
-      <p class="pag">Para mandarle a las IA</p><textarea id="medirJSON" readonly style="width:100%;height:150px;font:12px var(--fm);border-radius:8px;padding:6px;box-sizing:border-box">${esc(json)}</textarea>
+      <p class="pag">Para compartir el informe</p><textarea id="medirJSON" readonly style="width:100%;height:150px;font:12px var(--fm);border-radius:8px;padding:6px;box-sizing:border-box">${esc(json)}</textarea>
       <div class="col" style="display:flex;flex-direction:column;gap:10px;margin-top:10px"><button class="btn pri" id="medirCopiar">📋 Copiar</button><button class="btn" id="mClose">Listo</button></div>`, () => {
       $('#medirCopiar').onclick = async () => { try { await navigator.clipboard.writeText(json); UI.toast('📋 Copiado'); } catch (e) { const t = $('#medirJSON'); t.select(); try { document.execCommand('copy'); UI.toast('📋 Copiado'); } catch (e2) { UI.toast('Selecciona el texto y cópialo'); } } };
     });
@@ -56,7 +56,7 @@ const Medir = JE.medir = {
   const _mas = UI.renderMas;
   UI.renderMas = function () {
     _mas.apply(this, arguments); const ancla = $('#tab-mas [data-tamopt]'); if (!ancla || $('#tab-mas [data-medir]')) return; const d = document.createElement('div'); d.className = 'opt';
-    d.innerHTML = `<span>📏 Medir este celular<br><small class="m">20 s pedaleando solo; da un informe para mandarle a las IA</small></span><button class="btn sm" data-medir="1">Medir</button>`;
+    d.innerHTML = `<span>📏 Medir este celular<br><small class="m">20 s pedaleando solo; da un informe para compartir</small></span><button class="btn sm" data-medir="1">Medir</button>`;
     (ancla.closest('.opt') || ancla).after(d); d.querySelector('[data-medir]').onclick = () => { Snd.sfx('tap'); Medir.empezar(); };
   };
   /* ?medir en la dirección: mide al cargar */

@@ -1,5 +1,5 @@
 /* =====================================================================
-   LA CÁMARA ÚNICA (3.10.0 · Claude, 25‑nov‑2026)
+   LA CÁMARA ÚNICA (3.10.0)
    El autor: «Hay que eliminar las cámaras, la de maqueta, la de panorámica 2D, etc. Ya dije que debe prevalecer» el mundo
    «enteramente en un 3D, para jugarse en vista cenital de cámara más bien centrada y que se puede mover al gusto, acercarse y
    alejarse, y así añadiría un poco la forma de tercera persona».

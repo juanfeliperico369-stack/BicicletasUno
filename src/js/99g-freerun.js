@@ -1,5 +1,5 @@
 /* =====================================================================
-   FREERUN EN LA COMUNA 13 Y TRUCOS CON GESTO (ronda 3.2, Claude) · el autor: «lugares tipo skating para hacer paradas o trucos,
+   FREERUN EN LA COMUNA 13 Y TRUCOS CON GESTO (v3.2) · el autor: «lugares tipo skating para hacer paradas o trucos,
    hasta parkour», «el 2D para los modos laterales (carreras, side-scrolling)», y el plan (§ 6.3): «trucos con gesto y más zonas:
    las escaleras de la Comuna 13 con freerun lateral».
    A) FREERUN (2D de lado, en pixel): subes por las escaleras eléctricas, las de cemento, los techos y los callejones de la

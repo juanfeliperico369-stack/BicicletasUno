@@ -1,5 +1,5 @@
 /* =====================================================================
-   LOS ENCARGOS DE LOS VECINOS (ronda 3.3, Claude) · del plan § 4.5: «vecinos con encargos encadenados, 3 a 5 encargos cada
+   LOS ENCARGOS DE LOS VECINOS (v3.3) · del plan § 4.5: «vecinos con encargos encadenados, 3 a 5 encargos cada
    uno, con su final». Los vecinos son los personajes que ya viven en el valle (EnCicla y El Metro, 93-trama.js); las historias
    están en contenido/guion/encargos.json (texto aparte del código: se pueden escribir más sin programar).
    - Cuando un vecino tiene un encargo, sobre su nombre sale ❗; al acercarte, la acción «💬 Encargo» lo empieza.

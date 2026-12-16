@@ -1,7 +1,7 @@
 /* =====================================================================
-   MUNDO ABIERTO PRIMERO (Claude, 21‑nov‑2026) · regla del autor para todos los juegos de Motor City:
+   MUNDO ABIERTO PRIMERO · regla del autor para todos los juegos de Motor City:
    «mundo abierto desde el principio; el tutorial y el contexto de la historia son opcionales y nunca bloquean».
-   Antigravity lo midió en su auditoría G‑H28 (motor-city/reportes/2026-11-21-gemini-clasicos-4.1.md):
+   Se midió en la auditoría G‑H28:
    aquí ▶ Jugar abría «BIENVENIDA 1 DE 4» y luego «Crea tu personaje» (4 toques o más y desplazar).
    - ▶ Jugar entra DIRECTO al modo libre: pedaleando por el valle con un ciclista listo (1 toque).
      Con EnCicla abierta sale en bici de EnCicla; de noche o con suspensión, en su bici.

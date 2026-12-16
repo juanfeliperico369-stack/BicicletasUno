@@ -1,5 +1,5 @@
 /* =====================================================================
-   EL PERDÓN EN LOS SALTOS (ronda 3.3, Claude) · como en Celeste («Celeste & Forgiveness», Maddy Thorson): el juego hace lo que
+   EL PERDÓN EN LOS SALTOS (v3.3) · como en Celeste («Celeste & Forgiveness», Maddy Thorson): el juego hace lo que
    quisiste, no lo que tu dedo alcanzó a hacer. Si tocas «saltar» un instante ANTES de caer, el salto se guarda y sale justo al
    tocar el piso (antes ese toque se perdía en Run 3D y en la carrera de la ciclorruta, y en el freerun se volvía un truco).
    - Run 3D: guardado 0,16 s si vas cayendo.

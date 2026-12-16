@@ -1,12 +1,12 @@
-/* OpenAI GPT-6 · Geometría de ciclorrutas y acceso situado al runner (22-11-2026).
- * Parche aditivo: no sustituye el mundo ni los módulos de otras IA.
+/* Geometría de ciclorrutas y acceso situado al runner (22-11-2026).
+ * Parche aditivo: no sustituye el mundo ni otros módulos.
  * Sólo consulta la red cuando alguien quiere iniciar una actividad, nunca en cada frame.
  */
 (function () {
   'use strict';
   const umbralMetros = 12;
 
-  const CicloGeo = JE.cicloGeoGPT6 = {
+  const CicloGeo = JE.cicloGeo = JE.cicloGeoGPT6 = {
     /* Distancia real a segmentos y progresiva: la primera coordenada NO basta para hallar la vía próxima. */
     proyectar(via, pos) {
       const p = via && via.p;

@@ -1,5 +1,5 @@
 /* =====================================================================
-   FLUIDEZ Y CONTROLES (ronda 3.0, Claude) · el autor: «hay modos donde todo está roto y es injugable: los vehículos no se
+   FLUIDEZ Y CONTROLES (v3.0) · el autor: «hay modos donde todo está roto y es injugable: los vehículos no se
    mueven, van muy lento, los controles son engorrosos». Lo que midió tests/auditoria-modos.js (CPU 4× lenta, como un celular
    modesto): la bici a 14 cuadros por segundo con picos de 165 ms, y como cada paso se topaba en 50 ms, el juego perdía el
    30 % del tiempo real: todo en cámara lenta y a tirones. Aquí:

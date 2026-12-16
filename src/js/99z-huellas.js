@@ -1,5 +1,5 @@
 /* =====================================================================
-   99z · LAS HUELLAS REALES EN EL MODO LIBRE (renacimiento cenital, Fase 3 · Claude, 25‑nov‑2026)
+   99z · LAS HUELLAS REALES EN EL MODO LIBRE (renacimiento cenital, fase 3)
    Con la bandera del cenital (99y-cenital.js) y solo en el paseo libre, los lotes inventados (CityMap.lotesEtapas: casas
    repartidas a lo largo de las calles con medidas de catastro) se cambian por las huellas reales saneadas del Motor del Valle
    1.3: 626.140 edificios de OpenStreetMap, Microsoft y Google, sin ninguna casa sobre la calle ni sobre el agua.

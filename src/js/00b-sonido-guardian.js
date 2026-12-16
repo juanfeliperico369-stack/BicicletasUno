@@ -1,5 +1,5 @@
 /* =====================================================================
-   GUARDIÁN DEL SONIDO (Juega EnCicla 3.9.1 · Claude, 25‑nov‑2026)
+   GUARDIÁN DEL SONIDO (Juega EnCicla 3.9.1)
    El autor: «cuando se sale de la app aún sigue sonando la música» (El Metro, EnCicla y Turno Cero).
    Al salir de la app (o cambiar de pestaña, bloquear la pantalla o cerrar), todo el sonido se calla de una, en cualquier
    pantalla del juego:

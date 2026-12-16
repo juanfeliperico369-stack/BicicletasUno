@@ -1,5 +1,5 @@
 /* =====================================================================
-   EL TRANSPORTE EN EL MUNDO 3D (ronda 3.2, Claude) · lo que la cenital ya tenía (76-altura.js, 74-sistema.js y 35-life.js),
+   EL TRANSPORTE EN EL MUNDO 3D (v3.2) · lo que la cenital ya tenía (76-altura.js, 74-sistema.js y 35-life.js),
    ahora en volumen y con LOS MISMOS DATOS (un solo mundo):
    - el VIADUCTO del metro (líneas A y B) con su tablero, sus barandas y sus columnas cada 30 m; las ESTACIONES elevadas con
      su andén ancho, la cubierta con la franja del color de la línea, sus columnas y el edificio de acceso debajo;

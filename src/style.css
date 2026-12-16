@@ -464,7 +464,7 @@ body.mg3d21 #coach{top:auto!important;bottom:calc(var(--sab) + 112px)!important}
 #hoy21 .hoyE{font-size:calc(18px*var(--u))}
 #hoy21 small{opacity:.8;font-weight:500;white-space:nowrap}
 #camBar #bHoy{font-size:calc(18px*var(--u));background:#0a2342d0}
-/* v3.3 · Ronda 3.0+ (Gemini/Antigravity): horizontal 860x412 limpio, selector de cámaras 3D/2D/Pixel y tarjetas RPG/Actividades */
+/* v3.3: horizontal 860x412 limpio, selector de cámaras 3D/2D/Pixel y tarjetas RPG/Actividades */
 #camBar button{text-shadow:0 0 4px rgba(255,255,255,.45)}
 #camBar button svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 #goalsMini .more{background:#0a2342cc;color:#c4ec7c;opacity:1;padding:2px 6px;border-radius:8px;width:fit-content}

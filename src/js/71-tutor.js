@@ -24,7 +24,7 @@ const Tutor = JE.tutor = {
     add('hola', '¡Hola, ' + Save.data.profile.name + '! Soy ' + C[0] + ', ' + C[1] + '. ' + r.desc, () => this.t > .6);
     if (map) {
       add('mover', 'Arrastra el dedo en cualquier parte para moverte (o usa las flechas). Yo voy a tu lado.', () => this.t > 1);
-      add('ruta', 'La línea punteada te lleva a la siguiente tarea. Cada número del mapa es una tarea.', () => M.ride.stats.dist > 30 * WK || this.t > 14);
+      add('ruta', 'Las flechas verdes te llevan a la siguiente tarea. Cada número del mapa es una tarea.', () => M.ride.stats.dist > 30 * WK || this.t > 14);
     }
     add('extra', TUT_EXTRA[roleId] || r.how[1], () => this.t > (map ? 8 : 3));
     add('mg', 'Esta es la tarea. El título de arriba y el aviso de abajo te dicen qué hacer. ' + (r.how[1] || ''), () => this.subSeen);

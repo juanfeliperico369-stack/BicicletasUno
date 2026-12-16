@@ -1,8 +1,8 @@
 /* =====================================================================
-   RENDIMIENTO QUE SE NOTA (ronda 3.8, Claude) · para pasar la compuerta de publicar.yml (la prueba de GPT-6: 2 km por una
+   RENDIMIENTO QUE SE NOTA (v3.8) · para pasar la compuerta de publicar.yml (la prueba: 2 km por una
    vía real con la CPU 4× lenta, p95 < 50 ms y ningún cuadro > 120 ms). Medido con el perfilador de Chromium en ese recorrido:
-   1) LA CICLORRUTA MÁS CERCANA, EN CADA CUADRO. El botón «Runner» (99p, Gemini) pregunta en cada cuadro si estás en una
-      ciclorruta, y la respuesta (99r, GPT-6) proyectaba la posición sobre TODOS los segmentos de TODAS las ciclorrutas del
+   1) LA CICLORRUTA MÁS CERCANA, EN CADA CUADRO. El botón «Runner» (99p) pregunta en cada cuadro si estás en una
+      ciclorruta, y la respuesta (99r) proyectaba la posición sobre TODOS los segmentos de TODAS las ciclorrutas del
       valle: más del 4 % del tiempo de CPU del recorrido. Ahora hay un ÍNDICE ESPACIAL (celdas de 256 px): solo se miden las
       vías que tienen un segmento cerca. El resultado es el mismo (la vía más cercana dentro del radio está, por fuerza, en
       esas celdas); para «la más cercana del valle» se busca en anillos crecientes y, si no aparece, como antes.
@@ -27,7 +27,7 @@
     paso(quien) { this.ult[quien] = this.n; }
   };
   /* ---------- 1) índice espacial de las ciclorrutas ---------- */
-  const G = JE.cicloGeoGPT6;
+  const G = JE.cicloGeo;
   if (G && G.proyectar) {
     const CELDA = 256; let idx = null, mapaIdx = null;
     const indexar = mapa => {

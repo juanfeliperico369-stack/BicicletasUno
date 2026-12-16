@@ -1,9 +1,9 @@
 /* =====================================================================
-   MODOS EVOLUCIÓN 3.3 + 5 SKATEPARKS ABIERTOS + RUNNER EN CICLORRUTA (Gemini · Antigravity)
-   Armonizado con 99c-trucos.js (Claude), 99h-valle-vivo.js (Claude) y 99r-ciclo-geometria-gpt6.js (OpenAI GPT-6).
-   Incluye los 6 modos clave pedidos por el autor y el plan multi-IA (§ 4–6):
+   MODOS EVOLUCIÓN 3.3 + 5 SKATEPARKS ABIERTOS + RUNNER EN CICLORRUTA
+   Armonizado con 99c-trucos.js, 99h-valle-vivo.js y 99r-ciclo-geometria.js.
+   Incluye los 6 modos clave pedidos por el autor y el plan (§ 4–6):
    1) 🏆 Copa del Valle (Super Arcade Racing · referente #1): 3 circuitos callejeros reales en JE.map,
-      3 rivales IA, rebufo (slipstream), flechas de vértice en el asfalto y banderas en el mundo abierto.
+      3 rivales, rebufo (slipstream), flechas de vértice en el asfalto y banderas en el mundo abierto.
    2) 🍔 Domicilio Sostenible (Crazy Taxi / Parcel Corps / #DRIVE): entregas contrarreloj de sabores paisas
       en JE.map con flecha diegética, recarga de reloj por racha y bono de frescura.
    3) 📡 Monitoreo 911 del Valle (911 Operator / CityRT): despacho táctico en tiempo real de camiones,
@@ -86,10 +86,10 @@
       if (JE.rpg && JE.rpg.ganarSkill) JE.rpg.ganarSkill('tecnica', 4 + R._trCombo * 2, nombre);
       return true;
     },
-    /* Respeta la proyección exacta por segmentos de 99r-ciclo-geometria-gpt6.js cuando está cargada */
+    /* Respeta la proyección exacta por segmentos de 99r-ciclo-geometria.js cuando está cargada */
     enCiclovia(R) {
       if (!R || !R.map) return false;
-      if (JE.cicloGeoGPT6 && R.mode && JE.cicloGeoGPT6.enCiclovia) return JE.cicloGeoGPT6.enCiclovia(R.mode);
+      if (JE.cicloGeo && R.mode && JE.cicloGeo.enCiclovia) return JE.cicloGeo.enCiclovia(R.mode);
       if (R.tileAt() === TT.CICLO) return true;
       const P = R.p, near = R.map.chainsNear ? R.map.chainsNear(P.x - 16, P.y - 16, 32, 32) : [];
       for (let i = 0; i < near.length; i++) {
@@ -466,7 +466,7 @@
   }
   JE.modos.registrar({ id: 'copa', name: 'Copa del Valle', cls: ModeCopa, emoji: '🏆', icon: 'estrella',
     niveles: ['Circuito Laureles', 'Sprint Ciudad del Río', 'Circuito Atanasio'],
-    desc: 'Carreras callejeras arcade (estilo Super Arcade Racing) sobre calles reales de Medellín con rivales IA y rebufo.',
+    desc: 'Carreras callejeras arcade (estilo Super Arcade Racing) sobre calles reales de Medellín con rivales y rebufo.',
     how: ['Sigue los chevrons verdes hacia cada vértice del circuito.', 'Pégate detrás de un rival para activar ¡Rebufo! y adelantar.', 'Completa las vueltas en el podio y rompe tu récord.'] });
 
   /* ---------- 2) 🍔 DOMICILIO SOSTENIBLE CONTRARRELOJ (Crazy Taxi / Parcel Corps / #DRIVE) ---------- */

@@ -1,4 +1,4 @@
-/* K-1 · OpenAI GPT-6 + Codex · EnCicla 3.6
+/* K-1 · EnCicla 3.6
  * Un trozo de ciudad deja de construirse íntegro dentro del cuadro que lo solicita.
  * Cada etapa se reanuda en rAF con presupuesto de 6 ms. Si falta Canvas, mantiene
  * el render original; el terreno base se ve mientras se completa.
@@ -11,7 +11,7 @@
   const previa = CityMap.chunkG;
   const cola = [], muestras = [], limiteMuestras = 240, presupuesto = 6;
   let activo = false;
-  const P = JE.chunksGPT6 = {
+  const P = JE.chunks = JE.chunksGPT6 = {
     version: '3.10.1', presupuestoMs: presupuesto, creados: 0, terminados: 0,
     cancelados: 0, errores: 0, maxEtapaMs: 0, maxCuadroMs: 0, latencias: [],   /* 3.10.1: ms desde que se pide un trozo hasta que queda completo */
     muestras, get pendientes() { return cola.length; },
@@ -24,7 +24,7 @@
   const reloj = () => (typeof performance !== 'undefined' && performance.now)
     ? performance.now() : Date.now();
   const valido = trabajo => trabajo.map.chunks2.get(trabajo.key) === trabajo.canvas;
-  /* 3.10.1 · FASE A, LA CARGA SIN HUECOS (Claude, 25‑nov‑2026; el autor: «El mundo en tercera persona no carga en totalidad ni
+  /* 3.10.1 · FASE A, LA CARGA SIN HUECOS (el autor: «El mundo en tercera persona no carga en totalidad ni
    * aunque avances más»). Medido con la compuerta de 2 km y CPU 4×: de 32 a 40 trozos pedidos, 0 terminados y 21 a 40 cancelados.
    * La cola iba en ronda (una etapa de cada trozo por turno): ninguno terminaba, y al moverse se botaban a medio hacer.
    * Ahora:
@@ -67,7 +67,7 @@
   function reanudar(ts) {
     activo = false;
     const inicio = reloj(); let n = 0; ordenar();
-    /* 3.8 (Claude): un solo presupuesto por cuadro para todo el trabajo de fondo (JE.fondo, 99v): si el cuadro ya va
+    /* 3.8: un solo presupuesto por cuadro para todo el trabajo de fondo (JE.fondo, 99v): si el cuadro ya va
      * cargado, se hace una sola etapa (siempre al menos una, para no detenerse). */
     const F = JE.fondo, lim = F && F.limite ? F.limite(ts, presupuesto) : presupuesto;
     if (F && F.turno && cola.length) { if (lim <= 0 && !F.turno(ts, 'suelo', 0)) { pedir(); return; } F.paso('suelo'); }
@@ -80,7 +80,7 @@
       let paso;
       if (!t.it) { const w = typeof t.ctx.drawImage === 'function' ? document.createElement('canvas') : null; if (w) w.width = w.height = t.tam; const wc = w && w.getContext('2d', { alpha: false }); if (!wc) { t.obra = null; t.it = t.fab(t.ctx); } else { wc.imageSmoothingEnabled = false; t.obra = w; t.it = t.fab(wc); } }   /* 3.10.1: el lienzo de obra nace cuando le toca (sin drawImage, se pinta directo) */
       try { paso = t.it.next(); }
-      catch (e) { cola.shift(); P.errores++; P.cancelados++; if (typeof console !== 'undefined') console.error('Chunk GPT-6', e); continue; }
+      catch (e) { cola.shift(); P.errores++; P.cancelados++; if (typeof console !== 'undefined') console.error('Trozo de ciudad', e); continue; }
       const ms = reloj() - a;
       P.maxEtapaMs = Math.max(P.maxEtapaMs, ms);
       if (muestras.length >= limiteMuestras) muestras.shift();

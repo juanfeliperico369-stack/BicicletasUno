@@ -1,5 +1,5 @@
 /* =====================================================================
-   🧪 MODO PRUEBA (ronda 3.3, Claude) · para probar el juego con personas reales (niños, abuelos, amigos) sin internet y sin
+   🧪 MODO PRUEBA (v3.3) · para probar el juego con personas reales (niños, abuelos, amigos) sin internet y sin
    datos personales. Nielsen («Why You Only Need to Test with 5 Users», 2000): con 5 personas parecidas se ven la mayoría de
    los problemas, pero grupos distintos (niños y adultos) se prueban APARTE, y rinden más tres rondas de 5 que una de 15.
    Prendido en Más → «🧪 Modo prueba», cada partida guarda, solo en este celular:

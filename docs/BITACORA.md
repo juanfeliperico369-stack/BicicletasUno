@@ -1,5 +1,18 @@
 # BITÁCORA · Juega EnCicla
 
+## 16-dic-2026 · v3.17.1 (versionCode 31701) · El juego limpio de notas y firmas de IA
+
+**Qué cambió** (pedido del autor):
+- **Textos que ve el jugador:**
+  - «rivales IA» pasa a «rivales»;
+  - la medición del celular ya no dice «para mandarle a las IA»;
+  - la pista vieja «sigue la línea punteada» pasa a «sigue las flechas verdes», en el juego, el tutor y la página.
+- **Comentarios del código:** se quitaron las firmas y referencias a IA en 44 archivos («ronda 3.3, Claude», «Gemini · Antigravity», «OpenAI GPT‑6», rutas a buzones de IA…). Se conserva lo que explica el código.
+- **Nombres neutros:**
+  - `JE.cicloGeo` y `JE.chunks` quedan como los nombres de uso; los viejos (`…GPT6`) quedan solo como alias para las pruebas;
+  - `99r-ciclo-geometria-gpt6.js` pasa a `99r-ciclo-geometria.js`.
+- Nada cambia en la lógica del juego.
+
 ## 16-dic-2026 · v3.17.0 (versionCode 31700) · La guía del camino de Juega EnCicla, en EnCicla 3D (para la presentación)
 
 **Qué cambió:**

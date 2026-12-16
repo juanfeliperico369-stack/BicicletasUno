@@ -1,5 +1,5 @@
 /* =====================================================================
-   LOS MÓDULOS DENTRO DEL MUNDO ABIERTO (ronda 3.0, Claude) · regla del autor: «todo módulo de juego debe estar presente en el
+   LOS MÓDULOS DENTRO DEL MUNDO ABIERTO (v3.0) · regla del autor: «todo módulo de juego debe estar presente en el
    mundo abierto y, cuando se desee jugar allí, debe ser la misma experiencia que en el módulo cerrado».
    - Cada oficio tiene su LUGAR REAL en el valle: en cualquier estación EnCicla se atiende (Anfitrión), se repara el tótem
      (Técnico), se limpia (Limpieza) y se apoya la zona (Apoyo); en Casa EnCicla (la bodega) están Bodega, Mecánico, Balance,

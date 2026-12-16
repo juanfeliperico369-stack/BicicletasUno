@@ -271,7 +271,7 @@ const UI = JE.ui = {
   confirm(q, yes) { this.modal(`<h2>¿Seguro?</h2><p class="m">${esc(q)}</p><div class="col"><button class="btn amb" id="mYes">Sí</button><button class="btn gh" id="mClose">No</button></div>`, () => { $('#mYes').onclick = () => { this.closeModal(); yes(); }; }); },
   howto() {
     this.modal(`<h2>Cómo jugar</h2><div class="howto">
-    <div><b>1</b><span><b>Pedalear:</b> arrastra el dedo en cualquier parte de la pantalla hacia donde quieres ir (o usa flechas/WASD). La línea punteada te guía.</span></div>
+    <div><b>1</b><span><b>Pedalear:</b> arrastra el dedo en cualquier parte de la pantalla hacia donde quieres ir (o usa flechas/WASD). Las flechas verdes te guían.</span></div>
     <div><b>2</b><span><b>Ciclorrutas verdes:</b> son más rápidas y seguras. Evita los carros: ¡usa el timbre!</span></div>
     <div><b>3</b><span><b>Minimapa:</b> tócalo para ver la vista general del valle.</span></div>
     <div><b>4</b><span><b>Turnos:</b> cada oficio tiene 3 turnos con 3 metas. La primera es obligatoria. Gana estrellas para ascender.</span></div>
@@ -369,7 +369,7 @@ const Game = JE.game = {
   applyView() { const a = this.mode.sub || this.mode, v = a.view || { kind: 'map' }, S = Save.data.settings, k = v.kind + v.dw + v.dh + (S.gfx || '') + (S.vista || ''); if (this._vk !== k) { this._vk = k; View.setMode(v.kind, v.dw, v.dh); } },
   loop(t) {
     if (!this.mode) return;
-    /* 3.0.1 (Claude, pendiente 3 de GPT-6): antes el paso se topaba en 50 ms y, a pocos cuadros por segundo, todo iba en cámara lenta.
+    /* 3.0.1 : antes el paso se topaba en 50 ms y, a pocos cuadros por segundo, todo iba en cámara lenta.
        Ahora el tiempo real del cuadro (hasta 200 ms) se reparte en subpasos de 50 ms: va al ritmo del reloj a cualquier FPS. */
     const real = Math.min(.2, Math.max(0, (t - this.last) / 1000)), n = Math.max(1, Math.ceil(real / .05)), dt = real / n; this.last = t;
     try {

@@ -1,4 +1,4 @@
-/* K-2 · OpenAI GPT-6/Codex · fondos laterales opcionales. Sin red. */
+/* K-2 · fondos laterales opcionales. Sin red. */
 (function () {
   'use strict';
   const paquetes = typeof CAPAS_EMBEBIDAS !== 'undefined' ? CAPAS_EMBEBIDAS : {};
@@ -30,7 +30,7 @@
   }
   JE.capas = {
     tiene(id) { return Array.isArray(paquetes[id]) && paquetes[id].length === 4 && [0,1,2,3].every(k => carga[id + ':' + k]); },
-    /* 3.8 (Claude, revisión de las capturas de 412×860 que pide CLAUDE.md): la capa 1 es un cielo OPACO de franjas planas
+    /* 3.8 (revisión de las capturas de 412×860): la capa 1 es un cielo OPACO de franjas planas
      * (crema/azul, rojo/naranja); estirada al alto del celular tapaba el cielo degradado que ya pinta cada modo y dejaba
      * un borde duro a media pantalla. Por defecto se dibujan las capas 2 a 4 (con transparencia) sobre el cielo del modo;
      * quien no tenga cielo propio pide { conCielo: true }. */

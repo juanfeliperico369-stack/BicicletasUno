@@ -1,5 +1,5 @@
 /* =====================================================================
-   PULIDO DE LOS MODOS «A MEDIAS» (ronda 3.2, Claude) · lo que marcaron la auditoría (tests/auditoria-modos.js) y las capturas:
+   PULIDO DE LOS MODOS «A MEDIAS» (v3.2) · lo que marcaron la auditoría (tests/auditoria-modos.js) y las capturas:
    1) RUN 3D: arrancaba sin nada que recoger en los primeros 26 m (0 puntos en 4 s). Ahora sale con una fila de hojas en tu
       carril, como las monedas de salida de los corredores sin fin, y el piloto de pruebas también junta hojas (no solo esquiva).
    2) BODEGA en el celular vertical: el estante quedaba bajo la barra de arriba y medio celular era piso vacío. Ahora el estante

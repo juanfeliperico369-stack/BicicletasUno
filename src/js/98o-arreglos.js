@@ -1,5 +1,5 @@
 /* =====================================================================
-   ARREGLOS DE ENCICLA (Claude, 21‑nov‑2026) · los que Codex describió en coord/buzon/20261120-2121-codex-relevo.md
+   ARREGLOS DE ENCICLA · los del relevo del 20‑nov
    y nunca llegaron a GitHub. El autor pidió resolverlos. Reproducidos y comprobados en tests/regresion-encicla.js.
    1) Bici prestada: al cambiar de la bici de EnCicla a otro vehículo, la bici quedaba guardada en el modo (M.parked) y no
       en la vía (R.parked): no contaba como abandonada y se podía volver a montar desde cualquier lugar del mapa.

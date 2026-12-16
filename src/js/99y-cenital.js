@@ -1,5 +1,5 @@
 /* =====================================================================
-   99y · EL CENITAL NUEVO EN EL MODO LIBRE (renacimiento cenital, Fase 2 · Claude, 24‑nov‑2026)
+   99y · EL CENITAL NUEVO EN EL MODO LIBRE (renacimiento cenital, fase 2)
    Solo en el paseo libre (Usuario → modo libre, mode.free), detrás de una bandera (decisión 3 del autor). Los 9 oficios
    (incluidos los cenitales: Usuario, Apoyo, Técnico, Balance y Supervisor), los turnos y los minijuegos siguen con el render
    de hoy: este archivo solo envuelve funciones y mira la bandera.

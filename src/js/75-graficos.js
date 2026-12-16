@@ -194,7 +194,7 @@ Object.assign(CityMap, {
     const key = cx + ',' + cy, C0 = this.lotC, R = C0.get(key); if (R) { C0.delete(key); C0.set(key, R); return R; }
     const it = this.lotesEtapas(cx, cy); let r; while (!(r = it.next()).done); return r.value;   /* 3.8: el mismo cálculo, de una vez */
   },
-  /* 3.8 (Claude) · los lotes POR PARTES: el cálculo cede (yield) cuando lleva ~3 ms, para que el iterador de los trozos (K-1,
+  /* 3.8 · los lotes POR PARTES: el cálculo cede (yield) cuando lleva ~3 ms, para que el iterador de los trozos (K-1,
      99w) y la cola de 99v-rendimiento repartan un trozo pesado (de 12 a 58 ms con la CPU 4× lenta) en varios cuadros.
      El resultado es idéntico al de antes: solo cambia cuándo se calcula. */
   *lotesEtapas(cx, cy) {
@@ -498,7 +498,7 @@ Ride.prototype.draw3D = function (c, ox, oy, vw, vh) {
     const AP = M.altG && M.altG.get(cx + ',' + cy); if (AP) for (const b of AP) { const x = b.x - ox, y = b.y - oy; if (x > vw + mg + 40 || y > vh + mg + 40 || x < -mg - 40 || y < -mg - 40) continue; b.dd = (x - px) * (x - px) + (y - py) * (y - py); L.push(b); }   /* lo que va en alto: viaducto del metro, estaciones elevadas y puentes (76-altura.js) */
     const ST = M.sitTrozo(cx, cy); if (ST) for (const b of ST.e) { if (b.oculto || (b.fl < 3 && !b.P) || Math.floor(b.x / S) !== cx || Math.floor(b.y / S) !== cy) continue; const x = b.x - ox, y = b.y - oy, m2 = ((b.zt || b.z) > .6 ? mg + 200 : mg) + (b.bb[2] - b.bb[0]) / 2; if (x > vw + m2 || y > vh + m2 || x < -m2 || y < -m2) continue; b.dd = (x - px) * (x - px) + (y - py) * (y - py); L.push(b); }   /* edificios reales de los sitios (22-sitios.js) */
   }
-  /* 3.8 (Claude): las líneas de los pisos y del borde del techo miden medio px del mundo; si eso queda en menos de 1,6 px de
+  /* 3.8: las líneas de los pisos y del borde del techo miden medio px del mundo; si eso queda en menos de 1,6 px de
      la pantalla (celulares de densidad 1), se dibujan de 1 px exacto: Skia las traza por su camino rápido («hairline»), unas
      6 veces más barato con la CPU lenta, y se ven igual. En pantallas densas no cambia nada. */
   const Tm = c.getTransform(), kz = Math.hypot(Tm.a, Tm.b) || 1, lw = .5 * kz <= 1.6 ? .99 / kz : .5;

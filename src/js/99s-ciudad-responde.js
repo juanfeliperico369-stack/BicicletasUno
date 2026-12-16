@@ -1,5 +1,5 @@
 /* =====================================================================
-   LA CIUDAD TE RESPONDE (ronda 3.5, Claude) · traído de Motor City 5.2 «Ciudad viva» (MC.CiudadViva con tono 'familia') y
+   LA CIUDAD TE RESPONDE (v3.5) · traído de Motor City 5.2 «Ciudad viva» (MC.CiudadViva con tono 'familia') y
    adaptado a EnCicla. Del motor se toma la idea, no el código: las «reglas de respuesta» (como los diálogos de Left 4 Dead 2,
    de Valve): cada frase trae condiciones y se dice la MÁS ESPECÍFICA que cumpla, sin repetir lo dicho hace poco.
    - QUÉ OYE la gente: el TIMBRE, un CHOQUE, que le pases muy cerca a un PEATÓN, que te pases un SEMÁFORO en rojo, un TRUCO en

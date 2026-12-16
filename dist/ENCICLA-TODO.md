@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.17.0 · compilado el 2026-12-16.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v3.17.1 · compilado el 2026-12-16.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v3.17.0)
+## 2.3 Estado actual (v3.17.1)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-16 | Claude Code | documento creado (v3.17.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-16 | Claude Code | documento creado (v3.17.1) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2263,6 +2263,39 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 # Anexo C · Bitácora de desarrollo
 
 ## BITÁCORA · Juega EnCicla
+
+### 16-dic-2026 · v3.17.1 (versionCode 31701) · El juego limpio de notas y firmas de IA
+
+**Qué cambió** (pedido del autor):
+- **Textos que ve el jugador:**
+  - «rivales IA» pasa a «rivales»;
+  - la medición del celular ya no dice «para mandarle a las IA»;
+  - la pista vieja «sigue la línea punteada» pasa a «sigue las flechas verdes», en el juego, el tutor y la página.
+- **Comentarios del código:** se quitaron las firmas y referencias a IA en 44 archivos («ronda 3.3, Claude», «Gemini · Antigravity», «OpenAI GPT‑6», rutas a buzones de IA…). Se conserva lo que explica el código.
+- **Nombres neutros:**
+  - `JE.cicloGeo` y `JE.chunks` quedan como los nombres de uso; los viejos (`…GPT6`) quedan solo como alias para las pruebas;
+  - `99r-ciclo-geometria-gpt6.js` pasa a `99r-ciclo-geometria.js`.
+- Nada cambia en la lógica del juego.
+
+### 16-dic-2026 · v3.17.0 (versionCode 31700) · La guía del camino de Juega EnCicla, en EnCicla 3D (para la presentación)
+
+**Qué cambió:**
+- **En EnCicla 3D, chevrones verdes flotando sobre la ruta del GPS:**
+  - están a unos 2 m del suelo, cada 20 m, hasta unos 280 m hacia adelante;
+  - una ola de luz corre hacia adelante;
+  - es la guía del 2D, pero en el aire: nada se pinta en el suelo (`src/3d/actores.js`, `_guia` y `chevron`).
+- **La guía siempre a la vista, en los dos juegos:**
+  - si hay un giro a menos de 200 m, sale el aviso de giro de siempre;
+  - si no, una tarjeta con la flecha de «sigue derecho», el nombre de la meta y cuánto falta («↑ Alumbrados del río · 4,5 km»).
+
+  Está en `src/js/30-ride.js`: `chipGiro`, ahora con `'recto'`.
+- **El aviso ya no tapa el joystick:** se corre a su lado.
+
+**Qué se probó:**
+- en Chromium a 412 × 860: la tarjeta se dibuja en cada cuadro del valle 3D y los chevrones se colocan (14 en la ruta);
+- `node tests/run.js`.
+
+**Para el relevo:** los APK salen de GitHub Actions con la etiqueta `v3.17.0` (`android.yml` y `android-3d.yml`), y la web de `publicar.yml` al hacer push a `main`.
 
 ### 15-dic-2026 · sin versión nueva · el Claude central: la seguridad y la nota de la reorganización
 - **El pedido del autor (15‑dic):** cada proyecto queda con su sección. La de EnCicla sigue aquí y termina su versión 3D; Run City pasa a la suya y el Claude central vuelve al motor y a Turno Cero.

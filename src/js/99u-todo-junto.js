@@ -1,7 +1,6 @@
 /* =====================================================================
-   TODO JUNTO (ronda 3.5, Claude) · como el «Todo junto» de Motor City 5.1: lo que hicieron las tres IA, en una sola experiencia.
-   En la 3.4 quedaron dos sistemas que hacían lo mismo, con los mismos vecinos: las habilidades (las de Claude y el RPG de
-   Gemini, con dos «Resistencia») y los encargos (los de los vecinos en el valle y los arcos de mentores del «Valle Vivo»). Y
+   TODO JUNTO (v3.5) · como el «Todo junto» de Motor City 5.1: todo en una sola experiencia.
+   En la 3.4 quedaron dos sistemas que hacían lo mismo, con los mismos vecinos: las habilidades (las del valle y el RPG, con dos «Resistencia») y los encargos (los de los vecinos en el valle y los arcos de mentores del «Valle Vivo»). Y
    tres puertas a las actividades: «Oficios aquí», el hub «🗺️ Valle Vivo» y «🧭 Hoy en el valle». Aquí:
    1) HABILIDADES: un solo panel (📔 Mi diario y habilidades): Pedaleo y Conocer el valle, y las cuatro del RPG (Resistencia,
       Técnica y trucos, Oficio y estrategia, Cultura cívica). Las subidas y los trucos de las plazas suman a las del RPG
@@ -54,12 +53,12 @@
       b.onclick = e => { e.stopPropagation(); this.cerrar(); RPG.abrirHub(M, 'act'); }; el.append(b); return r;
     };
   }
-  /* ---------- 4) LA PESTAÑA «MÁS», EN SEIS SECCIONES (3.8 · propuesta de la auditoría A-4 de Gemini, § 3). Medía 3.085 px
+  /* ---------- 4) LA PESTAÑA «MÁS», EN SEIS SECCIONES (3.8 · propuesta de la auditoría A-4, § 3). Medía 3.085 px
      (más de 3,5 pantallas) y once módulos le iban agregando filas donde cabían: «Música» arriba y «Estilo musical» casi al
      final; «Medir» arriba y «Diagnóstico» abajo. Ahora, después de que TODOS los módulos arman la pestaña (se instala al
      terminar de cargar, así queda por fuera de todos), cada fila se lleva a su sección <details> nativa (teclado y lector de
      pantalla sin nada extra). No se quita ni se cambia ninguna opción: los mismos nodos, con sus manejadores. Lo que no
-     esté en el mapa (una opción nueva de otra IA) cae en la primera sección, nunca desaparece. «Controles» y «⚙️
+     esté en el mapa (una opción nueva) cae en la primera sección, nunca desaparece. «Controles» y «⚙️
      Flexibilidad» abrían la misma ventana: quedan en una sola fila. ---------- */
   const SECC = [
     { id: 'manejo', t: '🎮 Manejo, ritmo y controles', abre: true, sel: ['#mCtrl', '[data-asist]', '[data-pace]', '[data-vel]', '[data-sw="hints"]', '[data-sw="vib"]'] },

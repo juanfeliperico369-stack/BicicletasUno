@@ -1,8 +1,8 @@
 /* =====================================================================
    LA REVOLUCIÓN v2.0: las dos entregas del plan único, en un solo juego
-   - De Gemini (código): Run EnCicla 3D (91-runner.js), los 7 vehículos con su física (92-vehiculos.js),
+   - Del código: Run EnCicla 3D (91-runner.js), los 7 vehículos con su física (92-vehiculos.js),
      la trama «Ruedas y Rieles» (93-trama.js), los túneles y el GPS de dos niveles.
-   - De ChatGPT (arte): TallerValle (91-taller-arte.js), la carrera de la ciclorruta de 3 carriles (92-ciclovia.js)
+   - Del arte: TallerValle (91-taller-arte.js), la carrera de la ciclorruta de 3 carriles (92-ciclovia.js)
      y «El boleto de Rosalba» (contenido/guion/fragmentos.json).
    Aquí se juntan:
    1) las dos carreras sin fin en el menú, con tres niveles cada una (JE.modos, 91-modos.js);

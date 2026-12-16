@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 
 const source = fs.readFileSync(new URL('../src/js/92-ciclovia.js', import.meta.url), 'utf8');
-const patch = fs.readFileSync(new URL('../src/js/99r-ciclo-geometria-gpt6.js', import.meta.url), 'utf8');
+const patch = fs.readFileSync(new URL('../src/js/99r-ciclo-geometria.js', import.meta.url), 'utf8');
 const clase = source.slice(source.indexOf('class TramoCiclista'), source.indexOf('class CarreraCiclovia'));
 assert.ok(clase.includes('class TramoCiclista'), 'No se encontró clase original: el test requiere revisión');
 const avisos = [];

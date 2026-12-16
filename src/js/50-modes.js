@@ -2,7 +2,7 @@
    MODOS DE JUEGO (escalafón EnCicla) + novedades + mejoras
    ===================================================================== */
 const ROLES = [
-  { id: 'usuario', name: 'Usuario', tier: 'Ciudadanía', icon: 'usuario', vista: 'Cenital · mundo libre', unlock: 0, desc: 'Toma una bici y recorre el valle por las ciclorrutas. Devuélvela antes de 60 minutos.', how: ['Arrastra el dedo para pedalear (o usa las flechas).', 'Sigue la línea punteada y la flecha amarilla.', 'Recoge hojas verdes y postales de la ciudad.'] },
+  { id: 'usuario', name: 'Usuario', tier: 'Ciudadanía', icon: 'usuario', vista: 'Cenital · mundo libre', unlock: 0, desc: 'Toma una bici y recorre el valle por las ciclorrutas. Devuélvela antes de 60 minutos.', how: ['Arrastra el dedo para pedalear (o usa las flechas).', 'Sigue las flechas verdes y la flecha amarilla.', 'Recoge hojas verdes y postales de la ciudad.'] },
   { id: 'anfitrion', name: 'Anfitrión', tier: 'Operación de estación', icon: 'anfitrion', vista: 'Panorámica · arcade', unlock: 1, desc: 'Atiende la ventanilla: presta, recibe, revisa tarjetas y organiza las bicis.', how: ['Toca al usuario de la fila.', 'Revisa la tarjeta y elige una bici con luz verde.', 'Las bicis dañadas van al TALLER (caja roja).'] },
   { id: 'mecanico', name: 'Mecánico', tier: 'Taller', icon: 'mecanico', vista: 'Lateral · puzzle de rapidez', unlock: 3, desc: 'Repara bicis contra el reloj: cada falla tiene su herramienta.', how: ['Mira la falla que parpadea en la bici.', 'Toca la herramienta del MISMO COLOR.', 'Con la bomba, toca ¡YA! en la zona verde.'] },
   { id: 'bodega', name: 'Bodega', tier: 'Taller', icon: 'bodega', vista: 'Lateral · organización rápida', unlock: 5, desc: 'Clasifica los repuestos y carga las bicis nuevas al camión.', how: ['Espera que la pieza llegue al ESCÁNER.', 'Toca la caja de su mismo color.', 'Llena el camión con 10 bicis nuevas.'] },
@@ -190,7 +190,7 @@ class ModeUsuario extends MapMode {
       else if (T === 2) this.goal('Respeta los semáforos (0 en rojo)', false, () => this.ride.stats.reds === 0, () => this.ride.stats.reds + ' en rojo');
       else this.goal('8 hojas y máximo 2 choques', false, () => this.leavesGot >= 8 && this.ride.stats.crashes <= 2, () => this.leavesGot + ' hojas');
     }
-    this.coach = 'Arrastra el dedo para pedalear y sigue la línea punteada.';
+    this.coach = 'Arrastra el dedo para pedalear y sigue las flechas verdes.';
     this.takeBike(this.st0);
   }
   takeBike(s) { const st = this.sim.st[s.i]; if (st.bikes > 0) st.bikes--; else this.sim.depot--; this.sim.held++; const eOk = !!s.e && this.clock < E_HASTA; this.ride.ebike = eOk; if (s.e && JE.ui && !this.eTold) { this.eTold = 1; JE.ui.toast(eOk ? '⚡ Corredor eléctrico: tu bici tiene asistencia en las subidas (servicio hasta las 7 p. m.).' : '⚡ El servicio eléctrico terminó a las 7 p. m.: sales en bici normal.'); } }

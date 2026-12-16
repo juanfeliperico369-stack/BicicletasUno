@@ -1,5 +1,5 @@
 /* =====================================================================
-   MODO TURISMO (3.11.0 · Claude, 26‑nov‑2026)
+   MODO TURISMO (3.11.0)
    El autor: «Agrega a El Metro y EnCicla un modo turismo de la ciudad y las estaciones para todos aquellos que no conozcan los
    sistemas del Valle de Aburrá».
    - Un botón en la portada: «🧭 Turismo por el valle».

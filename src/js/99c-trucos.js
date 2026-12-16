@@ -1,5 +1,5 @@
 /* =====================================================================
-   CARRERA SIN FIN EN CICLOVÍAS Y ZONAS DE TRUCOS (ronda 3.0, Claude) · el autor: «el endless runner solo aplica en ciclovías:
+   CARRERA SIN FIN EN CICLOVÍAS Y ZONAS DE TRUCOS (v3.0) · el autor: «el endless runner solo aplica en ciclovías:
    hay cambios de dirección, las calles cambian de grandes a estrechas, hay obstáculos y lugares tipo skating para hacer paradas
    o trucos, hasta parkour; estas zonas también deben estar en el mundo abierto».
    A) LA CARRERA DE LA CICLORRUTA (92-ciclovia.js), que ya va por una ciclorruta real, suma:

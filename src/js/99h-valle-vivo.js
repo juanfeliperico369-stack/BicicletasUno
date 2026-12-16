@@ -1,5 +1,5 @@
 /* =====================================================================
-   EL VALLE QUE RECUERDA (ronda 3.2, Claude) · lo 🔜 pequeño del plan (§ 4.2, 4.4 y 4.5) para que el mundo abierto tenga
+   EL VALLE QUE RECUERDA (v3.2) · lo 🔜 pequeño del plan (§ 4.2, 4.4 y 4.5) para que el mundo abierto tenga
    historia propia («subtramas a la manera de un RPG o un MMO»), diversión y contemplación:
    1) 📸 RADARES en las ciclorrutas más largas del valle (a más de 1 km uno de otro): al pasar se mide tu velocidad, la
       equivalente a la real de tu vehículo (una bici a fondo ≈ 24 km/h), y queda tu récord. 🛹 SALTOS con récord en las
@@ -84,7 +84,7 @@ const Mirador = JE.mirador = {
   const _up = Ride.prototype.update;
   Ride.prototype.update = function (dt, dir) {
     const yo = Habil.yo(this), P = this.p, x0 = P.x, y0 = P.y, rpg = JE.rpg && JE.rpg.nivel, nR = yo && HUMANOS3.has(P.veh) ? (rpg ? JE.rpg.nivel('resistencia') : Habil.nivel('resistencia')) : 1, M = this.map; let r;
-    if (nR > 1 && M && M.slope) { const f = M.slope, k = 1 - (rpg ? Math.min(.27, .03 * (nR - 1)) : .05 * (nR - 1));   /* 3.5: una sola Resistencia (la del RPG de Gemini, 1–10) */ M.slope = function (x, y, a) { const s = f.call(this, x, y, a); return s > 0 ? s * k : s; }; try { r = _up.call(this, dt, dir); } finally { M.slope = f; } }
+    if (nR > 1 && M && M.slope) { const f = M.slope, k = 1 - (rpg ? Math.min(.27, .03 * (nR - 1)) : .05 * (nR - 1));   /* 3.5: una sola Resistencia (la del RPG, 1–10) */ M.slope = function (x, y, a) { const s = f.call(this, x, y, a); return s > 0 ? s * k : s; }; try { r = _up.call(this, dt, dir); } finally { M.slope = f; } }
     else r = _up.call(this, dt, dir);
     if (yo) try { this.valleVivo(dt, x0, y0); } catch (e) { JE.errors.push('valle vivo: ' + e.message); }
     return r;
@@ -166,7 +166,7 @@ const Mirador = JE.mirador = {
     const RPGS = [['resistencia', '⛰️', 'Resistencia', n => n > 1 ? '−' + Math.min(27, 3 * (n - 1)) + ' % de lo que frena la loma y menos cansancio' : 'sube lomas y rueda por las ciclorrutas'], ['tecnica', '🛹', 'Técnica y trucos', n => n > 1 ? '+' + (n - 1) + ' puntos por truco en las plazas; bonos en skateparks y freerun' : 'haz trucos en plazas y skateparks'], ['mecanica', '🔧', 'Oficio y estrategia', n => n > 1 ? '+' + 8 * (n - 1) + ' % en oficios, puzles, Monitoreo 911 y el Planeador' : 'juega oficios y puzles'], ['civismo', '🌿', 'Cultura cívica', n => n > 1 ? 'más reputación en tu comuna y bonos en los encargos' : 'ayuda a los vecinos y a los mentores']];
     const barraRpg = ([id, ic, nom, ef]) => { const R2 = JE.rpg, E = R2.estado(), n = R2.nivel(id), xp = E.sk[id] | 0, a = (n - 1) * (n - 1) * 25, z = n * n * 25, f = n >= 10 ? 1 : clamp((xp - a) / Math.max(1, z - a), 0, 1);
       return `<div class="opt"><span>${ic} ${nom} · nivel ${n}<br><small class="m">${esc(ef(n))}</small></span><span style="flex:0 0 96px;height:10px;border-radius:5px;background:#0a234233;overflow:hidden;display:block"><i style="display:block;height:100%;width:${Math.round(f * 100)}%;background:${PAL.vd}"></i></span></div>`; };
-    const filas = JE.rpg && JE.rpg.estado ? HAB.filter(h => h.id === 'pedaleo' || h.id === 'valle').map(barra).join('') + RPGS.map(barraRpg).join('') : HAB.map(barra).join('');   /* 3.5: un solo panel con las habilidades de las dos IA, sin repetir */
+    const filas = JE.rpg && JE.rpg.estado ? HAB.filter(h => h.id === 'pedaleo' || h.id === 'valle').map(barra).join('') + RPGS.map(barraRpg).join('') : HAB.map(barra).join('');   /* 3.5: un solo panel con las habilidades de los dos sistemas, sin repetir */
     this.modal(`<h2>📔 Mi diario y habilidades</h2><p class="m">Suben solas: al rodar, al subir lomas, con los trucos, los oficios, los encargos y conociendo barrios.</p>${filas}
       <p class="pag">Récords</p>${rad.length || sal.length ? rad.map(r => `<p class="m" style="margin:4px 0">📸 ${esc(r.nombre)}: <b>${H.radares[r.id]} km/h</b></p>`).join('') + sal.map(([id, m]) => `<p class="m" style="margin:4px 0">🛹 ${esc((LM[id] || {}).name || id)}: <b>${String(m).replace('.', ',')} m</b></p>`).join('') : '<p class="m">Pasa por un 📸 radar de ciclorruta o salta en una 🛹 zona de trucos.</p>'}
       <p class="pag">Lo que has vivido</p>${L.length ? L.map(e => `<p class="m" style="margin:4px 0">${e.i || '📝'} <small>${fecha(e.t)}</small> · ${esc(e.d)}</p>`).join('') : '<p class="m">Todavía nada: sal al valle. Lo que hagas quedará aquí.</p>'}

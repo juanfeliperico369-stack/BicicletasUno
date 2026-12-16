@@ -20,7 +20,7 @@ const PLACAS = [
   ['metrocable', 'El cable que es metro', 6.29350, -75.54260, 'La línea K del Metrocable (2004) llevó el cable aéreo al transporte público de la ciudad, conectado con el metro.'],
   ['escaleras', 'Escaleras al aire libre', 6.25680, -75.62190, 'Las escaleras eléctricas de la Comuna 13 abrieron en 2011 y cambiaron la forma de subir la ladera.'],
   ['encicla', 'Así empezó EnCicla', 6.20017, -75.57858, 'EnCicla nació en 2011 como un piloto que conectaba universidades con el metro.'],
-  /* 3.8 · de las fichas de los 30 sitios icónicos del motor 5.3 (Gemini) y fuentes públicas; solo lo comprobable */
+  /* 3.8 · de las fichas de los 30 sitios icónicos del motor 5.3 y fuentes públicas; solo lo comprobable */
   ['luces', 'Un bosque de luz', 6.246047, -75.572301, 'El Parque de las Luces, en la Plaza de Cisneros, es un bosque de unos 300 postes altos: de día dan sombra y de noche se ve como una constelación.'],
   ['carre', 'El arquitecto de la Catedral', 6.245966, -75.571389, 'El Edificio Carré, junto al Vásquez, lleva el apellido del francés Charles Émile Carré, el mismo que diseñó la Catedral Metropolitana.'],
   ['pies', 'Para caminar descalzo', 6.244676, -75.576876, 'En el Parque de los Pies Descalzos la idea es quitarse los zapatos: arena, agua y un bosque de guaduas para sentir el suelo.'],

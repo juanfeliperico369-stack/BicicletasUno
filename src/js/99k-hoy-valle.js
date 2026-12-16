@@ -1,5 +1,5 @@
 /* =====================================================================
-   HOY EN EL VALLE (ronda 3.3, Claude) · un solo «siguiente» claro, sin cerrar nada. En el valle compiten por tu atención muchos
+   HOY EN EL VALLE (v3.3) · un solo «siguiente» claro, sin cerrar nada. En el valle compiten por tu atención muchos
    sistemas de objetivos: las misiones del día, la trama «Ruedas y Rieles», el boleto de Rosalba, «Un día del valle», los
    oficios, los vecinos con encargos, los radares, los miradores, las zonas de trucos, el freerun y la carrera de la ciclorruta.
    Un metaanálisis de 50 experimentos (Scheibehenne, Greifeneder y Todd, 2010) encontró que, en promedio, tener muchas opciones

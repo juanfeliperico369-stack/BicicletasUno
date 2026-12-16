@@ -1,6 +1,6 @@
 /* =====================================================================
-   MUNDO ABIERTO VIVO + HUB DE 22+ ACTIVIDADES + REPUTACIÓN + ARCOS DE MENTORES (v3.3 · Gemini/Antigravity)
-   Armonizado 100 % con 99b-actividades.js (Claude), 99h-valle-vivo.js (Claude) y 99r-ciclo-geometria-gpt6.js (GPT-6):
+   MUNDO ABIERTO VIVO + HUB DE 22+ ACTIVIDADES + REPUTACIÓN + ARCOS DE MENTORES (v3.3)
+   Armonizado 100 % con 99b-actividades.js, 99h-valle-vivo.js y 99r-ciclo-geometria.js:
    1) Registra SOLO la clave 'rpg' (objeto) en Save.registrar y escribe directo en JE.diario (99h)
       para cero colisiones de claves del guardado y una única crónica del Valle.
    2) Hub «🗺️ Valle Vivo» en Más y Pausa con 22+ actividades jugables desde Modo Libre con regreso exacto:
@@ -288,7 +288,7 @@
         body += `<div class="pag">🏆 Copa del Valle (circuitos callejeros reales)</div><div class="act-grid">` +
           copas.map((cp, i) => {
             const rec = E.copas[cp.id];
-            return `<div class="act-card"><b>🏁 ${esc(cp.n)}</b><small>${rec ? 'Récord: ' + rec.seg + ' s (' + rec.pos + '.°)' : '2 vueltas · 3 rivales IA · rebufo'}</small><div class="row" style="margin-top:6px"><button class="btn sm pri" data-cpgo="${i}">🏁 Correr</button></div></div>`;
+            return `<div class="act-card"><b>🏁 ${esc(cp.n)}</b><small>${rec ? 'Récord: ' + rec.seg + ' s (' + rec.pos + '.°)' : '2 vueltas · 3 rivales · rebufo'}</small><div class="row" style="margin-top:6px"><button class="btn sm pri" data-cpgo="${i}">🏁 Correr</button></div></div>`;
           }).join('') + `</div><div class="pag" style="margin-top:8px">🛹 5 Skateparks y Parkour abiertos</div><div class="act-grid">` +
           spots.map((s, i) => `<div class="act-card"><b>🛹 ${esc(s.n)}</b><small>${esc(s.barrio)} · ${esc(s.tipo)}</small><div class="row" style="margin-top:6px"><button class="btn sm pri" data-skgo="${i}">📍 Ir ahora</button><button class="btn sm" data-skgps="${i}">🧭 GPS</button></div></div>`).join('') + `</div>`;
       } else {

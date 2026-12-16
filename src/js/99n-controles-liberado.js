@@ -1,6 +1,6 @@
 /* =====================================================================
-   CONTROLES ÁGILES, TODO LIBERADO, 5 MODOS INFINITY Y TURNO ROGUELITE (v3.3 · Gemini/Antigravity)
-   Armonizado 100 % con 99a-fluidez.js (Claude):
+   CONTROLES ÁGILES, TODO LIBERADO, 5 MODOS INFINITY Y TURNO ROGUELITE (v3.3)
+   Armonizado 100 % con 99a-fluidez.js:
    1) Reutiliza #bCrucero (JE.crucero) sin duplicar botones, añadiendo atajos E / Shift e
       imán suave de calle/ciclorruta al rodar con manos libres, + ×2 Turbo en VELS y giro ágil del camión.
    2) Permite probar directamente los 16 capítulos de «Un día del valle» conservando la marca .lock

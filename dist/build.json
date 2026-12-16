@@ -1,7 +1,7 @@
 {
- "version": "3.17.0",
- "hash": "21052a38",
- "cache": "juega-encicla-v3.17.0-21052a38",
+ "version": "3.17.1",
+ "hash": "e1061b0f",
+ "cache": "juega-encicla-v3.17.1-e1061b0f",
  "files": [
   "00-core.js",
   "00b-sonido-guardian.js",
@@ -92,7 +92,7 @@
   "99o-mundo3d-camaras.js",
   "99p-ciclovia-skate-runner.js",
   "99q-mundo-vivo-rpg.js",
-  "99r-ciclo-geometria-gpt6.js",
+  "99r-ciclo-geometria.js",
   "99s-ciudad-responde.js",
   "99t-medir-y-saltar.js",
   "99u-todo-junto.js",
@@ -105,8 +105,8 @@
   "99zz2-turismo.js"
  ],
  "bytes": {
-  "single": 10258485,
-  "web": 10259509,
-  "js": 10062701
+  "single": 10257409,
+  "web": 10258433,
+  "js": 10061659
  }
 }

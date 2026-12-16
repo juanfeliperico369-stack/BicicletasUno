@@ -1,5 +1,5 @@
 /* =====================================================================
-   UN SOLO MUNDO 3D + CÁMARAS COHERENTES + ARTE 3D/2D/PIXEL (v2.2 · Ronda 3.0 · Gemini/Antigravity)
+   UN SOLO MUNDO 3D + CÁMARAS COHERENTES + ARTE 3D/2D/PIXEL (v2.2)
    Unifica TODAS las vistas sobre el MISMO mapa real del Valle de Aburrá (JE.map, M.lotes, M.chains,
    M.stations, R.cars, R.trains, R.markers, R.leaves, M.elev):
    1) 3D Cenital       · vista superior con edificios 3D, fachadas y luz del valle

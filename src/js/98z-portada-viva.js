@@ -1,5 +1,5 @@
 /* =====================================================================
-   PORTADA VIVA (3.9.1 · Claude, 25‑nov‑2026): el panel animado de la portada sale en el primer instante
+   PORTADA VIVA (3.9.1): el panel animado de la portada sale en el primer instante
    El autor: «EnCicla tiene un bug en la pantalla de inicio y es que no carga el panel de la animación».
    La causa: el mapa del Valle se arma de un solo tirón antes de UI.init (8,6 s medidos con el CPU 4×, como un celular modesto)
    y la animación de la portada solo arrancaba al final, así que el panel quedaba en blanco todo ese rato.

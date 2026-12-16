@@ -1,5 +1,5 @@
 /* =====================================================================
-   REGISTRO DE CLAVES DEL GUARDADO (v2.1) · tarea 10 de TAREAS-IA.md, traída de la rama `revolucion-v2` (82b242d)
+   REGISTRO DE CLAVES DEL GUARDADO (v2.1) · tarea 10 de la lista, traída de la rama `revolucion-v2` (82b242d)
    y puesta al día con las claves de hoy. El guardado es 'juegaencicla.v1' y no cambia.
    Cada módulo que guarde algo nuevo en Save.data lo declara aquí (o con Save.registrar) con su TIPO y su DUEÑO.
    tests/run.js falla si, al final de la batería, aparece una clave sin registrar o con otro tipo: así no se repite

@@ -1,5 +1,5 @@
 /* =====================================================================
-   EL PRIMER MINUTO FLUIDO (ronda 3.3, Claude) · medido con el perfilador de Chromium y la CPU 4× lenta: cada trozo de ciudad
+   EL PRIMER MINUTO FLUIDO (v3.3) · medido con el perfilador de Chromium y la CPU 4× lenta: cada trozo de ciudad
    (160 m) tarda de 24 a 89 ms en dibujarse (mediana ~45 ms; un cuarto de eso son los lotes de los edificios) y el PRIMER cuadro
    del valle dibujaba todos los trozos visibles de una vez: un tirón de varios cientos de ms justo al empezar.
    1) PRECALENTAR: mientras estás en el menú (o leyendo el briefing), se dibujan los trozos de tu estación de salida, uno por
