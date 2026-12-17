@@ -7,7 +7,8 @@
 
 Videojuego arcade **offline** (HTML único, sin librerías) sobre el trabajo diario de **EnCicla**, el sistema
 de bicicletas públicas gratuito del Área Metropolitana del Valle de Aburrá (Medellín). Es una demo propuesta
-por Juan Felipe Rico a EnCicla. Su objetivo es generar conciencia y diversión, y atraer donaciones para el sistema.
+por Juan Felipe Rico a EnCicla. Su objetivo es generar conciencia y diversión. Cualquier mecanismo de aporte o donación
+al sistema requiere autorización de la entidad responsable y no forma parte de la versión actual.
 Público: todas las edades (niños y abuelos), por eso todo es intuitivo y la dificultad sube por niveles.
 
 - **Nombre:** Juega EnCicla (repo `juanfeliperico369-stack/BicicletasUno`).
