@@ -50,7 +50,11 @@ export class Mundo3D {
   async abrir(x, zv, progreso, estorbos) {
     try {
       const C = RAIZ + 'contenido/run-city/';
-      const [zonas, hitos, tipologias, arte, indice] = await Promise.all([\n        json(C + 'zonas.json'), json(C + 'hitos-valle.json').catch(() => null),\n        json(C + 'tipologias-medellin.json').catch(() => null), json(C + 'arte-barrios-valle.json').catch(() => null),\n        json(RAIZ + 'mundo/valle/ciudad/indice.json')\n      ]);
+      const [zonas, hitos, tipologias, arte, indice] = await Promise.all([
+        json(C + 'zonas.json'), json(C + 'hitos-valle.json').catch(() => null),
+        json(C + 'tipologias-medellin.json').catch(() => null), json(C + 'arte-barrios-valle.json').catch(() => null),
+        json(RAIZ + 'mundo/valle/ciudad/indice.json')
+      ]);
       let piezas = conEmblematicos(hitos);
       if (piezas) piezas = { ...piezas, piezas: (piezas.piezas || []).filter(p => p.modelo !== 'estacion_bicis') };
       const m = this.mundo = new MundoOrbe({ escena: this.escena, zonas, base: RAIZ + 'mundo/valle/ciudad/', radio: this.calidad === 'baja' ? 340 : 440, piezas, arteBarrios: arteDeBarrios(arte), tipologias, semaforos: null });
