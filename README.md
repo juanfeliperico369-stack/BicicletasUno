@@ -8,7 +8,6 @@ Recorre el camino del Usuario al Supervisor: 9 oficios y 19 turnos principales, 
 - **Archivo único sin internet:** `dist/juega-encicla.html` (ábrelo en cualquier navegador)
 - **Documentación del videojuego:** [dossier de la versión 3.17.1](docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md)
 - **Guía para continuar el proyecto:** `docs/GUIA.md` · **Bitácora:** `docs/BITACORA.md`
-- **Revisión para TI y propuesta de colaboración:** `docs/PRESENTACION-TI-2026-12-17.md` · `docs/PROPUESTA-ENCICLA-2026-12-17.md` · `docs/ACUERDO-Y-COSTOS-2026-12-17.md`
 
 ```bash
 node tools/build.js && node tools/assets.js   # construir
