@@ -50,13 +50,13 @@ export class Mundo3D {
   async abrir(x, zv, progreso, estorbos) {
     try {
       const C = RAIZ + 'contenido/run-city/';
-      const [zonas, hitos, tipologias, arte] = await Promise.all([json(C + 'zonas.json'), json(C + 'hitos-valle.json').catch(() => null), json(C + 'tipologias-medellin.json').catch(() => null), json(C + 'arte-barrios-valle.json').catch(() => null)]);
+      const [zonas, hitos, tipologias, arte, indice] = await Promise.all([\n        json(C + 'zonas.json'), json(C + 'hitos-valle.json').catch(() => null),\n        json(C + 'tipologias-medellin.json').catch(() => null), json(C + 'arte-barrios-valle.json').catch(() => null),\n        json(RAIZ + 'mundo/valle/ciudad/indice.json')\n      ]);
       let piezas = conEmblematicos(hitos);
       if (piezas) piezas = { ...piezas, piezas: (piezas.piezas || []).filter(p => p.modelo !== 'estacion_bicis') };
       const m = this.mundo = new MundoOrbe({ escena: this.escena, zonas, base: RAIZ + 'mundo/valle/ciudad/', radio: this.calidad === 'baja' ? 340 : 440, piezas, arteBarrios: arteDeBarrios(arte), tipologias, semaforos: null });
       m.sinSemaforos = true;
       m.decoradoHasta = this.calidad === 'alta' ? 260 : 190; m.sombraHasta = 220; m.detalleExtra = 140;
-      await m.iniciar();
+      await m.iniciar(indice);
       /* (9‑dic, noche) lo que las canchas no pueden pisar, además del viaducto y los rieles: las estaciones de EnCicla */
       if (estorbos && m.sumarEstorbos) { const lista = typeof estorbos === 'function' ? await estorbos() : estorbos; this.estorbos = m.sumarEstorbos(lista); }
       if (m.mar) m.mar.visible = false; m.conMar = false;
