@@ -15,7 +15,7 @@ const VALLE = `const VALLE_META = ${rd('data/valle.json')};\nconst VALLE_BIN = '
 // guion del juego (contenido/guion/*.json): historia "Un día del valle", frases de la ciudad, tutor, fiestas y Metro
 const GDIR = path.join(ROOT, 'contenido', 'guion');
 const GUION = fs.existsSync(GDIR) ? Object.fromEntries(fs.readdirSync(GDIR).filter(f => f.endsWith('.json')).sort().map(f => [f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(GDIR, f), 'utf8'))])) : {};
-// K-2 (GPT-6/Codex): capas opcionales incrustadas, nunca requeridas para jugar offline.
+// Las capas opcionales se incrustan y el juego conserva su funcionamiento sin ellas.
 const CAPAS = require('./capas').obtener();
 // lo que va en alto (motor-valle/geo/alturas.py): tramos del metro en viaducto y puentes de las vías
 const ALT = fs.existsSync(path.join(SRC, 'data', 'alturas.json')) ? rd('data/alturas.json') : 'null';

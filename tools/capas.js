@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* K-2 · OpenAI GPT-6/Codex. Empaquetador de fondos de 4 capas.
+/* Empaquetador de fondos de cuatro capas.
  * Dependencias: Node builtin; si está cwebp, WebP sin pérdidas; PNG como respaldo.
  * Modo CLI: node tools/capas.js
  * La compilación no depende de estas imágenes: faltantes -> dibujo por código.

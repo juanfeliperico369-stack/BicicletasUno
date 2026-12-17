@@ -70,7 +70,7 @@ jobs:
         with:
           files: ${{ steps.apk.outputs.path }}
 
-      # Claude 4.5: a mano (workflow_dispatch) también crea la release v<versión del juego> y le adjunta la APK
+      # La ejecución manual también crea la release v<versión del juego> y adjunta la APK.
       - name: Release al lanzarlo a mano
         if: github.event_name == 'workflow_dispatch'
         env:
