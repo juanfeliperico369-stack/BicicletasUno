@@ -69,7 +69,7 @@ const _multi76 = UI.multi;
 UI.multi = function () {
   _multi76.call(this); const h = $('#nHost'); if (!h) return; Net.lan = Net.lan !== false;
   const d = document.createElement('div'); d.innerHTML = `<p class="pag" style="margin-top:4px">Conexión</p><div class="seg wrap" id="nLan"><button data-lan="1" class="${Net.lan ? 'on' : ''}">📶 Misma red o zona Wi-Fi (sin internet)</button><button data-lan="0" class="${Net.lan ? '' : 'on'}">🌐 Por internet</button></div>
-    <p class="m" style="font-size:12px;margin:6px 0 10px">El celular que crea la sala es el servidor: no se usan servidores externos. Sin internet, un celular comparte su zona Wi-Fi y los demás se conectan a ella. Bluetooth funciona en la app de Android, con los celulares emparejados.</p>`;
+    <p class="m" style="font-size:12px;margin:6px 0 10px">Quien crea la sala coordina la partida. En la misma red Wi-Fi o zona compartida puedes conectarte sin internet. Entre redes distintas se usa un servidor público de descubrimiento y algunas conexiones necesitan un servidor adicional que aún no está configurado. Bluetooth requiere la app Android y dispositivos emparejados.</p>`;
   h.parentNode.parentNode.insertBefore(d, h.parentNode);
   $$('[data-lan]', d).forEach(b => b.onclick = () => { Net.lan = b.dataset.lan === '1'; $$('[data-lan]', d).forEach(x => x.classList.toggle('on', x === b)); Snd.sfx('tap'); });
 };
