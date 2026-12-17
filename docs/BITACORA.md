@@ -1,5 +1,12 @@
 # BITÁCORA · Juega EnCicla
 
+## 17-dic-2026 · evaluación para TI tras la presentación del 16 de diciembre
+
+- Documentos de revisión técnica, propuesta pública y escenarios económicos en `docs/PRESENTACION-TI-2026-12-17.md`, `docs/PROPUESTA-ENCICLA-2026-12-17.md` y `docs/ACUERDO-Y-COSTOS-2026-12-17.md`. Los términos del traslado de cargo y del uso del juego siguen pendientes de acuerdo escrito.
+- La portada del repositorio distingue la edición original de la edición 3D. El texto del menú multijugador describe la dependencia de STUN para conexiones entre redes y la posible necesidad de TURN.
+- Comentarios de compilación y flujo Android expresados por su función, sin modificar atribuciones en el historial ni los alias de compatibilidad. La procedencia del trabajo asistido queda descrita en el expediente para TI.
+- Verificación local: `node tools/build.js` y `node tests/run.js --n=100`, con todas las pruebas en verde, incluidas tres instancias WebRTC simuladas en Chromium. La distribución Android y los datos operativos requieren validación de TI en dispositivos y con fuentes oficiales.
+
 ## 16-dic-2026 · v3.17.1 (versionCode 31701) · El juego limpio de notas y firmas de IA
 
 **Qué cambió** (pedido del autor):
