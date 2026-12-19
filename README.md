@@ -7,7 +7,7 @@ Recorre el camino del Usuario al Supervisor: 9 oficios y 19 turnos principales, 
 - **Edición 3D:** https://juanfeliperico369-stack.github.io/BicicletasUno/3d/
 - **Archivo único sin internet:** `dist/juega-encicla.html` (ábrelo en cualquier navegador)
 - **Documentación del videojuego:** [dossier de la versión 3.17.1](docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md)
-- **Guía para continuar el proyecto:** `docs/GUIA.md` · **Bitácora:** `docs/BITACORA.md`
+- **Para continuar el proyecto:** [relevo de la sección](docs/RELEVO-SECCION-ENCICLA.md) · [biblia](docs/BIBLIA-ENCICLA.md) · guía del código `docs/GUIA.md` · **Bitácora:** `docs/BITACORA.md`
 
 ```bash
 node tools/build.js && node tools/assets.js   # construir

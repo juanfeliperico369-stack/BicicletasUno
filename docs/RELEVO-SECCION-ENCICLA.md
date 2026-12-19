@@ -1,0 +1,109 @@
+# Relevo · la sección de EnCicla (19‑dic‑2026)
+
+> **Lo decidió el autor el 15‑dic‑2026:** cada proyecto tiene su sección. Esta es la de **EnCicla**: **Juega EnCicla** (la edición original, 2D vectorial) y **EnCicla 3D** (el mismo juego sobre el valle 3D). La llevan dos IA en relevo, que trabajan como una sola: lo que una deja, la otra lo retoma desde aquí.
+> El 19‑dic el autor pidió **centrar el proyecto**: un solo punto de entrada, como Run City (`Run-City/docs/RELEVO-SECCION-RUN-CITY.md`) y el motor (`motorcity/docs/BIBLIA-MOTOR-CITY.md`).
+>
+> Este documento **manda sobre los relevos, rondas y listas de tareas anteriores** del repositorio (§ 7). Los pedidos del autor mandan sobre todo.
+
+---
+
+## 1. El prompt (pégalo tal cual en la sección nueva)
+
+> Eres la IA a cargo de **EnCicla**, con el mando del juego. Son dos ediciones de un mismo videojuego: **Juega EnCicla** (la original, 2D vectorial, un solo HTML) y **EnCicla 3D** (el mismo juego entero, con el mapa jugable en el valle 3D). Es un arcade de movilidad sobre el sistema de bicicletas públicas del Valle de Aburrá, del Usuario al Supervisor. El autor y dueño es Juan Felipe Rico; lo presentó a EnCicla el 16‑dic‑2026 y está en conversación con ellos (§ 4).
+>
+> **Repositorios:**
+> - `juanfeliperico369-stack/BicicletasUno`: el tuyo. Trabajas en tu rama y con PR a `main`.
+> - `juanfeliperico369-stack/Run-City`: solo lectura. EnCicla 3D toma de ahí el mundo 3D del valle, desde un commit fijo (`src/3d/run-city.json`).
+> - `juanfeliperico369-stack/MetroZero`: solo lectura (los datos del transporte, y `/metro/` se publica en el mismo sitio).
+> - `juanfeliperico369-stack/motorcity`: solo lectura (el motor de referencia en `motor-city/` y la propiedad intelectual).
+>
+> **Lee, en este orden:**
+> 1. `CLAUDE.md`;
+> 2. `docs/RELEVO-SECCION-ENCICLA.md` (este: el estado, las reglas, lo que falta y los límites);
+> 3. `docs/BIBLIA-ENCICLA.md`, el juego entero en un documento;
+> 4. `docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md`, la ficha técnica que se le entregó a TI;
+> 5. `docs/GUIA.md` (el código por archivo) y las últimas entradas de `docs/BITACORA.md`.
+>
+> **Reglas que no se negocian:** las del § 3.
+>
+> **Tu trabajo, en orden:** el § 5. Lo primero es comprobar que `main` sigue en verde y publicado.
+>
+> **Cada entrega:** su versión en `app/android/app/build.gradle` (`versionCode` y `versionName`), las pruebas en verde, la entrada en `docs/BITACORA.md`, la biblia al día si cambió algo del juego, y un informe al autor de 5 a 10 líneas con los links. Si se te acaba el contexto, pon al día el § 5 de este documento antes de irte.
+
+---
+
+## 2. Los repositorios y cómo se relacionan
+
+| Repositorio | Qué es | Qué haces ahí |
+|---|---|---|
+| **`BicicletasUno`** | Juega EnCicla (`src/js`, `src/data`, `contenido/`), EnCicla 3D (`src/3d`), la app Android (`app/`), la página (`landing/`), las pruebas y los documentos | Todo, en tu rama y con PR |
+| `Run-City` | El juego de mundo abierto, con su propia sección. Da el valle 3D | Nada. Si necesitas un cambio en el valle, se pide en `Run-City/coord/buzon/` |
+| `MetroZero` | El Metro original y El Metro 3D, con su sección | Nada. Comparte el sitio web: **nunca borres `/metro/`** al publicar |
+| `motorcity` | El motor y la propiedad intelectual de todo el proyecto | Nada |
+
+**El contrato con Run City.** `tools/build-3d.mjs` busca Run City en `$RUN_CITY`, `../run-city` o `.run-city`, comprueba que esté en el commit de `src/3d/run-city.json` y copia a `dist/3d/rc/` los módulos y los datos que lista ese archivo. EnCicla 3D usa el valle, el acabado, los modelos y el sin fin común; **no** usa la dinámica de vehículos, el GPS ni la interfaz de Run City. Nada de Orbe ni el nombre «Run City» en lo que ve el jugador.
+
+---
+
+## 3. Las reglas
+- **Nadie sube directo a `main`.** Rama, PR y pruebas en verde. Nunca se fuerza un push ni se reescribe la historia: es la prueba de autoría del autor.
+- **No se publica en rojo:** `publicar.yml` construye y prueba antes de publicar; no se baja una meta para que pase.
+- **El guardado no se rompe:** `juegaencicla.v1`. Lo nuevo va con valores por omisión.
+- **Las dos ediciones son el mismo juego.** Lo que se agrega al original llega al 3D sin código aparte (el 3D solo cambia el mapa jugable). El 3D no cambia las reglas, los textos ni la interfaz del original.
+- **Cámara y arte** (pedido del 25‑nov y del 13‑dic): una sola cámara; en el 3D arranca cenital y se ajusta hasta casi tercera persona. Nada pintado en el suelo: la guía del camino son chevrones en el aire.
+- **Lo que ve el jugador:** español de Colombia, para todo público, sin nombres de IA ni notas de trabajo. El juego es una demo no oficial: los datos son aproximados y lo dice (`AVISO-LEGAL.md`). El logo oficial de EnCicla solo con su licencia.
+- **El código, limpio** (pedido del 16‑dic): los comentarios explican qué hace el código, sin firmas de IA ni rondas. `node tools/comentarios-tragados.mjs` debe pasar.
+- **Seguridad:** ninguna llave, contraseña ni token en el repositorio. Lo secreto va en *Secrets* (`SECURITY.md`). El juego no recoge datos personales ni carga nada de otros sitios.
+- **Un solo HTML, sin internet ni librerías** en la original. El 3D lleva three.js empaquetado y sus sectores.
+- Nada se da por hecho sin jugarlo en el navegador a 412 × 860.
+
+---
+
+## 4. Lo que hay hoy: la v3.17.1 (17‑dic‑2026)
+
+**Los links:**
+
+| | Web | APK de prueba (*debug*) |
+|---|---|---|
+| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.17.1/JuegaEnCicla-v3.17.1-debug.apk |
+| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.17.1/EnCicla3D-v3.17.1-debug.apk |
+
+`main` está en `bd68ce5`, con «Pruebas de EnCicla» y «Publicar EnCicla con pruebas» en verde.
+
+**Lo último que se hizo:**
+- **3.16.0** (14‑dic): el 2D ya no se asoma antes del 3D (la puerta de carga y la espera hasta que el valle esté vestido), la firma visual de EnCicla en el acabado y las ciclorrutas de Run City 0.44.0.
+- **3.17.0** (16‑dic, para la presentación): la guía del camino de Juega EnCicla en EnCicla 3D (chevrones verdes en el aire sobre la ruta) y la tarjeta de «sigue derecho» con la meta siempre a la vista.
+- **3.17.1** (16‑dic): el juego limpio de notas y firmas de IA, en los textos y en 44 archivos de código.
+- **17‑dic, después de la presentación:** la ficha técnica para TI (`docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md`), el HTML 3D autónomo sin red y la carga paralela del índice del valle. Los borradores anteriores de esa ficha (presentación, propuesta, acuerdo y costos, dossier) se retiraron de `main`, porque la ficha única los reemplaza; siguen en las ramas `ia/eon/presentacion-encicla-20261217`, `ia/eon/entrega-documental-20261217`, `docs/dossier-presentacion-encicla` y `docs/portfolio-status-2026-12-17`, que ya no mandan.
+
+**Dónde está el autor con EnCicla** (su relato del 17‑dic): presentó las dos ediciones el 16‑dic. A EnCicla le gustó; no lo compran ni lo hacen ellos, y le propusieron pasarlo de la operación al área para desarrollarlo con apoyo, con su mismo sueldo, mientras estudia. Los términos no están por escrito. TI va a revisar el código con la ficha técnica. **Las dos ediciones están a votación** para elegir la definitiva. El juego sería gratuito y sin compras. Los documentos de negocio y derechos son de todo el proyecto: `motorcity/docs/MERCADO-FUTURO-Y-LANZAMIENTO.md` y `motorcity/docs/propiedad-intelectual/`.
+
+---
+
+## 5. Lo que falta, en orden
+
+1. **La firma estable de los APK** (lo más urgente de `SECURITY.md`). Hoy salen *debug*, con una firma que cambia: la v3.14.0 y la v3.15.0 no se instalan una encima de la otra. El arreglo es el de Run City (`Run-City/.github/workflows/apk-publicar.yml`): una llave propia de EnCicla, guardada cifrada (frase secreta `ENCICLA_FIRMA_CLAVE` en *Secrets*, que crea el titular) y una comprobación que no publica un APK con otra firma. Las dos apps (`com.juanfeliperico.juegaencicla` y `…juegaencicla3d`) con la misma llave.
+2. **Fijar las acciones de terceros a su commit:** `softprops/action-gh-release@v2` en `android.yml` y `android-3d.yml` (`uses: softprops/action-gh-release@<sha de 40>`).
+3. **El mundo 3D, nativo de EnCicla** (pedido del autor): hoy el 3D se construye solo si hay una copia de Run City en el commit fijo; la ficha técnica lo marca como pendiente. Traer al repositorio, en `src/3d/rc/`, los módulos y datos que lista `run-city.json`, con una herramienta que los copie y compruebe (como `traer-motor.mjs` de Run City), para que `build-3d.mjs` y la CI no dependan del otro repositorio. Los sectores del valle pesan unos 175 MB: van comprimidos o con Git LFS, a decidir midiendo.
+4. **Subir el commit fijo de Run City** de `5ee823da` (0.44.0) a la 0.49.0 o la que esté: trae las ciclorrutas que se cruzan por la cebra y el monte. Revisar la nota del Claude central (`docs/NOTA-DEL-CLAUDE-CENTRAL-15DIC.md`): `mundo.js` cambió `agua()`, y `sueloFuera` no aplica aquí. Construir, `node tests/encicla3d.mjs --capturas` y mirar las capturas.
+5. **Lo que pidió TI o la votación**, cuando el autor lo traiga: medir en teléfonos reales (carga inicial, zona nueva, fluidez), probar el multijugador entre dos o más teléfonos y, entre redes distintas, decidir si hace falta un servidor TURN.
+6. **Los datos de verdad:** las 133 estaciones están por barrio (`src/js/19-lugares.js`, `ESTACIONES`); con la lista oficial solo se cambian lat/lon. También los horarios y supuestos de la `GUIA.md` § 4 («Supuestos que hay que confirmar»).
+7. **Las propuestas del autor para EnCicla** (su relato del 17‑dic), como actividades jugables y no como anuncios: los anuncios del área como lugares a los que se va (una vacante con su minijuego, un evento del INDER, de una biblioteca o un concierto), las canchas jugables, las tiendas con bebidas para la energía, las guías turísticas a los museos, las actividades en grupo personalizables y un avatar más completo. Cada una necesita la aprobación del autor y, la de datos, su fuente.
+8. **Antes de Google Play:** `docs/PLAY_STORE.md` (la ficha, la clasificación y la seguridad de datos) con la llave del punto 1.
+
+---
+
+## 6. Lo que solo puede hacer el titular
+- Los ajustes de GitHub de `SECURITY.md` (aprobación de forks, permisos de los flujos, reglas de `main`, Dependabot y el reporte privado de fallas) y la verificación en dos pasos.
+- Crear el secreto `ENCICLA_FIRMA_CLAVE` y guardar una copia de la llave fuera de GitHub.
+- Borrar las ramas viejas que ya no mandan (§ 4 y las de nov‑2026: `openai-gpt6/*`, `antigravity/*`, `codex/*`, `revolucion-v2`, `ccr-*`), si quiere. No contienen nada que falte en `main`, salvo los borradores ya reemplazados.
+- El acuerdo con EnCicla, por escrito, antes de ceder código, licencia o marca.
+
+---
+
+## 7. Lo que ya no manda (historia)
+Sirven para saber de dónde viene algo; donde choquen con este relevo, manda este:
+- las rondas y listas de las IA de noviembre: `TAREAS-IA.md` (todo lo que está debajo de su primera nota), `docs/RONDA-3.8-Claude.md`, `docs/PEDIDOS-Y-PLAN-3.5-Claude.md`, `docs/INVESTIGACION-Y-PLAN-3.0-Claude.md`, `docs/SUGERENCIAS-Claude.md`, `docs/PLAN-UNICO-IA.md`, `docs/COORDINACION-IA.md`, `PROMPTS-3.5-Claude.md` y `coord/`;
+- las entregas y auditorías de otras IA: `docs/ENTREGA-*`, `docs/EVOLUCION-*`, `docs/AUDITORIA-*`, `docs/RELEVO-ECOSISTEMA-EON.md`;
+- los planes del 3D anteriores a EnCicla 3D: `docs/PLAN-NUEVO-MUNDO-3D.md`, `docs/PLAN-RECONSTRUCCION-3D-V6.md`, `docs/PLAN-MUNDO-ABIERTO.md`;
+- `docs/ACTUALIZACION-2DIC.md`, `docs/REVOLUCION-*.md` e `docs/INFORME-MOTOR-CITY-*.md`.

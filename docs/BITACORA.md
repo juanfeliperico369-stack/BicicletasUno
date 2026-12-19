@@ -1,5 +1,16 @@
 # BITÁCORA · Juega EnCicla
 
+## 19-dic-2026 · sin versión nueva · la sección de EnCicla, centrada
+
+**Qué cambió** (pedido del autor: «centrar el proyecto como estoy haciendo con todos»):
+- `docs/RELEVO-SECCION-ENCICLA.md`: el punto de entrada de la sección, con el prompt, los repositorios, las reglas, el estado de la v3.17.1, lo que falta en orden, lo que solo puede hacer el titular y qué documentos quedan como historia.
+- `docs/BIBLIA-ENCICLA.md`: las dos ediciones en un documento. `tools/biblia.mjs` la arma con los documentos vigentes, el inventario de archivos y el código en `dist/biblia/` (MD y HTML; no se sube).
+- `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `TAREAS-IA.md` y `README.md` apuntan primero al relevo y a la biblia.
+- La entrada del 17‑dic nombra la presentación, la propuesta y el acuerdo y costos: esos borradores no quedaron en `main`; los reemplazó la ficha técnica única y siguen en sus ramas (el relevo, § 4).
+- **No cambia el juego:** ni el código, ni el guardado, ni el commit fijo de Run City.
+
+**Qué se probó:** `node tools/biblia.mjs`, `node tools/comentarios-tragados.mjs`, `node tools/build.js` y `node tests/run.js`.
+
 ## 17-dic-2026 · evaluación para TI tras la presentación del 16 de diciembre
 
 - Documentos de revisión técnica, propuesta pública y escenarios económicos en `docs/PRESENTACION-TI-2026-12-17.md`, `docs/PROPUESTA-ENCICLA-2026-12-17.md` y `docs/ACUERDO-Y-COSTOS-2026-12-17.md`. Los términos del traslado de cargo y del uso del juego siguen pendientes de acuerdo escrito.

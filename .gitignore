@@ -43,3 +43,4 @@ motor-valle/geo/__pycache__/
 skills-lock.json
 .skill-lock.json
 .hallmark/
+dist/biblia/

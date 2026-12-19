@@ -1,5 +1,11 @@
 # Instrucciones para agentes (Codex, Gemini, Claude, Cursor…) · Juega EnCicla
 
+> **Lo vigente (19‑dic‑2026), manda sobre todo lo de abajo:** EnCicla tiene su sección propia (el autor, 15‑dic).
+> - **Empieza por `docs/RELEVO-SECCION-ENCICLA.md`**: el prompt, los repositorios, las reglas, el estado (v3.17.1) y lo que falta, en orden.
+> - **El juego entero, en un documento:** `docs/BIBLIA-ENCICLA.md`. Con todo el código: `node tools/biblia.mjs` → `dist/biblia/`.
+> - **La ficha técnica entregada a TI:** `docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md`.
+> - Lo de abajo y las rondas de noviembre son historia donde choquen con el relevo (su § 7). Siguen en pie el pedido del 25‑nov sobre la cámara y el arte, y las reglas de publicación.
+
 - **Pedido vigente del autor (25‑nov‑2026), manda sobre lo demás:** `motor-city/docs/PEDIDO-DEL-AUTOR-2026-11-25.md` (la fuente es motorcity). Pide el mundo 3D cenital con **una sola cámara** que se acerca hasta casi tercera persona, y las demás cámaras se eliminaron. Pide también que **nada quede pintado en el suelo** y que el 2D y el pixel queden solo en los modos ya establecidos. Léelo antes de tocar cámaras, vistas o el arte del mundo.
 
 - **Lo nuevo (2‑dic‑2026, el Claude central): `docs/ACTUALIZACION-2DIC.md`.** Trae lo nuevo del ecosistema para llevar a EnCicla (las vistas de cámara de Run City, las 20 tipologías de Medellín, las 20 personalidades, el radar con la ruta, el Olaya Herrera y el Craqueador), en orden y con el prompt listo. La decisión del autor del 1‑dic dice cómo se cumple aquí el pedido del 25‑nov: la ciudad semi‑3D vectorial es el mundo definitivo hasta que esté terminado el 3D de Run City. Está ahí y en `docs/BITACORA.md`.
