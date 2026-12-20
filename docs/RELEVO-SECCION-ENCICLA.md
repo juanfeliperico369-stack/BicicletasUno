@@ -1,7 +1,9 @@
-# Relevo · la sección de EnCicla (19‑dic‑2026)
+# Relevo · la sección de EnCicla (20‑dic‑2026)
 
 > **Lo decidió el autor el 15‑dic‑2026:** cada proyecto tiene su sección. Esta es la de **EnCicla**: **Juega EnCicla** (la edición original, 2D vectorial) y **EnCicla 3D** (el mismo juego sobre el valle 3D). La llevan dos IA en relevo, que trabajan como una sola: lo que una deja, la otra lo retoma desde aquí.
 > El 19‑dic el autor pidió **centrar el proyecto**: un solo punto de entrada, como Run City (`Run-City/docs/RELEVO-SECCION-RUN-CITY.md`) y el motor (`motorcity/docs/BIBLIA-MOTOR-CITY.md`).
+>
+> **20‑dic: proyecto estabilizado.** Todas las ramas pendientes quedaron en `main`; los documentos viejos o repetidos pasaron a `docs/archivo/` (historia, no mandan); las acciones de GitHub van fijas a su commit y las APK se firman con llave estable cuando exista el secreto.
 >
 > Este documento **manda sobre los relevos, rondas y listas de tareas anteriores** del repositorio (§ 7). Los pedidos del autor mandan sobre todo.
 
@@ -59,6 +61,13 @@
 
 ---
 
+## 3b. Cómo quiere trabajar el autor (20‑dic, manda)
+- **Preciso y ágil:** sin chats de contexto ni capturas; esfuerzo según la tarea (avisar si algo pide más nivel o modelo). Verificar por sintaxis y conexión de archivos; pruebas largas solo cuando el autor lo pida o antes de una entrega completa.
+- **Tres propósitos:** cada versión profesional y completa (nada de demos); diseño gráfico original (inspiración, nunca copia de material ajeno); un juego divertido, atractivo, intuitivo y profundo.
+- **Investigar proyectos parecidos** para tomar caminos e ideas, adaptándolas; nunca usar material de otros dentro del juego.
+- **Plan por fases que cambia** con las ideas nuevas; lo que se le pide a las IA se integra de una vez, sin auditar el trabajo de las otras. Las fallas las señala el autor y se corrigen de inmediato.
+- **Registro corto:** cada pedido, qué se hará y su estado (**Completado**, **En proceso**, **No completado**) en el § 5 y en `docs/BITACORA.md`. Este relevo, siempre al día. Skills y plugins compartidos entre repositorios con sus instrucciones por IA.
+
 ## 4. Lo que hay hoy: la v3.17.1 (17‑dic‑2026)
 
 **Los links:**
@@ -80,16 +89,18 @@
 
 ---
 
-## 5. Lo que falta, en orden
+## 5. Lo que falta, en orden (con su estado)
 
-1. **La firma estable de los APK** (lo más urgente de `SECURITY.md`). Hoy salen *debug*, con una firma que cambia: la v3.14.0 y la v3.15.0 no se instalan una encima de la otra. El arreglo es el de Run City (`Run-City/.github/workflows/apk-publicar.yml`): una llave propia de EnCicla, guardada cifrada (frase secreta `ENCICLA_FIRMA_CLAVE` en *Secrets*, que crea el titular) y una comprobación que no publica un APK con otra firma. Las dos apps (`com.juanfeliperico.juegaencicla` y `…juegaencicla3d`) con la misma llave.
-2. **Fijar las acciones de terceros a su commit:** `softprops/action-gh-release@v2` en `android.yml` y `android-3d.yml` (`uses: softprops/action-gh-release@<sha de 40>`).
-3. **El mundo 3D, nativo de EnCicla** (pedido del autor): hoy el 3D se construye solo si hay una copia de Run City en el commit fijo; la ficha técnica lo marca como pendiente. Traer al repositorio, en `src/3d/rc/`, los módulos y datos que lista `run-city.json`, con una herramienta que los copie y compruebe (como `traer-motor.mjs` de Run City), para que `build-3d.mjs` y la CI no dependan del otro repositorio. Los sectores del valle pesan unos 175 MB: van comprimidos o con Git LFS, a decidir midiendo.
-4. **Subir el commit fijo de Run City** de `5ee823da` (0.44.0) a la 0.49.0 o la que esté: trae las ciclorrutas que se cruzan por la cebra y el monte. Revisar la nota del Claude central (`docs/NOTA-DEL-CLAUDE-CENTRAL-15DIC.md`): `mundo.js` cambió `agua()`, y `sueloFuera` no aplica aquí. Construir, `node tests/encicla3d.mjs --capturas` y mirar las capturas.
-5. **Lo que pidió TI o la votación**, cuando el autor lo traiga: medir en teléfonos reales (carga inicial, zona nueva, fluidez), probar el multijugador entre dos o más teléfonos y, entre redes distintas, decidir si hace falta un servidor TURN.
-6. **Los datos de verdad:** las 133 estaciones están por barrio (`src/js/19-lugares.js`, `ESTACIONES`); con la lista oficial solo se cambian lat/lon. También los horarios y supuestos de la `GUIA.md` § 4 («Supuestos que hay que confirmar»).
-7. **Las propuestas del autor para EnCicla** (su relato del 17‑dic), como actividades jugables y no como anuncios: los anuncios del área como lugares a los que se va (una vacante con su minijuego, un evento del INDER, de una biblioteca o un concierto), las canchas jugables, las tiendas con bebidas para la energía, las guías turísticas a los museos, las actividades en grupo personalizables y un avatar más completo. Cada una necesita la aprobación del autor y, la de datos, su fuente.
-8. **Antes de Google Play:** `docs/PLAY_STORE.md` (la ficha, la clasificación y la seguridad de datos) con la llave del punto 1.
+- La firma (punto 1): los flujos ya firman con `ENCICLA_FIRMA_CLAVE` (la llave `.jks` en base64, alias `encicla`) y `ENCICLA_FIRMA_PASS`; falta que el titular cree la llave y los dos secretos (§ 6). Sin ellos, las APK siguen saliendo de prueba.
+
+1. **[En proceso]** **La firma estable de los APK** (lo más urgente de `SECURITY.md`). Hoy salen *debug*, con una firma que cambia: la v3.14.0 y la v3.15.0 no se instalan una encima de la otra. El arreglo es el de Run City (`Run-City/.github/workflows/apk-publicar.yml`): una llave propia de EnCicla, guardada cifrada (frase secreta `ENCICLA_FIRMA_CLAVE` en *Secrets*, que crea el titular) y una comprobación que no publica un APK con otra firma. Las dos apps (`com.juanfeliperico.juegaencicla` y `…juegaencicla3d`) con la misma llave.
+2. **[Completado 20‑dic]** **Fijar las acciones de terceros a su commit:** `softprops/action-gh-release@v2` en `android.yml` y `android-3d.yml` (`uses: softprops/action-gh-release@<sha de 40>`).
+3. **[No completado]** **El mundo 3D, nativo de EnCicla** (pedido del autor): hoy el 3D se construye solo si hay una copia de Run City en el commit fijo; la ficha técnica lo marca como pendiente. Traer al repositorio, en `src/3d/rc/`, los módulos y datos que lista `run-city.json`, con una herramienta que los copie y compruebe (como `traer-motor.mjs` de Run City), para que `build-3d.mjs` y la CI no dependan del otro repositorio. Los sectores del valle pesan unos 175 MB: van comprimidos o con Git LFS, a decidir midiendo.
+4. **[No completado]** **Subir el commit fijo de Run City** de `5ee823da` (0.44.0) a la 0.49.0 o la que esté: trae las ciclorrutas que se cruzan por la cebra y el monte. Revisar la nota del Claude central (`docs/archivo/NOTA-DEL-CLAUDE-CENTRAL-15DIC.md`): `mundo.js` cambió `agua()`, y `sueloFuera` no aplica aquí. Construir, `node tests/encicla3d.mjs --capturas` y mirar las capturas.
+5. **[Espera al autor]** **Lo que pidió TI o la votación**, cuando el autor lo traiga: medir en teléfonos reales (carga inicial, zona nueva, fluidez), probar el multijugador entre dos o más teléfonos y, entre redes distintas, decidir si hace falta un servidor TURN.
+6. **[Espera datos oficiales]** **Los datos de verdad:** las 133 estaciones están por barrio (`src/js/19-lugares.js`, `ESTACIONES`); con la lista oficial solo se cambian lat/lon. También los horarios y supuestos de la `GUIA.md` § 4 («Supuestos que hay que confirmar»).
+7. **[No completado]** **Las propuestas del autor para EnCicla** (su relato del 17‑dic), como actividades jugables y no como anuncios: los anuncios del área como lugares a los que se va (una vacante con su minijuego, un evento del INDER, de una biblioteca o un concierto), las canchas jugables, las tiendas con bebidas para la energía, las guías turísticas a los museos, las actividades en grupo personalizables y un avatar más completo. Cada una necesita la aprobación del autor y, la de datos, su fuente.
+8. **[No completado]** **Antes de Google Play:** `docs/PLAY_STORE.md` (la ficha, la clasificación y la seguridad de datos) con la llave del punto 1.
 
 ---
 
@@ -102,8 +113,6 @@
 ---
 
 ## 7. Lo que ya no manda (historia)
-Sirven para saber de dónde viene algo; donde choquen con este relevo, manda este:
-- las rondas y listas de las IA de noviembre: `TAREAS-IA.md` (todo lo que está debajo de su primera nota), `docs/RONDA-3.8-Claude.md`, `docs/PEDIDOS-Y-PLAN-3.5-Claude.md`, `docs/INVESTIGACION-Y-PLAN-3.0-Claude.md`, `docs/SUGERENCIAS-Claude.md`, `docs/PLAN-UNICO-IA.md`, `docs/COORDINACION-IA.md`, `PROMPTS-3.5-Claude.md` y `coord/`;
-- las entregas y auditorías de otras IA: `docs/ENTREGA-*`, `docs/EVOLUCION-*`, `docs/AUDITORIA-*`, `docs/RELEVO-ECOSISTEMA-EON.md`;
-- los planes del 3D anteriores a EnCicla 3D: `docs/PLAN-NUEVO-MUNDO-3D.md`, `docs/PLAN-RECONSTRUCCION-3D-V6.md`, `docs/PLAN-MUNDO-ABIERTO.md`;
-- `docs/ACTUALIZACION-2DIC.md`, `docs/REVOLUCION-*.md` e `docs/INFORME-MOTOR-CITY-*.md`.
+Todo lo histórico está en **`docs/archivo/`**: las rondas y listas de noviembre, las entregas y auditorías de otras IA, los planes del 3D anteriores, los borradores de la presentación del 17‑dic (dossier, propuesta, roadmap, entrega para TI, portafolio) y los informes del motor. Sirve para saber de dónde viene algo; donde choque con este relevo, manda este.
+
+**Los documentos vigentes:** este relevo, `BIBLIA-ENCICLA.md`, `BITACORA.md`, `DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md` (la ficha para TI), `PROPUESTA-INSTITUCIONAL-ENCICLA.md` y `ACUERDO-Y-COSTOS-2026-12-17.md` (la propuesta y la cotización), `GUIA.md`, `PLAY_STORE.md`, `CONTEXTO-MOTOR-CITY.md` y `MEDELLIN-DESDE-EL-AIRE.md`.

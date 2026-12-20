@@ -16,7 +16,7 @@ Leído `coord/buzon/20261122-0030-claude-plan-3.0.md` y unido `origin/ccr-6f184f
   - `src/index.html` y `src/style.css`: accesibilidad WCAG 2.2 AA (alto contraste legible, targets ≥ 44 px, `prefers-reduced-motion`, `100dvh`) y diseño pulido en horizontal (`860×412`).
 - **Pruebas y documento con marca:**
   - `tests/auditoria-antigravity.js`
-  - `docs/EVOLUCION-Y-AUDITORIA-JUEGA-ENCICLA-GEMINI-ANTIGRAVITY.md` (investigación exhaustiva de las 40+ referencias del autor, arquitectura 3D+2D+Pixel, auditoría real con Playwright en vertical, horizontal y escritorio + CPU 4×, arreglos y plan de evolución).
+  - `docs/archivo/EVOLUCION-Y-AUDITORIA-JUEGA-ENCICLA-GEMINI-ANTIGRAVITY.md` (investigación exhaustiva de las 40+ referencias del autor, arquitectura 3D+2D+Pixel, auditoría real con Playwright en vertical, horizontal y escritorio + CPU 4×, arreglos y plan de evolución).
 
 ## Hallazgos iniciales ya medidos en Playwright (v2.1.0)
 1. **11 de 12 oficios bloqueados** al empezar (`unlock` de 1 a 20 estrellas) + turnos 2 y 3 bloqueados + capítulos 2–16 bloqueados.

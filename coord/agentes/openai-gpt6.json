@@ -10,7 +10,7 @@
   "zonas_reclamadas": [
     "src/js/99r-ciclo-geometria-gpt6.js",
     "tests/prueba-gpt6-ciclorrutas.mjs",
-    "docs/EVOLUCION-ENCICLA-OPENAI-GPT6.md",
+    "docs/archivo/EVOLUCION-ENCICLA-OPENAI-GPT6.md",
     "coord/agentes/openai-gpt6.json",
     "coord/buzon/*-openai-gpt6-*.md",
     ".github/workflows/openai-gpt6-*.yml"
@@ -24,7 +24,7 @@
     "chromium_playwright": "OK · TODAS LAS PRUEBAS PASARON · Actions 45034570068 · commit 9876369; volver a ejecutar tras cambio HUD",
     "android_ios_fisicos": "No probados"
   },
-  "pendiente_para_companeros": "Unificar nuestro 99r con nuevas reglas de 99p de Gemini, verificar H-04 en 60-ui.js, guardar paridad de actividades del mundo, revalidar hash final. Ver docs/EVOLUCION-ENCICLA-OPENAI-GPT6.md y mailbox.",
+  "pendiente_para_companeros": "Unificar nuestro 99r con nuevas reglas de 99p de Gemini, verificar H-04 en 60-ui.js, guardar paridad de actividades del mundo, revalidar hash final. Ver docs/archivo/EVOLUCION-ENCICLA-OPENAI-GPT6.md y mailbox.",
   "observacion": "No se modificaron motorcity, MetroZero ni RunRunZero. Rama compartida base ccr-6f184fb6-vtpkye.",
   "rama_3_6": "openai-gpt6/encicla-3.6-chatgpt-codex",
   "estado_3_6": "codigo_y_arte_en_rama_con_ci",
@@ -37,8 +37,8 @@
     "tests/prueba-gpt6-chunks.mjs",
     ".github/workflows/publicar.yml",
     ".github/workflows/crear-arte-lateral-gpt6.yml",
-    "docs/ENTREGA-ENCICLA-3.6-GPT6.md",
-    "PROMPTS-3.5-Claude.md"
+    "docs/archivo/ENTREGA-ENCICLA-3.6-GPT6.md",
+    "docs/archivo/PROMPTS-3.5-Claude.md"
   ],
   "archivos_compartidos_3_6": [
     "src/js/75-graficos.js",

@@ -178,7 +178,7 @@ LOGROS.push({ id: 'nigota', name: 'Ni una gota', desc: 'Lleva un tinto de estaci
      lugar    id de un lugar del juego (LANDMARKS: 'berrio', 'botanico'…) o [lat, lon]; nombre: el letrero del destino
      dias     'semana|sabado|domingo|festivo' (o 'todos'); desde/hasta: '7:00 a. m.'…; req: ids de misiones de la trama ya hechas
      despues  frase o lista de frases al cumplirla; huevo: id del fragmento (Easter egg) que se guarda en Save.data.huevos
-   Salen una o dos por día (las mismas todo el día), antes de las misiones menores. Guía: docs/INTEGRAR.md */
+   Salen una o dos por día (las mismas todo el día), antes de las misiones menores. Guía: docs/archivo/INTEGRAR.md */
 function tramaHechas() { const S = Save.data; if (Array.isArray(S.trama)) { S.tramaHechas = (S.tramaHechas || []).concat(S.trama); S.trama = null; } return S.tramaHechas || (S.tramaHechas = []); }   // la v1.7.2 las guardaba en Save.data.trama, que ahora es de «Ruedas y Rieles» (93-trama.js)
 function guionMisiones(now) {
   const G = Array.isArray(GUION.misiones) ? GUION.misiones : [], S = Save.data, hechas = tramaHechas(), dt = Cal.dayType(now), m = Cal.min(now);

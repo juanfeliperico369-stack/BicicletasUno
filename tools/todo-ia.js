@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Compila el documento único para IA (dist/ENCICLA-TODO.md):
-   docs/IA-ENCICLA.md + el script de entregas + anexos (textos actuales de la historia, guía y bitácora).
+   docs/archivo/IA-ENCICLA.md + el script de entregas + anexos (textos actuales de la historia, guía y bitácora).
    Lo llama tools/build.js; también se puede correr solo: node tools/todo-ia.js */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -38,13 +38,13 @@ function compilar() {
   }
   const version = (rd('src/js/00-core.js').match(/version: '([^']+)'/) || [])[1] || '';
   const d = new Date(), fecha = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  const doc = rd('docs/IA-ENCICLA.md').replace(/\{\{VERSION\}\}/g, version).replace(/\{\{FECHA\}\}/g, fecha)
+  const doc = rd('docs/archivo/IA-ENCICLA.md').replace(/\{\{VERSION\}\}/g, version).replace(/\{\{FECHA\}\}/g, fecha)
     .replace(/<!-- incluir:([\w./-]+) -->/g, (_, f) => rd(f).trimEnd()).trimEnd()
     + '\n\n---\n\n' + anexoA.trimEnd()
     + '\n\n---\n\n# Anexo B · Guía del juego\n\n' + bajar(rd('docs/GUIA.md')).trimEnd()
     + '\n\n---\n\n# Anexo C · Bitácora de desarrollo\n\n' + bajar(rd('docs/BITACORA.md')).trimEnd()
-    + (fs.existsSync(path.join(ROOT, 'docs/PLAN-UNICO-IA.md')) ? '\n\n---\n\n# Anexo D · Plan único (Gemini con Antigravity y ChatGPT con Codex)\n\n' + bajar(rd('docs/PLAN-UNICO-IA.md')).trimEnd() : '')
-    + (fs.existsSync(path.join(ROOT, 'docs/INTEGRAR.md')) ? '\n\n---\n\n# Anexo E · Cómo integrar lo nuevo (vehículos, modos, trama, arte, mapa y pruebas)\n\n' + bajar(rd('docs/INTEGRAR.md')).trimEnd() : '')
+    + (fs.existsSync(path.join(ROOT, 'docs/archivo/PLAN-UNICO-IA.md')) ? '\n\n---\n\n# Anexo D · Plan único (Gemini con Antigravity y ChatGPT con Codex)\n\n' + bajar(rd('docs/archivo/PLAN-UNICO-IA.md')).trimEnd() : '')
+    + (fs.existsSync(path.join(ROOT, 'docs/archivo/INTEGRAR.md')) ? '\n\n---\n\n# Anexo E · Cómo integrar lo nuevo (vehículos, modos, trama, arte, mapa y pruebas)\n\n' + bajar(rd('docs/archivo/INTEGRAR.md')).trimEnd() : '')
     + '\n\n---\n\n# FIN DEL DOCUMENTO\n';
   fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
   fs.writeFileSync(path.join(ROOT, 'dist', 'ENCICLA-TODO.md'), doc);

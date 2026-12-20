@@ -8,26 +8,26 @@
 
 > **Lo primero (pedido del autor, 1‑dic‑2026):** el mundo jugable. Llevar a EnCicla la ciudad semi‑3D de El Metro (la de su mapa y su Ciudad Libre 3.13.0), con las casas fieles a Medellín y el mapa grande igual. Los pasos, en orden, están en `docs/BITACORA.md`, en la entrada del 1‑dic.
 
-> **Lo nuevo (2‑dic‑2026, el Claude central): lee `docs/ACTUALIZACION-2DIC.md`.** Trae lo nuevo del motor, del mapa y de Run City para llevar a EnCicla (las vistas de cámara de Run City, las 20 tipologías de Medellín, las 20 personalidades, el radar con la ruta, el Olaya Herrera y el Craqueador). Dice en qué orden, cómo probarlo y trae el prompt listo para pegar.
+> **Lo nuevo (2‑dic‑2026, el Claude central): lee `docs/archivo/ACTUALIZACION-2DIC.md`.** Trae lo nuevo del motor, del mapa y de Run City para llevar a EnCicla (las vistas de cámara de Run City, las 20 tipologías de Medellín, las 20 personalidades, el radar con la ruta, el Olaya Herrera y el Craqueador). Dice en qué orden, cómo probarlo y trae el prompt listo para pegar.
 
-> **Ronda 3.8 (24‑nov‑2026, Claude) · LO QUE SIGUE ESTÁ EN `docs/RONDA-3.8-Claude.md` § 4**, con el prompt de cada IA listo para pegar. La compuerta de `publicar.yml` ya pasa (no bajes la meta).
+> **Ronda 3.8 (24‑nov‑2026, Claude) · LO QUE SIGUE ESTÁ EN `docs/archivo/RONDA-3.8-Claude.md` § 4**, con el prompt de cada IA listo para pegar. La compuerta de `publicar.yml` ya pasa (no bajes la meta).
 > - **ChatGPT (imágenes):** C‑140 a C‑143, el arte lateral pintado de verdad. Ninguna capa trae cielo: cada modo pinta el suyo.
 > - **Codex («astra»):** K‑4, el presupuesto común en las mallas 3D; K‑5, reutilizar los lienzos de los trozos.
 > - **Gemini (Nano Banana):** G‑130 y G‑131, que siguen pendientes.
 > - **Antigravity («hydrogen»):** A‑5, auditar las secciones nuevas; A‑6, 10 placas fuera del centro con fuente; A‑7, dos detalles de la auditoría.
 
-> **Ronda 3.5 (23‑nov‑2026, Claude) · LO QUE SIGUE ESTÁ EN `docs/PEDIDOS-Y-PLAN-3.5-Claude.md`**, con el prompt de cada IA listo para pegar:
+> **Ronda 3.5 (23‑nov‑2026, Claude) · LO QUE SIGUE ESTÁ EN `docs/archivo/PEDIDOS-Y-PLAN-3.5-Claude.md`**, con el prompt de cada IA listo para pegar:
 > - **ChatGPT (imágenes):** C‑130 a C‑133, las capas laterales de la Comuna 13, la Línea A y Las Palmas y el corredor de lado.
 > - **ChatGPT con Codex («astra», lo fuerte):** K‑1, los trozos de ciudad por partes; K‑2, las capas con su respaldo; K‑3, publicar con las pruebas en verde.
 > - **Gemini (Nano Banana):** G‑130, los 16 murales; y G‑131, el ancla de estilo lateral.
 > - **Gemini con Antigravity («hydrogen», lo fácil):** A‑1, los encargos de 9 vecinos; A‑2, 40 frases de la ciudad; A‑3, las pruebas de sus 12 modos; A‑4, las capturas.
-> - Antes de empezar, lee **`docs/SUGERENCIAS-Claude.md`**: los prefijos de archivo de cada IA, buscar antes de crear un sistema, no publicar en rojo.
+> - Antes de empezar, lee **`docs/archivo/SUGERENCIAS-Claude.md`**: los prefijos de archivo de cada IA, buscar antes de crear un sistema, no publicar en rojo.
 
 > **Ronda 3.0 (22‑nov‑2026): tres IA trabajan a la vez.** Cada una publica su documento con su marca en el título (`docs/INVESTIGACION-Y-PLAN-3.0-<marca>.md`). El de Claude ya está, con lo hecho en la v3.0.0 y el plan; las zonas de cada IA están en `coord/agentes/` y los avisos en `coord/buzon/`.
 
-> **v2.1.0 (21‑nov‑2026, Claude) · LEE PRIMERO `docs/REVOLUCION-2.1.md`.** La revolución con Motor City 4.5 está hecha: manejo que desliza y se desatasca con asistencia, HUD según el contexto, cuatro tamaños e iconos vectoriales, lectura cenital, efectos para todo público, rostros, árboles con lógica, registro de claves del guardado, la **Ruta a Guatapé en bici** (C‑E40) y la **red completa de El Metro** (15 alimentadores y líneas futuras). Abajo, lo hecho va tachado; lo que queda está en el § 6 del documento.
+> **v2.1.0 (21‑nov‑2026, Claude) · LEE PRIMERO `docs/archivo/REVOLUCION-2.1.md`.** La revolución con Motor City 4.5 está hecha: manejo que desliza y se desatasca con asistencia, HUD según el contexto, cuatro tamaños e iconos vectoriales, lectura cenital, efectos para todo público, rostros, árboles con lógica, registro de claves del guardado, la **Ruta a Guatapé en bici** (C‑E40) y la **red completa de El Metro** (15 alimentadores y líneas futuras). Abajo, lo hecho va tachado; lo que queda está en el § 6 del documento.
 
-> **Motor City 4.5 (21‑nov‑2026) · LEE PRIMERO `docs/INFORME-MOTOR-CITY-4.5.md`.** El autor decidió que este juego **sigue con su propio motor**: no se migra a Motor City (si abajo dice «Migrar a `motor-city/`», queda anulado). El motor 4.5 viaja en `motor-city/` como referencia y caja de herramientas; el informe dice qué cambió Claude, qué mejoró, qué falta auditar, qué te toca (manejo y controles, modelos, rostros, árboles con lógica, Guatapé, la forma cenital, efectos para todo público, interfaz) y **cómo usar el motor sin dejar el tuyo**.
+> **Motor City 4.5 (21‑nov‑2026) · LEE PRIMERO `docs/archivo/INFORME-MOTOR-CITY-4.5.md`.** El autor decidió que este juego **sigue con su propio motor**: no se migra a Motor City (si abajo dice «Migrar a `motor-city/`», queda anulado). El motor 4.5 viaja en `motor-city/` como referencia y caja de herramientas; el informe dice qué cambió Claude, qué mejoró, qué falta auditar, qué te toca (manejo y controles, modelos, rostros, árboles con lógica, Guatapé, la forma cenital, efectos para todo público, interfaz) y **cómo usar el motor sin dejar el tuyo**.
 
 
 > **Motor City 4.0 (20‑nov‑2026): el planeta y *Turno Cero*.**
@@ -60,7 +60,7 @@
 - La IA que trabaje como «IA de EnCicla» hace la lista de abajo según su nivel.
 
 ## La IA de Juega EnCicla (Codex «astra» o Claude): lo fuerte
-1. ~~**Migrar a `motor-city/`**~~ (anulado por el autor en la 4.5: el juego sigue con su motor; ver `docs/INFORME-MOTOR-CITY-4.5.md`) sin perder sus pruebas. La guía paso a paso está en `motor-city/docs/MIGRACION-ENCICLA.md`: hoy `tools/build.js` sigue usando `motor-valle/js/valle.js`.
+1. ~~**Migrar a `motor-city/`**~~ (anulado por el autor en la 4.5: el juego sigue con su motor; ver `docs/archivo/INFORME-MOTOR-CITY-4.5.md`) sin perder sus pruebas. La guía paso a paso está en `motor-city/docs/MIGRACION-ENCICLA.md`: hoy `tools/build.js` sigue usando `motor-valle/js/valle.js`.
 2. **Estilo realista familiar (motor 2.6):**
    - `MC.Vistas` ya trae los árboles de pie, el asfalto gastado, los andenes de baldosa y los techos con textura;
    - usa `MC.estilo = 'realista'`, con la piel EnCicla encima (`MC.arte`).

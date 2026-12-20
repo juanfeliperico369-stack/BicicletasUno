@@ -343,6 +343,6 @@ Todas las ideas propuestas a continuación están diseñadas específicamente pa
 | **11. Simulación completa de los 13 modos y sala multijugador de 3 dispositivos (\`tests/run.js --n=27\`)** | 27 partidas simuladas + 12 pruebas de interfaz + prueba CPU 4× | Sala multijugador con 3 dispositivos conectada y sincronizada de principio a fin | **PASÓ** |
 `;
 
-const outDocs = path.join(ROOT, 'docs', 'ENTREGA-PLAN-UNICO-ENCICLA.md');
+const outDocs = path.join(ROOT, 'docs', 'docs/archivo/ENTREGA-PLAN-UNICO-ENCICLA.md');
 fs.writeFileSync(outDocs, md, 'utf8');
 console.log('Escrito:', outDocs, (Buffer.byteLength(md) / 1024).toFixed(1), 'KB');

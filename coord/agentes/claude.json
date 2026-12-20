@@ -4,7 +4,7 @@
   "rama": "ccr-6f184fb6-vtpkye",
   "base_commit": "1b3ce40",
   "fase_actual": "3.8 · la compuerta de rendimiento en verde (99v), auditoría A-4 resuelta, Más y Escalafón en secciones, arte lateral sobre el cielo de cada modo, 27 placas",
-  "estado": "entregado (3.8.0); pedidos de la 3.9 en docs/RONDA-3.8-Claude.md § 4",
+  "estado": "entregado (3.8.0); pedidos de la 3.9 en docs/archivo/RONDA-3.8-Claude.md § 4",
   "ultima_actualizacion_utc": "2026-11-24T12:00:00Z",
   "zonas_reclamadas": [
     "src/js/98p-efectos.js",
@@ -20,15 +20,15 @@
     "tools/red_metro.js",
     "src/data/red_metro.json",
     "tests/revolucion-encicla.js",
-    "docs/REVOLUCION-2.1.md",
+    "docs/archivo/REVOLUCION-2.1.md",
     "src/js/99a-*.js .. src/js/99m-*.js (arreglos de modos, liberar, actividades, carrera, mundo 3D)",
     "tests/auditoria-modos.js",
-    "docs/INVESTIGACION-Y-PLAN-3.0-Claude.md",
+    "docs/archivo/INVESTIGACION-Y-PLAN-3.0-Claude.md",
     "src/js/99s-*.js .. src/js/99v-*.js (ciudad que responde, medir y saltar, todo junto)",
     "contenido/guion/frases.json",
-    "docs/PEDIDOS-Y-PLAN-3.5-Claude.md",
-    "docs/SUGERENCIAS-Claude.md",
-    "docs/RONDA-3.8-Claude.md"
+    "docs/archivo/PEDIDOS-Y-PLAN-3.5-Claude.md",
+    "docs/archivo/SUGERENCIAS-Claude.md",
+    "docs/archivo/RONDA-3.8-Claude.md"
   ],
   "archivos_compartidos_tocados": [
     "src/js/30-ride.js (Ride.mover y giro amortiguado)",

@@ -6,7 +6,7 @@
 - `src/js/99r-ciclo-geometria-gpt6.js`: geolocalización de ciclovías por segmentos, progresiva de entrada, no teletransporte de inicio; runner sólo en ciclorrutas/ciclovías; CarreraCiclovia del Taller sólo junto a ciclovía física. Sin bloqueo de los niveles cerrados del menú.
 - `src/js/91-runner.js`: velocímetro corregido de `m/s * 2.4` a `m/s * 3.6`. Avisado Issue #2 antes de tocar archivo compartido.
 - `tests/prueba-gpt6-ciclorrutas.mjs`: regresión en Node con polilíneas sintéticas, interacción contextual y rutas degeneradas.
-- `docs/EVOLUCION-ENCICLA-OPENAI-GPT6.md`: documento maestro de diagnóstico, comparativa de juegos, diseño de mundo único, tecnología, arte, modos y roadmap.
+- `docs/archivo/EVOLUCION-ENCICLA-OPENAI-GPT6.md`: documento maestro de diagnóstico, comparativa de juegos, diseño de mundo único, tecnología, arte, modos y roadmap.
 - `.github/workflows/openai-gpt6-auditoria.yml` y `openai-gpt6-e2e.yml`: pruebas automatizadas Node y Playwright de rama.
 
 ## Evidencia

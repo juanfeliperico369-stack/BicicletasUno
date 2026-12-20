@@ -18,7 +18,7 @@
      bajar            1: se puede bajar y dejar parqueado en el modo libre
      libre            1: se puede elegir en el modo libre (aparece el botón «Vehículo»)
      gasto            energía por segundo al moverse en el modo libre (la bici: 0,35 más la loma; a pie: 0,12)
-   Guía completa: docs/INTEGRAR.md */
+   Guía completa: docs/archivo/INTEGRAR.md */
 const VEHICULOS = {
   bike: { id: 'bike', n: 'Bici EnCicla', corto: 'bici', icon: '🚲', base: 1, fis: { max: 60, acc: 30, brk: 72, coast: 40, w0: 5, w1: 2.7, tw: .09, r: 2.5 }, suelo: t => SURF[t] || .5, loma: [2.2, .5, 1.32], timbre: 1, bajar: 1, libre: 1, spr: R => Art.rider(R.mode.shirt) },
   walk: { id: 'walk', n: 'A pie', corto: 'a pie', icon: '🚶', base: 1, fis: { max: 26, acc: 90, brk: 170, coast: 120, w0: 7.5, w1: 6, tw: .05, r: 2 }, suelo: t => WSURF[t] || .8, loma: [1.1, .6, 1.15], spr: R => Art.walker((R.stepT | 0) % 2) },

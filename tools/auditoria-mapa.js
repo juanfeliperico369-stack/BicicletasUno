@@ -2,7 +2,7 @@
    Carga el juego construido en un navegador sin pantalla y mide el mapa real que se juega (JE.map):
    río, agua, escaleras, andenes, estaciones, sitios reales y seguridad. Uso:
      node tools/auditoria-mapa.js [dist/juega-encicla.html] [--json salida.json]
-   Las mismas cifras de la tabla de docs/AUDITORIA-MAPA.md; se corre antes y después de cada cambio del mapa. */
+   Las mismas cifras de la tabla de docs/archivo/AUDITORIA-MAPA.md; se corre antes y después de cada cambio del mapa. */
 const path = require('path'), fs = require('fs');
 const { chromium } = require('playwright');
 const args = process.argv.slice(2), jI = args.indexOf('--json'), outJ = jI >= 0 ? args[jI + 1] : null;

@@ -20,7 +20,7 @@
     "contenido/guion/frases.json (adición de +40 frases: A-2)",
     "tests/revolucion-encicla.js (sección V8: A-3)",
     "tests/run.js (llamada a V8: A-3)",
-    "docs/AUDITORIA-CAPTURAS-Y-MAS-3.6-GEMINI-ANTIGRAVITY.md",
+    "docs/archivo/AUDITORIA-CAPTURAS-Y-MAS-3.6-GEMINI-ANTIGRAVITY.md",
     "coord/agentes/antigravity.json",
     "coord/buzon/*-antigravity-*.md"
   ],
@@ -29,7 +29,7 @@
     "A-2": "+40 frases ciudad (10 timbre, 8 peaton, 6 semaforo, 6 truco, 10 ambiente) -> 88 frases válidas",
     "A-3": "Sección V8 en tests/revolucion-encicla.js + tests/run.js: bot hasta el final en los 12 modos de Gemini (done, score > 0, 0 errores) + validación A-1/A-2",
     "A-4": "Auditoría visual 412x860 (21 capturas + 6 verificaciones), arreglos en 99n-99q y propuesta de agrupación de Más (33 opciones -> 6 secciones <details> sin quitar nada)",
-    "G-130_G-131": "Bloqueado por cuota del servidor gemini-3.1-flash-image (retry after ~3h47m); sin sustitutos por código (regla AUDITORIA-C99.md)"
+    "G-130_G-131": "Bloqueado por cuota del servidor gemini-3.1-flash-image (retry after ~3h47m); sin sustitutos por código (regla docs/archivo/AUDITORIA-C99.md)"
   },
   "claves_guardado_nuevas": [],
   "notas": "Cero claves nuevas en Save.data (32/32 registradas). Arreglados los 4 enlaces de metas en 99n (Despacho, Maquinista, Circuito, Moravia), solape de Roguelite, etiquetas de Monitoreo 911, suelo/río de Metro 2D, desborde de Cámaras 3D en Más (99o) y scroll anidado en Hub Encargos (99q)."

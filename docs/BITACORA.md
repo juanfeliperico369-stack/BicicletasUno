@@ -13,13 +13,13 @@
 
 ## 17-dic-2026 · evaluación para TI tras la presentación del 16 de diciembre
 
-- Documentos de revisión técnica, propuesta pública y escenarios económicos en `docs/PRESENTACION-TI-2026-12-17.md`, `docs/PROPUESTA-ENCICLA-2026-12-17.md` y `docs/ACUERDO-Y-COSTOS-2026-12-17.md`. Los términos del traslado de cargo y del uso del juego siguen pendientes de acuerdo escrito.
+- Documentos de revisión técnica, propuesta pública y escenarios económicos en `docs/archivo/PRESENTACION-TI-2026-12-17.md`, `docs/archivo/PROPUESTA-ENCICLA-2026-12-17.md` y `docs/ACUERDO-Y-COSTOS-2026-12-17.md`. Los términos del traslado de cargo y del uso del juego siguen pendientes de acuerdo escrito.
 - La portada del repositorio distingue la edición original de la edición 3D. El texto del menú multijugador describe la dependencia de STUN para conexiones entre redes y la posible necesidad de TURN.
 - Comentarios de compilación y flujo Android expresados por su función, sin modificar atribuciones en el historial ni los alias de compatibilidad. La procedencia del trabajo asistido queda descrita en el expediente para TI.
 - Verificación local: `node tools/build.js` y `node tests/run.js --n=100`, con todas las pruebas en verde, incluidas tres instancias WebRTC simuladas en Chromium. La distribución Android y los datos operativos requieren validación de TI en dispositivos y con fuentes oficiales.
 ## 17-dic-2026 · Dossier para revisión institucional y TI
 
-- Se preparó el paquete `DOSSIER-PARA-ENCICLA.md`, `PROPUESTA-INSTITUCIONAL-ENCICLA.md`, `ENTREGA-TECNICA-PARA-TI.md` y `ROADMAP-Y-ESCENARIOS-ENCICLA.md`: historia y propósitos, propuestas futuras, estado técnico observado, enlaces de entrega y escenarios económicos indicativos.
+- Se preparó el paquete `docs/archivo/DOSSIER-PARA-ENCICLA.md`, `PROPUESTA-INSTITUCIONAL-ENCICLA.md`, `docs/archivo/ENTREGA-TECNICA-PARA-TI.md` y `docs/archivo/ROADMAP-Y-ESCENARIOS-ENCICLA.md`: historia y propósitos, propuestas futuras, estado técnico observado, enlaces de entrega y escenarios económicos indicativos.
 - Se añadieron enlaces de 2D, 3D y APK al README. En `GUIA.md` se aclaró que las donaciones no son una función actual ni un objetivo aprobado.
 - No se modificó lógica del juego. El build 2D, la prueba de ciclorrutas y `node tests/run.js --n=100` pasaron. El benchmark CPU×4 no alcanzó el umbral en Carrera 43A (p95 51,4 ms; máximo 201,7 ms); Avenida de Las Palmas sí lo alcanzó. Ver el informe técnico.
 - Las cifras se presentan como rangos de planeación, no como cotización. La 3D permanece como sitio modular; los APK enlazados son debug.
@@ -61,7 +61,7 @@
 - **El pedido del autor (15‑dic):** cada proyecto queda con su sección. La de EnCicla sigue aquí y termina su versión 3D; Run City pasa a la suya y el Claude central vuelve al motor y a Turno Cero.
 - **Qué se agregó:**
   - `SECURITY.md`: la revisión de seguridad, lo que solo puede hacer el titular en GitHub y las reglas;
-  - `docs/NOTA-DEL-CLAUDE-CENTRAL-15DIC.md`: lo que cambió y lo nuevo de Run City 0.47.0 que les toca (casi nada: no copian los módulos que cambiaron).
+  - `docs/archivo/NOTA-DEL-CLAUDE-CENTRAL-15DIC.md`: lo que cambió y lo nuevo de Run City 0.47.0 que les toca (casi nada: no copian los módulos que cambiaron).
 - **No cambia el juego:** ni el código, ni el guardado, ni el commit fijo de Run City (`5ee823da`).
 - **Firma:** — el Claude central
 
@@ -316,7 +316,7 @@ El B5 del pedido del autor del 12‑dic, llevado a EnCicla 3D sin tocar su inter
   Se arregla en Run City y se sube el commit fijo.
 
 ## 2-dic-2026 · La adenda de la tarde noche para la IA de EnCicla: el valle fluido y el paseo en Metro (el Claude central)
-- **Qué es:** el § 2.10 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.21.0, y un paso más en el § 3.
+- **Qué es:** el § 2.10 de `docs/archivo/ACTUALIZACION-2DIC.md`, con lo de Run City 0.21.0, y un paso más en el § 3.
 - **Lo nuevo para traer:**
   - cómo se quitaron los tirones de una ciudad densa (medir con la CPU lenta, armar en varios cuadros y buscar con rejillas);
   - el paseo en Metro, para combinarlo con la bici;
@@ -324,13 +324,13 @@ El B5 del pedido del autor del 12‑dic, llevado a EnCicla 3D sin tocar su inter
 - **Qué falta:** que la IA de EnCicla lo traiga, detrás de una bandera, con la compuerta de rendimiento y sus pruebas en verde.
 
 ## 2-dic-2026 · La adenda de la noche para la IA de EnCicla: los cables y el paseo en cable (el Claude central)
-- **Qué es:** el § 2.9 de `docs/ACTUALIZACION-2DIC.md`, con lo de Run City 0.19.0 y 0.20.0, y un paso más en el § 3 (el orden).
+- **Qué es:** el § 2.9 de `docs/archivo/ACTUALIZACION-2DIC.md`, con lo de Run City 0.19.0 y 0.20.0, y un paso más en el § 3 (el orden).
 - **Lo nuevo para traer:** el mapa con el Transporte Público (lo más útil para combinar la bici con el Metro y el cable), los cables sobre las laderas y el paseo en cable como posible premio.
 - **Dónde está cada cosa** (en Run City): `herramientas/cables-valle.mjs` y `mundo/valle/ciudad/cables.json`; `juego/src/cabinas.js`, `juego/src/paseo-cable.js` y `juego/src/gps.js`; las pruebas, `pruebas/cables-valle.mjs` y `juego/pruebas/cable.mjs`.
 - **Qué falta:** que la IA de EnCicla lo traiga, detrás de una bandera y con sus pruebas en verde.
 
 ## 2-dic-2026 · Las actualizaciones por escrito para la IA de EnCicla (el Claude central)
-- **Qué es:** el autor pidió dejar por escrito, para la IA que desarrolla EnCicla, todo lo nuevo del ecosistema, para que lo traiga y lo implemente. Está en **`docs/ACTUALIZACION-2DIC.md`**:
+- **Qué es:** el autor pidió dejar por escrito, para la IA que desarrolla EnCicla, todo lo nuevo del ecosistema, para que lo traiga y lo implemente. Está en **`docs/archivo/ACTUALIZACION-2DIC.md`**:
   - § 0: lo que manda;
   - § 1: lo que ya cambió aquí;
   - § 2: lo nuevo de Run City 0.11.0 y de Motor City para traer, con dónde está cada cosa;
@@ -377,23 +377,31 @@ El B5 del pedido del autor del 12‑dic, llevado a EnCicla 3D sin tocar su inter
 - **Los datos de los juegos no cambian.** No se volvieron a generar `src/data`, ni el juego ni el guardado.
 
 ## 29-nov-2026 · Relevo documental de F2
-- Actualizada la instantánea de candidatos y pendientes verificables en `docs/RELEVO-ECOSISTEMA-EON.md`; F2 sigue abierta y Android físico pendiente.
+- Actualizada la instantánea de candidatos y pendientes verificables en `docs/archivo/RELEVO-ECOSISTEMA-EON.md`; F2 sigue abierta y Android físico pendiente.
 - Alcance: documentación; sin cambios de juego, motor ni guardados. No se ejecutaron pruebas del juego por esta edición documental.
 
 Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 
+## 20-dic-2026 · v3.17.1 (sin cambio del juego) · Proyecto estabilizado (Claude)
+- **Completado:** unidas en `main` las 5 ramas pendientes (la sección centrada con relevo y biblia, las dos entregas de Eon del 17‑dic, el dossier institucional y el estado del portafolio).
+- **Completado:** los documentos viejos o repetidos pasaron a `docs/archivo/` (38), con los enlaces corregidos; los vigentes están en el § 7 del relevo.
+- **Completado:** todas las acciones de GitHub fijas a su commit.
+- **En proceso:** la firma estable de las APK. Los flujos firman con `ENCICLA_FIRMA_CLAVE` y `ENCICLA_FIRMA_PASS` cuando existan; falta que el titular cree la llave y los secretos.
+- **Completado:** el relevo recoge cómo quiere trabajar el autor (§ 3b) y el estado de cada pendiente (§ 5).
+- **Probado:** el HTML 2D compila y arranca sin errores; la página 3D publicada arranca sin errores (3.17.1).
+
 ## 27-nov-2026 · Plan de Reconstrucción 3D v6 («Efecto GTA · Valle de Aburrá»)
-- **Publicado:** `docs/PLAN-RECONSTRUCCION-3D-V6.md` alineado con el plan maestro y la base ejecutable `motorcity/motor-v6/`.
+- **Publicado:** `docs/archivo/PLAN-RECONSTRUCCION-3D-V6.md` alineado con el plan maestro y la base ejecutable `motorcity/motor-v6/`.
 - **Qué define:** migración fuera de los 100 archivos 2D parcheados y los 50 MB muertos de `motor-city/` hacia el núcleo 3D modular compartido (`motor-v6`), con topografía SRTM real, 9 texturas PBR de Medellín (114 KB), cámara cenital única con auto-seguimiento gradual, 12 Zonas Hero medidas (5.407 edificios reales), 5 Skateparks 3D + Paradas de Trucos + Parkour, escala SI estricta (ciclista 1,72 m / EnCicla 1,78 m) y 4 experiencias limpias sin reflujos DOM.
 - **Código legado tocado:** ninguno (el nuevo núcleo v6 se inició en `motorcity/motor-v6/`).
 
 ## 27-nov-2026 · Auditoría crítica y forense (solo documentación)
-- **Publicado:** `docs/AUDITORIA-CRITICA-2026-11-27.md` con capturas reales `412 × 860` en `docs/capturas/auditoria-2026-11-27/`.
+- **Publicado:** `docs/archivo/AUDITORIA-CRITICA-2026-11-27.md` con capturas reales `412 × 860` en `docs/capturas/auditoria-2026-11-27/`.
 - **Hallazgos críticos:** 28 parches ejecutándose después de `99-boot.js` (`tools/build.js:10`); `Ride.prototype.update` envuelto 16 veces; 4+ reflows DOM por cuadro en `60-ui.js:430-442`; mundo 100 % 2D plano con estación «Parque Explora» sobre una cancha de fútbol y bloques `8×8` borrosos; 13 botones zombis de cámaras en `Más` + `⬢ Maqueta 2:1` vivo; teclado pegado en `MGMetro2D`/`MGPalmas`; 50 MB muertos de `motor-city/`; P10 (0 %) y P13 sin ruta hacia el sitio turístico; compuerta `benchmark-2km-gpt6.mjs` sin exigir `terminados > 0`.
 - **Código tocado:** ninguno.
 
 ## 27-nov-2026 · v3.11.1 (versionCode 31101) · Los árboles de las montañas vuelven y la interfaz deja de recalcularse en cada cuadro (Claude)
-- **De dónde sale:** las auditorías del 27‑nov (Gemini/Antigravity en `docs/AUDITORIA-CRITICA-2026-11-27.md` y Codex) y el OK del autor para arreglar antes de la muestra.
+- **De dónde sale:** las auditorías del 27‑nov (Gemini/Antigravity en `docs/archivo/AUDITORIA-CRITICA-2026-11-27.md` y Codex) y el OK del autor para arreglar antes de la muestra.
 - **Qué cambió:**
   - `75-graficos.js:450`: **los árboles de los andenes y de las montañas no se dibujaban desde el 18‑nov.** Dos casos del `if` habían quedado dentro de un comentario de línea. Ya volvieron.
   - `60-ui.js`: el HUD llamaba a `layout()` en cada cuadro, y eso obligaba al navegador a recalcular la interfaz 60 veces por segundo. Ahora solo corre cuando cambia algo que la mueve (la pantalla, las metas, los botones, el tamaño o el lado del control), y cada 0,5 s por si acaso.
@@ -553,7 +561,7 @@ Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 - **Arte lateral de GPT-6:** revisadas las capturas de 412 × 860; se dibujan las capas 2 a 4 sobre el cielo de cada modo (la capa 1, un cielo opaco, tapaba el degradado).
 - **Contenido:** 11 placas nuevas de lo poco conocido (27 en total), con datos de las fichas de los sitios del motor 5.3; corregidos el dato de Sabaneta y dos frases.
 - **Probado:** `node tests/run.js` completo en verde con la nueva **V10**, que comprueba que lotes y GPS por partes dan el mismo resultado que de una vez, las secciones sin opciones perdidas, las 27 placas y las capas. También `node tests/benchmark-2km-gpt6.mjs --assert` en verde (3 de 3 corridas).
-- **Documento:** `docs/RONDA-3.8-Claude.md`, con lo poco conocido que salió de medir y los prompts de la ronda 3.9.
+- **Documento:** `docs/archivo/RONDA-3.8-Claude.md`, con lo poco conocido que salió de medir y los prompts de la ronda 3.9.
 - **Publicado (24-nov-2026):**
   - `main` en `08fb72e`; `publicar.yml` en verde por primera vez desde que existe la compuerta.
   - En el servidor: Carrera 43A con p95 de 37,4 ms y peor cuadro de 46,2; Las Palmas con 31,9 y 38. Ningún cuadro pasó de 50 ms; antes: p95 de 51,4 y peor de 137 a 145.
@@ -588,10 +596,10 @@ Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 - **A-1 · Encargos de los otros 9 vecinos (`contenido/guion/encargos.json`):** +9 historias nuevas de 3 pasos para **Yuli, Kevin, Ing. Paola, Wílson, Don Rubén, Doña Marleny, Don Libardo, Jhon y Rosalba** (historia nueva del mapa del río y Línea A, distinta a su boleto), respetando el reparto con doble rol de `trama_valle.json`, pasos a pie (`veh: "walk"`) y de noche (`noche: true`), premios 60–80 y enseñanzas reales del Valle de Aburrá y la bici. Total: **15 historias** (los 15 vecinos cubiertos al 100 %).
 - **A-2 · 40 frases más de la ciudad (`contenido/guion/frases.json`):** +40 frases en español de Colombia para todo público (**+10 `timbre`**, **+8 `peaton`**, **+6 `semaforo`**, **+6 `truco`**, **+10 `ambiente`** en los 5 lugares reales de `99s-ciudad-responde.js`; máx. 59 caracteres). Total: **88 frases**.
 - **A-3 · Pruebas de los 12 modos de Gemini (`tests/revolucion-encicla.js` sección `V8`, llamada desde `tests/run.js`):** bot jugando hasta el final con el juego en pausa y `G.update(1/30)` en `copa`, `domicilio`, `monitoreo911`, `planeador`, `metro2d`, `palmas`, `traffix`, `despacho`, `maquinista`, `circuito`, `moravia` y `roguelite`, verificando `done === true`, `score > 0` y 0 errores, además de validar A-1 (15 encargos) y A-2 (88 frases).
-- **A-4 · Auditoría visual 412 × 860 y propuesta para Más (`docs/AUDITORIA-CAPTURAS-Y-MAS-3.6-GEMINI-ANTIGRAVITY.md`):** 21 capturas revisadas visualmente (12 modos + perks de Roguelite, 4 pestañas de Valle Vivo, 4 tramos de Más), tabla completa `captura → hallazgo → gravedad` y propuesta de agrupación de las 33 entradas actuales de Más (22 ajustes + 11 acciones, `3.154 px`) en 6 secciones plegables `<details>` sin quitar ninguna opción.
+- **A-4 · Auditoría visual 412 × 860 y propuesta para Más (`docs/archivo/AUDITORIA-CAPTURAS-Y-MAS-3.6-GEMINI-ANTIGRAVITY.md`):** 21 capturas revisadas visualmente (12 modos + perks de Roguelite, 4 pestañas de Valle Vivo, 4 tramos de Más), tabla completa `captura → hallazgo → gravedad` y propuesta de agrupación de las 33 entradas actuales de Más (22 ajustes + 11 acciones, `3.154 px`) en 6 secciones plegables `<details>` sin quitar ninguna opción.
 - **Arreglos detectados en la auditoría visual (dentro de nuestro prefijo `99n–99q`, verificados con nuevas capturas):** metas corregidas en `ModoDespacho`/`ModoMaquinista` (`ok`/`wrong`), `ModoCircuito` (`solved()`), `ModoMoravia` (`bx === gx && by === gy`); píldora de `MGRoguelite` movida al pie (`V.h - 22`) para no tapar el título del minijuego hijo; etiquetas de sectores y unidades en `MGMonitoreo911` sin solapar anillos; orilla verde, ciclorruta y río bajo el viaducto en `MGMetro2D`; fila de `Cámaras del mundo 3D` apilada en columna (`99o`) para eliminar desborde derecho en 412 px; scroll único sin anidamiento en la pestaña `🤝 Encargos` del hub (`99q`).
 - **Probado:** `node tools/build.js`, `node tests/prueba-gpt6-ciclorrutas.mjs` y `node tests/run.js` completo en verde (incluyendo `V8` con los 12 modos, A-1 y A-2, 32/32 claves del guardado y WebRTC).
-- **Falta:** generar los PNG **G-130** (`g130_murales.png`) y **G-131** (`g131_ancla_lateral.png`) en Nano Banana (`gemini-3.1-flash-image` agotó cuota en servidor con `retry after 3h47m`; no se fabricaron sustitutos por código siguiendo `docs/AUDITORIA-C99.md`), más el ajuste menor de `y = 92` en `45-mg2.js` y la implementación de las 6 secciones de Más en el paso § 4.3 de Claude.
+- **Falta:** generar los PNG **G-130** (`g130_murales.png`) y **G-131** (`g131_ancla_lateral.png`) en Nano Banana (`gemini-3.1-flash-image` agotó cuota en servidor con `retry after 3h47m`; no se fabricaron sustitutos por código siguiendo `docs/archivo/AUDITORIA-C99.md`), más el ajuste menor de `y = 92` en `45-mg2.js` y la implementación de las 6 secciones de Más en el paso § 4.3 de Claude.
 
 ## 23-nov-2026 · v3.5.0 · Todo lo nuevo del motor, todo junto, y los pedidos para Gemini y ChatGPT (Claude)
 - **Unión:** EnCicla 3.4.0 (de la otra sesión de Claude: mi 3.3.0 con la 3.3.0 de Gemini y Antigravity) y Motor City 5.0, 5.1 y 5.2 en `motor-city/`.
@@ -604,8 +612,8 @@ Formato: fecha · versión · qué cambió · qué se probó · qué falta.
   - «Hoy en el valle» con los arcos de mentores, las actividades del hub y «Ver todo».
   - **Reparto con doble rol** en `trama_valle.json`.
 - **Documentos:**
-  - `docs/PEDIDOS-Y-PLAN-3.5-Claude.md`: la evaluación, los pedidos con sus prompts para ChatGPT, Codex, Gemini y Antigravity, y el siguiente paso de Claude;
-  - `docs/SUGERENCIAS-Claude.md`;
+  - `docs/archivo/PEDIDOS-Y-PLAN-3.5-Claude.md`: la evaluación, los pedidos con sus prompts para ChatGPT, Codex, Gemini y Antigravity, y el siguiente paso de Claude;
+  - `docs/archivo/SUGERENCIAS-Claude.md`;
   - `TAREAS-IA.md` al día.
 - **Probado:** `node tools/build.js` y `node tests/run.js` (sección V7 nueva: 7 pruebas).
 - **Falta:** que el autor mida en su celular y pruebe con personas; lo que entreguen las otras IA; ordenar el menú de 31 modos y la pestaña Más; las cámaras del 3D para Run 3D y la maqueta.
@@ -633,13 +641,13 @@ Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 - **Falta:** probar con personas reales (modo prueba), los encargos de los otros 9 vecinos, publicar desde un flujo con las pruebas en verde, las cámaras del 3D para Run 3D y la maqueta, y los trozos por partes o en un *worker*.
 ## 22-nov-2026 · v3.3.0 · Unión multi-IA (v3.2.0 + GPT-6 + MC 4.9.0) + 7 modos evolución, cámaras unificadas con Pixel WebGL y arcos de mentores (Gemini · Antigravity)
 - **Unión completa sin conflictos:** `origin/ccr-6f184fb6-vtpkye` (`v3.2.0`: `99a–99h`, ⚙️ Flexibilidad y `99r` de OpenAI GPT-6) + `origin/main` (Motor City `4.9.0 «Realismo»` en `motor-city/`) + zona aditiva `99n–99q` de Gemini (Antigravity).
-- **Arreglos quirúrgicos pendientes resueltos:** `Snd.vehSfx` reparado y `Art.vehSideRider` para los 7 vehículos (`92-vehiculos.js`); salto habilitado en Panorámica 2D para los 7 vehículos no-camión (`75-graficos.js`); caché Z ~15× más rápida en `CarreraCiclovia.render` (`92-ciclovia.js`); **unificación 100 % de los 9 mentores de `contenido/guion/trama_valle.json` con `CAST`** (pendiente § 6.2 de `REVOLUCION-2.1.md`); WCAG 2.2 AA (`lang="es-CO"`, ARIA, `≥44px`, `100dvh`, `prefers-reduced-motion`, paisaje `860×412`); redondeo coherente en la espera WebRTC (`tests/run.js:469`).
+- **Arreglos quirúrgicos pendientes resueltos:** `Snd.vehSfx` reparado y `Art.vehSideRider` para los 7 vehículos (`92-vehiculos.js`); salto habilitado en Panorámica 2D para los 7 vehículos no-camión (`75-graficos.js`); caché Z ~15× más rápida en `CarreraCiclovia.render` (`92-ciclovia.js`); **unificación 100 % de los 9 mentores de `contenido/guion/trama_valle.json` con `CAST`** (pendiente § 6.2 de `docs/archivo/REVOLUCION-2.1.md`); WCAG 2.2 AA (`lang="es-CO"`, ARIA, `≥44px`, `100dvh`, `prefers-reduced-motion`, paisaje `860×412`); redondeo coherente en la espera WebRTC (`tests/run.js:469`).
 - **Controles, Infinity Games y Turno Roguelite (`99n-controles-liberado.js`):** puente `JE.acelFijo` → `#bCrucero` (`99a`, sin duplicar botón) con atajos `E`/`Shift` e imán vial suave, giro ágil del camión, `×2 Turbo`, cortesía 0,85 s en Anfitrión/Apoyo, los 16 capítulos de *Un día del valle* probables al toque (conservando `.lock`), **«↻ Reintentar ya» (<1 s)**, los **5 modos estilo Infinity Games** (`traffix`, `despacho`, `maquinista`, `circuito`, `moravia`) y **🎲 Turno Roguelite** (`roguelite`, estilo *Soul Knight*).
 - **Cámaras unificadas + Pixel World sobre WebGL + Maqueta 2:1 (`99o-mundo3d-camaras.js`):** director `JE.vistas` (`#camPop`, icono SVG blanco, teclas `1–6`, `7`/`K`, `V`) armonizado con el WebGL real `JE.mundo3d` (`99d`+`99f`) + respaldo Canvas 2D + **manubrio/canasta EnCicla o cabina en 1.ª persona** sobre `#gl3d` + sol/luna atmosférica + **Pixel World combinable sobre WebGL** (`body.pixel3d`) + **Maqueta 2:1 en vivo** sobre el mapa único.
 - **6 modos bandera solicitados (`99p-ciclovia-skate-runner.js`):** **🏆 Copa del Valle** (*Super Arcade Racing*, 3 circuitos callejeros reales, rivales IA, rebufo y banderas en el valle), **🍔 Domicilio Sostenible** (*Crazy Taxi / Parcel Corps*), **📡 Monitoreo 911** (*911 Operator / CityRT*), **🏙️ El Planeador** (*Cities: Skylines / Townscaper*), **🚇 Metro 2D Lateral** (*Tiny Rails* por la Línea A) y **🌅 Bajada por Las Palmas** (*Alto's Odyssey* + Ley 1811), + 5 skateparks físicos abiertos + respeto de `JE.cicloGeoGPT6` (`99r`).
 - **Mundo abierto RPG armonizado (`99q-mundo-vivo-rpg.js`):** **Hub «🗺️ Valle Vivo»** con **24 actividades** jugables desde Modo Libre con regreso exacto, **reputación por 6 comunas**, **6 arcos encadenados de 3 encargos con mentores `CAST`**, subtramas cercanas, clave única `rpg` registrada en `Save.registrar` y escritura directa en `JE.diario` (`99h`).
 - **Probado:** `node tools/build.js` (`5.483 KB`), `node tests/prueba-gpt6-ciclorrutas.mjs` (`OK`), `node tools/auditoria-mapa.js` (`OK`), `node tests/run.js` (**TODAS LAS PRUEBAS PASARON**, 30/30 claves del guardado, V–V5 y WebRTC en verde) y `node tests/auditoria-antigravity.js` (**100 % EN VERDE**, 12 capturas revisadas en `412×860`, `860×412` y `1280×800`, 0 errores).
-- **Documento:** **`docs/EVOLUCION-Y-AUDITORIA-JUEGA-ENCICLA-GEMINI-ANTIGRAVITY.md`**. **Falta:** § 6 del documento (trozos en *worker* `OffscreenCanvas`, sombreador ligero inspirado en MC 4.9, Parapente San Félix, fantasmas QR y prueba táctil en teléfono físico Android antes de desplegar `gh-pages`).
+- **Documento:** **`docs/archivo/EVOLUCION-Y-AUDITORIA-JUEGA-ENCICLA-GEMINI-ANTIGRAVITY.md`**. **Falta:** § 6 del documento (trozos en *worker* `OffscreenCanvas`, sombreador ligero inspirado en MC 4.9, Parapente San Félix, fantasmas QR y prueba táctil en teléfono físico Android antes de desplegar `gh-pages`).
 
 ## 22-nov-2026 · v3.2.0 · «Retoma, continúa y termina»: modos pulidos, transporte en 3D, freerun de la Comuna 13 y el valle que recuerda (Claude)
 - **Unión:** la 3.1.0 de la otra sesión de Claude (⚙️ Flexibilidad, Motor City 4.7 y 4.8) y la auditoría de GPT‑6. Arreglado lo que traía la unión: en Controles, tocar una opción **no guardaba** (un comentario a mitad de línea apagaba `Save.save()` en `81-controles.js`).
@@ -653,7 +661,7 @@ Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 - **El valle que recuerda** (`99h-valle-vivo.js`): 📸 14 radares de ciclorruta con récord, 🛹 saltos con récord, 💪 habilidades que suben al usarlas (Pedaleo, Resistencia, Equilibrio, Conocer el valle), 📔 diario automático (Más → «Mi diario y habilidades») y 🔭 5 miradores con la cámara 3D girando sobre la ciudad viva. Claves nuevas del guardado, registradas: `habil` (objeto) y `diario` (lista).
 - **Pruebas:** sección V5 de `tests/revolucion-encicla.js` (9 pruebas nuevas) y la auditoría de modos cuenta los puntos de los minijuegos.
 - **Probado:** `node tools/build.js` y `node tests/run.js`: todas las pruebas pasaron; capturas en 412 × 860 del 3D (día y noche), el freerun, la Bodega, el mirador y el diario.
-- **Documento:** `docs/INVESTIGACION-Y-PLAN-3.0-Claude.md`, § 0b. **Falta:** § 6 del documento (cámaras del 3D para Run 3D y la maqueta, trozos en un *worker*, lo 🔜 que queda y probar en un celular real).
+- **Documento:** `docs/archivo/INVESTIGACION-Y-PLAN-3.0-Claude.md`, § 0b. **Falta:** § 6 del documento (cámaras del 3D para Run 3D y la maqueta, trozos en un *worker*, lo 🔜 que queda y probar en un celular real).
 
 ## 22-nov-2026 · v3.1.0 · Unión, fluidez y ⚙️ Flexibilidad (Claude)
 - **Unión:** la 3.0.0 de la otra sesión de Claude (`ccr-6f184fb6-vtpkye`) y la auditoría de GPT‑6 (`openai-gpt6/encicla-auditoria-20261122`), sin conflictos.
@@ -662,12 +670,12 @@ Formato: fecha · versión · qué cambió · qué se probó · qué falta.
   - nuevos: 🎯 giro (suave, normal, rápido), 🚲 velocidad de la cicla (×0,8 a ×1,5) y ⏫ pedaleo fijo al empezar;
   - ya estaban: lado y tamaño del joystick, tipo de control y vibración.
   Solo cambian lo de quien juega: el bot y las pruebas siguen iguales.
-- **Motor:** `motor-city/` 4.8.0 como referencia (`docs/INFORME-MOTOR-CITY-4.6.md`, apartado 4.8).
+- **Motor:** `motor-city/` 4.8.0 como referencia (`docs/archivo/INFORME-MOTOR-CITY-4.6.md`, apartado 4.8).
 - **Probado:** `node tools/build.js` y `node tests/run.js`: todas las pruebas pasaron.
 - **Falta:** portar el 🚀 Ir del mapa y la pantalla en mitades del motor si el autor lo pide.
 
 ## 22-nov-2026 · v3.0.0 · Ronda 3.0 de Claude: arreglar lo roto, todo liberado, módulos en el valle y un solo mundo 3D
-Pedido del autor a tres IA a la vez (cada una con su documento): revisar, compararlo con los mejores juegos, investigar y planear; arreglar los modos rotos, lentos o engorrosos; liberar todo; llevar cada módulo al mundo abierto; carrera sin fin en ciclovías con giros, angostos y trucos; un solo mundo 3D. Documento: **`docs/INVESTIGACION-Y-PLAN-3.0-Claude.md`**.
+Pedido del autor a tres IA a la vez (cada una con su documento): revisar, compararlo con los mejores juegos, investigar y planear; arreglar los modos rotos, lentos o engorrosos; liberar todo; llevar cada módulo al mundo abierto; carrera sin fin en ciclovías con giros, angostos y trucos; un solo mundo 3D. Documento: **`docs/archivo/INVESTIGACION-Y-PLAN-3.0-Claude.md`**.
 1. **Auditoría medida** (`tests/auditoria-modos.js`, CPU 4×): la bici iba a 14 cuadros por segundo con picos de 165 ms y perdía hasta el 30 % del tiempo por el tope de 50 ms del paso.
 2. **Fluidez** (`99a-fluidez.js`): subpasos de hasta 50 ms (el juego no va en cámara lenta en celulares lentos); trozos de ciudad por adelantado en el tiempo libre.
 3. **⏫ Acelerador fijo** (tecla Q), como el de Motor City 4.6.1.
@@ -681,7 +689,7 @@ Pedido del autor a tres IA a la vez (cada una con su documento): revisar, compar
 **Falta:** el documento, § 6.
 
 ## 21-nov-2026 · v2.1.0 · La revolución con Motor City 4.5 (Claude)
-Pedido del autor: «comprende todo, el motor, las ideas y sugerencias, y ahora sí revoluciona el videojuego»; luego: «mejora los iconos y la información en pantalla (tapan el juego; el tamaño solo es grande o enorme)» y «usa El Metro para terminar las estaciones del metro, metrocable, tranvía, tren, Metroplús, las líneas alternativas y los alimentadores». El juego sigue con su Motor del Valle; del motor 4.5 se portó lo que sirve (manera A y B del informe). Detalle: **`docs/REVOLUCION-2.1.md`**.
+Pedido del autor: «comprende todo, el motor, las ideas y sugerencias, y ahora sí revoluciona el videojuego»; luego: «mejora los iconos y la información en pantalla (tapan el juego; el tamaño solo es grande o enorme)» y «usa El Metro para terminar las estaciones del metro, metrocable, tranvía, tren, Metroplús, las líneas alternativas y los alimentadores». El juego sigue con su Motor del Valle; del motor 4.5 se portó lo que sirve (manera A y B del informe). Detalle: **`docs/archivo/REVOLUCION-2.1.md`**.
 1. **Manejo (lo más importante):** choque que **desliza** a lo largo de la pared (normal por 8 puntos; el golpe quita según impacto² y el roce sigue suave), **se desatasca** sola, **asistencia** que mira adelante y evita la pared (interruptor 🛞 en Más y en la pausa; el bot no la usa), giro amortiguado, **bordillo** con tumbo, polvo en pasto y tierra, salpicaduras con lluvia y **marca de frenada**. Contra el manejo de antes (`ab.js`): a 15° +15 %, a 30° +39 %, a 45° +44 % y en pared diagonal +38 % de avance; de frente sigue frenando (`30-ride.js` `mover`, `98q-manejo.js`).
 2. **HUD según el contexto:** de 8 botones de 68 px a 3 (la acción del momento con pulso, el timbre y «⋯ Más» con la bandeja); el consejo del modo libre va arriba a la izquierda (`98r-hud.js`).
 3. **Cuatro tamaños** de textos y botones (Pequeño, Mediano —el nuevo de siempre—, Normal y Grande), en Más y en la pausa; escalan HUD, botones, avisos, minimapa, sello y tarjetas. **Iconos vectoriales** nítidos en las acciones. Los avisos son compactos (3 líneas) y lo que dice un personaje va a su tarjeta con cara (`98y-tamano.js`).
@@ -694,15 +702,15 @@ Pedido del autor: «comprende todo, el motor, las ideas y sugerencias, y ahora s
 10. **La red completa de El Metro:** los **15 alimentadores** con su recorrido por las calles, 84 paraderos con su código y buses que paran; el **Metro de la 80** (en obra: vallas y conos en sus estaciones), el **Tren del Río** y el **cable a San Antonio de Prado** (proyectos) punteados en el mapa grande; las escaleras de la Comuna 13; y el dato de cada estación al detenerse junto a ella (`tools/red_metro.js` → `src/data/red_metro.json`, `98x-red.js`). Metro, tranvía, 6 cables y Metroplús 1, 2 y O ya estaban.
 11. **Arreglos:** los botones de la bandeja apuntaban a una acción inexistente (`data-i = -1`); ahora tienen prueba que los toca.
 **Probado:** `node tools/build.js` y `node tests/run.js` (nuevas secciones V, V2 y V3 en `tests/revolucion-encicla.js` y las claves del guardado al final); capturas en 412 × 860.
-**Falta:** ver `docs/REVOLUCION-2.1.md` § 6 (probar en un celular real, la incoherencia de oficios entre mentores y trama, publicar).
+**Falta:** ver `docs/archivo/REVOLUCION-2.1.md` § 6 (probar en un celular real, la incoherencia de oficios entre mentores y trama, publicar).
 
 
 ## 21-nov-2026 · Motor City 4.6.0 en `motor-city/` e informe (Claude)
 - El motor y El Metro copiaron el manejo y el mapa de EnCicla (pedido del autor: «básate en EnCicla, que es fluido»). `motor-city/` pasó a 4.6.0; el juego no cambió (sigue con su Motor del Valle; APK 2.0.1).
-- Informe para la IA que siga: `docs/INFORME-MOTOR-CITY-4.6.md`.
+- Informe para la IA que siga: `docs/archivo/INFORME-MOTOR-CITY-4.6.md`.
 
 ## 21-nov-2026 · Motor City 4.5.0 en `motor-city/` e informe para la IA que siga (Claude)
-- **El autor decidió:** el juego **sigue con su Motor del Valle**; Motor City se comparte como referencia. Todo lo que cambió, mejoró, falta auditar y les toca, y cómo usar el motor sin dejar el propio: **`docs/INFORME-MOTOR-CITY-4.5.md`**.
+- **El autor decidió:** el juego **sigue con su Motor del Valle**; Motor City se comparte como referencia. Todo lo que cambió, mejoró, falta auditar y les toca, y cómo usar el motor sin dejar el propio: **`docs/archivo/INFORME-MOTOR-CITY-4.5.md`**.
 - **La prueba de WebRTC** ya no espera tiempos fijos: espera a que el invitado 2 vea a los otros dos y sus posiciones nuevas.
 - **Publicado:** `main` al día con la rama de Claude y `gh-pages` con el `dist/web/` nuevo, **conservando `/metro/` y `descargas/`**.
 - **Probado:** `node tools/build.js` y `node tests/run.js` en verde.
@@ -759,7 +767,7 @@ Pedido del autor: «comprende todo, el motor, las ideas y sugerencias, y ahora s
 - Se unieron las fichas de coordinación de Codex y de Antigravity:
   - `coord/agentes/codex.json` y `coord/agentes/antigravity.json`;
   - los mensajes en `coord/buzon/`;
-  - `docs/COORDINACION-IA.md`.
+  - `docs/archivo/COORDINACION-IA.md`.
 - **Ojo, Codex:** tus arreglos de código no están en GitHub; en `codex/encicla-motorcity` solo quedó tu ficha. Son estos:
   - bici prestada;
   - acceso sin aparcamiento;
@@ -1096,7 +1104,7 @@ Pedido del autor: «comprende todo, el motor, las ideas y sugerencias, y ahora s
 
 ## 2026-11-17 · v1.0.6 · Documento único para las IA de arte e historia
 
-1. **`docs/IA-ENCICLA.md`:** encargos de arte e historia para la próxima gran versión, con el formato del documento de *El Metro*.
+1. **`docs/archivo/IA-ENCICLA.md`:** encargos de arte e historia para la próxima gran versión, con el formato del documento de *El Metro*.
    - Protocolo de 7 pasos, cuestionario y lista de control.
    - Roles: Gemini (G), ChatGPT (C) y Guionista (H). Biblia de estilo, reparto con descripciones para los prompts y prompts listos.
    - Historia “Un día del valle” (16 capítulos) y los 15 años de EnCicla.
@@ -1109,7 +1117,7 @@ Pedido del autor: «comprende todo, el motor, las ideas y sugerencias, y ahora s
 
 ## 2026-11-17 · v1.1.0 · Guion de las IA, Un día del valle y mapa pulido
 
-1. **Entrega C-99 revisada** (`docs/AUDITORIA-C99.md`):
+1. **Entrega C-99 revisada** (`docs/archivo/AUDITORIA-C99.md`):
    - 292 PNG reconstruidos con SHA-256 idéntico y archivados en `arte/entregas/2026-11-17-c99/`.
    - Son bocetos generados con código y no superan el dibujo actual: no entran al juego.
    - El guion sí entra, curado en `contenido/guion/`.
@@ -1180,7 +1188,7 @@ Pedido del autor: «toma todo lo que aprendiste, compleméntalo y crea la nueva 
 1. **La tubería de mapas sirve a los dos juegos:**
    - `TILE=20 OUT=carpeta python3 tools/geo/build.py` hace el mismo mapa en casillas de 20 m para *El Metro*;
    - allá lo convierten `tools/mapa_valle.py` y `tools/ciudad_datos.py`.
-   - Así, *El Metro 1.0.0* cumple 9 de los 12 pasos de su hoja de ruta del mapa (ver `docs/REVOLUCION-METRO-Y-ENCICLA.md`).
+   - Así, *El Metro 1.0.0* cumple 9 de los 12 pasos de su hoja de ruta del mapa (ver `docs/archivo/REVOLUCION-METRO-Y-ENCICLA.md`).
 2. **Río completo:** el curso del río se traza de Caldas a Barbosa con A* (como lo mide la auditoría de El Metro). Lo que el curso cruza pasa a puente o agua, y el relieve se quema a lo largo de todo el cauce. En 20 m: 0 cortes (antes 69) y subidas de 7 m como máximo (antes 27).
 3. **Escaleras:** una escalera de una sola casilla pasa a paso peatonal (en 20 m: 4 sueltas, antes 332).
 4. **Barrios:** los polígonos oficiales mandan donde existen, y el barrio con nombre más cercano llena los huecos (Envigado y Sabaneta ya no quedan con zonas vacías).
@@ -1362,7 +1370,7 @@ Pedido del autor: «investiga a Medellín desde contenido audiovisual aéreo… 
 ## 2026-11-19 · v2.0.0 · La revolución: las dos entregas del plan único en un solo juego
 
 **Qué cambió**
-1. **Las dos entregas, unidas.** Gemini con Antigravity entregó el código y ChatGPT con Codex el arte. Lo que llegó en `docs/ENTREGA-PLAN-UNICO-ENCICLA.md` y en «La vuelta del boleto» quedó en un solo juego (`94-revolucion.js`):
+1. **Las dos entregas, unidas.** Gemini con Antigravity entregó el código y ChatGPT con Codex el arte. Lo que llegó en `docs/archivo/ENTREGA-PLAN-UNICO-ENCICLA.md` y en «La vuelta del boleto» quedó en un solo juego (`94-revolucion.js`):
    - **Dos carreras sin fin en el menú** (`JE.modos`), con 3 niveles cada una:
      - **Run EnCicla 3D** (Gemini): corredores reales (Carabobo, Parques del Río y Las Vegas), con la cámara en primera o en tercera persona.
      - **Carrera de la ciclorruta** (ChatGPT): 3 carriles sobre una ciclorruta real (Jardín Botánico, Pies Descalzos y Estadio), vista desde la canasta o desde atrás del ciclista.
@@ -1397,7 +1405,7 @@ Pedido del autor: «investiga a Medellín desde contenido audiovisual aéreo… 
 ## 2026-11-19 · Llega la entrega del plan único (M1–M6) y se une a la v1.7.2
 
 **Qué pasó:**
-- Mientras se cerraba la v1.7.2, la entrega de código del plan único llegó a esta misma rama, en el commit 9dfe005. La trae `docs/ENTREGA-PLAN-UNICO-ENCICLA.md`:
+- Mientras se cerraba la v1.7.2, la entrega de código del plan único llegó a esta misma rama, en el commit 9dfe005. La trae `docs/archivo/ENTREGA-PLAN-UNICO-ENCICLA.md`:
   - Run EnCicla 3D (`91-runner.js`);
   - 7 vehículos e interiores de estaciones (`92-vehiculos.js`);
   - la trama «Ruedas y Rieles» (`93-trama.js`, `contenido/guion/trama_valle.json`);
@@ -1468,7 +1476,7 @@ La rama tiene esta unión, pero **lo publicado sigue siendo la v1.7.2**.
    - Son misiones del modo libre según el día, la hora y las que ya se hicieron.
    - Cada una guarda su fragmento escondido en `Save.data.huevos`, y lo hecho queda en `Save.data.trama`.
    - Las tres primeras traen a Rosalba, don Efraín y la nieta de Rosalba, de El Metro.
-5. **Guía para integrar:** `docs/INTEGRAR.md`. Dice dónde va cada archivo y cómo entran un vehículo, un modo (la carrera sin fin), una misión, el arte, un cambio del mapa y sus pruebas.
+5. **Guía para integrar:** `docs/archivo/INTEGRAR.md`. Dice dónde va cada archivo y cómo entran un vehículo, un modo (la carrera sin fin), una misión, el arte, un cambio del mapa y sus pruebas.
    - Va enlazada desde el plan único.
    - `dist/ENCICLA-TODO.md` suma los anexos D (plan único) y E (integrar).
 
@@ -1479,7 +1487,7 @@ La rama tiene esta unión, pero **lo publicado sigue siendo la v1.7.2**.
 - 12 combinaciones de vista y pantalla, a 58–60 cuadros por segundo.
 - La noche también oscurece con la cámara girada (el brillo baja de 154 a 113).
 
-**Qué falta:** lo que entreguen Gemini y ChatGPT según `docs/PLAN-UNICO-IA.md`:
+**Qué falta:** lo que entreguen Gemini y ChatGPT según `docs/archivo/PLAN-UNICO-IA.md`:
 - la carrera sin fin;
 - los vehículos;
 - la trama completa;
@@ -1639,7 +1647,7 @@ Pedido del autor: «continúa lo que falta y las sugerencias, por ahora haz los 
    - las iglesias principales de Itagüí, a 300 m, y Copacabana, a 400 m.
 
    Ahora hay 24 lugares con postal con su forma real. Plaza Botero sigue dibujada, con sus esculturas, junto al museo real. Un lugar dibujado a mano ya no le abre huecos a un edificio real que se sigue viendo.
-3. **La auditoría de El Metro** (detalle en `docs/AUDITORIA-MAPA.md`):
+3. **La auditoría de El Metro** (detalle en `docs/archivo/AUDITORIA-MAPA.md`):
    - **Río:** su perfil se quema al cargar el mapa (regresión isotónica) y se cierran sus huecos junto al agua: de 19 tramos que subían (hasta 22 m) a 1 (3 m), y de 5 cortes a 1.
    - **Quebradas cubiertas:** se ven como una línea tenue sobre la calzada (la Santa Elena bajo La Playa).
    - **Patios de trenes:** el patio‑taller del Metro en Bello, los talleres del Ferrocarril de Antioquia, el patio del Metro de la 80 y el del tranvía, con sus naves y su patio de rieles.
@@ -1716,7 +1724,7 @@ Pedido del autor: «continúa lo que falta y las sugerencias, por ahora haz los 
 
 **Pruebas añadidas:** `tests/prueba-gpt6-chunks.mjs`, V8 en `tests/revolucion-encicla.js` y `tests/run.js`. Los estados finales se verifican en Actions sobre el commit de entrega; no inferirlos de una ejecución anterior.
 
-**Documentos:** `PROMPTS-3.5-Claude.md` reconstruye el archivo que faltaba; `docs/ENTREGA-ENCICLA-3.6-GPT6.md` contiene diseño, archivos, pruebas, compromisos y pasos de integración.
+**Documentos:** `docs/archivo/PROMPTS-3.5-Claude.md` reconstruye el archivo que faltaba; `docs/archivo/ENTREGA-ENCICLA-3.6-GPT6.md` contiene diseño, archivos, pruebas, compromisos y pasos de integración.
 
 
 **Auditoría regresión CI de ronda 3.6:** en la ejecución del commit `f9ddf0edc`, todo V8 y la mayoría de la batería pasaron, pero V7 midió solo 0,13 rad de ladeo 3D durante una curva, frente a un mínimo de 0,2 rad. Se corrigió el **realce visual** y velocidad de interpolación en `src/js/99d-mundo3d.js` (factor 1,8; límite ±0,65; filtrado 12 s⁻¹) sin alterar la física. Nueva batería obligatoria antes de fusión.

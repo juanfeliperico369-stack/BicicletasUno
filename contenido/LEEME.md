@@ -12,5 +12,5 @@
 
 Reglas:
 - Frases cortas: se leen en un celular, sobre el juego.
-- Datos reales solo de la parte 9 de `docs/IA-ENCICLA.md`.
+- Datos reales solo de la parte 9 de `docs/archivo/IA-ENCICLA.md`.
 - `node tests/run.js` revisa que cada capítulo apunte a un oficio y a un turno que existan.

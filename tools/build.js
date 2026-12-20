@@ -95,5 +95,5 @@ const apk = fs.readdirSync(DIST).filter(f => f.endsWith('.apk')).sort().pop();
 if (apk) { fs.mkdirSync(path.join(WEB, 'descargas'), { recursive: true }); fs.copyFileSync(path.join(DIST, apk), path.join(WEB, 'descargas', 'JuegaEnCicla.apk')); }
 fs.writeFileSync(path.join(DIST, 'build.json'), JSON.stringify({ version, hash, cache: CACHE, files: jsFiles, bytes: { single: single.length, web: web.length, js: js.length } }, null, 1));
 console.log('OK v' + version, 'cache', CACHE, '| único', (single.length / 1024).toFixed(0) + ' KB | js', (js.length / 1024).toFixed(0) + ' KB | arte lateral opcional', (CAPAS.bytes / 1024).toFixed(0) + ' KB');
-// documento único para las IA de arte e historia (docs/IA-ENCICLA.md + anexos)
+// documento único para las IA de arte e historia (docs/archivo/IA-ENCICLA.md + anexos)
 try { const r = require('./todo-ia.js')(); console.log('Documento para IA: dist/ENCICLA-TODO.md ·', (r.bytes / 1024).toFixed(0), 'KB'); } catch (e) { console.warn('Documento para IA:', e.message); }

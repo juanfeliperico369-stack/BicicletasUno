@@ -45,7 +45,7 @@ src/js/88-camara.js   cámara (pellizco, giro, inclinación, ángulos, cámara l
 src/js/89-paseo.js    paseo guiado del modo libre: la bici va sola por los lugares con postal y la cámara cambia de plano
 motor-valle/geo/metroplus_elmetro.py corredores y andenes reales del Metroplús tomados de El Metro (metrozero) -> src/data/metroplus.json
 motor-valle/geo/alturas.py  tramos del metro en viaducto y puentes con su nivel (Overture) -> src/data/alturas.json
-tools/auditoria-mapa.js mide el mapa que se juega (río, agua, escaleras, estaciones, sitios, CSP): docs/AUDITORIA-MAPA.md
+tools/auditoria-mapa.js mide el mapa que se juega (río, agua, escaleras, estaciones, sitios, CSP): docs/archivo/AUDITORIA-MAPA.md
 src/js/46-mg3.js      minijuegos de la operación real: Conteo, Tulas, Bodega en 4 pasos, Ensamble, Llamadas
 src/js/52-oficios.js  turnos reales por fases (ShiftMode) y los 9 oficios reales (reemplazan a los de 50-modes.js en MODE_CLASS)
 src/js/57-equipo.js   Turno en equipo (cooperativo en red): ModeCoopMon (anfitrión, Monitoreo) y ModeCoopDriver (invitados, camión)
@@ -83,10 +83,10 @@ motor-valle/geo/            fetch.py (OpenStreetMap vía Overture, huellas de ed
 tools/build.js        construye dist/juega-encicla.html (archivo único) y dist/web/ (PWA)
 tools/assets.js       genera los PNG (íconos, apple-touch-icon, favicon, compartir.png) con Playwright
 contenido/guion/      textos del juego en JSON; tools/build.js los incrusta como GUION (ver contenido/LEEME.md)
-arte/entregas/        entregas de arte de las IA archivadas tal cual (ver arte/LEEME.md y docs/AUDITORIA-C99.md)
-tools/todo-ia.js      compila dist/ENCICLA-TODO.md: docs/IA-ENCICLA.md + script de entregas + historia actual, guía y bitácora
+arte/entregas/        entregas de arte de las IA archivadas tal cual (ver arte/LEEME.md y docs/archivo/AUDITORIA-C99.md)
+tools/todo-ia.js      compila dist/ENCICLA-TODO.md: docs/archivo/IA-ENCICLA.md + script de entregas + historia actual, guía y bitácora
 tools/armar_entrega.py arma las entregas de las IA (PDF maestro, MD con el código de las imágenes, ZIP) y las desarma
-docs/IA-ENCICLA.md    documento único para las IA de arte e historia (fuente; lo compila tools/todo-ia.js)
+docs/archivo/IA-ENCICLA.md    documento único para las IA de arte e historia (fuente; lo compila tools/todo-ia.js)
 tests/run.js          pruebas: sintaxis, N partidas con el bot, humo de interfaz, rendimiento con CPU 4x lenta
 app/                  proyecto Capacitor (Android); ver sección 8
 ```
@@ -199,7 +199,7 @@ Para depurar en el navegador: `?unlock=1` desbloquea todos los oficios. En conso
 - **Botón de velocidad:** muestra `×valor`, con la clase `ritmo`.
 - **`MGRunner3D.pieUI()`:** el espacio de los controles en px del búfer.
 
-*v1.7.2 · Terreno para lo nuevo* (`25-vehiculos.js`, `91-modos.js`, `83-guion.js`, `contenido/guion/misiones.json`, `docs/INTEGRAR.md`):
+*v1.7.2 · Terreno para lo nuevo* (`25-vehiculos.js`, `91-modos.js`, `83-guion.js`, `contenido/guion/misiones.json`, `docs/archivo/INTEGRAR.md`):
 - **`VEHICULOS` y `JE.vehiculos`:**
   - `registrar(id, def)` hereda de su base (`bike`, `walk` o `truck`). Lee `fis`, `suelo(t)`, `loma`, `asist`, `solido(t)`, `via`, `spr(R)`, `lado(...)`, `timbre`, `bajar`, `libre` y `gasto`.
   - `mejorar(id, partes)` cambia el arte de uno de siempre, sin su física.
@@ -379,7 +379,7 @@ Para depurar en el navegador: `?unlock=1` desbloquea todos los oficios. En conso
 - **Ni una gota:** misión diaria del modo libre: llevar un tinto a otra estación sin chocar. Si chocas, se riega y se recarga en cualquier estación; la entrega da un logro secreto.
 - **Corrección:** el avance de *Un día del valle* se guarda en `Save.data.diaValle`. `Save.data.dia` es de las misiones del modo libre; antes chocaban, y la migración es automática.
 
-*v1.1.0 · Guion C-99 y mapa pulido* (`83-guion.js`, `contenido/guion/`, `docs/AUDITORIA-C99.md`):
+*v1.1.0 · Guion C-99 y mapa pulido* (`83-guion.js`, `contenido/guion/`, `docs/archivo/AUDITORIA-C99.md`):
 - **Un día del valle** (`Dia`, `DIA`, `Save.data.dia`): 16 capítulos en orden, de las 4 a. m. al cierre.
   - Cada capítulo juega un turno real con sus diálogos (`antes`, `despues`, `fallo`, `consejo`). El capítulo viaja en `Game.meta.dia`, también al repetir.
   - El 16 es el epílogo de los 15 años: una escena y el logro *Un día del valle*.
@@ -667,8 +667,8 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 
 ## 9. Pendientes / ideas (feedback del usuario)
 
-- **Arte e historia hechos por IA:** `docs/IA-ENCICLA.md` reparte los encargos (G: Gemini, C: ChatGPT, H: Guionista). Cada IA entrega un documento con todo su trabajo en tres versiones (PDF maestro, MD con el código de las imágenes y ZIP). Al llegar: desarmar, revisar, reducir a pixel art, atlas de menos de 4 MB e integración con respaldo al dibujo actual (parte 13 del documento).
-- **Huevos de pascua de *El Metro*:** fragmentos e ideas guardados en la parte 10 de `docs/IA-ENCICLA.md`, con el objeto `METRO_EGG` listo para integrar.
+- **Arte e historia hechos por IA:** `docs/archivo/IA-ENCICLA.md` reparte los encargos (G: Gemini, C: ChatGPT, H: Guionista). Cada IA entrega un documento con todo su trabajo en tres versiones (PDF maestro, MD con el código de las imágenes y ZIP). Al llegar: desarmar, revisar, reducir a pixel art, atlas de menos de 4 MB e integración con respaldo al dibujo actual (parte 13 del documento).
+- **Huevos de pascua de *El Metro*:** fragmentos e ideas guardados en la parte 10 de `docs/archivo/IA-ENCICLA.md`, con el objeto `METRO_EGG` listo para integrar.
 - Pulir cada oficio con el conocimiento real del equipo EnCicla (procesos de anfitrión, relevos, balanceo, taller).
 - Multijugador: ya hay carrera 1 contra 1 por código. Faltan salas de más de 2 jugadores, código QR, TURN y modos cooperativos (por ejemplo, Monitoreo con Balance).
 - Bluetooth: solo en la app nativa (plugin de Capacitor); los navegadores no permiten Bluetooth entre celulares.

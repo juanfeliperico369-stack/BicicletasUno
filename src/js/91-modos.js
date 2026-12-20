@@ -2,7 +2,7 @@
    JE.modos.registrar({ id, name, cls, niveles, how, desc, emoji, icon, tier, vista, menu })
      id        minúsculas, único ('sinfin'); no puede ser el de un oficio
      name      nombre en el menú y arriba en el juego ('Carrera sin fin')
-     cls       la clase del modo: extends Mode (pantalla propia) o MapMode (en el mapa). Ver docs/INTEGRAR.md
+     cls       la clase del modo: extends Mode (pantalla propia) o MapMode (en el mapa). Ver docs/archivo/INTEGRAR.md
      niveles   nombres de los niveles (['Fácil', 'Rápida', 'Turbo']); cada nivel gana sus estrellas como un turno
      how       2 a 4 frases de cómo se juega (se leen antes de empezar)
      desc      una frase para el menú · emoji: el del título del panel · icon: ícono de Art.iconURL ('usuario', 'balance'…)
