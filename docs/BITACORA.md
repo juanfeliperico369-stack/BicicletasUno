@@ -17,6 +17,12 @@
 - La portada del repositorio distingue la edición original de la edición 3D. El texto del menú multijugador describe la dependencia de STUN para conexiones entre redes y la posible necesidad de TURN.
 - Comentarios de compilación y flujo Android expresados por su función, sin modificar atribuciones en el historial ni los alias de compatibilidad. La procedencia del trabajo asistido queda descrita en el expediente para TI.
 - Verificación local: `node tools/build.js` y `node tests/run.js --n=100`, con todas las pruebas en verde, incluidas tres instancias WebRTC simuladas en Chromium. La distribución Android y los datos operativos requieren validación de TI en dispositivos y con fuentes oficiales.
+## 17-dic-2026 · Dossier para revisión institucional y TI
+
+- Se preparó el paquete `DOSSIER-PARA-ENCICLA.md`, `PROPUESTA-INSTITUCIONAL-ENCICLA.md`, `ENTREGA-TECNICA-PARA-TI.md` y `ROADMAP-Y-ESCENARIOS-ENCICLA.md`: historia y propósitos, propuestas futuras, estado técnico observado, enlaces de entrega y escenarios económicos indicativos.
+- Se añadieron enlaces de 2D, 3D y APK al README. En `GUIA.md` se aclaró que las donaciones no son una función actual ni un objetivo aprobado.
+- No se modificó lógica del juego. El build 2D, la prueba de ciclorrutas y `node tests/run.js --n=100` pasaron. El benchmark CPU×4 no alcanzó el umbral en Carrera 43A (p95 51,4 ms; máximo 201,7 ms); Avenida de Las Palmas sí lo alcanzó. Ver el informe técnico.
+- Las cifras se presentan como rangos de planeación, no como cotización. La 3D permanece como sitio modular; los APK enlazados son debug.
 
 ## 16-dic-2026 · v3.17.1 (versionCode 31701) · El juego limpio de notas y firmas de IA
 
