@@ -2265,7 +2265,7 @@ function sitEdifSuelo(c, b) {
      bajar            1: se puede bajar y dejar parqueado en el modo libre
      libre            1: se puede elegir en el modo libre (aparece el botón «Vehículo»)
      gasto            energía por segundo al moverse en el modo libre (la bici: 0,35 más la loma; a pie: 0,12)
-   Guía completa: docs/INTEGRAR.md */
+   Guía completa: docs/archivo/INTEGRAR.md */
 const VEHICULOS = {
   bike: { id: 'bike', n: 'Bici EnCicla', corto: 'bici', icon: '🚲', base: 1, fis: { max: 60, acc: 30, brk: 72, coast: 40, w0: 5, w1: 2.7, tw: .09, r: 2.5 }, suelo: t => SURF[t] || .5, loma: [2.2, .5, 1.32], timbre: 1, bajar: 1, libre: 1, spr: R => Art.rider(R.mode.shirt) },
   walk: { id: 'walk', n: 'A pie', corto: 'a pie', icon: '🚶', base: 1, fis: { max: 26, acc: 90, brk: 170, coast: 120, w0: 7.5, w1: 6, tw: .05, r: 2 }, suelo: t => WSURF[t] || .8, loma: [1.1, .6, 1.15], spr: R => Art.walker((R.stepT | 0) % 2) },
@@ -10433,7 +10433,7 @@ LOGROS.push({ id: 'nigota', name: 'Ni una gota', desc: 'Lleva un tinto de estaci
      lugar    id de un lugar del juego (LANDMARKS: 'berrio', 'botanico'…) o [lat, lon]; nombre: el letrero del destino
      dias     'semana|sabado|domingo|festivo' (o 'todos'); desde/hasta: '7:00 a. m.'…; req: ids de misiones de la trama ya hechas
      despues  frase o lista de frases al cumplirla; huevo: id del fragmento (Easter egg) que se guarda en Save.data.huevos
-   Salen una o dos por día (las mismas todo el día), antes de las misiones menores. Guía: docs/INTEGRAR.md */
+   Salen una o dos por día (las mismas todo el día), antes de las misiones menores. Guía: docs/archivo/INTEGRAR.md */
 function tramaHechas() { const S = Save.data; if (Array.isArray(S.trama)) { S.tramaHechas = (S.tramaHechas || []).concat(S.trama); S.trama = null; } return S.tramaHechas || (S.tramaHechas = []); }   // la v1.7.2 las guardaba en Save.data.trama, que ahora es de «Ruedas y Rieles» (93-trama.js)
 function guionMisiones(now) {
   const G = Array.isArray(GUION.misiones) ? GUION.misiones : [], S = Save.data, hechas = tramaHechas(), dt = Cal.dayType(now), m = Cal.min(now);
@@ -11138,7 +11138,7 @@ const Bot = JE.bot = {
    JE.modos.registrar({ id, name, cls, niveles, how, desc, emoji, icon, tier, vista, menu })
      id        minúsculas, único ('sinfin'); no puede ser el de un oficio
      name      nombre en el menú y arriba en el juego ('Carrera sin fin')
-     cls       la clase del modo: extends Mode (pantalla propia) o MapMode (en el mapa). Ver docs/INTEGRAR.md
+     cls       la clase del modo: extends Mode (pantalla propia) o MapMode (en el mapa). Ver docs/archivo/INTEGRAR.md
      niveles   nombres de los niveles (['Fácil', 'Rápida', 'Turbo']); cada nivel gana sus estrellas como un turno
      how       2 a 4 frases de cómo se juega (se leen antes de empezar)
      desc      una frase para el menú · emoji: el del título del panel · icon: ícono de Art.iconURL ('usuario', 'balance'…)
