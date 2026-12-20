@@ -1,5 +1,9 @@
 # BITÁCORA · Juega EnCicla
 
+## 20-dic-2026 · sin versión nueva · el relevo al día
+- **Pedido:** estabilizar el proyecto y dejar por escrito cómo quiere trabajar el autor · **Completado** (lo unió otra IA de la sección en `c9c9d18`; aquí se corrigen lo desactualizado del relevo: el estado de `main`, dónde quedaron los borradores del 17‑dic y la firma con sus dos secretos).
+- **Nuevo en el § 5:** compartir las skills y plugins con los demás repositorios · **No completado**.
+
 ## 19-dic-2026 · sin versión nueva · la sección de EnCicla, centrada
 
 **Qué cambió** (pedido del autor: «centrar el proyecto como estoy haciendo con todos»):
