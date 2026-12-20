@@ -11,6 +11,7 @@ Recorre el camino del Usuario al Supervisor: 9 oficios y 27 turnos, con ilustrac
 - **Para continuar el proyecto:** [relevo de la sección](docs/RELEVO-SECCION-ENCICLA.md) · [biblia](docs/BIBLIA-ENCICLA.md) · guía del código `docs/GUIA.md` · **Bitácora:** `docs/BITACORA.md`
 - **Guía para continuar el proyecto:** `docs/GUIA.md` · **Bitácora:** `docs/BITACORA.md`
 - **Revisión para TI y propuesta de colaboración:** `docs/PRESENTACION-TI-2026-12-17.md` · `docs/PROPUESTA-ENCICLA-2026-12-17.md` · `docs/ACUERDO-Y-COSTOS-2026-12-17.md`
+- **Estado de distribución y relevo:** [`docs/PORTAFOLIO-ESTADO.md`](docs/PORTAFOLIO-ESTADO.md)
 
 ```bash
 node tools/build.js && node tools/assets.js   # construir
