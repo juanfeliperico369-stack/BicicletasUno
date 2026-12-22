@@ -13,9 +13,9 @@
    Si el valle no se pudo abrir, las dos carreras se ven como siempre (su dibujo de píxel). */
 import { THREE } from './mundo3d.js';
 import { aValle } from './actores.js';
-import { Malla, materialPlano } from '../rc/comun/modelos/malla.js';
-import { CIUDAD } from '../rc/comun/modelos/ciudad.js';
-import { motoTrafico, ESCALA_REAL } from '../rc/comun/modelos/vehiculos.js';
+import { Malla, materialPlano } from '../motor/comun/modelos/malla.js';
+import { CIUDAD } from '../motor/comun/modelos/ciudad.js';
+import { motoTrafico, ESCALA_REAL } from '../motor/comun/modelos/vehiculos.js';
 import { instalarSinFin } from './sinfin3d.js';
 
 const CARRIL = 1.3;   // m entre carriles

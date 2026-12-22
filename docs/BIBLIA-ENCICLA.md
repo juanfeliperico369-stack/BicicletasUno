@@ -107,14 +107,14 @@ Los propósitos, como los presentó el 16‑dic:
 - `mundo3d.js`: el valle en un lienzo WebGL debajo del de la interfaz;
 - `actores.js`: tú, el tráfico, la gente, las estaciones y los chevrones de la guía;
 - `camara.js`, `fisica3d.js`, `carrera3d.js` y `sinfin3d.js`: la cámara, la física, la carrera de la ciclorruta y Run EnCicla;
-- `run-city.json`: el commit fijo de Run City y lo que se toma de él.
+- `motor/`: el motor 3D propio (three.js, el valle, los modelos y sus datos); `motor/ORIGEN.json` dice de qué commit de Run City nació.
 
 **Comandos:**
 
 ```bash
 node tools/build.js                 # la original: dist/juega-encicla.html y dist/web/
 node tests/run.js --n=100           # pruebas: sintaxis, 100 partidas con el bot, interfaz y rendimiento con CPU 4×
-node tools/build-3d.mjs             # el 3D (necesita Run City en el commit fijo: $RUN_CITY o ../run-city)
+node tools/build-3d.mjs             # el 3D (con el motor propio de src/3d/motor; no necesita otro repositorio)
 node tests/encicla3d.mjs            # la batería del 3D (--capturas para mirarlas)
 node tools/comentarios-tragados.mjs # ningún comentario que se trague código
 node tools/biblia.mjs               # esta biblia con todo, en dist/biblia/

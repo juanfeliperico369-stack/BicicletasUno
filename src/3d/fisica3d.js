@@ -31,10 +31,10 @@
      alineaba el rumbo con ella en cada cuadro y la bici se iba raspándola. Con el dedo hacia atrás y pegado a algo, gira por el
      lado libre, como haría quien maneja.
    La lógica del juego no cambia: las mismas cuentas de velocidad, giro, golpes, rachas, semáforos, oficios y guardado. */
-import { muroDePendiente, pendienteMaxima } from '../rc/motor/src/fisica/seguridad.js';
+import { muroDePendiente, pendienteMaxima } from '../motor/motor/src/fisica/seguridad.js';
 import { Z_NORTE } from './mundo3d.js';
 import { aValle } from './actores.js';
-import { dentroXZ } from '../rc/juego/src/mundo.js';
+import { dentroXZ } from '../motor/juego/src/mundo.js';
 
 /* el radio real de cada vehículo de EnCicla, en metros (los de Run City, jugador.js: RADIO, con la bici un poco más delgada) */
 export const RADIO_REAL = { bike: 0.5, ebike: 0.5, scooter: 0.42, emonopatin: 0.45, skate: 0.42, patines: 0.38, walk: 0.35, truck: 1.25 };

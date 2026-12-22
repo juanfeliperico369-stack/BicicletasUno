@@ -15,7 +15,7 @@
      proyectado con esta cámara y con la curva del mundo redondeado. Lo que queda fuera del cuadro se proyecta plano: así la
      flecha del borde apunta bien, y lo lejano no se cuela en la pantalla por la curva. */
 import { THREE } from './mundo3d.js';
-import { MUNDO_CURVO } from '../rc/juego/src/motor.js';
+import { MUNDO_CURVO } from '../motor/juego/src/motor.js';
 
 export const ACERCA = 3.8;
 const FOV = 34, GRADO = Math.PI / 180, INCL_BASE = 0, INCL_MAX = 72 * GRADO;
