@@ -1,4 +1,4 @@
-/* EnCicla 3D · Run EnCicla 3D es el sin fin de Run Scooter (B2 del pedido del autor del 12‑dic‑2026: «El de EnCicla no es como el
+/* EnCicla 3D · Run EnCicla 3D es el sin fin de Run Scooter («El de EnCicla no es como el
    de Run Scooter, y debe serlo»).
    La Carrera 3D de EnCicla (MGRunner3D, 91-runner.js) juega en el valle con la lógica entera de Run Scooter: la del Escalafón
    («Run EnCicla 3D»), la del 🏁 del modo libre y la de la trama. Es el módulo común de Run City (comun/sin-fin), el mismo de su
@@ -91,7 +91,7 @@ export function instalarSinFin({ E3D, M3, act, carga, estado }) {
       const d = B.L[B.i], [x, zv] = aValle(d.x, d.y);
       if (!M3.mundo.idSector(x, zv)) { B.i++; continue; }   // fuera del valle
       if (!M3.armado(x, zv) || falta(x, zv)) { pausar(); asegurar(x, zv); B.vt = 0; return 'espera'; }
-      /* (14‑dic) y vestido (fachadas y decorado), con un tope de 7 s: la carrera nunca sale por un valle pelado que se viste después */
+      /* y vestido (fachadas y decorado), con un tope de 7 s: la carrera nunca sale por un valle pelado que se viste después */
       if (!B.vt) B.vt = performance.now();
       if (performance.now() - B.vt < 7000 && !(Game.meta && Game.meta.net) && !M3.vestido(x, zv)) { pausar(); carga.avance(0.8 + 0.2 * (M3.vestidos || 0)); try { M3.mundo.actualizar(x, zv, 34); } catch (e) { B.vt = -1e9; } return 'espera'; }
       const c = M3.mundo.ciclovíaCerca ? M3.mundo.ciclovíaCerca(x, zv, d.r) : null;
