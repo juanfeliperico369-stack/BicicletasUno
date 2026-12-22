@@ -6,7 +6,7 @@
    - Los carros, los taxis, las motos, los camiones, los buses y los ciclistas del tráfico de EnCicla; los rivales de la carrera
      y los ciclistas de la ciudad; la gente de los andenes.
    - Las estaciones de EnCicla con sus bicis de verdad (las de la simulación: llena, a medias o vacía) y su tótem con la luz
-     del estado (verde, ámbar, rojo o azul si está llena). (12‑dic) Su diseño es el de Run City (hitos.js · estacion_bicis)
+     del estado (verde, ámbar, rojo o azul si está llena). Su diseño es el de Run City (hitos.js · estacion_bicis)
      llevado a EnCicla: la losa nivelada, los anclajes, la cubierta translúcida que deja ver las bicis desde arriba, el panel y la señal.
    - Los semáforos de EnCicla, en poste, con la luz de su fase (y un halo para verla desde arriba).
    - Las metas: una columna de luz del color de la meta (el destino, además, con una flecha que baja). Nada se pinta en el suelo.
@@ -158,7 +158,7 @@ function materialColumna() {
 }
 /* la flecha que baja sobre el destino: la punta abajo (en y = 0) */
 function flecha() { const m = new Malla(); m.en(0, 1.0, 0, 0, Math.PI, 0, 1, 1, 1, q => q.cilindro(0, 0, 0, 0.95, 1.0, 4, '#ffffff', 0.9, 0)); m.cilindro(0, 1.0, 0, 0.34, 1.3, 8, '#ffffff', 0.9); return m; }
-/* (16‑dic) la guía del camino de Juega EnCicla en 3D: un chevrón que flota sobre la ruta del GPS (no se pinta en el suelo), con la punta hacia adelante (−z) */
+/* la guía del camino de Juega EnCicla en 3D: un chevrón que flota sobre la ruta del GPS (no se pinta en el suelo), con la punta hacia adelante (−z) */
 function chevron() { const m = new Malla(); m.en(-0.3, 0, -0.12, 0, -0.72, 0, 1, 1, 1, q => q.caja(0, 0, 0, 0.26, 0.14, 0.95, '#ffffff', 1)); m.en(0.3, 0, -0.12, 0, 0.72, 0, 1, 1, 1, q => q.caja(0, 0, 0, 0.26, 0.14, 0.95, '#ffffff', 1)); return m; }
 /* el halo de un semáforo, para leer su luz desde arriba: un disco delgado sobre la caja */
 function halo() { const m = new Malla(); m.cilindro(0, 0, 0, 0.6, 0.04, 16, '#ffffff', 1); return m; }
@@ -186,7 +186,7 @@ export class Actores {
     this.motos = R(g(motoTrafico(0)), 40, { nombre: 'motos' });
     this.camiones = R(conRuedas(vehiculo('camion', '#d8dde3')), 16, { nombre: 'camiones' });
     this.ciclistas = R(g(ciclistaTrafico(1)), 60, { color: true, nombre: 'ciclistas' });
-    /* (13‑dic, B5) la gente de los andenes con el cuerpo con huesos de Run City: camina con su paso o se queda quieta, con su camisa y su
+    /* la gente de los andenes con el cuerpo con huesos de Run City: camina con su paso o se queda quieta, con su camisa y su
        piel; toda en una malla instanciada. Lo que hace es lo de EnCicla */
     this.gente = new Multitud(escena, 280, { emision: 0.35, nombre: 'e3d-gente' }); this.pasoPed = new WeakMap();
     /* las estaciones: la base por tamaño (los puestos), el tótem y su luz, y las bicis parqueadas */
@@ -218,7 +218,7 @@ export class Actores {
        andenes y los ciclistas del tráfico, 1,15 (de 1,3 a 1). Lo ajusta _escalas cada cuadro */
     this.escalaJugador = 1.3; this.escalaGente = 1.15;
   }
-  /* (12‑dic) de lejos el cuerpo se agranda para leerse; al acercar la cámara vuelve a su tamaño real, junto a las estaciones y las bicis,
+  /* de lejos el cuerpo se agranda para leerse; al acercar la cámara vuelve a su tamaño real, junto a las estaciones y las bicis,
      que van a escala real como la física (fisica3d.js). El acercamiento es el de EnCicla (View.zf: 0,72 a 2,7) */
   _escalas() {
     const z = typeof View !== 'undefined' && View.zf ? View.zf : 1, lejos = Math.max(0, Math.min(1, (1 - z) / 0.28)), cerca = Math.max(0, Math.min(1, (z - 1) / 1.2));
@@ -256,7 +256,7 @@ export class Actores {
   /* nada de la ciudad (en la Carrera 3D la calle es de la carrera) */
   vaciar() { for (const r of this.todos) { r.empezar(); r.terminar(); } for (const O of this.otros.values()) O.modelo.raiz.visible = false; }
   _jugador(R, dt) {
-    const P = R.p, veh = VEH[P.veh] || 'bike', J = this._modelo(veh), [x, zv] = aValle(P.x, P.y), arriba = (P.lvl || 0) > 0 || !!R._puente3D, y0 = typeof R.alturaValle === 'function' ? R.alturaValle() : this.y(x, zv, arriba);   // (12‑dic) la altura de la física: el puente del valle o la losa de una pieza (fisica3d.js)
+    const P = R.p, veh = VEH[P.veh] || 'bike', J = this._modelo(veh), [x, zv] = aValle(P.x, P.y), arriba = (P.lvl || 0) > 0 || !!R._puente3D, y0 = typeof R.alturaValle === 'function' ? R.alturaValle() : this.y(x, zv, arriba);   // la altura de la física: el puente del valle o la losa de una pieza (fisica3d.js)
     this.jugY = this.jugY == null || Math.abs(this.jugY - y0) > 6 ? y0 : this.jugY + (y0 - this.jugY) * Math.min(1, dt * 14);
     const v = Math.max(0, P.v || 0) / PX(); J.fase += v * dt;
     /* la inclinación en las curvas, como la de EnCicla (99d): física, un poco exagerada para que se lea en el celular */

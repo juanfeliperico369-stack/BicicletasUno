@@ -1,6 +1,6 @@
 /* EnCicla 3D · las carreras de las ciclorrutas en el valle de verdad.
    - La Carrera 3D (MGRunner3D, en 91-runner.js, con lo que le suman 99p, 99r y 94-revolucion) es desde el 13‑dic el sin fin de Run
-     Scooter, con la interfaz, las hojas y el timbre de EnCicla: está en sinfin3d.js (B2 del pedido del autor del 12‑dic).
+     Scooter, con la interfaz, las hojas y el timbre de EnCicla: está en sinfin3d.js.
    - La Carrera de la ciclorruta (CarreraCiclovia, 92-ciclovia.js) sigue aquí. Su juego no cambia: los tres carriles, el salto,
      agacharse, las hojas, el tinto, los regalos, la rampa, los choques, las vidas, la meta, los puntos y sus botones. Lo que cambia
      es dónde se corre y cómo se ve:
@@ -93,7 +93,7 @@ export function instalarCarrera({ E3D, M3, act, carga, estado }) {
     const render0 = Clase.prototype.render;
     Clase.prototype.render = function (V) {
       /* sin valle, la carrera de siempre en 2D. Si el valle falló mientras la carrera esperaba su tramo, se suelta la pausa que puso
-         esa espera: sin esto, el juego quedaba en pausa para siempre (10‑dic) */
+         esa espera: sin esto, el juego quedaba en pausa para siempre */
       if (!M3.listo || M3.error) { if (R) for (const k in R) R[k].count = 0; if (pausaMia) { pausaMia = false; Game.paused = false; Game.last = performance.now(); carga.ocultar(); } return render0.call(this, V); }
       if (this._ruta3d === undefined) this._ruta3d = L.ruta(this) || null;
       const ruta = this._ruta3d; if (!ruta) return render0.call(this, V);
@@ -108,7 +108,7 @@ export function instalarCarrera({ E3D, M3, act, carga, estado }) {
         if (!esperando) { esperando = true; M3.asegurar(px, pz, p => carga.avance(p * 0.8)).catch(e => { M3.error = M3.error || e; }).finally(() => { esperando = false; }); }
         return;
       }
-      /* (14‑dic) y al salir, con el tramo ya vestido (fachadas y decorado): la espera sigue hasta eso, con un tope de 7 s, y debajo la
+      /* y al salir, con el tramo ya vestido (fachadas y decorado): la espera sigue hasta eso, con un tope de 7 s, y debajo la
          carrera ya se dibuja (así los sombreadores están listos cuando se va). Nunca el valle pelado y luego vestido */
       if (entrada && performance.now() - entrada < 7000 && !(Game.meta && Game.meta.net) && !M3.vestido(px, pz)) {
         carga.mostrar(); carga.avance(0.8 + 0.2 * (M3.vestidos || 0));
