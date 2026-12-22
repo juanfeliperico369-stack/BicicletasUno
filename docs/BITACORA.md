@@ -402,6 +402,12 @@ El B5 del pedido del autor del 12‑dic, llevado a EnCicla 3D sin tocar su inter
 
 Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 
+## 22-dic-2026 · v3.19.0 · La agenda del valle y las tiendas de barrio (Claude)
+- **Completado:** la **agenda del valle** (propuesta del autor del 17‑dic): 9 entradas de ejemplo (2 vacantes con su oficio jugable, 2 de deporte del INDER, una biblioteca, cultura, 2 museos y la Feria de las Flores) como lugares a los que se va en bici, con su ficha, su reto (el oficio, 3 preguntas o la visita) y «cómo seguir en la vida real». Está en «Hoy en el valle», en «📣 Agenda» del Escalafón y, al pasar cerca, en el botón «Agenda». Cada entidad la cambia editando `contenido/guion/agenda.json`, sin tocar código; lo que no es oficial dice «Ejemplo».
+- **Completado:** las **tiendas de barrio** junto a cada estación: «Bebida» (5 🍃) recupera la energía del modo libre.
+- **Probado:** `node tests/run.js` (con la V11) y `node tests/encicla3d.mjs` en verde.
+- Nota: otra sesión trajo el mundo 3D al repositorio en paralelo (`src/3d/motor`, v3.18.0); se dejó esa y se descartó la copia duplicada (`src/3d/rc`).
+
 ## 20-dic-2026 · v3.17.1 (sin cambio del juego) · Proyecto estabilizado (Claude)
 - **Completado:** unidas en `main` las 5 ramas pendientes (la sección centrada con relevo y biblia, las dos entregas de Eon del 17‑dic, el dossier institucional y el estado del portafolio).
 - **Completado:** los documentos viejos o repetidos pasaron a `docs/archivo/` (38), con los enlaces corregidos; los vigentes están en el § 7 del relevo.

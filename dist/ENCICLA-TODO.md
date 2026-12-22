@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.18.0 · compilado el 2026-12-22.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v3.19.0 · compilado el 2026-12-22.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v3.18.0)
+## 2.3 Estado actual (v3.19.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-22 | Claude Code | documento creado (v3.18.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-22 | Claude Code | documento creado (v3.19.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2666,6 +2666,12 @@ El B5 del pedido del autor del 12‑dic, llevado a EnCicla 3D sin tocar su inter
 - Alcance: documentación; sin cambios de juego, motor ni guardados. No se ejecutaron pruebas del juego por esta edición documental.
 
 Formato: fecha · versión · qué cambió · qué se probó · qué falta.
+
+### 22-dic-2026 · v3.19.0 · La agenda del valle y las tiendas de barrio (Claude)
+- **Completado:** la **agenda del valle** (propuesta del autor del 17‑dic): 9 entradas de ejemplo (2 vacantes con su oficio jugable, 2 de deporte del INDER, una biblioteca, cultura, 2 museos y la Feria de las Flores) como lugares a los que se va en bici, con su ficha, su reto (el oficio, 3 preguntas o la visita) y «cómo seguir en la vida real». Está en «Hoy en el valle», en «📣 Agenda» del Escalafón y, al pasar cerca, en el botón «Agenda». Cada entidad la cambia editando `contenido/guion/agenda.json`, sin tocar código; lo que no es oficial dice «Ejemplo».
+- **Completado:** las **tiendas de barrio** junto a cada estación: «Bebida» (5 🍃) recupera la energía del modo libre.
+- **Probado:** `node tests/run.js` (con la V11) y `node tests/encicla3d.mjs` en verde.
+- Nota: otra sesión trajo el mundo 3D al repositorio en paralelo (`src/3d/motor`, v3.18.0); se dejó esa y se descartó la copia duplicada (`src/3d/rc`).
 
 ### 20-dic-2026 · v3.17.1 (sin cambio del juego) · Proyecto estabilizado (Claude)
 - **Completado:** unidas en `main` las 5 ramas pendientes (la sección centrada con relevo y biblia, las dos entregas de Eon del 17‑dic, el dossier institucional y el estado del portafolio).
