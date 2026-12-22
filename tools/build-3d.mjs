@@ -8,8 +8,8 @@
      dist/3d/rc/            lo que se toma de Run City, del commit fijo de src/3d/run-city.json: el motor three.js, el
                             mundo del valle, el acabado, los modelos y los datos del valle (mundo/valle/ciudad)
      dist/3d/sw.js, manifest.webmanifest, icons/   la página instalable, con el ícono de EnCicla
-   Uso: node tools/build-3d.mjs   (antes: node tools/build.js). Run City se busca en $RUN_CITY, ../run-city o .run-city,
-   y tiene que estar en el commit anotado (sin cambios en lo que se copia): así cada EnCicla 3D sale de un mundo conocido. */
+   Uso: node tools/build-3d.mjs   (antes: node tools/build.js). El mundo 3D vive en src/3d/rc (nativo; lo trae tools/traer-run-city.mjs)
+   y se comprueba su huella: así cada EnCicla 3D sale de un mundo conocido, sin otra copia de Run City. */
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
 
@@ -24,15 +24,11 @@ if (!fs.existsSync(path.join(WEB, 'index.html')) || process.argv.includes('--con
 const original = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
 const version = (JSON.parse(fs.readFileSync(path.join(DIST, 'build.json'), 'utf8')).version) || '0.0.0';
 
-/* 2 · Run City en su commit fijo */
-const RC = [process.env.RUN_CITY, path.join(ROOT, '..', 'run-city'), path.join(ROOT, '.run-city')].filter(Boolean).find(d => fs.existsSync(path.join(d, 'juego', 'src', 'mundo.js')));
-if (!RC) falla('no encuentro Run City: clónalo junto a BicicletasUno (../run-city) o pon su carpeta en RUN_CITY');
-const git = (...a) => execFileSync('git', ['-C', RC, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
-let arbol;
-try { arbol = git('rev-parse', CFG.commit + '^{tree}'); } catch { falla('Run City no tiene el commit ' + CFG.commit + ' (git -C ' + RC + ' fetch origin ' + CFG.commit + ')'); }
-if (git('rev-parse', 'HEAD^{tree}') !== arbol) falla('Run City (' + RC + ') no está en el commit ' + CFG.commit.slice(0, 8) + ' de src/3d/run-city.json');
-const sucio = git('status', '--porcelain', '--', 'juego', 'comun', 'motor', ...CFG.datos);
-if (sucio) falla('Run City tiene cambios sin subir en lo que se copia:\n' + sucio.split('\n').slice(0, 8).join('\n'));
+/* 2 · el mundo 3D del valle, nativo en src/3d/rc (lo trae tools/traer-run-city.mjs); se comprueba su huella */
+const RC = path.join(SRC3, 'rc'), ORIGEN = path.join(RC, 'ORIGEN.json');
+if (!fs.existsSync(ORIGEN)) falla('falta src/3d/rc: node tools/traer-run-city.mjs <carpeta de Run City>');
+const ORI = JSON.parse(fs.readFileSync(ORIGEN, 'utf8')); CFG.commit = ORI.commit;
+for (const [r, h] of Object.entries(ORI.huellas)) { const abs = path.join(RC, r); if (!fs.existsSync(abs)) falla('src/3d/rc no tiene ' + r); if (crypto.createHash('sha256').update(fs.readFileSync(abs)).digest('hex') !== h) falla('src/3d/rc/' + r + ' cambió: no se edita a mano, se trae con tools/traer-run-city.mjs'); }
 
 /* 3 · la clausura de los módulos: los de la capa 3D de EnCicla importan de ../rc/…; de ahí, todo lo que esos importen */
 const reImp = /(?:import|export)\s[^'"`;]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g;
