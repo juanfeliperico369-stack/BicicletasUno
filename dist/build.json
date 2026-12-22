@@ -1,7 +1,7 @@
 {
- "version": "3.17.1",
- "hash": "862b32be",
- "cache": "juega-encicla-v3.17.1-862b32be",
+ "version": "3.17.2",
+ "hash": "241e01a6",
+ "cache": "juega-encicla-v3.17.2-241e01a6",
  "files": [
   "00-core.js",
   "00b-sonido-guardian.js",
@@ -105,8 +105,8 @@
   "99zz2-turismo.js"
  ],
  "bytes": {
-  "single": 10257552,
-  "web": 10258576,
-  "js": 10061802
+  "single": 10257506,
+  "web": 10258530,
+  "js": 10061756
  }
 }

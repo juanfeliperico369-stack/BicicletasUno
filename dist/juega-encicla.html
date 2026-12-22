@@ -578,7 +578,7 @@ const RED_M = {"fuente":"El Metro (MetroZero/src/data/red.js 2026-11 y rutas_cal
 /* =====================================================================
    JUEGA EN CICLA · núcleo (utilidades, guardado, sonido, entrada, vista)
    ===================================================================== */
-const JE = window.JE = { version: '3.17.1', errors: [], headless: false, arranque: { codigo: Math.round(performance.now()) } };   /* arranque: los tiempos del inicio en ms (3.9.1, 99-boot.js) */
+const JE = window.JE = { version: '3.17.2', errors: [], headless: false, arranque: { codigo: Math.round(performance.now()) } };   /* arranque: los tiempos del inicio en ms (3.9.1, 99-boot.js) */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -2648,7 +2648,7 @@ class Ride {
   chipGiro(c, x, y, k, t) {
     const fs = Math.round(13 * (Save.data.settings.big ? 1.15 : 1)); c.font = '700 ' + fs + 'px Cuerpo,system-ui,sans-serif';
     const tw = c.measureText(t).width, W = Math.round(tw + fs + 22), H = fs + 12;
-    if (typeof Ctrl !== 'undefined' && Ctrl.pad && Ctrl.pad()) { const A = Ctrl.anchor(), RJ = 40 + 46 * Ctrl.size(); if (Math.abs(y - A.y) < RJ + H) x = Ctrl.side() === 'der' ? Math.min(x, A.x - RJ - 10 - W / 2) : Math.max(x, A.x + RJ + 10 + W / 2); }   // (16‑dic) nunca encima del joystick
+    if (typeof Ctrl !== 'undefined' && Ctrl.pad && Ctrl.pad()) { const A = Ctrl.anchor(), RJ = 40 + 46 * Ctrl.size(); if (Math.abs(y - A.y) < RJ + H) x = Ctrl.side() === 'der' ? Math.min(x, A.x - RJ - 10 - W / 2) : Math.max(x, A.x + RJ + 10 + W / 2); }   // nunca encima del joystick
     x = Math.max(W / 2 + 6, Math.min(View.w - W / 2 - 6, x)); const x0 = Math.round(x - W / 2), y0 = Math.round(y - H / 2), ax = x0 + 9 + fs / 2, ay = y0 + H / 2, r = fs * .45;
     c.fillStyle = '#0a2342'; c.beginPath(); c.roundRect(x0, y0, W, H, H / 2); c.fill();
     c.strokeStyle = c.fillStyle = '#fff'; c.lineWidth = 2; c.lineCap = c.lineJoin = 'round';
@@ -2718,7 +2718,7 @@ class Ride {
       }
     }
     // próximo giro: un aviso pequeño y translúcido, abajo al centro (solo si hay un giro cerca)
-    // (16‑dic) y si no hay giro cerca, la meta y cuánto falta, con la flecha de seguir derecho: la guía siempre a la vista
+    // y si no hay giro cerca, la meta y cuánto falta, con la flecha de seguir derecho: la guía siempre a la vista
     if (T && !this.big && this.gps.length > 3) { const g = this.giro(); c.save(); c.globalAlpha = .82;
       if (g) this.chipGiro(c, V.w / 2, V.h - 122, g.k, g.m + ' m');
       else { const dT = dist(this.p.x, this.p.y, T.x, T.y) * M_PER_PX, nm = String(T.label || '').replace(/^\S+\s(?=\S)/u, m => /\p{Extended_Pictographic}/u.test(m) ? '' : m).slice(0, 20); this.chipGiro(c, V.w / 2, V.h - 122, 'recto', (nm ? nm + ' · ' : '') + (dT >= 1000 ? (dT / 1000).toFixed(1).replace('.', ',') + ' km' : Math.max(10, Math.round(dT / 10) * 10) + ' m')); }
@@ -13035,7 +13035,7 @@ Ride.prototype.renderTop0 = function (V, sw, sh) { _top97.call(this, V, sw, sh);
 
 /* ---- 98o-arreglos.js ---- */
 /* =====================================================================
-   ARREGLOS DE ENCICLA · los del relevo del 20‑nov
+   ARREGLOS DE ENCICLA
    y nunca llegaron a GitHub. El autor pidió resolverlos. Reproducidos y comprobados en tests/regresion-encicla.js.
    1) Bici prestada: al cambiar de la bici de EnCicla a otro vehículo, la bici quedaba guardada en el modo (M.parked) y no
       en la vía (R.parked): no contaba como abandonada y se podía volver a montar desde cualquier lugar del mapa.
