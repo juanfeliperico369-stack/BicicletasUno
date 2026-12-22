@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "nota": "Skills y plugins de terceros que usan las IA del proyecto (pedidos del autor, nov-2026, desde sus videos de referencia). No se copian al repositorio: cada IA las instala con «node motor.mjs skills --instalar». Claude Code las recibe como plugins por .claude/settings.json. El commit fija la versión revisada.",
+  "skills": [
+    {
+      "id": "hallmark",
+      "repo": "Nutlope/hallmark",
+      "skill": "hallmark",
+      "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+      "licencia": "MIT",
+      "plugin": "hallmark@hallmark",
+      "para": "Páginas web de los juegos (portadas de GitHub Pages, landing, prensa) que no parezcan hechas por IA: piso de reglas, temas y revisión con sloplint en 8 tamaños de pantalla.",
+      "no_para": "El lienzo del juego ni la interfaz dentro del juego (esa la manda MC.UI y la skill motor-city-juegos).",
+      "quien": ["ChatGPT/Codex (astra)", "Claude"]
+    },
+    {
+      "id": "modern-web-guidance",
+      "repo": "GoogleChrome/modern-web-guidance",
+      "skill": "modern-web-guidance",
+      "commit": "64a6d708f5a43f2cd3fde5d4d7db3905ba1bdf65",
+      "licencia": "Apache-2.0",
+      "plugin": "modern-web-guidance@googlechrome",
+      "para": "Todo HTML, CSS y JS del lado del navegador: diálogos, formularios, accesibilidad, rendimiento (INP, LCP), seguridad, modo oscuro. Busca la guía antes de escribir y no usa APIs viejas.",
+      "no_para": "Herramientas de Node, Python, la tubería de mapas ni las pruebas.",
+      "quien": ["todas"]
+    },
+    {
+      "id": "find-skills",
+      "repo": "vercel-labs/skills",
+      "skill": "find-skills",
+      "commit": "57217cf86ba38148a57af9e90d14a4c049558330",
+      "licencia": "MIT",
+      "plugin": null,
+      "para": "Buscar la skill que falta para una tarea nueva (npx skills find). Solo se recomienda una con más de 1.000 instalaciones y de fuente conocida; se anota aquí antes de usarla.",
+      "no_para": "Instalar skills sin revisarlas.",
+      "quien": ["todas"]
+    },
+    {
+      "id": "hyperframes",
+      "repo": "heygen-com/hyperframes",
+      "skill": "hyperframes",
+      "commit": "a755e3f58588024cdbc3f698e3d7673a4760dbc2",
+      "licencia": "Apache-2.0",
+      "plugin": "hyperframes@hyperframes",
+      "para": "Videos de lanzamiento y tráileres de los juegos hechos con HTML (subtítulos, música, movimiento), a partir de capturas reales del juego (node motor.mjs capturas).",
+      "no_para": "Nada que vaya dentro del HTML del juego (el juego sigue sin librerías).",
+      "quien": ["ChatGPT/Codex (astra)"]
+    },
+    {
+      "id": "game-feel",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "skill": "game-feel",
+      "commit": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "licencia": "Apache-2.0",
+      "plugin": null,
+      "para": "La vibra arcade del pedido del autor del 6-dic, sobre todo en EnCicla: que cada acción responda, con sacudida por «trauma», un congelado corto en el golpe, interpolaciones suaves, estirar y aplastar, y retroceso. Va encima de una mecánica que ya funciona, con la skill propia run-city-arcade.",
+      "no_para": "La física de los saltos, la entrada, la cámara, el sonido o los sombreadores (para eso están camera-systems y audio-design). Con «Menos movimiento» (A-2 de la F7) nada sacude.",
+      "quien": ["Claude", "ChatGPT/Codex (astra)", "Antigravity/Gemini (hydrogen)"]
+    },
+    {
+      "id": "level-design",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "skill": "level-design",
+      "commit": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "licencia": "Apache-2.0",
+      "plugin": null,
+      "para": "Diseñar y ampliar los modos (oficios, turnos, capítulos y retos): metas que se puedan medir, ritmo y dificultad, y que nadie quede trabado sin salida (su revisión de «soft-lock»).",
+      "no_para": "El mapa real del valle, que es de motor-city-territorio. Aquí se diseña el modo sobre el mundo que ya existe.",
+      "quien": ["Claude", "Antigravity/Gemini (hydrogen)"]
+    },
+    {
+      "id": "game-ui-ux",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "skill": "game-ui-ux",
+      "commit": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "licencia": "Apache-2.0",
+      "plugin": null,
+      "para": "El HUD, los menús y los paneles de los modos: jerarquía, foco con control o teclado y accesibilidad, sin cambiar la identidad de cada juego.",
+      "no_para": "Las páginas web de los juegos (eso es de hallmark) ni los colores de marca, que ya fijó la F7 (A-3).",
+      "quien": ["Antigravity/Gemini (hydrogen)", "Claude"]
+    },
+    {
+      "id": "camera-systems",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "skill": "camera-systems",
+      "commit": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "licencia": "Apache-2.0",
+      "plugin": null,
+      "para": "Las cámaras de los modos nuevos: la cabina del Metro en primera persona, la vista por la ventanilla y la cámara lenta de los miradores, que son la contemplación de El Metro. Siempre con la cámara única del pedido del 25-nov.",
+      "no_para": "Cambiar la cámara principal del motor (§ 5): eso se pide en motorcity.",
+      "quien": ["Claude", "ChatGPT/Codex (astra)"]
+    },
+    {
+      "id": "audio-design",
+      "repo": "gamedev-skills/awesome-gamedev-agent-skills",
+      "skill": "audio-design",
+      "commit": "523eb36dee00ab9c4c1d7a5eff1406e49ea5bc10",
+      "licencia": "Apache-2.0",
+      "plugin": null,
+      "para": "El sonido de los modos: el ambiente de los miradores, el zumbido del tren, la mezcla que baja la música con los avisos y la variedad de los efectos, con Web Audio y sin archivos de internet.",
+      "no_para": "Música o sonidos de terceros. Los sonidos de Run City son propios (contenido/run-city/sonidos-run-city.json).",
+      "quien": ["Claude", "Antigravity/Gemini (hydrogen)"]
+    },
+    {
+      "id": "three-best-practices",
+      "repo": "emalorenzo/three-agent-skills",
+      "skill": "three-best-practices",
+      "commit": "f950f95ae3b13581546e6d6d8b2f88a08eb3e577",
+      "licencia": "MIT (según su README; el repositorio no trae el archivo LICENSE)",
+      "plugin": null,
+      "para": "El rendimiento y el render con Three.js, para la pasada de optimización del 6-dic: más de 120 reglas en 18 temas, como la memoria y el dispose, el bucle de dibujo, las geometrías, los materiales, los sombreadores, la carga y los celulares.",
+      "no_para": "React Three Fiber, porque los juegos no usan React. Tampoco sus mapas de importación desde un CDN: los juegos no usan internet y traen Three.js 0.170.0 en motor/vendor, así que sus ejemplos (escritos para la 0.182) se revisan contra esa versión. Las reglas de WebGPU, TSL y WebXR no aplican: el motor dibuja con WebGL2 en celulares modestos.",
+      "quien": ["Claude", "ChatGPT/Codex (astra)"]
+    }
+  ],
+  "solo_idea": [
+    { "id": "mirofish", "repo": "666ghj/MiroFish", "licencia": "AGPL-3.0", "por_que_no": "Es una aplicación aparte (Python + servidor + llaves de IA), no una skill. Se toma la idea: probar con un público simulado (MC.Publico, jugadores con perfiles)." },
+    { "id": "playwright", "repo": "microsoft/playwright", "licencia": "Apache-2.0", "por_que_no": "Ya está: la skill webapp-testing y las pruebas con Chromium (node motor.mjs prueba --navegador)." },
+    { "id": "threejs-perf", "repo": "PlayableIntelligence/game-creator", "licencia": "MIT según su README (lo que usa @strudel/web es AGPL-3.0)", "por_que_no": "Tiene 805 instalaciones, menos de las 1.000 que pide find-skills. Se toma la idea: InstancedMesh para lo quieto y para lo que se mueve, medido antes y después." },
+    { "id": "three-webgl-game", "repo": "openai/plugins", "licencia": "no se encontró", "por_que_no": "El repositorio no muestra licencia, así que no se instala ni se copia." }
+  ],
+  "descartado": [
+    { "que": "un «system prompt» filtrado de otra empresa (video de referencia)", "por_que": "Es material filtrado y confidencial de un tercero: no se copia ni se usa." }
+  ]
+}

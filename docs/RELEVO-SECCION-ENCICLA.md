@@ -91,6 +91,8 @@ Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unid
 
 ## 5. Lo que falta, en orden (con su estado)
 
+> **20‑dic: lo que deja Run City** (traer su 0.49.0, la bici de N2.2 lista para conectar y lo que llegará con cada commit nuevo) está en `docs/PLAN-DESDE-RUN-CITY.md`, con su estado. La forma de trabajar del autor, en la skill `plan-vivo-y-relevo`.
+
 1. **[En proceso]** **La firma estable de los APK.** Los flujos `android.yml` y `android-3d.yml` ya firman con `ENCICLA_FIRMA_CLAVE` (la llave `.jks` en base64, alias `encicla`) y `ENCICLA_FIRMA_PASS`, las dos apps con la misma llave. Falta que el titular cree la llave y los dos secretos (§ 6); sin ellos las APK siguen saliendo de prueba. Lo que queda después: una comprobación que no publique un APK con otra firma.
 2. **[Completado 20‑dic]** **Fijar las acciones de terceros a su commit:** `softprops/action-gh-release@v2` en `android.yml` y `android-3d.yml` (`uses: softprops/action-gh-release@<sha de 40>`).
 3. **[No completado]** **El mundo 3D, nativo de EnCicla** (pedido del autor): hoy el 3D se construye solo si hay una copia de Run City en el commit fijo; la ficha técnica lo marca como pendiente. Traer al repositorio, en `src/3d/rc/`, los módulos y datos que lista `run-city.json`, con una herramienta que los copie y compruebe (como `traer-motor.mjs` de Run City), para que `build-3d.mjs` y la CI no dependan del otro repositorio. Los sectores del valle pesan unos 175 MB: van comprimidos o con Git LFS, a decidir midiendo.
