@@ -2274,6 +2274,14 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 - **Guardado:** dos claves nuevas y opcionales, `tiendas` y `canchas`. Nada de lo anterior cambia.
 - **Prueba nueva:** `node tests/tiendas-canchas.mjs`, también en la publicación.
 
+### 22-dic-2026 · v3.17.2 (versionCode 31702) · Fase 1: estabilizar
+- **Run City al día** en EnCicla 3D: del commit `5ee823da` (0.44.0) al `74877529`. Las carreras 3D pasan en verde · **Completado**.
+- **Código sin fechas de sesión** ni referencias a pedidos internos en los comentarios (7 archivos). Se conservan los comentarios que explican el porqué · **Completado**.
+- **Skills de la sección:**
+  - `encicla-desarrollo` y `encicla-forma-de-trabajo`, con el instalador `tools/skills-compartir.mjs`, para Claude Code, Codex, Gemini CLI, Antigravity y Cursor · **Completado aquí**;
+  - en MetroZero y Run City · **En proceso** (falta subirlas).
+- **Lo que sigue** (fase 2, el paquete para el Área): documentación de TI, historia y propuesta ampliada, cotización y simulación, y derechos de autor · **No completado**.
+
 ### 20-dic-2026 · sin versión nueva · el relevo al día
 - **Pedido:** estabilizar el proyecto y dejar por escrito cómo quiere trabajar el autor · **Completado** (lo unió otra IA de la sección en `c9c9d18`; aquí se corrigen lo desactualizado del relevo: el estado de `main`, dónde quedaron los borradores del 17‑dic y la firma con sus dos secretos).
 - **Nuevo en el § 5:** compartir las skills y plugins con los demás repositorios · **No completado**.

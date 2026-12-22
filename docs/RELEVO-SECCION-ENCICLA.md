@@ -108,7 +108,7 @@ Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unid
 7. **[En proceso]** **Las propuestas del autor para EnCicla** (17‑dic), como actividades jugables y no como anuncios:
    - **Completado:** las ventas con bebidas para la energía y las canchas jugables.
    - **No completado:** los anuncios del área como lugares a los que se va (una vacante con su minijuego, un evento deportivo, de una biblioteca o un concierto), las guías a los museos, las actividades en grupo y un avatar más completo. Los eventos reales necesitan su fuente.
-8. **[Completado 22‑dic]** **Las skills compartidas:** el kit del ecosistema está en `.claude/skills/` y `.agents/skills/`; qué hay y cómo se instala en cada IA, en `docs/SKILLS-ECOSISTEMA.md`.
+8. **[Completado 22‑dic]** **Las skills compartidas:** el kit del ecosistema está en `.claude/skills/` y `.agents/skills/`; qué hay y cómo se instala en cada IA, en `docs/SKILLS-ECOSISTEMA.md`. Las de esta sección (`encicla-desarrollo`, `encicla-forma-de-trabajo`) se copian a otro repositorio con `node tools/skills-compartir.mjs <repo> [--agente <ia>]`.
 9. **[No completado]** **Antes de Google Play:** `docs/PLAY_STORE.md` (la ficha, la clasificación y la seguridad de datos) con la llave del punto 1.
 
 ---

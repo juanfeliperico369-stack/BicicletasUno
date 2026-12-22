@@ -1,7 +1,7 @@
 {
  "version": "3.18.0",
- "hash": "a82bd4cc",
- "cache": "juega-encicla-v3.18.0-a82bd4cc",
+ "hash": "768e0241",
+ "cache": "juega-encicla-v3.18.0-768e0241",
  "files": [
   "00-core.js",
   "00b-sonido-guardian.js",
@@ -107,8 +107,8 @@
   "99zz4-canchas.js"
  ],
  "bytes": {
-  "single": 10296380,
-  "web": 10297404,
-  "js": 10100630
+  "single": 10296334,
+  "web": 10297358,
+  "js": 10100584
  }
 }
