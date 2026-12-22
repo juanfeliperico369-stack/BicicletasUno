@@ -390,6 +390,9 @@ Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 - **Completado:** el mundo 3D vive en el repositorio (`src/3d/rc/`: 38 módulos y 5.923 archivos del valle, 165 MB), traído por `tools/traer-run-city.mjs` con la huella sha256 de cada archivo en `ORIGEN.json`. `build-3d.mjs` comprueba las huellas y ya no necesita otra copia de Run City; `publicar.yml` y `android-3d.yml` dejaron de clonarlo.
 - **Completado:** Run City de la 0.44.0 a la **0.64.0** (`7487752`).
 - **Probado:** `node tests/encicla3d.mjs` entero en verde (la página, la portada, el modo libre en el valle, las dos carreras, la física, sin errores y el guardado).
+- **Completado:** la **agenda del valle** (propuesta del autor del 17‑dic): 9 entradas de ejemplo (2 vacantes, 2 de deporte del INDER, una biblioteca, cultura, 2 museos y la Feria de las Flores) como lugares jugables, con su ficha, su reto y «cómo seguir en la vida real». Está en «Hoy en el valle», en el botón «📣 Agenda» del Escalafón y en el mapa al pasar cerca. Cada entidad la cambia editando `contenido/guion/agenda.json`.
+- **Completado:** las **tiendas de barrio** junto a cada estación: «Bebida» (5 🍃) recupera la energía del modo libre.
+- **Probado:** V11 en `tests/run.js`.
 
 ## 20-dic-2026 · v3.17.1 (sin cambio del juego) · Proyecto estabilizado (Claude)
 - **Completado:** unidas en `main` las 5 ramas pendientes (la sección centrada con relevo y biblia, las dos entregas de Eon del 17‑dic, el dossier institucional y el estado del portafolio).

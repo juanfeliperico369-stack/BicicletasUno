@@ -1,7 +1,7 @@
 {
  "version": "3.18.0",
- "hash": "d1ebf53c",
- "cache": "juega-encicla-v3.18.0-d1ebf53c",
+ "hash": "579886d2",
+ "cache": "juega-encicla-v3.18.0-579886d2",
  "files": [
   "00-core.js",
   "00b-sonido-guardian.js",
@@ -102,11 +102,12 @@
   "99y-cenital.js",
   "99z-huellas.js",
   "99zz-camara-unica.js",
-  "99zz2-turismo.js"
+  "99zz2-turismo.js",
+  "99zz3-agenda.js"
  ],
  "bytes": {
-  "single": 10257552,
-  "web": 10258576,
-  "js": 10061802
+  "single": 10274488,
+  "web": 10275512,
+  "js": 10078738
  }
 }

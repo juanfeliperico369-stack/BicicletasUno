@@ -2651,6 +2651,11 @@ El B5 del pedido del autor del 12‑dic, llevado a EnCicla 3D sin tocar su inter
 
 Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 
+### 22-dic-2026 · v3.18.0 · EnCicla 3D nativa, con el valle de Run City 0.64.0 (Claude)
+- **Completado:** el mundo 3D vive en el repositorio (`src/3d/rc/`: 38 módulos y 5.923 archivos del valle, 165 MB), traído por `tools/traer-run-city.mjs` con la huella sha256 de cada archivo en `ORIGEN.json`. `build-3d.mjs` comprueba las huellas y ya no necesita otra copia de Run City; `publicar.yml` y `android-3d.yml` dejaron de clonarlo.
+- **Completado:** Run City de la 0.44.0 a la **0.64.0** (`7487752`).
+- **Probado:** `node tests/encicla3d.mjs` entero en verde (la página, la portada, el modo libre en el valle, las dos carreras, la física, sin errores y el guardado).
+
 ### 20-dic-2026 · v3.17.1 (sin cambio del juego) · Proyecto estabilizado (Claude)
 - **Completado:** unidas en `main` las 5 ramas pendientes (la sección centrada con relevo y biblia, las dos entregas de Eon del 17‑dic, el dossier institucional y el estado del portafolio).
 - **Completado:** los documentos viejos o repetidos pasaron a `docs/archivo/` (38), con los enlaces corregidos; los vigentes están en el § 7 del relevo.
