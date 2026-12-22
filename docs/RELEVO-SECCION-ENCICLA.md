@@ -97,6 +97,8 @@ Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unid
 
 ## 5. Lo que falta, en orden (con su estado)
 
+> Lo que deja Run City y lo que llegará con cada versión nueva del valle: `docs/PLAN-DESDE-RUN-CITY.md`. El plan por fases: `docs/PLAN-FASES.md`. La forma de trabajar del autor: `PROTOCOLO-AUTOR.md` y la skill `plan-vivo-y-relevo`.
+
 1. **[En proceso]** **La firma estable de los APK.** Los flujos `android.yml` y `android-3d.yml` ya firman con `ENCICLA_FIRMA_CLAVE` (la llave `.jks` en base64, alias `encicla`) y `ENCICLA_FIRMA_PASS`, las dos apps con la misma llave. Falta que el titular cree la llave y los dos secretos (§ 6); sin ellos las APK siguen saliendo de prueba. La comprobación ya está (`tools/firma-apk.mjs`): la primera APK firmada dice su huella en el registro de la acción y se copia a `app/firma.json`; desde ahí, una APK con otra firma no se publica.
 2. **[Completado 20‑dic]** **Fijar las acciones de terceros a su commit:** `softprops/action-gh-release@v2` en `android.yml` y `android-3d.yml` (`uses: softprops/action-gh-release@<sha de 40>`).
 3. **[Completado 22‑dic]** **El mundo 3D, nativo de EnCicla** (§ 2).
