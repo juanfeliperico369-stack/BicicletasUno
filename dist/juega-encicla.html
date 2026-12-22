@@ -19727,7 +19727,7 @@ const Agenda = JE.agenda = {
     for (const e of this.lista()) if ((e.x - P.x) ** 2 + (e.y - P.y) ** 2 < r2) return e; return null;
   },
   revisar(M) {
-    if (!M.free || M.sub || M.net || JE.headless) return; const e = this.cerca(M); M._agVistos = M._agVistos || {};
+    if (!M.free || M.sub || M.net || JE.headless || !(M.t > 6)) return; const e = this.cerca(M); M._agVistos = M._agVistos || {};   /* no al arrancar: los avisos de la entrada van primero */
     if (e && !M._agVistos[e.id]) { M._agVistos[e.id] = 1; if (JE.ui) JE.ui.toast(e.ico + ' ' + e.titulo + ' · toca «Agenda» para verla'); }
     if (!e) for (const k in M._agVistos) M._agVistos[k] = 0;
   }
