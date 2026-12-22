@@ -5,13 +5,12 @@
    semáforos, los trenes, las metas) es 3D; nada del 2D queda encima ni pintado en el suelo.
      dist/3d/index.html     el juego (la página web de siempre, con «EnCicla 3D» de título) y su capa 3D (e3d/)
      dist/3d/e3d/           la capa 3D de EnCicla (src/3d/*.js)
-     dist/3d/rc/            lo que se toma de Run City, del commit fijo de src/3d/run-city.json: el motor three.js, el
-                            mundo del valle, el acabado, los modelos y los datos del valle (mundo/valle/ciudad)
+     dist/3d/rc/            el mundo 3D, de src/3d/rc/: el motor three.js, el valle, el acabado, los modelos y sus datos
      dist/3d/sw.js, manifest.webmanifest, icons/   la página instalable, con el ícono de EnCicla
-   Uso: node tools/build-3d.mjs   (antes: node tools/build.js). Run City se busca en $RUN_CITY, ../run-city o .run-city,
-   y tiene que estar en el commit anotado (sin cambios en lo que se copia): así cada EnCicla 3D sale de un mundo conocido. */
+   Uso: node tools/build-3d.mjs   (antes: node tools/build.js). No necesita ningún otro repositorio. */
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+import { RC, clausura, comprobar, abrirValle } from './traer-mundo.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), SRC3 = path.join(ROOT, 'src', '3d');
 const DIST = path.join(ROOT, 'dist'), WEB = path.join(DIST, 'web'), OUT = path.join(DIST, '3d');
@@ -24,27 +23,10 @@ if (!fs.existsSync(path.join(WEB, 'index.html')) || process.argv.includes('--con
 const original = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
 const version = (JSON.parse(fs.readFileSync(path.join(DIST, 'build.json'), 'utf8')).version) || '0.0.0';
 
-/* 2 · Run City en su commit fijo */
-const RC = [process.env.RUN_CITY, path.join(ROOT, '..', 'run-city'), path.join(ROOT, '.run-city')].filter(Boolean).find(d => fs.existsSync(path.join(d, 'juego', 'src', 'mundo.js')));
-if (!RC) falla('no encuentro Run City: clónalo junto a BicicletasUno (../run-city) o pon su carpeta en RUN_CITY');
-const git = (...a) => execFileSync('git', ['-C', RC, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
-let arbol;
-try { arbol = git('rev-parse', CFG.commit + '^{tree}'); } catch { falla('Run City no tiene el commit ' + CFG.commit + ' (git -C ' + RC + ' fetch origin ' + CFG.commit + ')'); }
-if (git('rev-parse', 'HEAD^{tree}') !== arbol) falla('Run City (' + RC + ') no está en el commit ' + CFG.commit.slice(0, 8) + ' de src/3d/run-city.json');
-const sucio = git('status', '--porcelain', '--', 'juego', 'comun', 'motor', ...CFG.datos);
-if (sucio) falla('Run City tiene cambios sin subir en lo que se copia:\n' + sucio.split('\n').slice(0, 8).join('\n'));
-
-/* 3 · la clausura de los módulos: los de la capa 3D de EnCicla importan de ../rc/…; de ahí, todo lo que esos importen */
-const reImp = /(?:import|export)\s[^'"`;]*?from\s*['"]([^'"]+)['"]|import\s*['"]([^'"]+)['"]|import\(\s*['"]([^'"]+)['"]\s*\)/g;
-const propios = fs.readdirSync(SRC3).filter(f => f.endsWith('.js')).sort();
-const rcVistos = new Set(), cola = [...CFG.modulos];
-for (const f of propios) { const s = fs.readFileSync(path.join(SRC3, f), 'utf8'); let m; while ((m = reImp.exec(s))) { const u = m[1] || m[2] || m[3]; if (u.startsWith('../rc/')) cola.push(u.slice(6)); else if (u.startsWith('./')) { if (!propios.includes(u.slice(2))) falla(f + ' importa ' + u + ', que no está en src/3d'); } else falla(f + ' importa «' + u + '»: solo ./ (src/3d) o ../rc/ (Run City)'); } }
-while (cola.length) {
-  const r = path.normalize(cola.pop()); if (rcVistos.has(r)) continue;
-  const abs = path.join(RC, r); if (!fs.existsSync(abs)) falla('Run City no tiene ' + r); rcVistos.add(r);
-  const s = fs.readFileSync(abs, 'utf8'); let m; reImp.lastIndex = 0;
-  while ((m = reImp.exec(s))) { const u = m[1] || m[2] || m[3]; if (u.startsWith('.')) cola.push(path.relative(RC, path.resolve(path.dirname(abs), u))); }
-}
+/* 2 · el mundo, de src/3d/rc/ (lo trae y lo comprueba tools/traer-mundo.mjs), y los módulos que de verdad se usan */
+const mal = comprobar(); if (mal.length) falla('src/3d/rc no está bien (node tools/traer-mundo.mjs --comprobar):\n  ' + mal.slice(0, 8).join('\n  '));
+let uso; try { uso = clausura(RC, CFG.modulos); } catch (e) { falla(e.message); }
+const propios = uso.propios, rcVistos = new Set(uso.modulos);
 
 /* 4 · la salida, de cero */
 fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, 'e3d'), { recursive: true });
@@ -53,8 +35,7 @@ const poner = (de, a) => { fs.mkdirSync(path.dirname(a), { recursive: true }); t
 for (const f of propios) poner(path.join(SRC3, f), path.join(OUT, 'e3d', f));
 for (const r of [...rcVistos].sort()) poner(path.join(RC, r), path.join(OUT, 'rc', r));
 const modBytes = bytes;
-const copiarDir = (de, a) => { for (const e of fs.readdirSync(de, { withFileTypes: true })) { if (e.isDirectory()) copiarDir(path.join(de, e.name), path.join(a, e.name)); else poner(path.join(de, e.name), path.join(a, e.name)); } };
-for (const d of CFG.datos) { const de = path.join(RC, d); if (!fs.existsSync(de)) falla('Run City no tiene ' + d); if (fs.statSync(de).isDirectory()) copiarDir(de, path.join(OUT, 'rc', d)); else poner(de, path.join(OUT, 'rc', d)); }
+const valle = await abrirValle(path.join(OUT, 'rc')); bytes += valle.bytes; archivos += valle.n;
 
 /* 5 · la página: la misma de Juega EnCicla, con su título y su capa 3D. Nada más cambia */
 let html = original;

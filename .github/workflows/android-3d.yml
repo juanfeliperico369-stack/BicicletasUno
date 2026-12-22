@@ -29,23 +29,6 @@ jobs:
           java-version: 21
           cache: gradle
 
-      - name: El commit de Run City para EnCicla 3D
-        id: rc
-        run: echo "commit=$(node -p "require('./src/3d/run-city.json').commit")" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          repository: juanfeliperico369-stack/run-city
-          ref: ${{ steps.rc.outputs.commit }}
-          path: .run-city
-          fetch-depth: 1
-          sparse-checkout: |
-            juego
-            comun
-            motor
-            contenido/run-city
-            mundo/valle/ciudad
-
       - name: Construir EnCicla 3D y su app (dist/app-3d)
         run: |
           node tools/build.js
@@ -97,6 +80,10 @@ jobs:
           ls -l "dist/${NAME}"
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
           echo "path=dist/${NAME}" >> "$GITHUB_OUTPUT"
+
+      # Una APK con otra firma no se instala encima de la anterior: aquí se detiene antes de publicarla (app/firma.json)
+      - name: Comprobar la firma
+        run: node tools/firma-apk.mjs "${{ steps.apk.outputs.path }}"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4

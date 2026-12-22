@@ -1,5 +1,14 @@
 # BITÁCORA · Juega EnCicla
 
+## 22-dic-2026 · v3.18.0 · el mundo 3D propio, la bici de mundo abierto, las ventas y las canchas
+- **El mundo 3D, nativo · Completado.** `src/3d/rc/` trae el valle de Run City 0.64.0 en 14 paquetes (28 MB) con huellas; `tools/traer-mundo.mjs` lo trae y lo comprueba. La CI ya no clona otro repositorio.
+- **La bici de mundo abierto en 3D · Completado.** `src/3d/bici3d.js` (entrega de Run City) con su prueba, `tests/bici3d.mjs`. La prueba soltaba el dedo equivocado al levantar uno de dos; corregida.
+- **Las ventas · Completado.** 42, inventadas, una por lugar del valle: jugos, guarapo y arepas. Se paga con hojas y devuelve energía; sin hojas y cansado, el agua la invita la casa.
+- **Las canchas · Completado.** Todas las del mapa se juegan: cinco cobros por lado y muerte súbita, con efecto y atajadas; tres niveles en el menú y la Copa de los Barrios.
+- **La firma de las APK · Completado** (falta la llave del titular): `tools/firma-apk.mjs` y `app/firma.json`.
+- **Guardado:** dos claves nuevas y opcionales, `tiendas` y `canchas`. Nada de lo anterior cambia.
+- **Prueba nueva:** `node tests/tiendas-canchas.mjs`, también en la publicación.
+
 ## 20-dic-2026 · sin versión nueva · el relevo al día
 - **Pedido:** estabilizar el proyecto y dejar por escrito cómo quiere trabajar el autor · **Completado** (lo unió otra IA de la sección en `c9c9d18`; aquí se corrigen lo desactualizado del relevo: el estado de `main`, dónde quedaron los borradores del 17‑dic y la firma con sus dos secretos).
 - **Nuevo en el § 5:** compartir las skills y plugins con los demás repositorios · **No completado**.

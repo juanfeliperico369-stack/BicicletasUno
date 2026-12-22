@@ -15,7 +15,7 @@
 >
 > **Repositorios:**
 > - `juanfeliperico369-stack/BicicletasUno`: el tuyo. Trabajas en tu rama y con PR a `main`.
-> - `juanfeliperico369-stack/Run-City`: solo lectura. EnCicla 3D toma de ahí el mundo 3D del valle, desde un commit fijo (`src/3d/run-city.json`).
+> - `juanfeliperico369-stack/Run-City`: solo lectura. De ahí se trae el valle cuando sale una versión nueva (`tools/traer-mundo.mjs`); la copia que usa el juego vive en `src/3d/rc/`.
 > - `juanfeliperico369-stack/MetroZero`: solo lectura (los datos del transporte, y `/metro/` se publica en el mismo sitio).
 > - `juanfeliperico369-stack/motorcity`: solo lectura (el motor de referencia en `motor-city/` y la propiedad intelectual).
 >
@@ -43,7 +43,7 @@
 | `MetroZero` | El Metro original y El Metro 3D, con su sección | Nada. Comparte el sitio web: **nunca borres `/metro/`** al publicar |
 | `motorcity` | El motor y la propiedad intelectual de todo el proyecto | Nada |
 
-**El contrato con Run City.** `tools/build-3d.mjs` busca Run City en `$RUN_CITY`, `../run-city` o `.run-city`, comprueba que esté en el commit de `src/3d/run-city.json` y copia a `dist/3d/rc/` los módulos y los datos que lista ese archivo. EnCicla 3D usa el valle, el acabado, los modelos y el sin fin común; **no** usa la dinámica de vehículos, el GPS ni la interfaz de Run City. Nada de Orbe ni el nombre «Run City» en lo que ve el jugador.
+**El mundo 3D es de este repositorio (3.18.0).** Vive en `src/3d/rc/`: 39 módulos y el valle en 14 paquetes brotli (28 MB en vez de 175), con su manifiesto y la huella de cada archivo. `tools/build-3d.mjs` lo comprueba y lo abre; no se necesita Run City para construir ni en la CI. Para traer una versión nueva del valle: `node tools/traer-mundo.mjs --de <carpeta de Run City> --commit <sha>`, construir y `node tests/encicla3d.mjs`. **No se edita a mano.** EnCicla 3D usa el valle, el acabado, los modelos, la bici y el sin fin común; no usa el GPS ni la interfaz de Run City. Nada de Orbe ni el nombre «Run City» en lo que ve el jugador.
 
 ---
 
@@ -68,7 +68,7 @@
 - **Plan por fases que cambia** con las ideas nuevas; lo que se le pide a las IA se integra de una vez, sin auditar el trabajo de las otras. Las fallas las señala el autor y se corrigen de inmediato.
 - **Registro corto:** cada pedido, qué se hará y su estado (**Completado**, **En proceso**, **No completado**) en el § 5 y en `docs/BITACORA.md`. Este relevo, siempre al día. Skills y plugins compartidos entre repositorios con sus instrucciones por IA.
 
-## 4. Lo que hay hoy: la v3.17.1 (17‑dic‑2026)
+## 4. Lo que hay hoy: la v3.17.1 publicada y la 3.18.0 en la rama (22‑dic‑2026)
 
 **Los links:**
 
@@ -77,12 +77,18 @@
 | Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.17.1/JuegaEnCicla-v3.17.1-debug.apk |
 | EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.17.1/EnCicla3D-v3.17.1-debug.apk |
 
-Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unidas, las acciones fijas a su commit y la firma estable lista en los flujos. El juego sigue en la v3.17.1.
+Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unidas, las acciones fijas a su commit y la firma estable lista en los flujos. Los links de arriba son los de la v3.17.1; la 3.18.0 sale al unir su PR en `main`.
 
 **Lo último que se hizo:**
 - **3.16.0** (14‑dic): el 2D ya no se asoma antes del 3D (la puerta de carga y la espera hasta que el valle esté vestido), la firma visual de EnCicla en el acabado y las ciclorrutas de Run City 0.44.0.
 - **3.17.0** (16‑dic, para la presentación): la guía del camino de Juega EnCicla en EnCicla 3D (chevrones verdes en el aire sobre la ruta) y la tarjeta de «sigue derecho» con la meta siempre a la vista.
 - **3.17.1** (16‑dic): el juego limpio de notas y firmas de IA, en los textos y en 44 archivos de código.
+- **3.18.0** (22‑dic):
+  - el mundo 3D nativo, con el valle de Run City 0.64.0;
+  - la bici de mundo abierto en 3D (`src/3d/bici3d.js`): pedalear a toques, salto de conejo, caballito, derrape y caídas suaves que se pueden apagar;
+  - 42 ventas en el valle donde las hojas compran energía (`99zz3-tiendas.js`);
+  - las 1.342 canchas del mapa se juegan: la tanda de cobros, también en el menú con tres niveles (`99zz4-canchas.js`);
+  - ninguna APK sale con una firma distinta a la anotada en `app/firma.json`.
 - **17‑dic, después de la presentación:** la ficha técnica para TI (`docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md`), el HTML 3D autónomo sin red y la carga paralela del índice del valle. Los borradores anteriores (presentación, propuesta, acuerdo y costos, dossier, portafolio) están en `docs/archivo/`; la ficha única los reemplaza.
 
 **Dónde está el autor con EnCicla** (su relato del 17‑dic): presentó las dos ediciones el 16‑dic. A EnCicla le gustó; no lo compran ni lo hacen ellos, y le propusieron pasarlo de la operación al área para desarrollarlo con apoyo, con su mismo sueldo, mientras estudia. Los términos no están por escrito. TI va a revisar el código con la ficha técnica. **Las dos ediciones están a votación** para elegir la definitiva. El juego sería gratuito y sin compras. Los documentos de negocio y derechos son de todo el proyecto: `motorcity/docs/MERCADO-FUTURO-Y-LANZAMIENTO.md` y `motorcity/docs/propiedad-intelectual/`.
@@ -91,14 +97,16 @@ Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unid
 
 ## 5. Lo que falta, en orden (con su estado)
 
-1. **[En proceso]** **La firma estable de los APK.** Los flujos `android.yml` y `android-3d.yml` ya firman con `ENCICLA_FIRMA_CLAVE` (la llave `.jks` en base64, alias `encicla`) y `ENCICLA_FIRMA_PASS`, las dos apps con la misma llave. Falta que el titular cree la llave y los dos secretos (§ 6); sin ellos las APK siguen saliendo de prueba. Lo que queda después: una comprobación que no publique un APK con otra firma.
+1. **[En proceso]** **La firma estable de los APK.** Los flujos `android.yml` y `android-3d.yml` ya firman con `ENCICLA_FIRMA_CLAVE` (la llave `.jks` en base64, alias `encicla`) y `ENCICLA_FIRMA_PASS`, las dos apps con la misma llave. Falta que el titular cree la llave y los dos secretos (§ 6); sin ellos las APK siguen saliendo de prueba. La comprobación ya está (`tools/firma-apk.mjs`): la primera APK firmada dice su huella en el registro de la acción y se copia a `app/firma.json`; desde ahí, una APK con otra firma no se publica.
 2. **[Completado 20‑dic]** **Fijar las acciones de terceros a su commit:** `softprops/action-gh-release@v2` en `android.yml` y `android-3d.yml` (`uses: softprops/action-gh-release@<sha de 40>`).
-3. **[No completado]** **El mundo 3D, nativo de EnCicla** (pedido del autor): hoy el 3D se construye solo si hay una copia de Run City en el commit fijo; la ficha técnica lo marca como pendiente. Traer al repositorio, en `src/3d/rc/`, los módulos y datos que lista `run-city.json`, con una herramienta que los copie y compruebe (como `traer-motor.mjs` de Run City), para que `build-3d.mjs` y la CI no dependan del otro repositorio. Los sectores del valle pesan unos 175 MB: van comprimidos o con Git LFS, a decidir midiendo.
-4. **[No completado]** **Subir el commit fijo de Run City** de `5ee823da` (0.44.0) a la 0.49.0 o la que esté: trae las ciclorrutas que se cruzan por la cebra y el monte. Revisar la nota del Claude central (`docs/archivo/NOTA-DEL-CLAUDE-CENTRAL-15DIC.md`): `mundo.js` cambió `agua()`, y `sueloFuera` no aplica aquí. Construir, `node tests/encicla3d.mjs --capturas` y mirar las capturas.
+3. **[Completado 22‑dic]** **El mundo 3D, nativo de EnCicla** (§ 2).
+4. **[Completado 22‑dic]** **El valle al día:** de Run City 0.44.0 a la 0.64.0 (`74877529`). Cuando salga otra, se trae con la herramienta.
 5. **[Espera al autor]** **Lo que pidió TI o la votación**, cuando el autor lo traiga: medir en teléfonos reales (carga inicial, zona nueva, fluidez), probar el multijugador entre dos o más teléfonos y, entre redes distintas, decidir si hace falta un servidor TURN.
 6. **[Espera datos oficiales]** **Los datos de verdad:** las 133 estaciones están por barrio (`src/js/19-lugares.js`, `ESTACIONES`); con la lista oficial solo se cambian lat/lon. También los horarios y supuestos de la `GUIA.md` § 4 («Supuestos que hay que confirmar»).
-7. **[No completado]** **Las propuestas del autor para EnCicla** (su relato del 17‑dic), como actividades jugables y no como anuncios: los anuncios del área como lugares a los que se va (una vacante con su minijuego, un evento del INDER, de una biblioteca o un concierto), las canchas jugables, las tiendas con bebidas para la energía, las guías turísticas a los museos, las actividades en grupo personalizables y un avatar más completo. Cada una necesita la aprobación del autor y, la de datos, su fuente.
-8. **[No completado]** **Compartir las skills y plugins de la sección** con los demás repositorios, con su instalación por IA (`node motor-city/motor.mjs skills --integrar --agente <agente>`).
+7. **[En proceso]** **Las propuestas del autor para EnCicla** (17‑dic), como actividades jugables y no como anuncios:
+   - **Completado:** las ventas con bebidas para la energía y las canchas jugables.
+   - **No completado:** los anuncios del área como lugares a los que se va (una vacante con su minijuego, un evento deportivo, de una biblioteca o un concierto), las guías a los museos, las actividades en grupo y un avatar más completo. Los eventos reales necesitan su fuente.
+8. **[Completado 22‑dic]** **Las skills compartidas:** el kit del ecosistema está en `.claude/skills/` y `.agents/skills/`; qué hay y cómo se instala en cada IA, en `docs/SKILLS-ECOSISTEMA.md`.
 9. **[No completado]** **Antes de Google Play:** `docs/PLAY_STORE.md` (la ficha, la clasificación y la seguridad de datos) con la llave del punto 1.
 
 ---
