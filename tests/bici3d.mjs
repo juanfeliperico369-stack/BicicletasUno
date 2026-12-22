@@ -1,4 +1,4 @@
-/* La bici de mundo abierto en EnCicla 3D (N2, 14‑dic‑2026), para tests/encicla3d.mjs. Es honesta:
+/* La bici de mundo abierto en EnCicla 3D, para tests/encicla3d.mjs. Es honesta:
    - se juega con los dedos y el teclado, como una persona: un pulgar en el joystick del juego y el otro en los botones Pedalear,
      Saltar y Frenar (toques reales por el protocolo del navegador, varios a la vez), y Espacio, J y B en el teclado;
    - nada mueve al jugador a mano; se espera por estado (la carga del salto, la rueda arriba, la bici quieta), nunca por tiempo. Solo

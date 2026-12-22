@@ -1,6 +1,4 @@
-/* EnCicla 3D · la bici de mundo abierto (N2, 14‑dic‑2026). El autor, 13‑dic: la bici «como en GTA San Andreas y otros juegos de
-   bici», en Run City «y sobre todo en EnCicla» (Run-City/docs/PEDIDO-DEL-AUTOR-13DIC.md, § 4.1). Se toman solo sus mecánicas: los
-   nombres, el dibujo y los sonidos son de EnCicla.
+/* EnCicla 3D · la bici de mundo abierto: la arrancada a toques, el salto de conejo, el caballito, el derrape y las caídas suaves.
    La lógica es la de Run City (comun/bici/pedaleo.js, con su prueba juego/pruebas/bici-pedaleo.mjs): la potencia de verdad en el
    aire de Medellín, la cadencia a toques, el aliento, el salto de conejo, el caballito, el derrape, el rebufo y las caídas suaves.
    Aquí va encima de la lógica del original, solo en la ciudad 3D, en la bici y para quien juega. No toca al bot ni a las pruebas
