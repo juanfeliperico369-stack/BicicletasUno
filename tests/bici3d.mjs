@@ -138,8 +138,7 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
     ok(g4.aMax >= 1.2, 'y la bici acelera más que con el pedal de siempre (' + g4.aMax.toFixed(2) + ' veces su aceleración)', { aMax: g4.aMax, v: g4.maxV, kmh: g4.maxKmh, rumbo: ru.L });
 
     /* 5 · el derrape: Frenar con la palanca de lado, rápido */
-    await mover(1, O.x - uy * 30, O.y + ux * 30);   // el pulgar, de lado (90°)
-    await poner(2, F.cx, F.cy);
+    await Promise.all([mover(1, O.x - uy * 30, O.y + ux * 30), poner(2, F.cx, F.cy)]);   // el pulgar, de lado (90°), y Frenar, a la vez
     await quieta();
     await quitarTodos();
     const g5 = await reg(), e5 = await estado();
@@ -150,7 +149,7 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
     log('     rumbo para el caballito: ' + JSON.stringify(ru2));
     await p.evaluate(registrar);
     const [wx, wy] = aPantalla(ru2.dx, ru2.dz, ru2.rot);
-    await poner(1, O.x, O.y); await espera(() => Input.joy.on, null, 3000); await mover(1, O.x + wx * 22, O.y + wy * 22);
+    await poner(1, O.x, O.y); await espera(() => Input.joy.on, null, 3000); await mover(1, O.x + wx * 44, O.y + wy * 44);   // a fondo: puede tocar de subida
     const rueda = await espera(() => { const R = Game.mode.ride; return R.p.v >= 0.3 * ENCICLA3D.bici.medir().maxCrudo; }, null, 8000);
     await p.keyboard.down('Space');
     const arriba = await espera(() => ENCICLA3D.bici.bici.cab.arriba, null, 5000);

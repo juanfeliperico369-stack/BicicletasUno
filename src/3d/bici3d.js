@@ -35,6 +35,9 @@ const ESPACIO_TIMBRE = 0.18;   // s: Espacio soltado antes de esto es el timbre;
 
 export function instalarBici({ E3D, M3 }) {
   if (typeof Ride === 'undefined') return;
+  /* el cartel de la ruta («Estación… · 220 m») sube por encima de los botones de la bici: en un celular parado los tocaba */
+  const chip0 = Ride.prototype.chipGiro;
+  if (chip0) Ride.prototype.chipGiro = function (c, x, y, ...r) { return chip0.call(this, c, x, E3D.bici && E3D.bici.activa && View.w < 620 ? y - 84 : y, ...r); };
   const R0 = Ride.prototype, upd0 = R0.update, st0 = R0.stats_, crash0 = R0.crash;
   const bici = new Bici();
   const B = E3D.bici = {
