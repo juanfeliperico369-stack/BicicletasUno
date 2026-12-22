@@ -29,23 +29,6 @@ jobs:
           java-version: 21
           cache: gradle
 
-      - name: El commit de Run City para EnCicla 3D
-        id: rc
-        run: echo "commit=$(node -p "require('./src/3d/run-city.json').commit")" >> "$GITHUB_OUTPUT"
-
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          repository: juanfeliperico369-stack/run-city
-          ref: ${{ steps.rc.outputs.commit }}
-          path: .run-city
-          fetch-depth: 1
-          sparse-checkout: |
-            juego
-            comun
-            motor
-            contenido/run-city
-            mundo/valle/ciudad
-
       - name: Construir EnCicla 3D y su app (dist/app-3d)
         run: |
           node tools/build.js
