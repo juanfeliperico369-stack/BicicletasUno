@@ -19636,7 +19636,7 @@ const Medir = JE.medir = {
    1) La agenda (contenido/guion/agenda.json): vacantes, deporte, bibliotecas, cultura, museos y ferias del valle como lugares
       a los que se llega en bici. Al llegar se abre su ficha (qué es, requisitos, cuándo) con un reto: jugar el oficio de la
       vacante, responder tres preguntas o simplemente conocer el lugar. Al final, cómo seguir en la vida real.
-      Aparece en «Hoy en el valle», en la lista «📣 Agenda del valle» de la portada y en el mapa al pasar cerca.
+      Aparece en «Hoy en el valle», en la lista «📣 Agenda del valle» de la portada y, al pasar cerca, con el botón «Agenda».
       Lo que no es oficial lo dice («Ejemplo»): la agenda real la carga la entidad editando el archivo, sin tocar el código.
    2) Las tiendas de barrio: junto a cada estación hay una tienda. Parado allí, «Bebida» recupera la energía del modo libre
       por unas hojas verdes.
@@ -19721,11 +19721,15 @@ const Agenda = JE.agenda = {
     if (o) { R.way = { x: o.x * TS + TS / 2, y: o.y * TS + TS / 2, label: e.titulo.slice(0, 44), col: '#ff2fb3' }; R.gpsT = 0; }
     if (JE.ui) JE.ui.toast('📣 ' + e.titulo + ': sigue la flecha');
   },
-  /* en el modo libre: al pasar despacio junto a una entrada, se abre su ficha (una vez por visita) */
+  /* en el modo libre: la entrada que tienes al lado (para el botón «Agenda») y un aviso corto al llegar, una vez por visita */
+  cerca(M) {
+    if (!M || !M.free || M.sub || M.net || !M.ride) return null; const P = M.ride.p, r2 = (this.RADIO * WK) ** 2;
+    for (const e of this.lista()) if ((e.x - P.x) ** 2 + (e.y - P.y) ** 2 < r2) return e; return null;
+  },
   revisar(M) {
-    if (!M.free || M.sub || M.net || JE.headless || Game.paused) return; const P = M.ride.p; if (P.v > 30 * WK) return;
-    const r2 = (this.RADIO * WK) ** 2; M._agVistos = M._agVistos || {};
-    for (const e of this.lista()) { const d2 = (e.x - P.x) ** 2 + (e.y - P.y) ** 2; if (d2 < r2) { if (!M._agVistos[e.id]) { M._agVistos[e.id] = 1; this.abrir(M, e); } return; } else if (d2 > r2 * 9) M._agVistos[e.id] = 0; }
+    if (!M.free || M.sub || M.net || JE.headless) return; const e = this.cerca(M); M._agVistos = M._agVistos || {};
+    if (e && !M._agVistos[e.id]) { M._agVistos[e.id] = 1; if (JE.ui) JE.ui.toast(e.ico + ' ' + e.titulo + ' · toca «Agenda» para verla'); }
+    if (!e) for (const k in M._agVistos) M._agVistos[k] = 0;
   }
 };
 (function () {
@@ -19749,10 +19753,12 @@ const Agenda = JE.agenda = {
     return r;
   };
   /* 2) tiendas de barrio: junto a cada estación, parado, «Bebida» recupera energía por 5 hojas */
-  if (typeof HUD21 !== 'undefined' && !HUD21.CTX.includes('bebida')) HUD21.CTX.splice(0, 0, 'bebida');
+  if (typeof HUD21 !== 'undefined') for (const k of ['agenda', 'bebida']) if (!HUD21.CTX.includes(k)) HUD21.CTX.splice(0, 0, k);
   const _act = ModeUsuarioR.prototype.actions;
   ModeUsuarioR.prototype.actions = function () {
-    const a = _act.apply(this, arguments); if (!this.free || this.sub || this.sitting || this.energy == null || this.energy > 85) return a;
+    const a = _act.apply(this, arguments); if (!this.free || this.sub || this.sitting) return a;
+    const ag = Agenda.cerca(this); if (ag) a.unshift({ id: 'agenda', icon: 'estrella', label: 'Agenda', fn: () => Agenda.abrir(this, ag) });
+    if (this.energy == null || this.energy > 85) return a;
     const P = this.ride.p; if (P.v > 6) return a;
     const s = typeof Hoy !== 'undefined' ? Hoy.estacionCerca(this, P.x, P.y) : null; if (!s || dist(s.x, s.y, P.x, P.y) > 40 * WK) return a;
     a.unshift({ id: 'bebida', icon: 'hoja', label: 'Bebida', fn: () => {
