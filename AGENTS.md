@@ -1,5 +1,7 @@
 # Instrucciones para agentes (Codex, Gemini, Claude, Cursor…) · Juega EnCicla
 
+> **Protocolo del autor (vale para toda IA y manda sobre lo viejo): `PROTOCOLO-AUTOR.md`.** Las skills del ecosistema están en `.claude/skills/` y `.agents/skills/`; cómo instalarlas en cada IA: `docs/SKILLS-ECOSISTEMA.md`.
+
 > **Lo vigente (19‑dic‑2026), manda sobre todo lo de abajo:** EnCicla tiene su sección propia (el autor, 15‑dic).
 > - **Empieza por `docs/RELEVO-SECCION-ENCICLA.md`**: el prompt, los repositorios, las reglas, el estado (v3.17.1) y lo que falta, en orden.
 > - **El juego entero, en un documento:** `docs/BIBLIA-ENCICLA.md`. Con todo el código: `node tools/biblia.mjs` → `dist/biblia/`.
