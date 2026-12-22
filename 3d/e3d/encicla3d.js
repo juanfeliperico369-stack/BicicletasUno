@@ -16,8 +16,8 @@ import { CamaraE3D } from './camara.js';
 import { Actores, aValle } from './actores.js';
 import { instalarCarrera } from './carrera3d.js';
 import { instalarFisica } from './fisica3d.js';
-import { CalleViva } from '../rc/juego/src/calle-viva.js';
-import { Personas } from '../rc/juego/src/personas.js';
+import { CalleViva } from '../motor/juego/src/calle-viva.js';
+import { Personas } from '../motor/juego/src/personas.js';
 
 const BERRIO = [14563, 26007];   // Parque Berrío en el valle: se empieza a cargar mientras se está en la portada
 const hayWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
@@ -27,7 +27,7 @@ const calidad = (() => {
 })();
 
 const E3D = window.ENCICLA3D = { activo: false, listo: false, error: null, cuadros: 0, calidad, ms: 0, version: 2 };
-/* (14‑dic) la puerta de la portada (tools/build-3d.mjs) se abre aquí: con la capa instalada (o sin poder instalarla) ▶ Jugar ya entra */
+/* la puerta de la portada (tools/build-3d.mjs) se abre aquí: con la capa instalada (o sin poder instalarla) ▶ Jugar ya entra */
 try {
   if (typeof Ride === 'undefined' || typeof View === 'undefined' || typeof Game === 'undefined') console.warn('EnCicla 3D: no encontré el juego');
   else if (!hayWebGL) { E3D.error = 'sin WebGL'; addEventListener('load', () => { try { UI.toast('Este celular no tiene WebGL: EnCicla 3D sigue con el mapa de siempre'); } catch { } }); }
@@ -45,13 +45,13 @@ function instalar() {
   const estaciones = async () => { for (let i = 0; i < 200 && !(window.JE && JE.map && JE.map.stations && JE.map.stations.length); i++) await new Promise(r => setTimeout(r, 50)); return ((window.JE && JE.map && JE.map.stations) || []).map(st => { const L = Math.max(4, (st.cap || 10) * 0.62 + 1.4) + 2.4; return { c: aValle(st.x, st.y), frente: st.v ? [0, 1] : [1, 0], largo: L + 3, ancho: 2.6 + 3 }; }); };
   const abierto = M3.abrir(...BERRIO, p => carga.avance(p), estaciones).then(() => {
     E3D.listo = M3.listo; E3D.error = M3.error && String(M3.error.message || M3.error);
-    /* (13‑dic, B4) la calle viva de Run Scooter: los quioscos, las ventas y las carretas, la gente que trota, patina y monta en bici
+    /* la calle viva de Run Scooter: los quioscos, las ventas y las carretas, la gente que trota, patina y monta en bici
        por las ciclorrutas, y los perros. Solo se ve: la interfaz de EnCicla no cambia (sin pregones ni avisos) */
     if (M3.listo && M3.mundo) try { E3D.calle = new CalleViva({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 23, estaciones: M3.mundo.indice?.estaciones || [] }); } catch (e) { console.warn('EnCicla 3D, la calle viva:', e); }
-    /* (13‑dic, B5) la gente con sentido de Run City, quieta: la que se sienta en las bancas de los parques y las plazas, espera en los
+    /* la gente con sentido de Run City, quieta: la que se sienta en las bancas de los parques y las plazas, espera en los
        paraderos de las avenidas, compra en las ventas, conversa en las esquinas y ve el partido. La que camina y cruza sigue siendo la
        de EnCicla, con sus semáforos; esta no cruza (andan: false). Solo se ve: la interfaz no cambia */
-    if (M3.listo && M3.mundo) fetch('rc/contenido/run-city/personalidades-valle.json').then(r => r.ok ? r.json() : null).catch(() => null).then(P => {
+    if (M3.listo && M3.mundo) fetch('motor/contenido/run-city/personalidades-valle.json').then(r => r.ok ? r.json() : null).catch(() => null).then(P => {
       if (P) try { E3D.personas = new Personas({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 31, personalidades: P, calleViva: E3D.calle, andan: false }); } catch (e) { console.warn('EnCicla 3D, la gente:', e); }
     });
   });
@@ -84,7 +84,7 @@ function instalar() {
   }
 
   const render0 = Ride.prototype.render;
-  let entrada = 0;   // (14‑dic) desde cuándo se espera a que el valle de aquí esté vestido (0: ya lo está)
+  let entrada = 0;   // desde cuándo se espera a que el valle de aquí esté vestido (0: ya lo está)
   Ride.prototype.render = function (V, min) {
     if (!enCiudad(this)) return render0.call(this, V, min);
     if (M3.error) { if (!avisado) { avisado = true; try { UI.toast('No se pudo abrir el valle 3D: sigues con el mapa de siempre'); } catch { } } return render0.call(this, V, min); }
@@ -98,7 +98,7 @@ function instalar() {
       entrada = performance.now(); carga.mostrar();
       if (!esperando) { esperando = true; if (!Game.paused && !(Game.meta && Game.meta.net)) { Game.paused = true; pausaMia = true; } abierto.then(() => M3.asegurar(x, zv, p => carga.avance(p * 0.8))).catch(e => { M3.error = M3.error || e; }).finally(() => { esperando = false; }); }
     } else if (entrada && performance.now() - entrada < 7000 && !(Game.meta && Game.meta.net) && !M3.vestido(x, zv)) {
-      /* (14‑dic) armado pero aún sin vestir (las fachadas y el decorado se hacen por partes): la espera sigue, ahora con todo el
+      /* armado pero aún sin vestir (las fachadas y el decorado se hacen por partes): la espera sigue, ahora con todo el
          tiempo del cuadro para vestirlo, y debajo el 3D ya se dibuja (así sus sombreadores están listos cuando la espera se va).
          Con un tope de 7 s, por si un sector no llega */
       carga.mostrar(); carga.avance(0.8 + 0.2 * (M3.vestidos || 0));
@@ -113,7 +113,7 @@ function instalar() {
     Game[k] = function () { try { return f.apply(this, arguments); } finally { estado.capa = null; M3.mostrar(false); carga.ocultar(); pausaMia = false; E3D.activo = false; document.body.classList.remove('e3d-on'); } };
   }
 
-  /* (13‑dic, N3) la cámara arranca cenital y solo se inclina cuando el jugador quiere (camara.js). El ⬆ la devuelve al norte y a
+  /* la cámara arranca cenital y solo se inclina cuando el jugador quiere (camara.js). El ⬆ la devuelve al norte y a
      cenital, y se ve también cuando está inclinada sin girar (el original lo muestra solo girada): mientras el original arma sus
      botones, la cámara inclinada cuenta como girada, y nada más cambia */
   const Cm = window.JE && JE.cam;
@@ -177,7 +177,7 @@ function instalar() {
   /* la Carrera 3D por las ciclorrutas, en el valle */
   instalarCarrera({ E3D, M3, act, carga, estado });
 
-  /* (12‑dic, B1) en la ciudad 3D se choca con el valle: sus fachadas y rejas, a la escala real de cada vehículo (fisica3d.js) */
+  /* en la ciudad 3D se choca con el valle: sus fachadas y rejas, a la escala real de cada vehículo (fisica3d.js) */
   instalarFisica({ E3D, M3, ciudad3D });
 
   /* el valle sigue cargando hacia donde vas aunque el cuadro aún no lo pida (en la portada se queda con Berrío) */
@@ -196,7 +196,7 @@ function cargador() {
     barra = caja.querySelector('u');
     const g = document.getElementById('sGame') || document.body; g.appendChild(caja);
   };
-  /* (14‑dic) la espera se va con un fundido de un cuarto de segundo (antes se cortaba de golpe) */
+  /* la espera se va con un fundido de un cuarto de segundo (antes se cortaba de golpe) */
   let fundido = 0;
   return {
     mostrar() { armar(); if (fundido) { clearTimeout(fundido); fundido = 0; caja.classList.remove('e3d-sale'); } if (caja.style.display !== 'grid') { n = 0; caja.style.display = 'grid'; } },

@@ -5,14 +5,14 @@
      eso de los datos del valle se quitan las estaciones de Las Bicis y los semáforos: los cruces quedan con su cebra.
    - La luz sigue el reloj del juego (Art.sky y Art.night de EnCicla): el cielo, el sol y la noche del valle.
    - La calidad sale de los ajustes de EnCicla (Más › Gráficos): «baja» sin sombras ni antialias. */
-import { THREE } from '../rc/juego/src/motor.js';
-import { MundoOrbe, NOCHE, CORTE } from '../rc/juego/src/mundo.js';
-import { arteDeBarrios, conEmblematicos } from '../rc/juego/src/valle-compartido.js';
-import { Acabado } from '../rc/juego/src/acabado.js';
+import { THREE } from '../motor/juego/src/motor.js';
+import { MundoOrbe, NOCHE, CORTE } from '../motor/juego/src/mundo.js';
+import { arteDeBarrios, conEmblematicos } from '../motor/juego/src/valle-compartido.js';
+import { Acabado } from '../motor/juego/src/acabado.js';
 
 export { THREE };
 export const Z_NORTE = (6.46 - 6.015) * 110574;   // 49 205,43 m: el borde norte del mapa de EnCicla, en el eje z del valle
-const RAIZ = 'rc/';
+const RAIZ = 'motor/';
 const json = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
 
 /* los semáforos del valle se vuelven cruces con cebra (los de EnCicla los pone actores.js donde el juego los tiene). Quedan marcados
@@ -37,7 +37,7 @@ export class Mundo3D {
     const sol = this.sol = new THREE.DirectionalLight('#fff3d6', 2.4); sol.castShadow = calidad !== 'baja'; sol.shadow.mapSize.set(calidad === 'alta' ? 2048 : 1024, calidad === 'alta' ? 2048 : 1024);
     Object.assign(sol.shadow.camera, { left: -150, right: 150, top: 150, bottom: -150, near: 10, far: 900 }); sol.shadow.bias = -0.0008; e.add(sol, sol.target);
     this.camara = new THREE.PerspectiveCamera(36, 1, 2, 2600);
-    this.acabado = new Acabado(r, { calidad: calidad === 'baja' ? 'baja' : 'media', firma: 'encicla' });   // la firma de EnCicla en el acabado de Run City (14‑dic)
+    this.acabado = new Acabado(r, { calidad: calidad === 'baja' ? 'baja' : 'media', firma: 'encicla' });   // la firma de EnCicla en el acabado de Run City 
   }
   /* el lienzo va justo antes del lienzo del juego, en su mismo contenedor: queda debajo de la interfaz */
   montar(lienzoJuego) {
