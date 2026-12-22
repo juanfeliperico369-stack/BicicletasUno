@@ -26,23 +26,6 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Compilar HTML independiente y web PWA
         run: node tools/build.js
-      # EnCicla 3D (/3d/): el mismo juego con el mapa jugable en el valle 3D. Su mundo se toma de Run City (público), del
-      # commit fijo de src/3d/run-city.json; tools/build-3d.mjs comprueba que sea ese
-      - name: El commit de Run City para EnCicla 3D
-        id: rc
-        run: echo "commit=$(node -p "require('./src/3d/run-city.json').commit")" >> "$GITHUB_OUTPUT"
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          repository: juanfeliperico369-stack/run-city
-          ref: ${{ steps.rc.outputs.commit }}
-          path: .run-city
-          fetch-depth: 1
-          sparse-checkout: |
-            juego
-            comun
-            motor
-            contenido/run-city
-            mundo/valle/ciudad
       - name: Geometría y chunks progresivos
         run: |
           node tests/prueba-gpt6-ciclorrutas.mjs

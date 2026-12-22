@@ -16,8 +16,8 @@ import { CamaraE3D } from './camara.js';
 import { Actores, aValle } from './actores.js';
 import { instalarCarrera } from './carrera3d.js';
 import { instalarFisica } from './fisica3d.js';
-import { CalleViva } from '../rc/juego/src/calle-viva.js';
-import { Personas } from '../rc/juego/src/personas.js';
+import { CalleViva } from '../motor/juego/src/calle-viva.js';
+import { Personas } from '../motor/juego/src/personas.js';
 
 const BERRIO = [14563, 26007];   // Parque Berrío en el valle: se empieza a cargar mientras se está en la portada
 const hayWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
@@ -51,7 +51,7 @@ function instalar() {
     /* la gente con sentido de Run City, quieta: la que se sienta en las bancas de los parques y las plazas, espera en los
        paraderos de las avenidas, compra en las ventas, conversa en las esquinas y ve el partido. La que camina y cruza sigue siendo la
        de EnCicla, con sus semáforos; esta no cruza (andan: false). Solo se ve: la interfaz no cambia */
-    if (M3.listo && M3.mundo) fetch('rc/contenido/run-city/personalidades-valle.json').then(r => r.ok ? r.json() : null).catch(() => null).then(P => {
+    if (M3.listo && M3.mundo) fetch('motor/contenido/run-city/personalidades-valle.json').then(r => r.ok ? r.json() : null).catch(() => null).then(P => {
       if (P) try { E3D.personas = new Personas({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 31, personalidades: P, calleViva: E3D.calle, andan: false }); } catch (e) { console.warn('EnCicla 3D, la gente:', e); }
     });
   });

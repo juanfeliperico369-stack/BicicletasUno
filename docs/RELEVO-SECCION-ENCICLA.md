@@ -15,7 +15,7 @@
 >
 > **Repositorios:**
 > - `juanfeliperico369-stack/BicicletasUno`: el tuyo. Trabajas en tu rama y con PR a `main`.
-> - `juanfeliperico369-stack/Run-City`: solo lectura. EnCicla 3D toma de ahí el mundo 3D del valle, desde un commit fijo (`src/3d/run-city.json`).
+> - `juanfeliperico369-stack/Run-City`: solo lectura y opcional. Desde la 3.18.0 el motor 3D vive en EnCicla (`src/3d/motor`); Run City es de donde se traen sus mejoras, cuando se quieran (`node tools/motor-3d-traer.mjs ../run-city`).
 > - `juanfeliperico369-stack/MetroZero`: solo lectura (los datos del transporte, y `/metro/` se publica en el mismo sitio).
 > - `juanfeliperico369-stack/motorcity`: solo lectura (el motor de referencia en `motor-city/` y la propiedad intelectual).
 >
@@ -43,7 +43,7 @@
 | `MetroZero` | El Metro original y El Metro 3D, con su sección | Nada. Comparte el sitio web: **nunca borres `/metro/`** al publicar |
 | `motorcity` | El motor y la propiedad intelectual de todo el proyecto | Nada |
 
-**El contrato con Run City.** `tools/build-3d.mjs` busca Run City en `$RUN_CITY`, `../run-city` o `.run-city`, comprueba que esté en el commit de `src/3d/run-city.json` y copia a `dist/3d/rc/` los módulos y los datos que lista ese archivo. EnCicla 3D usa el valle, el acabado, los modelos y el sin fin común; **no** usa la dinámica de vehículos, el GPS ni la interfaz de Run City. Nada de Orbe ni el nombre «Run City» en lo que ve el jugador.
+**El motor 3D, propio (desde la 3.18.0).** `src/3d/motor/` guarda los 38 módulos (three.js, el mundo del valle, el acabado y los modelos) y los datos del valle (`mundo/valle/ciudad`, 175 MB en 5.880 archivos pequeños). `src/3d/motor/ORIGEN.json` anota de qué commit de Run City nació, y `AVISO-LEGAL.md` guarda las atribuciones de los datos. `tools/build-3d.mjs` ya no busca ningún otro repositorio, y los flujos de GitHub tampoco. Para traer mejoras de Run City: `node tools/motor-3d-traer.mjs <carpeta-de-run-city>` y después las pruebas del 3D.
 
 ---
 
@@ -95,8 +95,8 @@ Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unid
 
 1. **[En proceso]** **La firma estable de los APK.** Los flujos `android.yml` y `android-3d.yml` ya firman con `ENCICLA_FIRMA_CLAVE` (la llave `.jks` en base64, alias `encicla`) y `ENCICLA_FIRMA_PASS`, las dos apps con la misma llave. Falta que el titular cree la llave y los dos secretos (§ 6); sin ellos las APK siguen saliendo de prueba. Lo que queda después: una comprobación que no publique un APK con otra firma.
 2. **[Completado 20‑dic]** **Fijar las acciones de terceros a su commit:** `softprops/action-gh-release@v2` en `android.yml` y `android-3d.yml` (`uses: softprops/action-gh-release@<sha de 40>`).
-3. **[No completado]** **El mundo 3D, nativo de EnCicla** (pedido del autor): hoy el 3D se construye solo si hay una copia de Run City en el commit fijo; la ficha técnica lo marca como pendiente. Traer al repositorio, en `src/3d/rc/`, los módulos y datos que lista `run-city.json`, con una herramienta que los copie y compruebe (como `traer-motor.mjs` de Run City), para que `build-3d.mjs` y la CI no dependan del otro repositorio. Los sectores del valle pesan unos 175 MB: van comprimidos o con Git LFS, a decidir midiendo.
-4. **[Completado 22‑dic, v3.17.2: commit `74877529`, carreras 3D en verde]** **Subir el commit fijo de Run City** de `5ee823da` (0.44.0) a la 0.49.0 o la que esté: trae las ciclorrutas que se cruzan por la cebra y el monte. Revisar la nota del Claude central (`docs/archivo/NOTA-DEL-CLAUDE-CENTRAL-15DIC.md`): `mundo.js` cambió `agua()`, y `sueloFuera` no aplica aquí. Construir, `node tests/encicla3d.mjs --capturas` y mirar las capturas.
+3. **[Completado 22‑dic, v3.18.0]** **El mundo 3D, nativo de EnCicla:** el motor vive en `src/3d/motor` y compila sin Run City (ver § 2).
+4. **[Completado 22‑dic]** **Subir el motor de Run City** de `5ee823da` (0.44.0) a `74877529` (0.62.0), que trae las calles con oficio, los separadores elevados, el monte y los buses del valle.
 5. **[Espera al autor]** **Lo que pidió TI o la votación**, cuando el autor lo traiga: medir en teléfonos reales (carga inicial, zona nueva, fluidez), probar el multijugador entre dos o más teléfonos y, entre redes distintas, decidir si hace falta un servidor TURN.
 6. **[Espera datos oficiales]** **Los datos de verdad:** las 133 estaciones están por barrio (`src/js/19-lugares.js`, `ESTACIONES`); con la lista oficial solo se cambian lat/lon. También los horarios y supuestos de la `GUIA.md` § 4 («Supuestos que hay que confirmar»).
 7. **[No completado]** **Las propuestas del autor para EnCicla** (su relato del 17‑dic), como actividades jugables y no como anuncios: los anuncios del área como lugares a los que se va (una vacante con su minijuego, un evento del INDER, de una biblioteca o un concierto), las canchas jugables, las tiendas con bebidas para la energía, las guías turísticas a los museos, las actividades en grupo personalizables y un avatar más completo. Cada una necesita la aprobación del autor y, la de datos, su fuente.

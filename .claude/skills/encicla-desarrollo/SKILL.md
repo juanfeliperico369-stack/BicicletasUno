@@ -6,7 +6,7 @@ description: Cómo trabajar el código de Juega EnCicla y EnCicla 3D (Bicicletas
 
 ## Mapa
 - `src/js/NN-*.js`: el juego. Se concatenan en orden alfabético con `node tools/build.js` y salen en `dist/juega-encicla.html` (un solo HTML que funciona sin red). Las capas tardías (`9x-*.js`) envuelven las anteriores: `const _f = X.prototype.f; X.prototype.f = function () { … _f.call(this, …) }`.
-- `src/3d/*.js`: la capa 3D (three.js de Run City). `node tools/build-3d.mjs` arma `dist/3d/` con la copia de Run City del commit de `src/3d/run-city.json` (clónalo en `../run-city`).
+- `src/3d/*.js`: la capa 3D de EnCicla. `src/3d/motor/`: el motor 3D propio (three.js, el valle, los modelos y los datos; nació en Run City, ver `ORIGEN.json`). `node tools/build-3d.mjs` arma `dist/3d/` sin otro repositorio. Para traer mejoras de Run City: `node tools/motor-3d-traer.mjs <carpeta-de-run-city>`.
 - `contenido/guion/*.json`: textos y trama, embebidos como `GUION`.
 - `motor-valle/` y `motor-city/`: los motores del mapa (no se editan los datos generados a mano).
 - Guardado: `localStorage` `juegaencicla.v1`. Campos nuevos con valor por defecto; nunca renombrar.

@@ -1,5 +1,13 @@
 # BITÁCORA · Juega EnCicla
 
+## 22-dic-2026 · v3.18.0 (versionCode 31800) · el 3D, nativo
+- **Pedido:** que EnCicla 3D no dependa de Run City · **Completado**.
+  - El motor 3D vive en `src/3d/motor`: 38 módulos y los datos del valle. `ORIGEN.json` anota de qué commit de Run City nació (`74877529`, la 0.62.0), y `AVISO-LEGAL.md` guarda las atribuciones de los datos.
+  - `tools/build-3d.mjs` y los flujos `publicar.yml` y `android-3d.yml` ya no clonan Run City.
+  - Las mejoras de Run City se traen a propósito con `node tools/motor-3d-traer.mjs <carpeta>`.
+- **Prueba de física más fiel:** la de las calles angostas medía cada punto desde la altura del jugador, y una calle en pendiente salía tapada según dónde estuviera parado. Ahora mide cada punto a la altura de su calle (0 tapados de 1.966) · **Completado**.
+- Comprobado: el 3D compila; la prueba completa de EnCicla 3D, en verde.
+
 ## 22-dic-2026 · v3.17.2 (versionCode 31702) · Fase 1: estabilizar
 - **Run City al día** en EnCicla 3D: del commit `5ee823da` (0.44.0) al `74877529`. Las carreras 3D pasan en verde · **Completado**.
 - **Código sin fechas de sesión** ni referencias a pedidos internos en los comentarios (7 archivos). Se conservan los comentarios que explican el porqué · **Completado**.
