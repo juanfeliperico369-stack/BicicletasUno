@@ -68,18 +68,19 @@
 - **Plan por fases que cambia** con las ideas nuevas; lo que se le pide a las IA se integra de una vez, sin auditar el trabajo de las otras. Las fallas las señala el autor y se corrigen de inmediato.
 - **Registro corto:** cada pedido, qué se hará y su estado (**Completado**, **En proceso**, **No completado**) en el § 5 y en `docs/BITACORA.md`. Este relevo, siempre al día. Skills y plugins compartidos entre repositorios con sus instrucciones por IA.
 
-## 4. Lo que hay hoy: la v4.0.0 (25‑dic‑2026)
+## 4. Lo que hay hoy: la v4.1.0 (25‑dic‑2026)
 
 **Los links:**
 
 | | Web | APK de prueba (*debug*) |
 |---|---|---|
-| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.0.0/JuegaEnCicla-v4.0.0-debug.apk |
-| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.0.0/EnCicla3D-v4.0.0-debug.apk |
+| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.1.0/JuegaEnCicla-v4.1.0-debug.apk |
+| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.1.0/EnCicla3D-v4.1.0-debug.apk |
 
 Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unidas, las acciones fijas a su commit y la firma estable lista en los flujos. Paquete para PC: `Juega-EnCicla-4.0.0-PC.zip`, en la misma release.
 
 **Lo último que se hizo:**
+- **4.1.0** (25‑dic): la ciudad fiel. `src/3d/motor/juego/src/fachadas.js` dibuja trece superficies de Medellín en una sola textura por capas (ladrillo, ladera, revoque, balcones, torre, muro cortina, republicana, concreto, comercio del Centro, muro, teja, plancha y zinc); `comun/modelos/arquitectura.js` (`fachadaDe`, `CAPA`) escoge la de cada edificio y `mundo.js` (`familiaMedellin`) el carácter de cada barrio. Para sumar un barrio a un estilo, su nombre va en una de las listas de `mundo.js`.
 - **4.0.0** (25‑dic): el juego completo. Archivos nuevos en `src/js`: `99zz4-planeacion`, `99zz5-fisico`, `99zz6-viaje`, `99zz7-pistas`, `99zz8-campana`, `99zz8c-cinematicas`, `99zz8d-guia` y `99zz9-idioma`. Los textos, en `contenido/guion/campana.json`, `amigos.json` y `contenido/idiomas/*.txt`.
 - **3.16.0** (14‑dic): el 2D ya no se asoma antes del 3D (la puerta de carga y la espera hasta que el valle esté vestido), la firma visual de EnCicla en el acabado y las ciclorrutas de Run City 0.44.0.
 - **3.17.0** (16‑dic, para la presentación): la guía del camino de Juega EnCicla en EnCicla 3D (chevrones verdes en el aire sobre la ruta) y la tarjeta de «sigue derecho» con la meta siempre a la vista.
