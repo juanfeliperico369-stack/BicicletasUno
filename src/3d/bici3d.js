@@ -111,6 +111,7 @@ export function instalarBici({ E3D, M3 }) {
     /* lo que la palanca le pide al original */
     let d2 = d;
     if (bici.cayendo) { P.stun = Math.max(P.stun || 0, bici.caida); d2 = QUIETO; }
+    else if (bici.freno && P.v < 0.05 * S.max) { P.v = 0; d2 = QUIETO; }   // casi parada: el freno la detiene del todo
     else if (bici.freno) d2 = d.m > 0 ? { x: d.x, y: d.y, m: 0.02 } : { x: Math.cos(P.a), y: Math.sin(P.a), m: 0.02 };
     else if (bici.sigue) d2 = d.m > 0 ? { x: d.x, y: d.y, m: 1 } : { x: Math.cos(P.a), y: Math.sin(P.a), m: 1 };
     return upd0.call(this, dt, d2);

@@ -40,12 +40,13 @@ function registrar() {
   if (window.__bici) window.__bici.vivo = false;
   const w = window.__bici = { vivo: true, y0: r.position.y, maxY: 0, maxModelo: 0, maxCab: 0, maxPitch: 0, maxDerrape: 0, maxYaw: 0, vFreno: null, giroFreno: 0, cuadrosFreno: 0, maxCad: 0, maxRinde: 0, maxRazon: 0, maxAcc: 0, maxKmh: 0, maxV: 0, aMax: 0, flotantes: [], cuadros: 0, hist: [] };
   const vistos = new Set();
+  /* el derrape se mide en cada paso del juego, no en cada cuadro: con cuadros largos el pico quedaba entre dos */
+  const bb = B.bici; if (!bb._medido) { bb._medido = true; const paso0 = bb.paso; bb.paso = function () { const ev = paso0.apply(this, arguments), q = window.__bici; if (q && q.vivo) q.maxDerrape = Math.max(q.maxDerrape, Math.abs(this.derrape)); return ev; }; }
   const f = () => {
     if (!w.vivo) return; requestAnimationFrame(f);
     const b = B.bici, m = B.medir(); if (!m) return; w.cuadros++;
     w.maxY = Math.max(w.maxY, b.y); w.maxModelo = Math.max(w.maxModelo, r.position.y - w.y0);
     w.maxCab = Math.max(w.maxCab, b.cab.arriba ? b.cab.ang : 0); w.maxPitch = Math.max(w.maxPitch, r.rotation.x);
-    w.maxDerrape = Math.max(w.maxDerrape, Math.abs(b.derrape));
     if (b.frenando) { w.cuadrosFreno++; if (w.vFreno == null) w.vFreno = m.v / m.maxCrudo; w.giroFreno = Math.max(w.giroFreno, Input.joy.on ? Math.abs(angDiff(R.p.a, Math.atan2(Input.joy.y - Input.joy.oy, Input.joy.x - Input.joy.ox) + (R.rot || 0))) : 0); }
     /* la cola que se va: el giro del modelo contra el rumbo del juego (giroDe de actores.js) */
     const psi = Math.atan2(-Math.cos(R.p.a), -Math.sin(R.p.a)); let dy = Math.abs(r.rotation.y - psi) % (2 * Math.PI); if (dy > Math.PI) dy = 2 * Math.PI - dy;
@@ -129,14 +130,17 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
     await poner(1, O.x, O.y); await espera(() => Input.joy.on, null, 3000); await mover(1, O.x + ux * 14, O.y + uy * 14);
     const desde = await estado();
     /* el ritmo es el del dedo: no se espera la respuesta del navegador entre toque y toque (con WebGL por software tarda más que el toque).
-       Ocho toques son 2 s: menos calle de la que hay libre */
+       Se toca hasta ir de verdad rápido (0,8 de la máxima de siempre) y con la cadencia arriba, y ahí mismo se frena. Con un número fijo
+       de toques, la máquina lenta frenaba a media marcha y la rápida se acababa la calle (la bici se caía antes de frenar) */
     const toques = [];
-    for (let i = 0; i < 8; i++) { toques.push(poner(2, P.cx, P.cy)); await p.waitForTimeout(70); toques.push(quitar(2)); await p.waitForTimeout(170); }
+    let rapida = false;
+    const midiendo = p.waitForFunction(() => { const m = ENCICLA3D.bici.medir(), w = window.__bici; return m && m.v >= 0.8 * m.maxCrudo && w.maxCad >= 0.6 && w.maxRinde >= 1.4 && w.maxRazon >= 1.35 && w.maxAcc >= 1.5; }, null, { timeout: 9000, polling: 'raf' }).then(() => { rapida = true; }, () => { });
+    for (let i = 0; i < 32 && !rapida; i++) { toques.push(poner(2, P.cx, P.cy)); await p.waitForTimeout(70); toques.push(quitar(2)); await p.waitForTimeout(170); }
     /* 5 · el derrape: Frenar con la palanca de lado, rápido. Va pegado al último toque y el registro (que guarda los máximos) se lee
        después: leerlo en medio tarda, y con la máquina lenta la bici ya casi no rodaba al frenar */
     toques.push(mover(1, O.x - uy * 30, O.y + ux * 30), poner(2, F.cx, F.cy)); await Promise.all(toques);   // el pulgar, de lado (90°), y Frenar, a la vez
-    await quieta();
-    await quitarTodos();
+    const paro = await espera(() => Game.mode.ride.p.v === 0, null, 20000);
+    await quitarTodos(); await midiendo;
     const g4 = await reg(), e4 = await estado();
     ok(g4.maxCad >= 0.6 && g4.maxRinde >= 1.4, 'Pedalear a toques sube la cadencia y lo que rinde la bici (hasta ' + g4.maxRinde.toFixed(2) + ' veces el paseo)', { cadencia: g4.maxCad, rinde: g4.maxRinde, aliento: e4.aliento });
     ok(g4.maxRazon >= 1.35 && g4.maxAcc >= 1.5, 'el original lo usa: su máxima y su aceleración crecen con lo que rinde', { maxima: g4.maxRazon, aceleracion: g4.maxAcc });
@@ -144,6 +148,8 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
 
     const g5 = await reg(), e5 = await estado();
     ok(e5.derrapes >= 1 && g5.maxDerrape >= 0.1, 'Frenar rápido y con la palanca de lado derrapa: la cola se va (' + Math.round(g5.maxDerrape * 57.3) + '°)', { derrapes: e5.derrapes, derrape: g5.maxDerrape, giroDelModelo: g5.maxYaw, vMax: g4.maxV, vAlFrenar: g5.vFreno, palanca: g5.giroFreno, cuadrosFrenando: g5.cuadrosFreno, caidas: e5.caidas });
+
+    ok(paro, 'Frenar sostenido la detiene del todo, también con la palanca puesta');
 
     /* 6 · el caballito: rodando, Saltar (Espacio) sostenido levanta la rueda; Pedalear sostenido la mantiene, y Frenar la baja */
     const ru2 = await p.evaluate(rumboLibre, { Z: Z_NORTE });

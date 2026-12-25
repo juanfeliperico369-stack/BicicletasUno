@@ -1,5 +1,9 @@
 # BITÁCORA · Juega EnCicla
 
+## 25-dic-2026 · v4.1.1 (versionCode 40101) · el freno detiene la bici
+- **En proceso (sin publicar):** en el 3D, con Frenar sostenido la bici seguía rodando al 2 % de su velocidad y no paraba nunca. Ahora se detiene.
+- **La prueba del derrape · En proceso:** frenaba a los 2 s de reloj, fuera rápido o no. Ahora frena cuando la bici va rápido, mide cada paso y comprueba que pare. Todavía falla a veces: falta dejarla estable antes de unir.
+
 ## 25-dic-2026 · v4.1.0 (versionCode 40100) · la ciudad fiel
 | Pedido | Estado |
 |---|---|
