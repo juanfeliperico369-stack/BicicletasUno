@@ -68,21 +68,27 @@
 - **Plan por fases que cambia** con las ideas nuevas; lo que se le pide a las IA se integra de una vez, sin auditar el trabajo de las otras. Las fallas las señala el autor y se corrigen de inmediato.
 - **Registro corto:** cada pedido, qué se hará y su estado (**Completado**, **En proceso**, **No completado**) en el § 5 y en `docs/BITACORA.md`. Este relevo, siempre al día. Skills y plugins compartidos entre repositorios con sus instrucciones por IA.
 
-## 4. Lo que hay hoy: la v3.17.1 (17‑dic‑2026)
+## 4. Lo que hay hoy: la v3.20.0 (22‑dic‑2026)
 
 **Los links:**
 
 | | Web | APK de prueba (*debug*) |
 |---|---|---|
-| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.17.1/JuegaEnCicla-v3.17.1-debug.apk |
-| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.17.1/EnCicla3D-v3.17.1-debug.apk |
+| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.20.0/JuegaEnCicla-v3.20.0-debug.apk |
+| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.20.0/EnCicla3D-v3.20.0-debug.apk |
 
-Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unidas, las acciones fijas a su commit y la firma estable lista en los flujos. El juego sigue en la v3.17.1.
+Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unidas, las acciones fijas a su commit y la firma estable lista en los flujos.
 
 **Lo último que se hizo:**
 - **3.16.0** (14‑dic): el 2D ya no se asoma antes del 3D (la puerta de carga y la espera hasta que el valle esté vestido), la firma visual de EnCicla en el acabado y las ciclorrutas de Run City 0.44.0.
 - **3.17.0** (16‑dic, para la presentación): la guía del camino de Juega EnCicla en EnCicla 3D (chevrones verdes en el aire sobre la ruta) y la tarjeta de «sigue derecho» con la meta siempre a la vista.
 - **3.17.1** (16‑dic): el juego limpio de notas y firmas de IA, en los textos y en 44 archivos de código.
+- **3.18.0 y 3.19.0** (22‑dic): el motor 3D propio (`src/3d/motor`), la agenda del valle y la bebida de las estaciones.
+- **3.20.0** (22‑dic):
+  - la bici de mundo abierto en 3D (`src/3d/bici3d.js`): pedalear a toques, salto de conejo, caballito, derrape y caídas suaves;
+  - 42 ventas en los parques, con su carta (`99zz3-tiendas.js`);
+  - las canchas del mapa se juegan: la tanda de cobros, también en el menú con tres niveles (`99zz4-canchas.js`);
+  - ninguna APK sale con una firma distinta a la anotada en `app/firma.json`.
 - **17‑dic, después de la presentación:** la ficha técnica para TI (`docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md`), el HTML 3D autónomo sin red y la carga paralela del índice del valle. Los borradores anteriores (presentación, propuesta, acuerdo y costos, dossier, portafolio) están en `docs/archivo/`; la ficha única los reemplaza.
 
 **Dónde está el autor con EnCicla** (su relato del 17‑dic): presentó las dos ediciones el 16‑dic. A EnCicla le gustó; no lo compran ni lo hacen ellos, y le propusieron pasarlo de la operación al área para desarrollarlo con apoyo, con su mismo sueldo, mientras estudia. Los términos no están por escrito. TI va a revisar el código con la ficha técnica. **Las dos ediciones están a votación** para elegir la definitiva. El juego sería gratuito y sin compras. Los documentos de negocio y derechos son de todo el proyecto: `motorcity/docs/MERCADO-FUTURO-Y-LANZAMIENTO.md` y `motorcity/docs/propiedad-intelectual/`.
@@ -93,13 +99,13 @@ Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unid
 
 > **20‑dic: lo que deja Run City** (traer su 0.49.0, la bici de N2.2 lista para conectar y lo que llegará con cada commit nuevo) está en `docs/PLAN-DESDE-RUN-CITY.md`, con su estado. La forma de trabajar del autor, en la skill `plan-vivo-y-relevo`.
 
-1. **[En proceso]** **La firma estable de los APK.** Los flujos `android.yml` y `android-3d.yml` ya firman con `ENCICLA_FIRMA_CLAVE` (la llave `.jks` en base64, alias `encicla`) y `ENCICLA_FIRMA_PASS`, las dos apps con la misma llave. Falta que el titular cree la llave y los dos secretos (§ 6); sin ellos las APK siguen saliendo de prueba. Lo que queda después: una comprobación que no publique un APK con otra firma.
+1. **[En proceso]** **La firma estable de los APK.** Los flujos `android.yml` y `android-3d.yml` ya firman con `ENCICLA_FIRMA_CLAVE` (la llave `.jks` en base64, alias `encicla`) y `ENCICLA_FIRMA_PASS`, las dos apps con la misma llave. Falta que el titular cree la llave y los dos secretos (§ 6); sin ellos las APK siguen saliendo de prueba. La comprobación ya está (`tools/firma-apk.mjs`): la primera APK firmada dice su huella en el registro de la acción y se copia a `app/firma.json`; desde ahí, una APK con otra firma no se publica.
 2. **[Completado 20‑dic]** **Fijar las acciones de terceros a su commit:** `softprops/action-gh-release@v2` en `android.yml` y `android-3d.yml` (`uses: softprops/action-gh-release@<sha de 40>`).
 3. **[Completado 22‑dic, v3.18.0]** **El mundo 3D, nativo de EnCicla:** el motor vive en `src/3d/motor` y compila sin Run City (ver § 2).
 4. **[Completado 22‑dic]** **Subir el motor de Run City** de `5ee823da` (0.44.0) a `74877529` (0.62.0), que trae las calles con oficio, los separadores elevados, el monte y los buses del valle.
 5. **[Espera al autor]** **Lo que pidió TI o la votación**, cuando el autor lo traiga: medir en teléfonos reales (carga inicial, zona nueva, fluidez), probar el multijugador entre dos o más teléfonos y, entre redes distintas, decidir si hace falta un servidor TURN.
 6. **[Espera datos oficiales]** **Los datos de verdad:** las 133 estaciones están por barrio (`src/js/19-lugares.js`, `ESTACIONES`); con la lista oficial solo se cambian lat/lon. También los horarios y supuestos de la `GUIA.md` § 4 («Supuestos que hay que confirmar»).
-7. **[En proceso, 22‑dic, v3.19.0]** Hecho: la **agenda del valle** (`src/js/99zz3-agenda.js` + `contenido/guion/agenda.json`): vacantes con su oficio jugable, deporte del INDER, bibliotecas, cultura, museos y ferias como lugares a los que se va, con ficha, reto (oficio, 3 preguntas o visita) y «cómo seguir en la vida real»; la entidad la cambia editando el JSON. Al pasar cerca, el botón contextual «Agenda». Y las **tiendas de barrio** junto a cada estación (bebida por 5 🍃 que recupera la energía). Falta: canchas jugables, actividades en grupo personalizables y avatar más profundo. **Las propuestas del autor para EnCicla** (su relato del 17‑dic), como actividades jugables y no como anuncios: los anuncios del área como lugares a los que se va (una vacante con su minijuego, un evento del INDER, de una biblioteca o un concierto), las canchas jugables, las tiendas con bebidas para la energía, las guías turísticas a los museos, las actividades en grupo personalizables y un avatar más completo. Cada una necesita la aprobación del autor y, la de datos, su fuente.
+7. **[En proceso, 22‑dic, v3.19.0]** Hecho: la **agenda del valle** (`src/js/99zz3-agenda.js` + `contenido/guion/agenda.json`): vacantes con su oficio jugable, deporte del INDER, bibliotecas, cultura, museos y ferias como lugares a los que se va, con ficha, reto (oficio, 3 preguntas o visita) y «cómo seguir en la vida real»; la entidad la cambia editando el JSON. Al pasar cerca, el botón contextual «Agenda». Y las **tiendas de barrio** junto a cada estación (bebida por 5 🍃 que recupera la energía). En la 3.20.0: las **canchas jugables** (`99zz4-canchas.js`) y 42 **ventas** con su carta en los parques (`99zz3-tiendas.js`). Falta: actividades en grupo personalizables y avatar más profundo. **Las propuestas del autor para EnCicla** (su relato del 17‑dic), como actividades jugables y no como anuncios: los anuncios del área como lugares a los que se va (una vacante con su minijuego, un evento del INDER, de una biblioteca o un concierto), las canchas jugables, las tiendas con bebidas para la energía, las guías turísticas a los museos, las actividades en grupo personalizables y un avatar más completo. Cada una necesita la aprobación del autor y, la de datos, su fuente.
 8. **[En proceso 22‑dic: `encicla-desarrollo` y `encicla-forma-de-trabajo` en `.agents/skills/` y `.claude/skills/`, con su instalador `node tools/skills-compartir.mjs <repo> [--agente <ia>]`; falta subirlas a MetroZero y Run City]** **Compartir las skills y plugins de la sección** con los demás repositorios, con su instalación por IA (`node motor-city/motor.mjs skills --integrar --agente <agente>`).
 9. **[No completado]** **Antes de Google Play:** `docs/PLAY_STORE.md` (la ficha, la clasificación y la seguridad de datos) con la llave del punto 1.
 

@@ -140,6 +140,8 @@
           run: () => JE.MGPalmas ? new JE.MGPalmas(M, { metaM: 1200 }) : null },
         { id: 'metro2d', cat: 'Carreras, Rutas y Acción', ic: '🚇', n: 'Metro 2D Lateral', desc: 'Viaje lateral por la Línea A de Medellín estilo Tiny Rails.', sk: 'civismo',
           run: () => JE.MGMetro2D ? new JE.MGMetro2D(M, { ini: 7, tramos: 5 }) : null },
+        { id: 'cancha', cat: 'Carreras, Rutas y Acción', ic: '⚽', n: 'La Tanda del Barrio', desc: 'Cinco cobros por lado contra el equipo del barrio, con efecto y atajadas.', sk: 'tecnica',
+          run: () => JE.MGCancha ? new JE.MGCancha(M, { nivel: Canchas.nivel(), clock0: M.clock }) : null },
         { id: 'freerun', cat: 'Carreras, Rutas y Acción', ic: '🧗', n: 'Freerun Comuna 13', desc: 'Parkour lateral en las escaleras eléctricas con trucos por gesto.', sk: 'tecnica',
           run: () => JE.MGFreerun ? new JE.MGFreerun(M, { lvl: 1 }) : null },
         { id: 'guatape', cat: 'Carreras, Rutas y Acción', ic: '🏔️', n: 'Ruta a Guatapé en Bici', desc: 'Cicloturismo por el embalse, fondas culturales y La Piedra.', sk: 'resistencia',

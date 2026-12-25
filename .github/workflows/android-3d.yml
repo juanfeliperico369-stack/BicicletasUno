@@ -81,6 +81,10 @@ jobs:
           echo "name=${NAME}" >> "$GITHUB_OUTPUT"
           echo "path=dist/${NAME}" >> "$GITHUB_OUTPUT"
 
+      # Una APK con otra firma no se instala encima de la anterior: aquí se detiene antes de publicarla (app/firma.json)
+      - name: Comprobar la firma
+        run: node tools/firma-apk.mjs "${{ steps.apk.outputs.path }}"
+
       - name: Upload APK artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

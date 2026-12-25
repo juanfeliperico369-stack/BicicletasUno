@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.19.0 · compilado el 2026-12-22.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v3.20.0 · compilado el 2026-12-25.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v3.19.0)
+## 2.3 Estado actual (v3.20.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-22 | Claude Code | documento creado (v3.19.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-25 | Claude Code | documento creado (v3.20.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2264,6 +2264,14 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 # Anexo C · Bitácora de desarrollo
 
 ## BITÁCORA · Juega EnCicla
+
+### 22-dic-2026 · v3.20.0 (versionCode 32000) · la bici de mundo abierto, las ventas y las canchas
+- **La bici de mundo abierto en 3D · Completado.** `src/3d/bici3d.js` sobre `src/3d/motor/comun/bici/pedaleo.js`: pedalear a toques, salto de conejo, caballito, derrape y caídas suaves que se pueden apagar. Su prueba: `tests/bici3d.mjs`.
+- **Las ventas · Completado.** 42, inventadas, en los parques y lugares: jugos, guarapo y arepas con su carta. Se suman a la bebida de las estaciones; con una venta al lado manda la venta.
+- **Las canchas · Completado.** Las del mapa se juegan: cinco cobros por lado y muerte súbita, con efecto y atajadas; tres niveles en el menú y la Copa de los Barrios.
+- **La firma de las APK · Completado** (falta la llave del titular): `tools/firma-apk.mjs` y `app/firma.json`.
+- **Dos mundos 3D, uno solo · Completado.** Dos sesiones hicieron nativo el 3D a la vez; queda el de `src/3d/motor`.
+- **Guardado:** dos claves nuevas y opcionales, `tiendas` y `canchas`. Prueba nueva: `node tests/tiendas-canchas.mjs`, también en la publicación.
 
 ### 22-dic-2026 · v3.18.0 (versionCode 31800) · el 3D, nativo
 - **Pedido:** que EnCicla 3D no dependa de Run City · **Completado**.

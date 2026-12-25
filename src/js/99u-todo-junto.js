@@ -127,7 +127,7 @@
      los juegos van arriba en tres secciones plegables que dicen en su título qué traen (sin abrirlas se ve qué hay, en
      menos de una pantalla) y debajo, abiertos, los oficios. Mismos nodos, mismos botones; un juego nuevo que no esté en el mapa cae en «Carreras y acción». ---------- */
   const SECR = [
-    { id: 'accion', t: '🏁 Carreras y acción', jg: ['race', 'run3d', 'ciclovia', 'copa', 'freerun', 'domicilio', 'roguelite'] },
+    { id: 'accion', t: '🏁 Carreras y acción', jg: ['race', 'run3d', 'ciclovia', 'cancha', 'copa', 'freerun', 'domicilio', 'roguelite'] },
     { id: 'pensar', t: '🧠 Juegos para pensar', jg: ['traffix', 'despacho', 'maquinista', 'circuito', 'moravia', 'planeador', 'monitoreo911'] },
     { id: 'paseos', t: '🌄 Paseos tranquilos', jg: ['guatape', 'metro2d', 'palmas'] },
     { id: 'oficios', t: '🚲 Los 12 oficios de EnCicla', abre: true, roles: true }
