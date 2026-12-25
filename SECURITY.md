@@ -10,7 +10,7 @@
   - una llave propia de EnCicla, creada una vez;
   - guardada en *Secrets* o cifrada en la caché con una frase secreta (`ENCICLA_FIRMA_CLAVE`);
   - una comprobación que no publica un APK con otra firma.
-- `softprops/action-gh-release@v2` es una acción de terceros fijada a una etiqueta: conviene fijarla a su commit.
+- **Las acciones de terceros** ya van fijadas a su commit (20‑dic‑2026).
 - **La publicación protegida** ya está bien hecha: si una prueba falla, no publica; `/metro/`, `/descargas/` y `CNAME` se
   comprueban por huella.
 
