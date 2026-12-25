@@ -96,6 +96,9 @@ function instalar() {
     if (llega) entrada = performance.now();
     /* si el valle de aquí aún no está armado (al empezar lejos de donde se cargó), se espera con el juego en pausa: nunca un hueco */
     if (!M3.armado(x, zv)) {
+      /* en un salto lejos (el metro, un viaje), la cámara llega con el jugador: quieta en el sitio viejo por la pausa, el valle soltaba los
+         sectores recién armados para él y la espera no terminaba nunca */
+      if (this.cam && Math.hypot(this.cam.x - this.p.x, this.cam.y - this.p.y) > 150 * PXM) { this.cam.x = this.p.x; this.cam.y = this.p.y; }
       entrada = performance.now(); carga.mostrar();
       if (!esperando) { esperando = true; if (!Game.paused && !(Game.meta && Game.meta.net)) { Game.paused = true; pausaMia = true; } abierto.then(() => M3.asegurar(x, zv, p => carga.avance(p * 0.8))).catch(e => { M3.error = M3.error || e; }).finally(() => { esperando = false; }); }
     } else if (entrada && performance.now() - entrada < 7000 && !(Game.meta && Game.meta.net) && !M3.vestido(x, zv)) {

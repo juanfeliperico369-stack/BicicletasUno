@@ -1,5 +1,18 @@
 # BITÁCORA · Juega EnCicla
 
+## 25-dic-2026 · v4.1.0 (versionCode 40100) · la ciudad fiel
+| Pedido | Estado |
+|---|---|
+| Modernizar los diseños de la ciudad y hacerlos más fieles a la realidad | **Completado** en EnCicla 3D |
+
+- **Cada barrio, con su carácter.** Los datos marcan los 691 barrios con la misma zona y casi todos salían grises, como el Centro. Ahora el Centro es solo el Centro; Laureles, Belén y Envigado son de ladrillo con antejardín; El Poblado, de torres; los parques de los municipios, de casonas y teja; San Javier y Moravia, de colores; las veredas, de casa quinta; y lo demás, el barrio de ladrillo.
+- **Trece superficies nuevas** en lugar de una sola ventana repetida: el ladrillo con sus hiladas, la ladera con sus columnas de concreto a la vista, los balcones de la torre, el muro cortina de las oficinas, los postigos republicanos, los parasoles, los aires del comercio del Centro, y arriba la teja, la plancha y el zinc. El vidrio refleja el cielo y las ventanas se prenden por separado de noche.
+- **Pisos y ventanas completos:** ninguna ventana queda cortada en la esquina ni en el techo.
+- **Sin costo:** ninguna llamada de dibujo de más; el cuadro mide lo mismo que en la 4.0.0. En teléfonos sencillos la textura va a la mitad.
+- **Arreglado:** en el 3D las ventanas nunca se prendían de noche; ahora siguen la hora del juego.
+- **Arreglado:** al saltar lejos sin que la cámara llegara con el jugador, «Preparando el valle…» no terminaba nunca.
+- **Arreglado:** las dos APK se lanzaban a la vez y una fallaba al crear la publicación.
+
 ## 25-dic-2026 · v4.0.0 (versionCode 40000) · el juego completo
 | Pedido | Estado |
 |---|---|
