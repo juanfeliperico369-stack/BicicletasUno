@@ -1,0 +1,39 @@
+{
+ "que": "El motor 3D de EnCicla: three.js, el valle, la gente y los vehículos. Nació en Run City (del mismo autor) y desde la 3.18.0 vive en este repositorio.",
+ "origen": {
+  "repo": "juanfeliperico369-stack/run-city",
+  "commit": "74877529d33a38cee1a3e1b66f7dc59dfba4e3f7",
+  "fecha": "2026-12-22"
+ },
+ "datos": [
+  "contenido/run-city/zonas.json",
+  "contenido/run-city/hitos-valle.json",
+  "contenido/run-city/tipologias-medellin.json",
+  "contenido/run-city/arte-barrios-valle.json",
+  "contenido/run-city/personalidades-valle.json",
+  "mundo/valle/ciudad"
+ ],
+ "modulos": [
+  "juego/src/motor.js",
+  "juego/src/mundo.js",
+  "juego/src/valle-compartido.js",
+  "juego/src/acabado.js",
+  "comun/modelos/personaje.js",
+  "comun/modelos/vehiculos.js",
+  "comun/modelos/ciudad.js",
+  "comun/modelos/bus-alimentador.js",
+  "comun/modelos/malla.js",
+  "comun/sin-fin/corredor.js",
+  "comun/sin-fin/escena.js",
+  "comun/sin-fin/fuente-valle.js",
+  "juego/src/calzadas.js",
+  "juego/src/trafico-principal.js",
+  "juego/src/inicio-carrera.js",
+  "juego/src/calle-viva.js",
+  "comun/modelos/gente-calle.js",
+  "juego/src/personas.js",
+  "comun/modelos/cuerpo.js",
+  "comun/modelos/paradero-bus.js",
+  "juego/src/procedural.js"
+ ]
+}

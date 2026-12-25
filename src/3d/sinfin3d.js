@@ -24,12 +24,12 @@
    La del modo libre y la del Escalafón son sin fin, como en Run Scooter: se acaban al caerte, o a 2,5 veces la meta (como la
    Carrera de la ciclorruta). La de la trama se acaba en su meta. Si el valle no se pudo abrir, la carrera es la de siempre, en 2D.
    Coordenadas del valle: x al este y z al norte; en la escena el norte es −Z. */
-import { RS, RutaReal, Corredor, jugo } from '../rc/comun/sin-fin/corredor.js';
-import { EscenaSinFin, PosturaJugador, CamaraSinFin, aplicarPostura } from '../rc/comun/sin-fin/escena.js';
-import { FuenteValle } from '../rc/comun/sin-fin/fuente-valle.js';
-import { alturasTramo } from '../rc/juego/src/calzadas.js';
-import { CICLOS_CRUCE } from '../rc/juego/src/trafico-principal.js';
-import { inicioCarrera } from '../rc/juego/src/inicio-carrera.js';
+import { RS, RutaReal, Corredor, jugo } from '../motor/comun/sin-fin/corredor.js';
+import { EscenaSinFin, PosturaJugador, CamaraSinFin, aplicarPostura } from '../motor/comun/sin-fin/escena.js';
+import { FuenteValle } from '../motor/comun/sin-fin/fuente-valle.js';
+import { alturasTramo } from '../motor/juego/src/calzadas.js';
+import { CICLOS_CRUCE } from '../motor/juego/src/trafico-principal.js';
+import { inicioCarrera } from '../motor/juego/src/inicio-carrera.js';
 import { aValle, aMapa, VEH } from './actores.js';
 
 const ANDEN = 4.6;                    // m del centro: el andén, fuera de los 4 carriles (±3,2 m), adonde se aparta lo que pide vía

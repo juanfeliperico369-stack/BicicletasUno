@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.18.0 · compilado el 2026-12-22.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v3.19.0 · compilado el 2026-12-22.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v3.18.0)
+## 2.3 Estado actual (v3.19.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-22 | Claude Code | documento creado (v3.18.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-22 | Claude Code | documento creado (v3.19.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2265,6 +2265,14 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 
 ## BITÁCORA · Juega EnCicla
 
+### 22-dic-2026 · v3.18.0 (versionCode 31800) · el 3D, nativo
+- **Pedido:** que EnCicla 3D no dependa de Run City · **Completado**.
+  - El motor 3D vive en `src/3d/motor`: 38 módulos y los datos del valle. `ORIGEN.json` anota de qué commit de Run City nació (`74877529`, la 0.62.0), y `AVISO-LEGAL.md` guarda las atribuciones de los datos.
+  - `tools/build-3d.mjs` y los flujos `publicar.yml` y `android-3d.yml` ya no clonan Run City.
+  - Las mejoras de Run City se traen a propósito con `node tools/motor-3d-traer.mjs <carpeta>`.
+- **Prueba de física más fiel:** la de las calles angostas medía cada punto desde la altura del jugador, y una calle en pendiente salía tapada según dónde estuviera parado. Ahora mide cada punto a la altura de su calle (0 tapados de 1.966) · **Completado**.
+- Comprobado: el 3D compila; la prueba completa de EnCicla 3D, en verde.
+
 ### 22-dic-2026 · v3.17.2 (versionCode 31702) · Fase 1: estabilizar
 - **Run City al día** en EnCicla 3D: del commit `5ee823da` (0.44.0) al `74877529`. Las carreras 3D pasan en verde · **Completado**.
 - **Código sin fechas de sesión** ni referencias a pedidos internos en los comentarios (7 archivos). Se conservan los comentarios que explican el porqué · **Completado**.
@@ -2659,13 +2667,11 @@ El B5 del pedido del autor del 12‑dic, llevado a EnCicla 3D sin tocar su inter
 
 Formato: fecha · versión · qué cambió · qué se probó · qué falta.
 
-### 22-dic-2026 · v3.18.0 · EnCicla 3D nativa, con el valle de Run City 0.64.0 (Claude)
-- **Completado:** el mundo 3D vive en el repositorio (`src/3d/rc/`: 38 módulos y 5.923 archivos del valle, 165 MB), traído por `tools/traer-run-city.mjs` con la huella sha256 de cada archivo en `ORIGEN.json`. `build-3d.mjs` comprueba las huellas y ya no necesita otra copia de Run City; `publicar.yml` y `android-3d.yml` dejaron de clonarlo.
-- **Completado:** Run City de la 0.44.0 a la **0.64.0** (`7487752`).
-- **Probado:** `node tests/encicla3d.mjs` entero en verde (la página, la portada, el modo libre en el valle, las dos carreras, la física, sin errores y el guardado).
-- **Completado:** la **agenda del valle** (propuesta del autor del 17‑dic): 9 entradas de ejemplo (2 vacantes, 2 de deporte del INDER, una biblioteca, cultura, 2 museos y la Feria de las Flores) como lugares jugables, con su ficha, su reto y «cómo seguir en la vida real». Está en «Hoy en el valle», en el botón «📣 Agenda» del Escalafón y en el mapa al pasar cerca. Cada entidad la cambia editando `contenido/guion/agenda.json`.
+### 22-dic-2026 · v3.19.0 · La agenda del valle y las tiendas de barrio (Claude)
+- **Completado:** la **agenda del valle** (propuesta del autor del 17‑dic): 9 entradas de ejemplo (2 vacantes con su oficio jugable, 2 de deporte del INDER, una biblioteca, cultura, 2 museos y la Feria de las Flores) como lugares a los que se va en bici, con su ficha, su reto (el oficio, 3 preguntas o la visita) y «cómo seguir en la vida real». Está en «Hoy en el valle», en «📣 Agenda» del Escalafón y, al pasar cerca, en el botón «Agenda». Cada entidad la cambia editando `contenido/guion/agenda.json`, sin tocar código; lo que no es oficial dice «Ejemplo».
 - **Completado:** las **tiendas de barrio** junto a cada estación: «Bebida» (5 🍃) recupera la energía del modo libre.
-- **Probado:** V11 en `tests/run.js`.
+- **Probado:** `node tests/run.js` (con la V11) y `node tests/encicla3d.mjs` en verde.
+- Nota: otra sesión trajo el mundo 3D al repositorio en paralelo (`src/3d/motor`, v3.18.0); se dejó esa y se descartó la copia duplicada (`src/3d/rc`).
 
 ### 20-dic-2026 · v3.17.1 (sin cambio del juego) · Proyecto estabilizado (Claude)
 - **Completado:** unidas en `main` las 5 ramas pendientes (la sección centrada con relevo y biblia, las dos entregas de Eon del 17‑dic, el dossier institucional y el estado del portafolio).
