@@ -1,7 +1,7 @@
 {
- "version": "3.20.0",
+ "version": "4.0.0",
  "edicion": "EnCicla 3D",
- "cache": "encicla-3d-v3.20.0-b7d568f5",
+ "cache": "encicla-3d-v4.0.0-ab59a393",
  "motor": {
   "origen": {
    "repo": "juanfeliperico369-stack/run-city",
@@ -21,5 +21,5 @@
  ],
  "modulosMotor": 39,
  "archivos": 5935,
- "bytes": 183635127
+ "bytes": 183915065
 }

@@ -1,5 +1,5 @@
 /* EnCicla 3D · la cámara: la cámara única de EnCicla (88-camara.js y 99zz-camara-unica.js), puesta sobre el mundo 3D como la de
-   un juego de mundo abierto visto desde arriba (la referencia del autor: GTA Chinatown Wars). Se maneja igual que siempre:
+   un juego de mundo abierto visto desde arriba. Se maneja igual que siempre:
    pellizcar acerca y aleja, dos dedos giran e inclinan, el 🎥 pasa por los acercamientos, 📷 la suelta y ⬆ vuelve al norte.
    - Arranca cenital, mirando derecho hacia abajo (el pedido del autor del 13‑dic: «en EnCicla naturalmente la cámara sea
      cenital, pero que también se pueda mover y ajustar como la de Run City»), y no se inclina sola al acercarse.
