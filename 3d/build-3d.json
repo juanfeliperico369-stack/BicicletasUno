@@ -1,7 +1,7 @@
 {
- "version": "3.19.0",
+ "version": "3.20.0",
  "edicion": "EnCicla 3D",
- "cache": "encicla-3d-v3.19.0-d89d639d",
+ "cache": "encicla-3d-v3.20.0-b7d568f5",
  "motor": {
   "origen": {
    "repo": "juanfeliperico369-stack/run-city",
@@ -11,6 +11,7 @@
  },
  "capa3d": [
   "actores.js",
+  "bici3d.js",
   "camara.js",
   "carrera3d.js",
   "encicla3d.js",
@@ -18,7 +19,7 @@
   "mundo3d.js",
   "sinfin3d.js"
  ],
- "modulosMotor": 38,
- "archivos": 5933,
- "bytes": 183548028
+ "modulosMotor": 39,
+ "archivos": 5935,
+ "bytes": 183635127
 }

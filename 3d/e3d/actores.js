@@ -16,6 +16,7 @@ import { THREE, Z_NORTE } from './mundo3d.js';
 import { crearPersonaje, VESTUARIO_BASE } from '../motor/comun/modelos/personaje.js';
 import { vehiculo, motoTrafico, ciclistaTrafico } from '../motor/comun/modelos/vehiculos.js';
 import { CIUDAD } from '../motor/comun/modelos/ciudad.js';
+import { GENTE_CALLE } from '../motor/comun/modelos/gente-calle.js';
 import { Multitud } from '../motor/comun/modelos/cuerpo.js';
 import { busAlimentador } from '../motor/comun/modelos/bus-alimentador.js';
 import { Malla, materialPlano, mallaRueda, unir } from '../motor/comun/modelos/malla.js';
@@ -209,9 +210,11 @@ export class Actores {
     this.vagones = R(g(vagon(cl.metro.carL - 0.6, cl.metro.W, '#ffffff')), 40, { color: true, nombre: 'metro' });
     this.tranvia = R(g(vagon(cl.tram.carL - 0.6, cl.tram.W * 0.9, '#59AB42')), 12, { nombre: 'tranvia' });
     this.cabinas = R(g(cabina()), 120, { nombre: 'cabinas' }); this.franjas = R(g(franjaCabina()), 120, { color: true, sombra: false, nombre: 'cabinas-franja' });
+    /* las ventas del valle (Tiendas, 99zz3-tiendas.js): jugos, guarapo y arepas */
+    this.ventas = [0, 1, 2].map(v => R(g(GENTE_CALLE.venta(v)), 8, { nombre: 'venta-' + v }));
     this.palomas = R(g(paloma()), 120, { sombra: false, nombre: 'palomas' });
 
-    this.todos = [this.carros, this.taxis, this.buses, this.brt, this.motos, this.camiones, this.ciclistas, this.gente, this.totems, this.luzTotem, this.bicis, this.postes, this.lamparas, this.halos, this.columnas, this.flechas, this.guia, this.hojas, this.conos, this.vagones, this.tranvia, this.cabinas, this.franjas, this.palomas];
+    this.todos = [...this.ventas, this.carros, this.taxis, this.buses, this.brt, this.motos, this.camiones, this.ciclistas, this.gente, this.totems, this.luzTotem, this.bicis, this.postes, this.lamparas, this.halos, this.columnas, this.flechas, this.guia, this.hojas, this.conos, this.vagones, this.tranvia, this.cabinas, this.franjas, this.palomas];
     this.jug = null; this.jugY = null; this.otros = new Map();
     /* la ciudad va a tamaño real; la gente, un poco más grande para que se lea desde arriba (como en los juegos de mundo abierto
        vistos desde arriba): tú y los otros ciclistas con cuerpo 1,3 veces (1,5 con la cámara alejada y 1 bien cerca); la gente de los
@@ -290,6 +293,7 @@ export class Actores {
       ['los ciclistas', () => this._ciclistas(R, cerca, alc, dt)],
       ['las estaciones', () => this._estaciones(R, cerca, alc)],
       ['los semáforos', () => this._semaforos(R, cerca, alc)],
+      ['las ventas', () => this._ventas(R, cerca, alc)],
       ['las metas', () => this._metas(R, cerca)],
       ['la guía del camino', () => this._guia(R)],
       ['las hojas y los conos', () => this._cosas(R, cerca, alc)],
@@ -404,6 +408,14 @@ export class Actores {
         for (let i = 0; i < 3; i++) this.lamparas.poner(x + fx * 0.2 * k3, y + Y[i] * k3, -zv + fz * 0.2 * k3, ry, k3, i === on ? COL[f] : APAG);
         this.halos.poner(x, y + 4.1 * k3, -zv, 0, 1, COL[f]);
       }
+    }
+  }
+  /* cada venta en su andén, abierta hacia la cámara (al sur), con quien atiende detrás del mostrador */
+  _ventas(R, cerca, alc) {
+    if (typeof Tiendas === 'undefined' || !R.mode || !R.mode.free) return;
+    for (const t of Tiendas.lista()) {
+      if (!cerca(t.x, t.y, alc)) continue; const [x, zv] = aValle(t.x, t.y), y = this.y(x, zv);
+      this.ventas[t.c].poner(x, y, -zv, 0, 1.25); this.gente.poner(x, y, -zv - 0.35, Math.PI, 1.1, { semilla: hashTxt(t.id), clip: 'quieto', fase: 0, cantidad: 0, camisa: ['#ffb02e', '#4c9a3f', '#e8582c'][t.c] });
     }
   }
   _metas(R, cerca) {
