@@ -14,7 +14,8 @@ import { Malla, materialPlano, unir, transformada, rgb } from '../../comun/model
 import { distSeg, alturasTramo, enS, largo, desplazada, rejillaCalzadas, enOtraCalzada, calzadaParalela, hayOtraCalzada, sobreOtraVia, corridas, salidaDe, tablero, ladoGemela, tendida, recortesCruce, bandasCruce, piezasCruce } from './calzadas.js';   // las calzadas, sus cortes y el tablero de los puentes (3‑dic)
 import { CIUDAD } from '../../comun/modelos/ciudad.js';
 import { HITOS } from '../../comun/modelos/hitos.js';
-import { texturaFachada, texturaSuelo } from './texturas.js';
+import { texturaSuelo } from './texturas.js';
+import { texturaCiudad } from './fachadas.js';
 import { armarEdificio } from '../../comun/modelos/arquitectura.js';
 import { indexarSectores } from './indice-sectores.js';
 import { decodificar, normalizarIndice } from '../../comun/sector-formato.js';   // el valle en formato 2 (2‑dic)
@@ -32,11 +33,30 @@ const MEDELLIN = {
   ladrillo: ['#a84f32', '#b55a38', '#9c4a2f', '#c0653f', '#8f452c', '#b45f3c', '#d8c9b2', '#a9a49a', '#ad5535', '#c46c45'],
   torres: ['#a3543a', '#b2603f', '#94492f', '#c27049', '#e6ded0', '#9d5637', '#ab5a3b'],
   concreto: ['#c9c6bd', '#b3b0a8', '#d9d4c8', '#a64b31', '#bdb6a8', '#e4e0d6'],
-  bodega: ['#cfcac0', '#b9b4aa', '#a8a49b', '#d6d0c4']
+  bodega: ['#cfcac0', '#b9b4aa', '#a8a49b', '#d6d0c4'],
+  llano: ['#b2603f', '#a3543a', '#c27049', '#e6ded0', '#f0e8da', '#b86a48'],
+  pueblo: ['#f3efe6', '#efe7d6', '#b55a38', '#e9c9a1', '#c0653f', '#d9e2d0'],
+  colores: ['#e76f51', '#f4a261', '#2a9d8f', '#8ab17d', '#e9c46a', '#6c8ebf', '#b55a38', '#a84f32'],
+  rural: ['#f3efe6', '#efe7d6', '#b55a38', '#e9dcc4']
 };
 const AZOTEAS = ['#8f8b84', '#9a958c', '#7f7b75', '#a39e94', '#86817a'];
 const FAMILIA_MED = { comercio_candelaria: 'centro', patrimonial_prado: 'centro', civico_concreto: 'concreto', ladrillo_ladera: 'ladrillo', ribera_rio: 'ladrillo', campus_verde: 'ladrillo', montana_palmas: 'ladrillo', ladera_poblado: 'torres' };
 const BARRIOS_VERDES = new Set(['El Poblado', 'Altos del Poblado', 'Castropol', 'El Tesoro', 'Lalinde', 'Las Lomas No.1', 'Las Lomas No.2', 'Los Naranjos', 'San Lucas', 'Villa Carlota', 'Manila', 'Astorga', 'La Florida', 'Patio Bonito', 'Los Balsos No.1', 'Los Balsos No.2', 'Santa María de Los Ángeles', 'Cerro Nutibara', 'Universidad Nacional', 'Las Palmas']);
+/* (25‑dic, pedido del autor: «más fieles a la realidad») el carácter de cada barrio. Los datos marcan los 691 barrios con la zona 0, y
+   todo lo que no tenía arte propio salía gris, como el Centro: el Popular, Bello, Sabaneta. Ahora el Centro es solo el Centro; lo que
+   no está en ninguna lista es lo que más hay en el valle, el barrio de ladrillo */
+const lista = t => new Set(t.split('|'));
+const CENTRO = lista('La Candelaria|Guayaquil|San Benito|Barrio Colón|Calle Nueva|Villa Nueva|Prado|Corazón de Jesús|Estación Villa|Jesús Nazareno|El Chagualo|San Diego|Perpetuo Socorro|Bomboná No. 1');
+const LLANO = lista('Laureles|Bolivariana|El Estadio|Florida Nueva|Lorena|Los Colores|Cuarta Brigada|San Joaquín|Las Acacias|El Velódromo|La Castellana|Simón Bolívar|Santa Teresita|Los Pinos|La América|La Floresta|Santa Lucía|Calasanz|Ferrini|Campo Alegre|Santa Mónica|Barrio Cristóbal|Belén|Fátima|Rosales|Granada|San Bernardo|La Palma|Los Alpes|Miravalle|El Nogal-Los Almendros|La mota|Loma de los Bernal|Nueva Villa de Aburrá|Cerro Nutibara|Alcala|Pontevedra|Jardines|La Magnolia|Mesa|Obrero|San Marcos|Bosques de Zuñiga|Las Vegas|La Paz|Primavera|Prados de Sabaneta|Sabaneta Real|Restrepo Naranjo|Entreamigos|Holanda|Aliadas del Sur|Santa María|San Pío X|Santa Catalina|Ditares|Suramericana|Los Conquistadores');
+const TORRES = lista('Zuñiga|El Esmeraldal|Loma de las Brujas|Loma del Barro|Loma del Atravesado|Loma de Los Ochoa|El Portal|La Aguacatala|Alejandría|La Barquereña|Villas del Carmen|María Auxiliadora|Suburbano el Tesoro|Suburbano Chacaltaya|Suburbano Mirador del Poblado|Asomadera No. 3|Santa María de los Ángeles');
+const PUEBLO = lista('Centro|Barbosa|Girardota|Copacabana|Caldas|La Estrella|Sabaneta|Bello|Cabecera San Antonio de Prado|Cabecera Corregimental|Andalucía|El Tablazo');
+const COLORES = lista('Las Independencias|Veinte de Julio|San Javier No.1|San Javier No.2|San Javier|El Salado|El Corazón|Moravia|La Independencia|Juan XXIII La Quiebra|Belencito|Santo Domingo Savio No. 1');
+const INDUSTRIA = lista('Zona Industrial No. 1|Zona Industrial No. 2|Zona Industrial No. 3|La Mayorista|Oleoducto|Artex|Satexco|Fabricato|Campo Amor|Santa Fé');
+function familiaMedellin(o, b, arteB) {
+  if (o.uso === 'bodega') return 'bodega'; if (!b) return 'ladrillo';
+  const n = b.nombre; if (BARRIOS_VERDES.has(n) || TORRES.has(n)) return 'torres';
+  return (arteB && FAMILIA_MED[arteB.id]) || (CENTRO.has(n) ? 'centro' : b.rural ? 'rural' : LLANO.has(n) ? 'llano' : PUEBLO.has(n) ? 'pueblo' : COLORES.has(n) ? 'colores' : INDUSTRIA.has(n) ? 'bodega' : 'ladrillo');
+}
 const PAVIMENTO = [0.66, 0.63, 0.59];
 /* el viaducto del Transporte Público (pedido del autor del 1‑dic: lo reconocible de Medellín): los ejes de OpenStreetMap que trae
    herramientas/rieles-valle.mjs. Las líneas A y B van elevadas: el tablero arriba a 8,2 m del suelo (a la altura del andén de las
@@ -80,6 +100,9 @@ function azar(semilla) { let a = semilla >>> 0 || 1; return () => { a = a + 0x6D
 export const CORTE = { uCam: { value: new THREE.Vector3() }, uJug: { value: new THREE.Vector3() }, uRad: { value: 4.5 }, uActivo: { value: 1 }, uFantasma: { value: 0.16 } };
 /* cuánto es de noche (0 de día, 1 de noche): enciende las vitrinas y los apliques de las plantas bajas (ambiente.js) */
 export const NOCHE = { uNoche: { value: 0 } };
+/* las superficies de la ciudad (fachadas.js), compartidas por todos los edificios */
+const SUPERFICIES = { uCiudad: { value: null } };
+const sencillo = (() => { try { return new URLSearchParams(location.search).get('calidad') === 'baja' || (navigator.deviceMemory || 4) < 4; } catch { return false; } })();
 /* el agua que se mueve (pedido del autor del 30‑nov: «no hay físicas del agua»): la normal ondula con tres trenes de olas en
    coordenadas del mundo y el sol brilla sobre ellas (Phong); el color respira un poco. Sin vértices de más: el plano del mar sirve */
 export const AGUA = { uTiempo: { value: 0 } };
@@ -111,14 +134,23 @@ function conCorte(mat, fantasma, liso = false, descarte = true) {
   const previo = mat.onBeforeCompile, clavePrevia = mat.customProgramCacheKey === THREE.Material.prototype.customProgramCacheKey ? '' : mat.customProgramCacheKey() + '|';
   mat.onBeforeCompile = (sh, rr) => {
     previo.call(mat, sh, rr);
-    Object.assign(sh.uniforms, CORTE, NOCHE);
+    Object.assign(sh.uniforms, CORTE, NOCHE, liso ? SUPERFICIES : {});
     /* las caras lisas de la arquitectura (zócalo, planta baja, cornisa, toldos, tejados) no toman la textura de ventanas, y
        las vitrinas y los apliques brillan de noche (atributo aLiso de comun/modelos/arquitectura.js) */
     if (liso) {
       sh.vertexShader = 'attribute vec2 aLiso;\nattribute float aTapa;\nvarying vec2 vLiso;\nvarying float vTapa;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n\tvLiso = aLiso; vTapa = aTapa;');
-      sh.fragmentShader = 'varying vec2 vLiso;\nvarying float vTapa;\nuniform float uNoche;\n' + sh.fragmentShader
-        .replace('#include <map_fragment>', '#ifdef USE_MAP\n\tvec4 sampledDiffuseColor = texture2D( map, vMapUv );\n\tdiffuseColor *= mix( sampledDiffuseColor, vec4( 1.0 ), vLiso.x );\n#endif')
-        .replace('#include <emissivemap_fragment>', '#ifdef USE_EMISSIVEMAP\n\tvec4 emissiveColor = texture2D( emissiveMap, vEmissiveMapUv );\n\ttotalEmissiveRadiance *= emissiveColor.rgb * ( 1.0 - vLiso.x );\n#endif\n\ttotalEmissiveRadiance += vLiso.y * uNoche * vec3( 0.86, 0.6, 0.34 );');
+      sh.fragmentShader = 'varying vec2 vLiso;\nvarying float vTapa;\nuniform float uNoche;\nuniform sampler2DArray uCiudad;\n' + sh.fragmentShader
+        /* la capa va en vLiso.x (0 o menos); el alfa dice qué toma el color del edificio (0), qué tiene color propio (0,5) y qué
+           ventana se prende de noche (1). El vidrio refleja el cielo cuando se mira de lado */
+        .replace('#include <map_fragment>', `float rcLiso = step(0.5, vLiso.x), rcLuz = 0.0;
+	{ vec4 t = texture(uCiudad, vec3(vMapUv, max(0.0, floor(0.5 - vLiso.x))));
+	  float propio = smoothstep(0.12, 0.42, t.a); rcLuz = smoothstep(0.62, 0.92, t.a) * (1.0 - rcLiso);
+	  vec3 c = mix(diffuseColor.rgb * t.rgb, t.rgb, propio);
+	  float vid = propio * (1.0 - smoothstep(0.2, 0.5, t.g)), fr = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition)));
+	  c = mix(c, vec3(0.5, 0.66, 0.78), vid * (0.18 + 0.5 * fr * fr * fr) * (1.0 - uNoche * 0.85));
+	  diffuseColor.rgb = mix(c, diffuseColor.rgb, rcLiso); }`)
+        .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance = vec3(1.0, 0.66, 0.3) * rcLuz * uNoche * 0.85;
+	totalEmissiveRadiance += vLiso.y * uNoche * vec3( 0.86, 0.6, 0.34 );`);
     }
     sh.vertexShader = 'varying vec3 vMundo;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n#ifdef USE_INSTANCING\n\tvMundo = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n#else\n\tvMundo = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#endif');
     if (!sh.vertexShader.includes('vMundo = (')) sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n#ifdef USE_INSTANCING\n\tvMundo = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n#else\n\tvMundo = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#endif');
@@ -587,9 +619,12 @@ export class MundoOrbe {
        ya no solo crecen (se sueltan los lejanos) */
     this.revisionDatos = 0;
     this._protegidos = new Map();   // los sectores que asegurar() está bajando y armando: no se sueltan aunque el jugador siga lejos
-    const fach = texturaFachada();
+    /* las superficies de la ciudad (fachadas.js): una textura por capas que comparten todos los edificios. `una` solo le dice a Three.js
+       que el material lleva textura; en los teléfonos sencillos va a la mitad del tamaño */
+    SUPERFICIES.uCiudad.value = texturaCiudad(sencillo ? 256 : 512);
+    const una = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); una.needsUpdate = true;
     /* el material de las fachadas: con la textura de las ventanas y su luz (de noche), y con o sin el descarte del corte */
-    const fachadaCon = (side, descarte) => conCorte(new THREE.MeshLambertMaterial({ vertexColors: true, side, ...(side === THREE.FrontSide ? { shadowSide: THREE.DoubleSide } : {}), map: fach.mapa, emissiveMap: fach.luz, emissive: new THREE.Color('#ffffff'), emissiveIntensity: 0.0 }), false, true, descarte);
+    const fachadaCon = (side, descarte) => conCorte(new THREE.MeshLambertMaterial({ vertexColors: true, side, ...(side === THREE.FrontSide ? { shadowSide: THREE.DoubleSide } : {}), map: una }), false, true, descarte);
     this.mat = {
       terreno: materialSuelo(texturaSuelo()),
       via: materialVia(texturaSuelo()),
@@ -607,7 +642,7 @@ export class MundoOrbe {
       volumen: fachadaCon(THREE.FrontSide, true),
       /* (5‑dic) en una sola pasada: Three.js dibuja dos veces (atrás y adelante) lo transparente de dos caras, y el fantasma solo
          pinta a 0,28 dentro del corte; eran dos llamadas por sector con todos sus triángulos */
-      fantasma: conCorte(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, map: fach.mapa, transparent: true, depthWrite: false, forceSinglePass: true }), true, true),
+      fantasma: conCorte(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, map: una, transparent: true, depthWrite: false, forceSinglePass: true }), true, true),
       plano: conCorte(materialPlano({ emision: 0.3 }), false),
       planoFantasma: conCorte(Object.assign(materialPlano({ emision: 0.3 }), { transparent: true, depthWrite: false, forceSinglePass: true }), true),
       /* (6‑dic) los mismos, sin el descarte del corte, para los sectores que no toca la caja de la cámara al jugador: allí el corte
@@ -621,8 +656,6 @@ export class MundoOrbe {
     /* de cerca o de lejos, el mismo material con o sin el descarte (la llave es el de cerca) */
     this._lejosDe = new Map([[this.mat.edificio, this.mat.edificioLejos], [this.mat.volumen, this.mat.volumenLejos], [this.mat.plano, this.mat.planoLejos]]);
     this._cercaDe = new Map([...this._lejosDe].map(([c, l]) => [l, c]));
-    /* la textura de la luz de las ventanas: de día su intensidad vale 0, y sin el mapa el sombreador no la lee (luzBarrio) */
-    this.mapaLuz = fach.luz;
     const mar = new THREE.Mesh(new THREE.PlaneGeometry(12000, 10000), materialAgua({ color: '#2b8fc6' }));
     mar.rotation.x = -Math.PI / 2; mar.position.set(1500, -0.05, -1000); mar.name = 'mar'; this.raiz.add(mar); this.mar = mar;
     this.rejObs = new Map(); this.rejCiclo = new Map(); this.rejPuente = new Map(); this.semaforos = []; this.aspas = [];
@@ -1108,7 +1141,7 @@ export class MundoOrbe {
   _aplicarTipologia(o) {
     if (o.destino === 'industria' && o.uso !== 'casa') o.uso = 'bodega';   /* (9‑dic, destinos.py) los lotes industriales: bodegas */
     const b0 = this.barrioEn(...o.huella[0]), arteB = b0 && this.arteBarrios ? this.arteBarrios[b0.nombre] : null;
-    const fam = o.uso === 'bodega' ? 'bodega' : b0 && BARRIOS_VERDES.has(b0.nombre) ? 'torres' : (arteB && FAMILIA_MED[arteB.id]) || (b0 && b0.zona === 0 ? 'centro' : 'ladrillo');
+    const fam = familiaMedellin(o, b0, arteB);
     /* el relleno ya trae su tipología del craqueo (rellenar.py, ruta 2b): se respeta y solo se escoge el color de su fachada */
     /* (9‑dic) lo que es el edificio (destinos.py: el colegio, el templo, la clínica…) manda sobre la tipología: su paleta y su remate */
     const dada = (o.destino && (this.tipologias.destinos || []).find(t => t.id === o.destino)) || (typeof o.tipologia === 'string' ? this.tipologias.tipologias.find(t => t.id === o.tipologia) : null);
@@ -1538,7 +1571,7 @@ export class MundoOrbe {
     let tinte = rgb(opciones[hash(o.id) % opciones.length]);
     let techo = o.estilo === 'deco_tropical' ? rgb('#efe9dc') : arteB ? rgb(arteB.techo) : mezclar(rgb(zona.escenario[1]), [0.5, 0.5, 0.5], 0.3);
     if (this.denso) {
-      const fam = o.uso === 'bodega' ? 'bodega' : b0 && BARRIOS_VERDES.has(b0.nombre) ? 'torres' : (arteB && FAMILIA_MED[arteB.id]) || (b0 && b0.zona === 0 ? 'centro' : 'ladrillo');
+      const fam = familiaMedellin(o, b0, arteB);
       const P = MEDELLIN[fam], hh = hash(o.id); tinte = rgb(P[hh % P.length]); techo = rgb(AZOTEAS[(hh >>> 5) % AZOTEAS.length]);
       if (o._fachada) { tinte = rgb(o._fachada); techo = rgb(o._techo); }   /* la tipología de Medellín (procedural.js) */
     }
@@ -3246,15 +3279,7 @@ export class MundoOrbe {
   luzBarrio(zona, noche = 0, suave = 1) {
     const k = Math.max(0, Math.min(1, noche)), barrioNoche = zona.cielo.estrellas >= 0.9 ? 1 : 0, L = this._luz || (this._luz = {});
     const ir = (clave, meta) => (L[clave] = L[clave] === undefined || suave >= 1 ? meta : L[clave] + (meta - L[clave]) * suave);
-    /* de día, en 5 de las 15 zonas del valle (Bello entre ellas), la luz de las ventanas vale 0; en las demás queda un brillo leve.
-       Cuando vale 0, sin el mapa emisivo el sombreador no lo lee (6‑dic: −13 % del cuadro en Bello, de cerca). Se quita y se pone cuando la
-       luz cruza el cero; three.js guarda los dos programas, así que solo compila la primera vez */
-    const emisivo = ir('emisivo', Math.max(0, (zona.luz.emisivo - 0.2) * 0.9, k * 0.85)), conLuz = emisivo > 0.002;
-    for (const m of [this.mat.edificio, this.mat.volumen, this.mat.edificioLejos, this.mat.volumenLejos]) {
-      if (!m) continue;
-      m.emissiveIntensity = emisivo;
-      if (this.mapaLuz && (m.emissiveMap === this.mapaLuz) !== conLuz) { m.emissiveMap = conLuz ? this.mapaLuz : null; m.needsUpdate = true; }
-    }
+    /* las ventanas de los edificios las prende el propio material con uNoche (conCorte) */
     this.mat.plano.userData.uEmision.value = ir('plano', Math.max(zona.luz.emisivo * 0.6, k * 0.95));
     NOCHE.uNoche.value = ir('noche', Math.max(k, barrioNoche));
   }
