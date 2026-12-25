@@ -1,0 +1,228 @@
+es|en|pt|fr|de|it|ja|zh|ru|ko
+Jugar|Play|Jogar|Jouer|Spielen|Gioca|プレイ|开始游戏|Играть|플레이
+Modo libre: pedalea por el valle|Free ride: explore the valley|Modo livre: pedale pelo vale|Mode libre : pédale dans la vallée|Freie Fahrt durch das Tal|Giro libero nella valle|フリーモード：谷を自由に走ろう|自由模式：骑遍山谷|Свободный режим: катайся по долине|자유 모드: 계곡을 달려요
+Campaña, niveles y más|Story, levels and more|Campanha, níveis e mais|Campagne, niveaux et plus|Kampagne, Level und mehr|Campagna, livelli e altro|キャンペーン・レベルほか|战役、关卡与更多|Кампания, уровни и другое|캠페인, 레벨 등
+La historia, # niveles, tus carreras y tu red|The story, # levels, your races and your network|A história, # níveis, suas corridas e sua rede|L'histoire, # niveaux, tes courses et ton réseau|Die Geschichte, # Level, deine Rennen und dein Netz|La storia, # livelli, le tue gare e la tua rete|物語、#レベル、自作レース、自分の路線網|故事、#个关卡、你的比赛和网络|История, # уровней, твои гонки и сеть|이야기, #개 레벨, 나만의 레이스와 네트워크
+¿Qué quieres jugar?|What do you want to play?|O que você quer jogar?|À quoi veux-tu jouer ?|Was möchtest du spielen?|A cosa vuoi giocare?|何で遊ぶ？|想玩什么？|Во что сыграем?|무엇을 플레이할까요?
+Escalafón|Career|Carreira|Carrière|Laufbahn|Carriera|キャリア|职业|Карьера|커리어
+Turismo por el valle|Valley sightseeing|Turismo pelo vale|Tourisme dans la vallée|Sehenswürdigkeiten|Turismo nella valle|谷の観光|山谷观光|Экскурсии по долине|계곡 관광
+Reto del día|Daily challenge|Desafio do dia|Défi du jour|Tagesaufgabe|Sfida del giorno|今日のチャレンジ|每日挑战|Вызов дня|오늘의 도전
+Cómo jugar|How to play|Como jogar|Comment jouer|Spielanleitung|Come si gioca|遊び方|玩法说明|Как играть|플레이 방법
+Compartir|Share|Compartilhar|Partager|Teilen|Condividi|共有|分享|Поделиться|공유
+Creado por OneZero|Created by OneZero|Criado por OneZero|Créé par OneZero|Entwickelt von OneZero|Creato da OneZero|制作：OneZero|OneZero 制作|Создано OneZero|제작: OneZero
+Cargando el valle…|Loading the valley…|Carregando o vale…|Chargement de la vallée…|Tal wird geladen…|Caricamento della valle…|谷を読み込み中…|正在加载山谷…|Загрузка долины…|계곡 불러오는 중…
+NIV|LVL|NÍV|NIV|LVL|LIV|LV|等级|УР|레벨
+Álbum|Album|Álbum|Album|Album|Album|アルバム|相册|Альбом|앨범
+Partidas|Games|Partidas|Parties|Spiele|Partite|記録|记录|Игры|기록
+Más|More|Mais|Plus|Mehr|Altro|その他|更多|Ещё|더보기
+Campaña|Story|Campanha|Campagne|Kampagne|Campagna|キャンペーン|战役|Кампания|캠페인
+El gran viaje|The great journey|A grande viagem|Le grand voyage|Die große Reise|Il grande viaggio|大いなる旅|伟大旅程|Большое путешествие|위대한 여정
+# de # niveles|# of # levels|# de # níveis|# niveaux sur #|# von # Leveln|# livelli su #|#／#レベル|#/# 关|# из # уровней|#/# 레벨
+# de #|# of #|# de #|# sur #|# von #|# di #|#／#|#/#|# из #|#/#
+Capítulo # de #|Chapter # of #|Capítulo # de #|Chapitre # sur #|Kapitel # von #|Capitolo # di #|第#章／全#章|第#章，共#章|Глава # из #|#장 / 총 #장
+Planea la red|Plan the network|Planeje a rede|Planifie le réseau|Plane das Netz|Progetta la rete|路線網を計画|规划网络|Спланируй сеть|네트워크 계획
+Construye y administra|Build and manage|Construa e administre|Construis et gère|Bauen und verwalten|Costruisci e gestisci|建設と運営|建造与管理|Строй и управляй|건설하고 운영하기
+Propón tu estación|Suggest your station|Proponha sua estação|Propose ta station|Schlage deine Station vor|Proponi la tua stazione|駅を提案する|提议你的站点|Предложи свою станцию|대여소 제안하기
+¿Dónde te hace falta?|Where do you need one?|Onde faz falta para você?|Où t'en faut-il une ?|Wo fehlt dir eine?|Dove ti serve?|どこに欲しい？|你需要在哪里？|Где она тебе нужна?|어디에 필요한가요?
+Tus carreras|Your races|Suas corridas|Tes courses|Deine Rennen|Le tue gare|自作レース|你的比赛|Твои гонки|내 레이스
+Créalas y compártelas|Create and share them|Crie e compartilhe|Crée-les et partage-les|Erstellen und teilen|Creale e condividile|作って共有しよう|创建并分享|Создавай и делись|만들고 공유하기
+Con amigos|With friends|Com amigos|Entre amis|Mit Freunden|Con gli amici|友だちと|和朋友一起|С друзьями|친구와 함께
+Historias en equipo|Team stories|Histórias em equipe|Histoires en équipe|Teamgeschichten|Storie di squadra|協力ストーリー|团队故事|Командные истории|팀 이야기
+Mi ciclista|My cyclist|Meu ciclista|Mon cycliste|Mein Radler|Il mio ciclista|マイライダー|我的骑手|Мой велосипедист|내 라이더
+Historia|Story|História|Histoire|Geschichte|Storia|ストーリー|故事|История|스토리
+Personajes|Characters|Personagens|Personnages|Figuren|Personaggi|キャラクター|人物|Персонажи|등장인물
+Ranking|Ranking|Ranking|Classement|Rangliste|Classifica|ランキング|排行榜|Рейтинг|랭킹
+Amigos|Friends|Amigos|Amis|Freunde|Amici|友だち|朋友|Друзья|친구
+Retos|Challenges|Desafios|Défis|Aufgaben|Sfide|チャレンジ|挑战|Вызовы|도전
+Cerrar|Close|Fechar|Fermer|Schließen|Chiudi|閉じる|关闭|Закрыть|닫기
+Volver|Back|Voltar|Retour|Zurück|Indietro|戻る|返回|Назад|뒤로
+Ahora no|Not now|Agora não|Pas maintenant|Jetzt nicht|Non ora|今はしない|暂不|Не сейчас|나중에
+Listo|Done|Pronto|C'est bon|Fertig|Fatto|完了|完成|Готово|완료
+Guardar|Save|Salvar|Enregistrer|Speichern|Salva|保存|保存|Сохранить|저장
+Seguir|Continue|Continuar|Continuer|Weiter|Continua|つづける|继续|Дальше|계속
+Abrir|Open|Abrir|Ouvrir|Öffnen|Apri|開く|打开|Открыть|열기
+Cancelar|Cancel|Cancelar|Annuler|Abbrechen|Annulla|キャンセル|取消|Отмена|취소
+Sí|Yes|Sim|Oui|Ja|Sì|はい|是|Да|예
+No|No|Não|Non|Nein|No|いいえ|否|Нет|아니요
+Nombre|Name|Nome|Nom|Name|Nome|名前|名称|Имя|이름
+Mi colección|My collection|Minha coleção|Ma collection|Meine Sammlung|La mia collezione|コレクション|我的收藏|Моя коллекция|내 컬렉션
+Premio|Reward|Prêmio|Récompense|Belohnung|Premio|報酬|奖励|Награда|보상
+¡Premio nuevo!|New reward!|Prêmio novo!|Nouvelle récompense !|Neue Belohnung!|Nuovo premio!|新しい報酬！|新奖励！|Новая награда!|새 보상!
+Ya es tuyo|Already yours|Já é seu|Déjà à toi|Gehört dir|È già tuo|獲得済み|已拥有|Уже твоё|획득 완료
+Ponérmelo|Wear it|Usar|Le porter|Anlegen|Indossa|つける|穿上|Надеть|착용
+Nivel #|Level #|Nível #|Niveau #|Level #|Livello #|レベル#|第#关|Уровень #|레벨 #
+Repetir|Retry|Repetir|Rejouer|Wiederholen|Ripeti|もう一度|再来一次|Повторить|다시 하기
+Ver el viaje|See the journey|Ver a viagem|Voir le voyage|Zur Reise|Vedi il viaggio|旅を見る|查看旅程|К путешествию|여정 보기
+Especial|Special|Especial|Spécial|Spezial|Speciale|スペシャル|特别关|Особый|스페셜
+Amanecer|Dawn|Amanhecer|Aube|Morgengrauen|Alba|夜明け|黎明|Рассвет|새벽
+Aguacero|Downpour|Aguaceiro|Averse|Wolkenbruch|Acquazzone|どしゃ降り|暴雨|Ливень|소나기
+Feria|Fair|Feira|Fête|Volksfest|Fiera|お祭り|花会|Ярмарка|축제
+Montaña|Mountain|Montanha|Montagne|Berg|Montagna|山|高山|Горы|산
+Alumbrados|City lights|Luzes de Natal|Illuminations|Lichterfest|Luminarie|イルミネーション|灯会|Огни города|빛 축제
+La ciudad se despierta y tú apenas te aprendes las calles.|The city wakes up and you are still learning its streets.|A cidade acorda e você ainda está aprendendo as ruas.|La ville s'éveille et tu apprends à peine ses rues.|Die Stadt erwacht, und du lernst gerade erst ihre Straßen.|La città si sveglia e tu stai ancora imparando le strade.|街が目を覚ます。道はまだ覚えたて。|城市醒来，你才刚开始认路。|Город просыпается, а ты только учишь его улицы.|도시가 깨어나고, 당신은 이제 막 길을 익히는 중.
+Llueve sobre el valle, y la red no puede parar.|It rains over the valley, and the network can't stop.|Chove no vale, e a rede não pode parar.|Il pleut sur la vallée, et le réseau ne peut s'arrêter.|Es regnet im Tal, doch das Netz darf nicht stillstehen.|Piove sulla valle, e la rete non può fermarsi.|谷に雨が降る。それでも止まれない。|山谷下雨，但网络不能停。|Над долиной дождь, но сеть не может встать.|계곡에 비가 내려도 네트워크는 멈출 수 없어요.
+Flores, turistas y filas largas: todo el mundo quiere una bici.|Flowers, tourists and long queues: everybody wants a bike.|Flores, turistas e filas longas: todo mundo quer uma bici.|Fleurs, touristes et longues files : tout le monde veut un vélo.|Blumen, Touristen, lange Schlangen: Alle wollen ein Rad.|Fiori, turisti e lunghe file: tutti vogliono una bici.|花と観光客と長い列。みんな自転車が欲しい。|鲜花、游客、长队：人人都想要一辆车。|Цветы, туристы и очереди: велосипед нужен всем.|꽃, 관광객, 긴 줄: 모두가 자전거를 원해요.
+El valle termina arriba. Hoy toca subir.|The valley ends up high. Today we climb.|O vale termina lá em cima. Hoje é dia de subir.|La vallée finit là-haut. Aujourd'hui, on grimpe.|Das Tal endet oben. Heute geht es bergauf.|La valle finisce in alto. Oggi si sale.|谷の終わりは上にある。今日は登る日。|山谷的尽头在高处。今天要爬坡。|Долина кончается наверху. Сегодня — в гору.|계곡의 끝은 저 위. 오늘은 오르는 날.
+El río se llena de luces y el viaje llega a su última estación.|The river fills with lights and the journey reaches its last station.|O rio se enche de luzes e a viagem chega à última estação.|La rivière s'illumine et le voyage atteint sa dernière station.|Der Fluss leuchtet, und die Reise erreicht die letzte Station.|Il fiume si riempie di luci e il viaggio arriva all'ultima stazione.|川が光で満ち、旅は最後の駅へ。|河上灯火通明，旅程抵达终点站。|Река в огнях, и путешествие подходит к последней станции.|강이 빛으로 가득 차고 여정은 마지막 역에 닿아요.
+Camiseta|T-shirt|Camiseta|T-shirt|T-Shirt|Maglietta|シャツ|T恤|Футболка|티셔츠
+Casco|Helmet|Capacete|Casque|Helm|Casco|ヘルメット|头盔|Шлем|헬멧
+Pantalón|Trousers|Calça|Pantalon|Hose|Pantaloni|ズボン|裤子|Штаны|바지
+Zapatos|Shoes|Sapatos|Chaussures|Schuhe|Scarpe|靴|鞋子|Обувь|신발
+Timbre|Bell|Campainha|Sonnette|Klingel|Campanello|ベル|车铃|Звонок|벨
+Bici|Bike|Bici|Vélo|Rad|Bici|自転車|自行车|Велосипед|자전거
+Ropa|Clothes|Roupa|Vêtements|Kleidung|Vestiti|服|服装|Одежда|옷
+Cuerpo|Body|Corpo|Corps|Körper|Corpo|からだ|身体|Тело|몸
+Tú|You|Você|Toi|Du|Tu|あなた|你|Ты|나
+Al azar|Random|Aleatório|Au hasard|Zufällig|A caso|ランダム|随机|Случайно|무작위
+Una esquina más|One more corner|Mais uma esquina|Encore un coin de rue|Noch eine Ecke|Un altro angolo|もうひとつの街角|再来一个街角|Ещё один угол|길모퉁이 하나 더
+Empezar otra vez|Start over|Começar de novo|Recommencer|Neu beginnen|Ricomincia|最初から|重新开始|Начать заново|처음부터
+Seguir la historia|Continue the story|Continuar a história|Continuer l'histoire|Geschichte fortsetzen|Continua la storia|物語をつづける|继续故事|Продолжить историю|이야기 계속
+Intentar otra vez|Try again|Tentar de novo|Réessayer|Nochmal versuchen|Riprova|もう一度挑戦|再试一次|Ещё раз|다시 시도
+¿Quién eres en esta historia?|Who are you in this story?|Quem é você nesta história?|Qui es-tu dans cette histoire ?|Wer bist du in dieser Geschichte?|Chi sei in questa storia?|この物語であなたは誰？|在这个故事里你是谁？|Кто ты в этой истории?|이 이야기에서 당신은 누구인가요?
+La gente|People|As pessoas|Les gens|Die Menschen|La gente|人々|人们|Люди|사람들
+El cuidado|Care|O cuidado|Le soin|Die Sorgfalt|La cura|思いやり|关怀|Забота|돌봄
+La curiosidad|Curiosity|A curiosidade|La curiosité|Die Neugier|La curiosità|好奇心|好奇心|Любопытство|호기심
+Crear una carrera|Create a race|Criar uma corrida|Créer une course|Rennen erstellen|Crea una gara|レースを作る|创建比赛|Создать гонку|레이스 만들기
+Mis pistas|My tracks|Minhas pistas|Mes circuits|Meine Strecken|I miei percorsi|自分のコース|我的赛道|Мои трассы|내 트랙
+Pistas del valle|Valley tracks|Pistas do vale|Circuits de la vallée|Strecken im Tal|Percorsi della valle|谷のコース|山谷赛道|Трассы долины|계곡 트랙
+¿Te mandaron un código?|Got a code?|Recebeu um código?|Tu as reçu un code ?|Code bekommen?|Hai ricevuto un codice?|コードをもらった？|收到代码了吗？|Есть код?|코드를 받았나요?
+Deshacer|Undo|Desfazer|Annuler|Zurück|Annulla|元に戻す|撤销|Отменить|실행 취소
+Reglas|Rules|Regras|Règles|Regeln|Regole|ルール|规则|Правила|규칙
+Las reglas|The rules|As regras|Les règles|Die Regeln|Le regole|ルール|规则|Правила|규칙
+Probar|Test|Testar|Essayer|Testen|Prova|試走|试玩|Проверить|테스트
+Vueltas|Laps|Voltas|Tours|Runden|Giri|周回数|圈数|Круги|랩
+Vehículo|Vehicle|Veículo|Véhicule|Fahrzeug|Veicolo|乗り物|车辆|Транспорт|탈것
+Rival|Rival|Rival|Rival|Gegner|Rivale|ライバル|对手|Соперник|라이벌
+Sin rival|No rival|Sem rival|Sans rival|Kein Gegner|Senza rivale|ライバルなし|无对手|Без соперника|라이벌 없음
+Hora|Time|Hora|Heure|Uhrzeit|Ora|時刻|时间|Время|시간
+Mañana|Morning|Manhã|Matin|Morgen|Mattina|朝|早晨|Утро|아침
+Mediodía|Noon|Meio-dia|Midi|Mittag|Mezzogiorno|昼|中午|Полдень|정오
+Tarde|Afternoon|Tarde|Après-midi|Nachmittag|Pomeriggio|夕方|下午|День|오후
+Noche|Night|Noite|Nuit|Nacht|Notte|夜|夜晚|Ночь|밤
+Clima y calles|Weather and streets|Clima e ruas|Météo et rues|Wetter und Straßen|Meteo e strade|天気と道路|天气与街道|Погода и улицы|날씨와 도로
+Despejado|Clear|Limpo|Dégagé|Klar|Sereno|晴れ|晴朗|Ясно|맑음
+Sin carros|No cars|Sem carros|Sans voitures|Autofrei|Senza auto|車なし|无车|Без машин|차 없음
+Hora pico|Rush hour|Hora do rush|Heure de pointe|Stoßzeit|Ora di punta|ラッシュアワー|高峰时段|Час пик|혼잡 시간
+Toca la salida en el mapa|Tap the start on the map|Toque a largada no mapa|Touche le départ sur la carte|Tippe den Start auf der Karte an|Tocca la partenza sulla mappa|地図でスタート地点をタップ|在地图上点选起点|Нажми точку старта на карте|지도에서 출발점을 누르세요
+Ahora toca el siguiente punto|Now tap the next point|Agora toque o próximo ponto|Touche le point suivant|Tippe den nächsten Punkt an|Ora tocca il punto successivo|次の地点をタップ|现在点选下一个点|Теперь следующая точка|다음 지점을 누르세요
+Historias con amigos|Stories with friends|Histórias com amigos|Histoires entre amis|Geschichten mit Freunden|Storie con gli amici|友だちとの物語|与朋友的故事|Истории с друзьями|친구와 함께하는 이야기
+Crear o entrar a una sala|Create or join a room|Criar ou entrar em uma sala|Créer ou rejoindre un salon|Raum erstellen oder beitreten|Crea o entra in una stanza|ルームを作る・入る|创建或加入房间|Создать комнату или войти|방 만들기 또는 참가
+Crear sala|Create room|Criar sala|Créer un salon|Raum erstellen|Crea stanza|ルームを作る|创建房间|Создать комнату|방 만들기
+Unirme|Join|Entrar|Rejoindre|Beitreten|Unisciti|参加|加入|Войти|참가
+Por internet|Online|Pela internet|Par internet|Online|Via internet|インターネット|互联网|По интернету|인터넷
+viajes al día|trips a day|viagens por dia|trajets par jour|Fahrten am Tag|viaggi al giorno|回／日|每日行程|поездок в день|일일 이용
++# viajes al día|+# trips a day|+# viagens por dia|+# trajets par jour|+# Fahrten am Tag|+# viaggi al giorno|1日+#回|每日+#次行程|+# поездок в день|일일 이용 +#
+cobertura|coverage|cobertura|couverture|Abdeckung|copertura|カバー率|覆盖率|охват|커버리지
+opinión|opinion|opinião|opinion|Meinung|gradimento|評判|口碑|мнение|여론
+al mes|per month|por mês|par mois|pro Monat|al mese|／月|每月|в месяц|월
+Demanda|Demand|Demanda|Demande|Nachfrage|Domanda|需要|需求|Спрос|수요
+Cobertura|Coverage|Cobertura|Couverture|Abdeckung|Copertura|カバー率|覆盖|Охват|커버리지
+Consulta|Survey|Consulta|Consultation|Umfrage|Consultazione|アンケート|调查|Опрос|설문
+Limpio|Plain|Limpo|Épuré|Schlicht|Pulito|シンプル|简洁|Чисто|기본
+Ciclorruta|Bike path|Ciclovia|Piste cyclable|Radweg|Pista ciclabile|自転車道|自行车道|Велодорожка|자전거도로
+Equipo|Team|Equipe|Équipe|Team|Squadra|チーム|团队|Команда|팀
+Metas|Goals|Metas|Objectifs|Ziele|Obiettivi|目標|目标|Цели|목표
+Proponer|Suggest|Propor|Proposer|Vorschlagen|Proponi|提案|提议|Предложить|제안
+Mis propuestas|My proposals|Minhas propostas|Mes propositions|Meine Vorschläge|Le mie proposte|自分の提案|我的提议|Мои предложения|내 제안
+La consulta|The survey|A consulta|La consultation|Die Umfrage|La consultazione|アンケート|调查|Опрос|설문
+Planear la red|Plan the network|Planejar a rede|Planifier le réseau|Netz planen|Progetta la rete|路線網を計画|规划网络|Планировать сеть|네트워크 계획
+Toca el mapa donde quieres una estación|Tap the map where you want a station|Toque no mapa onde quer uma estação|Touche la carte où tu veux une station|Tippe dorthin, wo du eine Station willst|Tocca la mappa dove vuoi una stazione|駅が欲しい場所をタップ|在地图上点选你想要的站点位置|Нажми на карту, где нужна станция|대여소를 원하는 곳을 누르세요
+Toca la esquina donde la usarías|Tap the corner where you'd use it|Toque na esquina onde você usaria|Touche le coin où tu l'utiliserais|Tippe die Ecke an, wo du sie nutzen würdest|Tocca l'angolo dove la useresti|使いたい街角をタップ|点选你会使用的街角|Нажми угол, где она тебе пригодится|사용할 길모퉁이를 누르세요
+Abre tu primera estación|Open your first station|Abra sua primeira estação|Ouvre ta première station|Eröffne deine erste Station|Apri la tua prima stazione|最初の駅を開こう|开设你的第一个站点|Открой первую станцию|첫 대여소를 여세요
+Pausa|Pause|Pausa|Pause|Pause|Pausa|一時停止|暂停|Пауза|일시정지
+Continuar|Resume|Continuar|Reprendre|Fortsetzen|Riprendi|再開|继续|Продолжить|계속하기
+Reiniciar|Restart|Reiniciar|Redémarrer|Neu starten|Ricomincia|やり直す|重新开始|Заново|다시 시작
+Terminar práctica|End practice|Encerrar treino|Terminer l'entraînement|Training beenden|Termina la pratica|練習を終える|结束练习|Закончить|연습 끝내기
+Controles|Controls|Controles|Commandes|Steuerung|Comandi|操作|操作|Управление|조작
+Velocidad|Speed|Velocidade|Vitesse|Tempo|Velocità|速度|速度|Скорость|속도
+Tamaño|Size|Tamanho|Taille|Größe|Dimensione|サイズ|大小|Размер|크기
+Sonido|Sound|Som|Son|Ton|Suono|サウンド|声音|Звук|소리
+Asistencia de manejo|Riding assist|Assistência de direção|Aide à la conduite|Fahrhilfe|Assistenza alla guida|運転アシスト|骑行辅助|Помощь в управлении|주행 보조
+Ritmo del juego|Game pace|Ritmo do jogo|Rythme du jeu|Spieltempo|Ritmo di gioco|ゲームのペース|游戏节奏|Темп игры|게임 속도
+Velocidad de la bici|Bike speed|Velocidade da bici|Vitesse du vélo|Radtempo|Velocità della bici|自転車の速さ|车速|Скорость велосипеда|자전거 속도
+Vibración|Vibration|Vibração|Vibration|Vibration|Vibrazione|振動|震动|Вибрация|진동
+Efectos de sonido|Sound effects|Efeitos sonoros|Effets sonores|Soundeffekte|Effetti sonori|効果音|音效|Звуки|효과음
+Música|Music|Música|Musique|Musik|Musica|音楽|音乐|Музыка|음악
+Estilo musical|Music style|Estilo musical|Style de musique|Musikstil|Stile musicale|音楽スタイル|音乐风格|Стиль музыки|음악 스타일
+Tamaño de textos y botones|Text and button size|Tamanho de textos e botões|Taille des textes et boutons|Text- und Tastengröße|Dimensione di testi e pulsanti|文字とボタンの大きさ|文字与按钮大小|Размер текста и кнопок|글자와 버튼 크기
+Alto contraste|High contrast|Alto contraste|Contraste élevé|Hoher Kontrast|Alto contrasto|ハイコントラスト|高对比度|Высокий контраст|고대비
+Colores para daltonismo|Colour-blind colours|Cores para daltonismo|Couleurs pour daltoniens|Farben für Farbenblinde|Colori per daltonici|色覚サポート|色盲配色|Цвета для дальтоников|색각 보정 색상
+Todo liberado|Everything unlocked|Tudo liberado|Tout débloqué|Alles freigeschaltet|Tutto sbloccato|すべて解放|全部解锁|Всё открыто|모두 해제
+Cámara|Camera|Câmera|Caméra|Kamera|Telecamera|カメラ|镜头|Камера|카메라
+Gráficos|Graphics|Gráficos|Graphismes|Grafik|Grafica|グラフィック|画面|Графика|그래픽
+Vista del mapa|Map view|Vista do mapa|Vue de la carte|Kartenansicht|Vista mappa|地図の表示|地图视角|Вид карты|지도 보기
+Panorámica|Panoramic|Panorâmica|Panoramique|Panorama|Panoramica|パノラマ|全景|Панорама|파노라마
+Cenital|Top-down|De cima|Vue de dessus|Von oben|Dall'alto|真上から|俯视|Сверху|탑다운
+Automático|Automatic|Automático|Automatique|Automatisch|Automatico|自動|自动|Авто|자동
+Pequeño|Small|Pequeno|Petit|Klein|Piccolo|小|小|Мелкий|작게
+Mediano|Medium|Médio|Moyen|Mittel|Medio|中|中|Средний|보통
+Grande|Large|Grande|Grand|Groß|Grande|大|大|Крупный|크게
+Normal|Normal|Normal|Normal|Normal|Normale|普通|普通|Обычная|보통
+Tranquila|Relaxed|Tranquila|Tranquille|Ruhig|Tranquilla|のんびり|轻松|Спокойная|느긋하게
+Tranquilo|Relaxed|Tranquilo|Tranquille|Ruhig|Tranquillo|のんびり|轻松|Спокойный|느긋함
+Rápida|Fast|Rápida|Rapide|Schnell|Veloce|速い|快速|Быстрая|빠름
+Veloz|Fast|Veloz|Rapide|Schnell|Veloce|速い|快速|Быстрый|빠름
+Muy rápida|Very fast|Muito rápida|Très rapide|Sehr schnell|Molto veloce|とても速い|极快|Очень быстрая|매우 빠름
+Turbo|Turbo|Turbo|Turbo|Turbo|Turbo|ターボ|极速|Турбо|터보
+Fácil|Easy|Fácil|Facile|Leicht|Facile|かんたん|简单|Легко|쉬움
+Usuario|Rider|Usuário|Usager|Nutzer|Utente|利用者|骑行者|Пользователь|이용자
+Anfitrión|Station host|Anfitrião|Hôte de station|Stationsbetreuer|Addetto di stazione|駅スタッフ|站点管理员|Хозяин станции|대여소 안내원
+Mecánico|Mechanic|Mecânico|Mécanicien|Mechaniker|Meccanico|整備士|修理工|Механик|정비사
+Bodega|Warehouse|Depósito|Entrepôt|Lager|Magazzino|倉庫|仓库|Склад|창고
+Apoyo|Support|Apoio|Soutien|Unterstützung|Supporto|サポート|支援|Поддержка|지원
+Técnico|Technician|Técnico|Technicien|Techniker|Tecnico|技術者|技术员|Техник|기술자
+Monitoreo|Control room|Monitoramento|Supervision|Leitstelle|Monitoraggio|管制室|监控中心|Диспетчерская|관제
+Supervisor|Supervisor|Supervisor|Superviseur|Aufsicht|Supervisore|監督|主管|Супервайзер|감독관
+Balance|Rebalancing|Balanceamento|Rééquilibrage|Umverteilung|Riequilibrio|再配置|调度|Балансировка|재배치
+Pausas Activas|Active breaks|Pausas ativas|Pauses actives|Bewegungspausen|Pause attive|体操休憩|工间操|Активные паузы|스트레칭
+Limpieza|Cleaning|Limpeza|Nettoyage|Reinigung|Pulizia|清掃|清洁|Уборка|청소
+Rescate|Rescue|Resgate|Sauvetage|Rettung|Recupero|救援|救援|Спасение|구조
+Mundo libre|Free world|Mundo livre|Monde libre|Freie Welt|Mondo libero|フリーワールド|自由世界|Свободный мир|자유 세계
+libre|free ride|livre|libre|frei|libero|フリー|自由|свободно|자유
+práctica|practice|treino|entraînement|Training|pratica|練習|练习|практика|연습
+Tu carrera|Your race|Sua corrida|Ta course|Dein Rennen|La tua gara|自作レース|你的比赛|Твоя гонка|내 레이스
+Turno #|Shift #|Turno #|Service #|Schicht #|Turno #|シフト#|第#班|Смена #|근무 #
+Apertura|Opening|Abertura|Ouverture|Öffnung|Apertura|開業|开站|Открытие|오픈
+Cierre|Closing|Fechamento|Fermeture|Schließung|Chiusura|閉店|闭站|Закрытие|마감
+Día normal|Normal day|Dia normal|Jour normal|Normaler Tag|Giorno normale|ふつうの日|普通的一天|Обычный день|평범한 날
+Día sin carro|Car-free day|Dia sem carro|Journée sans voiture|Autofreier Tag|Giornata senza auto|ノーカーデー|无车日|День без машин|차 없는 날
+Aguacero paisa|Medellín downpour|Aguaceiro paisa|Averse de Medellín|Medellín-Wolkenbruch|Acquazzone di Medellín|メデジンの豪雨|麦德林暴雨|Медельинский ливень|메데인 소나기
+Feria de las Flores|Flower Fair|Feira das Flores|Fête des Fleurs|Blumenfest|Fiera dei Fiori|花祭り|花卉节|Фестиваль цветов|꽃 축제
+RESULTADO|RESULT|RESULTADO|RÉSULTAT|ERGEBNIS|RISULTATO|結果|结果|РЕЗУЛЬТАТ|결과
+puntos|points|pontos|points|Punkte|punti|ポイント|分|очки|점
+experiencia|experience|experiência|expérience|Erfahrung|esperienza|経験値|经验|опыт|경험치
+racha|streak|sequência|série|Serie|serie|連続|连击|серия|연속
+duración|time|duração|durée|Dauer|durata|時間|用时|время|시간
+hojas de premio|bonus leaves|folhas de prêmio|feuilles gagnées|Bonusblätter|foglie premio|ボーナスの葉|奖励叶子|листья в награду|보상 잎
+Reintentar ya|Retry now|Tentar agora|Réessayer|Sofort nochmal|Riprova subito|すぐ再挑戦|立即重试|Ещё раз|바로 재도전
+Siguiente turno|Next shift|Próximo turno|Service suivant|Nächste Schicht|Prossimo turno|次のシフト|下一班|Следующая смена|다음 근무
+Compartir mi resultado|Share my result|Compartilhar resultado|Partager mon résultat|Ergebnis teilen|Condividi il risultato|結果を共有|分享我的成绩|Поделиться результатом|결과 공유
+¡Turno perfecto! Eres un orgullo paisa.|Perfect! The whole valley is proud of you.|Perfeito! O vale tem orgulho de você.|Parfait ! Toute la vallée est fière de toi.|Perfekt! Das ganze Tal ist stolz auf dich.|Perfetto! Tutta la valle è fiera di te.|完璧！谷のみんなの誇りです。|完美！整个山谷都为你骄傲。|Идеально! Вся долина гордится тобой.|완벽해요! 온 계곡의 자랑이에요.
+¡Casi! La meta obligatoria no se cumplió. Inténtalo otra vez.|So close! The main goal wasn't met. Try again.|Quase! A meta principal não foi cumprida. Tente de novo.|Presque ! L'objectif principal n'est pas atteint. Réessaie.|Fast! Das Hauptziel wurde verfehlt. Versuch es nochmal.|Quasi! L'obiettivo principale non è stato raggiunto. Riprova.|惜しい！必須目標が未達成。もう一度！|差一点！主要目标未完成，再试一次。|Почти! Главная цель не достигнута. Попробуй ещё раз.|아깝다! 필수 목표를 달성하지 못했어요. 다시 해봐요.
+MAPA|MAP|MAPA|CARTE|KARTE|MAPPA|地図|地图|КАРТА|지도
+Toca|Tap|Toque|Touche|Tippen|Tocca|タップ|点按|Нажми|누르기
+Arrastra|Drag|Arraste|Glisse|Ziehen|Trascina|ドラッグ|拖动|Тяни|끌기
+Subida|Climb|Subida|Montée|Anstieg|Salita|上り|上坡|Подъём|오르막
+Bajada|Descent|Descida|Descente|Abfahrt|Discesa|下り|下坡|Спуск|내리막
+Mi bici|My bike|Minha bici|Mon vélo|Mein Rad|La mia bici|自分の自転車|我的车|Мой велосипед|내 자전거
+Bajarse|Get off|Descer|Descendre|Absteigen|Scendi|降りる|下车|Слезть|내리기
+Subirse|Get on|Subir|Monter|Aufsteigen|Sali|乗る|上车|Сесть|타기
+Oficios aquí|Jobs here|Ofícios aqui|Métiers ici|Jobs hier|Lavori qui|ここの仕事|此处的工作|Работы здесь|여기 일자리
+Comer|Eat|Comer|Manger|Essen|Mangia|食べる|吃东西|Поесть|먹기
+Agua|Water|Água|Eau|Wasser|Acqua|水|喝水|Вода|물
+Ejercicio|Workout|Exercício|Exercice|Training|Esercizio|運動|锻炼|Тренировка|운동
+Pedir estación|Ask for a station|Pedir estação|Demander une station|Station wünschen|Chiedi una stazione|駅をリクエスト|申请站点|Попросить станцию|대여소 요청
+Foto|Photo|Foto|Photo|Foto|Foto|写真|拍照|Фото|사진
+Arrastra el dedo para pedalear y sigue las flechas verdes.|Drag your finger to pedal and follow the green arrows.|Arraste o dedo para pedalar e siga as setas verdes.|Glisse le doigt pour pédaler et suis les flèches vertes.|Ziehe mit dem Finger zum Fahren und folge den grünen Pfeilen.|Trascina il dito per pedalare e segui le frecce verdi.|指をドラッグして走り、緑の矢印に従おう。|拖动手指骑行，跟随绿色箭头。|Веди пальцем, чтобы ехать, и следуй за зелёными стрелками.|손가락을 끌어 달리고 초록 화살표를 따라가세요.
+Arrastra el dedo para pedalear (o usa las flechas).|Drag your finger to pedal (or use the arrow keys).|Arraste o dedo para pedalar (ou use as setas).|Glisse le doigt pour pédaler (ou utilise les flèches).|Ziehe mit dem Finger zum Fahren (oder Pfeiltasten).|Trascina il dito per pedalare (o usa le frecce).|指をドラッグして走る（矢印キーでも可）。|拖动手指骑行（或用方向键）。|Веди пальцем, чтобы ехать (или стрелки).|손가락을 끌어 달리세요 (또는 방향키).
+Sigue las flechas verdes y la flecha amarilla.|Follow the green arrows and the yellow arrow.|Siga as setas verdes e a seta amarela.|Suis les flèches vertes et la flèche jaune.|Folge den grünen Pfeilen und dem gelben Pfeil.|Segui le frecce verdi e la freccia gialla.|緑の矢印と黄色の矢印に従おう。|跟随绿色箭头和黄色箭头。|Следуй за зелёными и жёлтой стрелками.|초록 화살표와 노란 화살표를 따라가세요.
+Recoge hojas verdes y postales de la ciudad.|Collect green leaves and city postcards.|Colete folhas verdes e postais da cidade.|Ramasse des feuilles vertes et des cartes postales.|Sammle grüne Blätter und Postkarten.|Raccogli foglie verdi e cartoline della città.|緑の葉と街の絵はがきを集めよう。|收集绿叶和城市明信片。|Собирай зелёные листья и открытки.|초록 잎과 도시 엽서를 모으세요.
+Las ciclorrutas son más rápidas.|Bike paths are faster.|As ciclovias são mais rápidas.|Les pistes cyclables sont plus rapides.|Radwege sind schneller.|Le piste ciclabili sono più veloci.|自転車道のほうが速い。|自行车道更快。|По велодорожкам быстрее.|자전거도로가 더 빨라요.
+Llega primero a la meta.|Reach the finish first.|Chegue primeiro à meta.|Arrive en premier.|Komm als Erster ins Ziel.|Arriva primo al traguardo.|一番にゴールしよう。|第一个到达终点。|Приди к финишу первым.|결승선에 먼저 도착하세요.
+Meta|Finish|Chegada|Arrivée|Ziel|Traguardo|ゴール|终点|Финиш|결승
+Punto|Point|Ponto|Point|Punkt|Punto|地点|点|Точка|지점
+Idioma|Language|Idioma|Langue|Sprache|Lingua|言語|语言|Язык|언어
+Mi diario y habilidades|My diary and skills|Meu diário e habilidades|Mon journal et compétences|Tagebuch und Fähigkeiten|Diario e abilità|日記とスキル|我的日记与技能|Дневник и навыки|일기와 기술
+Créditos y aviso|Credits and notice|Créditos e aviso|Crédits et mentions|Credits und Hinweis|Crediti e avviso|クレジットと注意|致谢与声明|Авторы и сведения|크레딧 및 고지
+Ajustar|Adjust|Ajustar|Régler|Anpassen|Regola|調整|调整|Настроить|조정
+Empieza|Start|Comece|Commence|Start|Inizia|スタート|开始|Начать|시작

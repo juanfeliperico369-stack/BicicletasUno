@@ -1,4 +1,4 @@
-# Relevo · la sección de EnCicla (20‑dic‑2026)
+# Relevo · la sección de EnCicla (25‑dic‑2026)
 
 > **Lo decidió el autor el 15‑dic‑2026:** cada proyecto tiene su sección. Esta es la de **EnCicla**: **Juega EnCicla** (la edición original, 2D vectorial) y **EnCicla 3D** (el mismo juego sobre el valle 3D). La llevan dos IA en relevo, que trabajan como una sola: lo que una deja, la otra lo retoma desde aquí.
 > El 19‑dic el autor pidió **centrar el proyecto**: un solo punto de entrada, como Run City (`Run-City/docs/RELEVO-SECCION-RUN-CITY.md`) y el motor (`motorcity/docs/BIBLIA-MOTOR-CITY.md`).
@@ -68,18 +68,19 @@
 - **Plan por fases que cambia** con las ideas nuevas; lo que se le pide a las IA se integra de una vez, sin auditar el trabajo de las otras. Las fallas las señala el autor y se corrigen de inmediato.
 - **Registro corto:** cada pedido, qué se hará y su estado (**Completado**, **En proceso**, **No completado**) en el § 5 y en `docs/BITACORA.md`. Este relevo, siempre al día. Skills y plugins compartidos entre repositorios con sus instrucciones por IA.
 
-## 4. Lo que hay hoy: la v3.17.1 (17‑dic‑2026)
+## 4. Lo que hay hoy: la v4.0.0 (25‑dic‑2026)
 
 **Los links:**
 
 | | Web | APK de prueba (*debug*) |
 |---|---|---|
-| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.17.1/JuegaEnCicla-v3.17.1-debug.apk |
-| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.17.1/EnCicla3D-v3.17.1-debug.apk |
+| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.0.0/JuegaEnCicla-v4.0.0-debug.apk |
+| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.0.0/EnCicla3D-v4.0.0-debug.apk |
 
-Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unidas, las acciones fijas a su commit y la firma estable lista en los flujos. El juego sigue en la v3.17.1.
+Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unidas, las acciones fijas a su commit y la firma estable lista en los flujos. Paquete para PC: `Juega-EnCicla-4.0.0-PC.zip`, en la misma release.
 
 **Lo último que se hizo:**
+- **4.0.0** (25‑dic): el juego completo. Archivos nuevos en `src/js`: `99zz4-planeacion`, `99zz5-fisico`, `99zz6-viaje`, `99zz7-pistas`, `99zz8-campana`, `99zz8c-cinematicas` y `99zz9-idioma`. Los textos, en `contenido/guion/campana.json`, `amigos.json` y `contenido/idiomas/*.txt`.
 - **3.16.0** (14‑dic): el 2D ya no se asoma antes del 3D (la puerta de carga y la espera hasta que el valle esté vestido), la firma visual de EnCicla en el acabado y las ciclorrutas de Run City 0.44.0.
 - **3.17.0** (16‑dic, para la presentación): la guía del camino de Juega EnCicla en EnCicla 3D (chevrones verdes en el aire sobre la ruta) y la tarjeta de «sigue derecho» con la meta siempre a la vista.
 - **3.17.1** (16‑dic): el juego limpio de notas y firmas de IA, en los textos y en 44 archivos de código.
@@ -101,7 +102,10 @@ Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unid
 6. **[Espera datos oficiales]** **Los datos de verdad:** las 133 estaciones están por barrio (`src/js/19-lugares.js`, `ESTACIONES`); con la lista oficial solo se cambian lat/lon. También los horarios y supuestos de la `GUIA.md` § 4 («Supuestos que hay que confirmar»).
 7. **[En proceso, 22‑dic, v3.19.0]** Hecho: la **agenda del valle** (`src/js/99zz3-agenda.js` + `contenido/guion/agenda.json`): vacantes con su oficio jugable, deporte del INDER, bibliotecas, cultura, museos y ferias como lugares a los que se va, con ficha, reto (oficio, 3 preguntas o visita) y «cómo seguir en la vida real»; la entidad la cambia editando el JSON. Al pasar cerca, el botón contextual «Agenda». Y las **tiendas de barrio** junto a cada estación (bebida por 5 🍃 que recupera la energía). Falta: canchas jugables, actividades en grupo personalizables y avatar más profundo. **Las propuestas del autor para EnCicla** (su relato del 17‑dic), como actividades jugables y no como anuncios: los anuncios del área como lugares a los que se va (una vacante con su minijuego, un evento del INDER, de una biblioteca o un concierto), las canchas jugables, las tiendas con bebidas para la energía, las guías turísticas a los museos, las actividades en grupo personalizables y un avatar más completo. Cada una necesita la aprobación del autor y, la de datos, su fuente.
 8. **[En proceso 22‑dic: `encicla-desarrollo` y `encicla-forma-de-trabajo` en `.agents/skills/` y `.claude/skills/`, con su instalador `node tools/skills-compartir.mjs <repo> [--agente <ia>]`; falta subirlas a MetroZero y Run City]** **Compartir las skills y plugins de la sección** con los demás repositorios, con su instalación por IA (`node motor-city/motor.mjs skills --integrar --agente <agente>`).
-9. **[No completado]** **Antes de Google Play:** `docs/PLAY_STORE.md` (la ficha, la clasificación y la seguridad de datos) con la llave del punto 1.
+9. **[Completado 25‑dic, v4.0.0]** **El juego completo:** 100 niveles y premios, campaña con decisiones y cinemáticas, simulador de red con consulta ciudadana, editor de carreras, historias con amigos, comida y estado físico, paquete para PC. Sin compras ni anuncios.
+10. **[En proceso]** **Idiomas:** la interfaz está en diez y la campaña en tres. Faltan los textos largos de la ciudad (encargos, frases, agenda) y que los revise una persona nativa.
+11. **[No completado]** **Validar la consulta con la entidad:** quién recibe los códigos y cómo se publica (`docs/SIMULADOR-DE-RED.md`).
+12. **[No completado]** **Antes de Google Play:** `docs/PLAY_STORE.md` (la ficha, la clasificación y la seguridad de datos) con la llave del punto 1.
 
 ---
 
@@ -116,4 +120,4 @@ Desde el 20‑dic `main` lleva la sección centrada, las ramas del 17‑dic unid
 ## 7. Lo que ya no manda (historia)
 Todo lo histórico está en **`docs/archivo/`**: las rondas y listas de noviembre, las entregas y auditorías de otras IA, los planes del 3D anteriores, los borradores de la presentación del 17‑dic (dossier, propuesta, roadmap, entrega para TI, portafolio) y los informes del motor. Sirve para saber de dónde viene algo; donde choque con este relevo, manda este.
 
-**Los documentos vigentes:** este relevo, `BIBLIA-ENCICLA.md`, `BITACORA.md`, `DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md` (la ficha para TI), `PROPUESTA-INSTITUCIONAL-ENCICLA.md` y `ACUERDO-Y-COSTOS-2026-12-17.md` (la propuesta y la cotización), `GUIA.md`, `PLAY_STORE.md`, `CONTEXTO-MOTOR-CITY.md` y `MEDELLIN-DESDE-EL-AIRE.md`.
+**Los documentos vigentes:** este relevo, `HISTORIA-LA-LIBRETA-DE-AMPARO.md`, `SIMULADOR-DE-RED.md`, `LANZAMIENTO-Y-COMUNIDAD.md`, `BIBLIA-ENCICLA.md`, `BITACORA.md`, `DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md` (la ficha para TI), `PROPUESTA-INSTITUCIONAL-ENCICLA.md` y `ACUERDO-Y-COSTOS-2026-12-17.md` (la propuesta y la cotización), `GUIA.md`, `PLAY_STORE.md`, `CONTEXTO-MOTOR-CITY.md` y `MEDELLIN-DESDE-EL-AIRE.md`.

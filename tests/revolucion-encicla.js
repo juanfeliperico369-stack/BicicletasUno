@@ -140,7 +140,7 @@ module.exports.v4 = async function (p, ok) {
     R.p.v = 0; JE.crucero.poner(true); for (let i = 0; i < 60; i++) M.update(1 / 30); const vOn = R.p.v; JE.crucero.poner(false); for (let i = 0; i < 90; i++) M.update(1 / 30);
     out.crucero = { acelera: vOn > R.stats_().max * .5, frena: R.p.v < vOn * .2, boton: !!document.querySelector('#bCrucero') };
     /* 3) todo liberado */
-    out.liberado = ROLES.every(rr => UI.unlocked(rr) && UI.turnoOk(rr, nShifts(rr.id)));
+    { const S = Save.data.settings, a = S.todo, todos = () => ROLES.every(rr => UI.unlocked(rr) && UI.turnoOk(rr, nShifts(rr.id))); S.todo = true; out.liberado = todos(); S.todo = false; const st = Save.data.stars; Save.data.stars = {}; out.deCero = !todos() && UI.unlocked(ROLES[0]); Save.data.stars = st; S.todo = a; }
     /* 4) oficios en el valle: en una estación y en Casa EnCicla, el mismo módulo y el regreso */
     const s = JE.map.stations[11]; R.p.x = s.x; R.p.y = s.y; R.p.v = 0; await espera(100); out.enEstacion = M.actions().some(a => a.id === 'oficios');
     const dp = JE.map.depot; R.p.x = dp.x; R.p.y = dp.y; await espera(100); M.actions().find(a => a.id === 'oficios').fn(); await espera(150); out.oficios = document.querySelectorAll('[data-of]').length;
@@ -162,7 +162,7 @@ module.exports.v4 = async function (p, ok) {
   });
   ok(r.subpasos > .19 && r.subpasos < .21, 'subpasos: un cuadro lento de 200 ms hace avanzar el juego ' + r.subpasos + ' s (antes 0,05: cámara lenta)');
   ok(r.crucero.acelera && r.crucero.frena && r.crucero.boton, '⏫ acelerador fijo: va a fondo sin tocar nada y al soltarlo frena ' + JSON.stringify(r.crucero));
-  ok(r.liberado, 'todo liberado desde el principio: los oficios y sus turnos');
+  ok(r.liberado && r.deCero, 'los oficios: se empieza de cero, y «Todo liberado» los abre todos', { liberado: r.liberado, deCero: r.deCero });
   ok(r.enEstacion && r.oficios >= 7 && r.mismo && r.volvio, 'oficios en el valle: en la estación y en Casa EnCicla (' + r.oficios + ' botones), el mismo módulo del menú y el regreso al mismo punto');
   ok(r.trucos.zonas >= 5 && r.trucos.accion && r.trucos.puntos, 'zonas de trucos en el valle ' + JSON.stringify(r.trucos));
   ok(r.carrera.metros >= 700 && r.carrera.giros >= 2 && r.carrera.bien >= 1 && r.carrera.vidas > 0 && r.carrera.vel >= 55, 'carrera de la ciclorruta con giros, tramos estrechos y zonas de trucos ' + JSON.stringify(r.carrera));
@@ -471,10 +471,10 @@ module.exports.v11 = async function (p, ok) {
     for (let i = 0; i < e.reto.preguntas.length; i++) document.querySelector('[data-ag]').click();
     document.getElementById('agOk').click(); o.hecho = Agenda.hecho(e) && !Game.paused;
     const s = JE.map.stations[0]; Object.assign(M.ride.p, { x: s.x, y: s.y + 12 * WK, v: 0 }); M.energy = 30; Save.data.stats.leaves = (Save.data.stats.leaves | 0) + 20;
-    const b = M.actions().find(a => a.id === 'bebida'); if (b) b.fn(); o.bebida = !!b && M.energy === 100;
+    const b = M.actions().find(a => a.id === 'comer'); if (b) b.fn(); const pl = document.querySelector('#mBody [data-co]'), e0 = M.energy; if (pl) pl.click(); o.bebida = !!b && !!pl && M.energy > e0; UI.closeModal();
     JE.game.stop(); JE.headless = H; return o;
   });
   ok(r.entradas >= 9 && r.tipos >= 6, 'la agenda carga sus entradas de contenido/guion/agenda.json', r);
   ok(r.flecha && r.pausa && r.hecho, 'ir en bici, abrir la ficha, jugar su reto y volver a rodar', r);
-  ok(r.bebida, 'la bebida de la tienda de la estación recupera la energía', r);
+  ok(r.bebida, 'comer en la tienda de la estación recupera la energía', r);
 };

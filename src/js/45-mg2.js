@@ -96,7 +96,7 @@ class MGLaser extends MG {
 }
 
 /* ---------- SEMAFORERO: semáforo dañado, dirige el tránsito a mano ---------- */
-class MGTraffix extends MG {
+class MGSemaforos extends MG {
   constructor(parent, o) {
     super(parent, o); this.dur = o.dur || 30; this.target = o.target || 12; this.go = [true, true, false, false]; // N, S, E, O (los que llegan desde allí)
     this.cars = []; this.spawnT = .6; this.passed = 0; this.crashes = 0; this.min = o.clock0 || 700;

@@ -1,5 +1,24 @@
 # BITÁCORA · Juega EnCicla
 
+## 25-dic-2026 · v4.0.0 (versionCode 40000) · el juego completo
+| Pedido | Estado |
+|---|---|
+| Simulador de red que ayude a saber dónde quiere la gente una estación | **Completado** (`99zz4`, `docs/SIMULADOR-DE-RED.md`) |
+| Comer, beber y ejercitarse, con efecto en el físico | **Completado** (`99zz5`) |
+| 100 niveles, temporadas, premios y empezar de cero | **Completado** (`99zz6`) |
+| Editor para crear carreras y compartirlas | **Completado** (`99zz7`) |
+| Historias para jugar con amigos | **Completado** (`99zz7`, `amigos.json`) |
+| Campaña interactiva con decisiones y origen del personaje | **Completado** (`99zz8`, `campana.json`) |
+| Cinemáticas en partes de la historia | **Completado** (`99zz8c`: 9 escenas, 22 tomas) |
+| Estética de novela gráfica | **Completado** en lo nuevo; las pantallas antiguas conservan la suya |
+| Idiomas | **En proceso**: interfaz en diez, campaña en español, inglés y portugués |
+| Paquete para Windows, Mac y Linux | **Completado** (`tools/paquete-pc.mjs`, en cada release) |
+| Quitar nombres de juegos ajenos de los textos | **Completado** |
+| Lanzamiento, comunidad e historia para leer | **Completado** (`docs/`) |
+
+- **Cambia:** quien empieza una partida nueva arranca con lo básico. A quien ya tenía partida se le respeta lo abierto, y «Todo liberado» sigue en Más.
+- **Sin compras ni anuncios:** EnCicla es pública y gratuita.
+
 ## 22-dic-2026 · v3.18.0 (versionCode 31800) · el 3D, nativo
 - **Pedido:** que EnCicla 3D no dependa de Run City · **Completado**.
   - El motor 3D vive en `src/3d/motor`: 38 módulos y los datos del valle. `ORIGEN.json` anota de qué commit de Run City nació (`74877529`, la 0.62.0), y `AVISO-LEGAL.md` guarda las atribuciones de los datos.

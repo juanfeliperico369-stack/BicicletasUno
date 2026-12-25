@@ -228,7 +228,7 @@ class ModeSupervisorR extends ShiftMode {
       case 'relevo': return T_ST(s, { label: 'Relevo de almuerzo · ' + s.name, due, col: PAL.cie, mg: () => new MGAnfitrion(this, { turno: 2, short: true, dur: 22 * tm, cap: 6, clock0: this.clock, rate: 2 }), after: done });
       case 'bicis': return T_ST(s, { label: 'Bicis con falla · ' + s.name, due, col: PAL.cor, mg: () => new MGInspeccion(this, { bad: 2, clock0: this.clock }), after: done });
       case 'conflicto': return T_ST(s, { label: 'Usuario inconforme · ' + s.name, due, col: '#ff8fc7', mg: () => new MGLlamadas(this, { dur: 14, clock0: this.clock }), after: done });
-      case 'semaforo': { const L = R.pick(JE.map.lights.filter(g => dist(g.x, g.y, s.x, s.y) < 140 * TS)) || JE.map.lights[0]; return { x: L.x, y: L.y, r: 20, label: 'Semáforo dañado (cruce)', due, col: '#ff8a3d', mg: () => new MGTraffix(this, { dur: 24, target: 8 }), after: done }; }
+      case 'semaforo': { const L = R.pick(JE.map.lights.filter(g => dist(g.x, g.y, s.x, s.y) < 140 * TS)) || JE.map.lights[0]; return { x: L.x, y: L.y, r: 20, label: 'Semáforo dañado (cruce)', due, col: '#ff8a3d', mg: () => new MGSemaforos(this, { dur: 24, target: 8 }), after: done }; }
       case 'celular': return T_ST(s, { label: 'Celular descargado · ' + s.name, due, col: PAL.amb, pts: 15, say: 'El celular de ' + s.name + ' se está descargando: llévale un power bank', after: done });
       default: return T_ST(s, { label: 'Visita al anfitrión · ' + s.name, due: due + 30, col: PAL.vd, pts: 15, say: 'Pasa por ' + s.name + ': el anfitrión necesita apoyo', after: done });
     }

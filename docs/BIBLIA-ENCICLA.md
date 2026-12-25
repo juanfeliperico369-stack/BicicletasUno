@@ -22,8 +22,8 @@
 
 | | Web | APK de prueba |
 |---|---|---|
-| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.17.1/JuegaEnCicla-v3.17.1-debug.apk |
-| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.17.1/EnCicla3D-v3.17.1-debug.apk |
+| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.0.0/JuegaEnCicla-v4.0.0-debug.apk |
+| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.0.0/EnCicla3D-v4.0.0-debug.apk |
 
 ---
 
@@ -41,6 +41,15 @@ Los propósitos, como los presentó el 16‑dic:
 ---
 
 ## 2. Cómo se juega
+
+**Lo que trae la 4.0,** cada cosa en su sitio desde el botón «📖 Campaña, niveles y más»:
+- **Mundo libre** (▶ Jugar): sin tutorial obligatorio. Ahora también se come, se bebe y se hace ejercicio en los parques, y eso cambia la energía y el estado físico.
+- **Campaña, «La libreta de Amparo»:** 12 capítulos en viñetas, cinemáticas, decisiones, tres orígenes y tres finales (`HISTORIA-LA-LIBRETA-DE-AMPARO.md`).
+- **El gran viaje:** 100 niveles en cinco temporadas y 100 premios distintos. Se empieza con lo básico y todo se gana jugando.
+- **Planea la red y Propón tu estación:** simulador y consulta (`SIMULADOR-DE-RED.md`).
+- **Tus carreras:** editor de pistas sobre las calles reales, con código para compartir.
+- **Con amigos:** cuatro historias en equipo con votación, además de las carreras.
+- **Idiomas:** la interfaz en diez; la campaña en español, inglés y portugués.
 
 **El escalafón:** nueve oficios y 19 turnos. Cada turno tiene tres metas, la primera obligatoria, y las estrellas abren lo siguiente (máximo 57).
 

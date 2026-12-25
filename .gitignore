@@ -44,3 +44,7 @@ skills-lock.json
 .skill-lock.json
 .hallmark/
 dist/biblia/
+# paquete para computador (node tools/paquete-pc.mjs)
+dist/pc/
+# estrategia y cifras del titular: no van al repositorio público
+docs/privado/
