@@ -136,8 +136,12 @@ function contarAngostas({ Z }) {
     const L = Math.hypot(v.b[0] - v.a[0], v.b[1] - v.a[1]);
     for (let s = 1.5; s < L - 1.5; s += 2) { const t = s / L, x = v.a[0] + (v.b[0] - v.a[0]) * t, z = v.a[1] + (v.b[1] - v.a[1]) * t; if (M3.armado(x, z)) pts.push([x * k, (Z - z) * k]); }
   }
-  const tapa = () => pts.filter(([x, y]) => R.blocked(x, y, S.r)).length, en3D = tapa();
+  /* cada punto, a la altura de su propia calle (blocked() usa la altura a la que va el jugador: sin esto, la cuenta dependía de dónde
+     estuviera parado al medir y una calle en pendiente salía tapada entera) */
+  const P = R.p, y0 = [R._fisYx, R._fisYy, R._fisY, R._yAnda];
+  const tapa = () => pts.filter(([x, y]) => { R._fisYx = P.x; R._fisYy = P.y; R._fisY = M3.suelo(x / k, Z - y / k); return R.blocked(x, y, S.r); }).length, en3D = tapa();
   const capa = E.estado.capa; E.estado.capa = null; const en2D = tapa(); E.estado.capa = capa;   // el choque del original: con la capa 3D apagada por un momento (sin dibujar)
+  [R._fisYx, R._fisYy, R._fisY, R._yAnda] = y0;
   return { puntos: pts.length, en2D, en3D };
 }
 

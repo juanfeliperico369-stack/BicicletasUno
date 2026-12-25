@@ -1,5 +1,5 @@
 /* =====================================================================
-   LAS CANCHAS DEL VALLE SE JUEGAN (3.18.0) · la tanda de cobros contra el equipo del barrio.
+   LAS CANCHAS DEL VALLE SE JUEGAN · la tanda de cobros contra el equipo del barrio.
    Todas las canchas del mapa (las reales, 22-sitios.js) se pueden jugar: al parar en una sale «⚽ Jugar». Es una tanda: cinco
    cobros por lado y, si van iguales, muerte súbita.
    - COBRAS: desliza el dedo desde el balón. Hacia dónde deslizas es la dirección; el largo, la altura; la rapidez, la fuerza; y

@@ -458,3 +458,23 @@ module.exports.v10 = async function (p, ok) {
   ok(r.placas === 27 && r.placasUnicas === 27, '27 placas de lo poco conocido, sin repetir');
   ok(r.capas.cieloDelModo, 'el arte lateral va sobre el cielo de cada modo ' + JSON.stringify(r.capas));
 };
+
+/* V11 · la agenda del valle (vacantes, deporte, bibliotecas, cultura y museos como lugares jugables) y las tiendas de barrio */
+module.exports.v11 = async function (p, ok) {
+  console.log('V11) la agenda del valle y las tiendas de barrio');
+  const r = await p.evaluate(async () => {
+    const w = ms => new Promise(res => setTimeout(res, ms)), o = {}, H = JE.headless; UI.closeModal();
+    const L = Agenda.lista(); o.entradas = L.length; o.tipos = [...new Set(L.map(e => e.tipo))].length;
+    const e = L.find(x => x.reto && x.reto.tipo === 'preguntas'); Agenda.irEnBici(e); await w(300);
+    const M = Game.mode; o.flecha = !!(M && M.ride && M.ride.way);
+    Agenda.abrir(M, e); o.pausa = Game.paused; document.getElementById('agReto').click();
+    for (let i = 0; i < e.reto.preguntas.length; i++) document.querySelector('[data-ag]').click();
+    document.getElementById('agOk').click(); o.hecho = Agenda.hecho(e) && !Game.paused;
+    const s = JE.map.stations[0]; Object.assign(M.ride.p, { x: s.x, y: s.y + 12 * WK, v: 0 }); M.energy = 30; Save.data.stats.leaves = (Save.data.stats.leaves | 0) + 20;
+    const b = M.actions().find(a => a.id === 'bebida'); if (b) b.fn(); o.bebida = !!b && M.energy === 100;
+    JE.game.stop(); JE.headless = H; return o;
+  });
+  ok(r.entradas >= 9 && r.tipos >= 6, 'la agenda carga sus entradas de contenido/guion/agenda.json', r);
+  ok(r.flecha && r.pausa && r.hecho, 'ir en bici, abrir la ficha, jugar su reto y volver a rodar', r);
+  ok(r.bebida, 'la bebida de la tienda de la estación recupera la energía', r);
+};

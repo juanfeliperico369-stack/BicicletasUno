@@ -13,15 +13,15 @@
    - Las hojas que se recogen, los conos de la ciclovía, los trenes del metro y el tranvía, el Metroplús y las cabinas del cable.
    Todo va en mallas instanciadas por tipo (pocas llamadas de dibujo) y solo lo que está cerca. */
 import { THREE, Z_NORTE } from './mundo3d.js';
-import { crearPersonaje, VESTUARIO_BASE } from '../rc/comun/modelos/personaje.js';
-import { vehiculo, motoTrafico, ciclistaTrafico } from '../rc/comun/modelos/vehiculos.js';
-import { CIUDAD } from '../rc/comun/modelos/ciudad.js';
-import { GENTE_CALLE } from '../rc/comun/modelos/gente-calle.js';
-import { Multitud } from '../rc/comun/modelos/cuerpo.js';
-import { busAlimentador } from '../rc/comun/modelos/bus-alimentador.js';
-import { Malla, materialPlano, mallaRueda, unir } from '../rc/comun/modelos/malla.js';
-import { ESCALA_REAL } from '../rc/comun/modelos/vehiculos.js';
-import { MUNDO_CURVO } from '../rc/juego/src/motor.js';
+import { crearPersonaje, VESTUARIO_BASE } from '../motor/comun/modelos/personaje.js';
+import { vehiculo, motoTrafico, ciclistaTrafico } from '../motor/comun/modelos/vehiculos.js';
+import { CIUDAD } from '../motor/comun/modelos/ciudad.js';
+import { GENTE_CALLE } from '../motor/comun/modelos/gente-calle.js';
+import { Multitud } from '../motor/comun/modelos/cuerpo.js';
+import { busAlimentador } from '../motor/comun/modelos/bus-alimentador.js';
+import { Malla, materialPlano, mallaRueda, unir } from '../motor/comun/modelos/malla.js';
+import { ESCALA_REAL } from '../motor/comun/modelos/vehiculos.js';
+import { MUNDO_CURVO } from '../motor/juego/src/motor.js';
 
 const PX = () => (typeof PXM !== 'undefined' ? PXM : 1.6);   // px del mapa de EnCicla por metro (74-sistema.js)
 export const aValle = (x, y) => [x / PX(), Z_NORTE - y / PX()];

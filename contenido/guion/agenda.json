@@ -1,0 +1,237 @@
+{
+ "nota": "La agenda del valle (src/js/99zz3-agenda.js): lo que el Área Metropolitana, EnCicla, el INDER, las bibliotecas o cualquier entidad quieran dar a conocer, como LUGARES a los que se va jugando, no como anuncios. Cada entrada: id, tipo (vacante, deporte, biblioteca, cultura, museo, feria), titulo, entidad, lugar (un id de LANDMARKS en src/js/19-lugares.js, o lat y lon), que (de qué se trata), requisitos, cuando (texto), reto ({tipo: 'oficio', rol, turno} juega ese oficio; {tipo: 'preguntas', preguntas: [{p, o: [3 opciones], ok: índice]}]; o {tipo: 'visita'}), siguiente (cómo seguir en la vida real) y ejemplo (true mientras no sea un dato oficial: el juego lo dice). Para cambiar la agenda solo se edita este archivo.",
+ "agenda": [
+  {
+   "id": "vacante-mecanico",
+   "tipo": "vacante",
+   "titulo": "Se busca mecánico o mecánica de bicicletas",
+   "entidad": "EnCicla",
+   "lugar": "depot",
+   "que": "El taller de EnCicla repara cada día las bicis del sistema: pinchazos, frenos, cadenas, luces y sillines.",
+   "requisitos": "Gusto por las bicis, manejo básico de herramienta y ganas de aprender. Se valora experiencia en taller.",
+   "cuando": "Convocatoria de ejemplo",
+   "reto": {
+    "tipo": "oficio",
+    "rol": "mecanico",
+    "turno": 1
+   },
+   "siguiente": "Así sería en la vida real: llevar la hoja de vida a la convocatoria que publique EnCicla en sus canales oficiales.",
+   "ejemplo": true
+  },
+  {
+   "id": "vacante-anfitrion",
+   "tipo": "vacante",
+   "titulo": "Anfitriones de estación para la temporada",
+   "entidad": "EnCicla",
+   "que": "Recibir a los usuarios, prestar y recibir bicis, orientar y mantener la estación ordenada.",
+   "requisitos": "Buen trato con la gente, puntualidad y conocer el sistema.",
+   "cuando": "Convocatoria de ejemplo",
+   "reto": {
+    "tipo": "oficio",
+    "rol": "anfitrion",
+    "turno": 1
+   },
+   "siguiente": "Así sería en la vida real: inscribirse en la convocatoria oficial y presentarse a la entrevista con sus documentos.",
+   "ejemplo": true,
+   "lat": 6.269,
+   "lon": -75.5658,
+   "lugarNombre": "Estación Universidad"
+  },
+  {
+   "id": "inder-ciclovia",
+   "tipo": "deporte",
+   "titulo": "Ciclovía deportiva del domingo",
+   "entidad": "INDER Medellín",
+   "que": "Las vías se cierran a los carros y se abren a la bici, el patín y la caminata. Hay puntos de hidratación y actividad física guiada.",
+   "requisitos": "Casco, agua y ganas. Es gratis y para toda la familia.",
+   "cuando": "Domingos y festivos en la mañana (ejemplo)",
+   "reto": {
+    "tipo": "preguntas",
+    "preguntas": [
+     {
+      "p": "En la ciclovía, ¿por dónde se adelanta?",
+      "o": [
+       "Por la izquierda, avisando",
+       "Por la derecha, sin avisar",
+       "Por donde haya espacio"
+      ],
+      "ok": 0
+     },
+     {
+      "p": "¿Qué se lleva para rodar seguro?",
+      "o": [
+       "Casco y agua",
+       "Audífonos a todo volumen",
+       "Nada, es corto"
+      ],
+      "ok": 0
+     },
+     {
+      "p": "Si vas despacio, ¿por dónde rodar?",
+      "o": [
+       "Por la derecha",
+       "Por el centro",
+       "Por la izquierda"
+      ],
+      "ok": 0
+     }
+    ]
+   },
+   "siguiente": "Así sería en la vida real: ir el domingo a la ciclovía más cercana; los recorridos los publica el INDER.",
+   "ejemplo": true,
+   "lat": 6.2365,
+   "lon": -75.577,
+   "lugarNombre": "Parques del Río"
+  },
+  {
+   "id": "inder-unidad",
+   "tipo": "deporte",
+   "titulo": "Escuela de bici para niños y adultos",
+   "entidad": "INDER Medellín",
+   "lugar": "unidadbelen",
+   "que": "Clases para aprender a montar en bici o a moverse seguro por la ciudad, con monitores.",
+   "requisitos": "Inscripción previa; la bici se puede prestar en la clase.",
+   "cuando": "Sábados en la mañana (ejemplo)",
+   "reto": {
+    "tipo": "visita"
+   },
+   "siguiente": "Así sería en la vida real: inscribirse en la escuela de la unidad deportiva más cercana.",
+   "ejemplo": true
+  },
+  {
+   "id": "biblio-espana",
+   "tipo": "biblioteca",
+   "titulo": "Club de lectura: historias del valle",
+   "entidad": "Sistema de Bibliotecas Públicas de Medellín",
+   "lugar": "bibespana",
+   "que": "Un encuentro para leer y contar historias de los barrios, con préstamo de libros y café.",
+   "requisitos": "Entrada libre. Con el carné de la biblioteca te llevas libros a casa.",
+   "cuando": "Jueves en la tarde (ejemplo)",
+   "reto": {
+    "tipo": "preguntas",
+    "preguntas": [
+     {
+      "p": "¿Qué se necesita para llevarse un libro a casa?",
+      "o": [
+       "El carné de la biblioteca",
+       "Pagar el libro",
+       "Nada"
+      ],
+      "ok": 0
+     },
+     {
+      "p": "Los parques biblioteca son…",
+      "o": [
+       "Bibliotecas con espacios para todo el barrio",
+       "Tiendas de libros",
+       "Solo para estudiantes"
+      ],
+      "ok": 0
+     },
+     {
+      "p": "¿Cuánto cuesta entrar a una biblioteca pública?",
+      "o": [
+       "Es gratis",
+       "Depende del día",
+       "Solo con invitación"
+      ],
+      "ok": 0
+     }
+    ]
+   },
+   "siguiente": "Así sería en la vida real: sacar el carné en cualquier biblioteca del sistema y apuntarse al club.",
+   "ejemplo": true
+  },
+  {
+   "id": "cultura-teatro",
+   "tipo": "cultura",
+   "titulo": "Concierto gratuito en el Teatro Metropolitano",
+   "entidad": "Agenda cultural del valle",
+   "lugar": "teatro",
+   "que": "Una tarde de música para todos, con boletas gratis por orden de llegada.",
+   "requisitos": "Llegar temprano; la entrada es por orden de llegada.",
+   "cuando": "Fin de semana (ejemplo)",
+   "reto": {
+    "tipo": "visita"
+   },
+   "siguiente": "Así sería en la vida real: revisar la agenda cultural y llegar en bici; hay estación EnCicla cerca.",
+   "ejemplo": true
+  },
+  {
+   "id": "museo-memoria",
+   "tipo": "museo",
+   "titulo": "Recorrido guiado por el Museo Casa de la Memoria",
+   "entidad": "Museo Casa de la Memoria",
+   "lugar": "memoria",
+   "que": "Un recorrido para conocer las historias del conflicto contadas por quienes las vivieron, y por qué la ciudad decidió recordarlas.",
+   "requisitos": "Entrada libre. Recorridos guiados con inscripción.",
+   "cuando": "Martes a domingo (ejemplo)",
+   "reto": {
+    "tipo": "visita"
+   },
+   "siguiente": "Así sería en la vida real: llegar al Parque Bicentenario y pedir el recorrido guiado.",
+   "ejemplo": true
+  },
+  {
+   "id": "museo-explora",
+   "tipo": "museo",
+   "titulo": "Noche de estrellas en el Parque Explora y el Planetario",
+   "entidad": "Parque Explora",
+   "lugar": "explora",
+   "que": "Ciencia para toda la familia: el acuario, las salas interactivas y una noche para mirar el cielo.",
+   "requisitos": "Con boleta; hay tarifas para estudiantes.",
+   "cuando": "Viernes en la noche (ejemplo)",
+   "reto": {
+    "tipo": "preguntas",
+    "preguntas": [
+     {
+      "p": "¿Qué tiene el Parque Explora además de salas de ciencia?",
+      "o": [
+       "Un acuario",
+       "Una piscina de olas",
+       "Un estadio"
+      ],
+      "ok": 0
+     },
+     {
+      "p": "¿Qué queda junto al Parque Explora?",
+      "o": [
+       "El Planetario",
+       "El aeropuerto",
+       "El estadio"
+      ],
+      "ok": 0
+     },
+     {
+      "p": "¿En qué estación del Metro te bajas para ir?",
+      "o": [
+       "Universidad",
+       "Poblado",
+       "Itagüí"
+      ],
+      "ok": 0
+     }
+    ]
+   },
+   "siguiente": "Así sería en la vida real: comprar la boleta y llegar en Metro hasta la estación Universidad.",
+   "ejemplo": true
+  },
+  {
+   "id": "feria-flores",
+   "tipo": "feria",
+   "titulo": "Desfile de silleteros: cómo llegar en bici",
+   "entidad": "Agenda de la ciudad",
+   "que": "En agosto la ciudad se llena de flores. Las vías del desfile se cierran: la bici y el Metro son la mejor forma de llegar.",
+   "requisitos": "Planear la ruta antes; parquear la bici en una estación EnCicla.",
+   "cuando": "Agosto (ejemplo)",
+   "reto": {
+    "tipo": "visita"
+   },
+   "siguiente": "Así sería en la vida real: revisar los cierres viales y llegar en bici o en Metro.",
+   "ejemplo": true,
+   "lat": 6.249,
+   "lon": -75.569,
+   "lugarNombre": "Paseo Carabobo"
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.18.0 · compilado el 2026-12-22.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v3.20.0 · compilado el 2026-12-25.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v3.18.0)
+## 2.3 Estado actual (v3.20.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-22 | Claude Code | documento creado (v3.18.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-25 | Claude Code | documento creado (v3.20.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2265,14 +2265,21 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 
 ## BITÁCORA · Juega EnCicla
 
-### 22-dic-2026 · v3.18.0 · el mundo 3D propio, la bici de mundo abierto, las ventas y las canchas
-- **El mundo 3D, nativo · Completado.** `src/3d/rc/` trae el valle de Run City 0.64.0 en 14 paquetes (28 MB) con huellas; `tools/traer-mundo.mjs` lo trae y lo comprueba. La CI ya no clona otro repositorio.
-- **La bici de mundo abierto en 3D · Completado.** `src/3d/bici3d.js` (entrega de Run City) con su prueba, `tests/bici3d.mjs`. La prueba soltaba el dedo equivocado al levantar uno de dos; corregida.
-- **Las ventas · Completado.** 42, inventadas, una por lugar del valle: jugos, guarapo y arepas. Se paga con hojas y devuelve energía; sin hojas y cansado, el agua la invita la casa.
-- **Las canchas · Completado.** Todas las del mapa se juegan: cinco cobros por lado y muerte súbita, con efecto y atajadas; tres niveles en el menú y la Copa de los Barrios.
+### 22-dic-2026 · v3.20.0 (versionCode 32000) · la bici de mundo abierto, las ventas y las canchas
+- **La bici de mundo abierto en 3D · Completado.** `src/3d/bici3d.js` sobre `src/3d/motor/comun/bici/pedaleo.js`: pedalear a toques, salto de conejo, caballito, derrape y caídas suaves que se pueden apagar. Su prueba: `tests/bici3d.mjs`.
+- **Las ventas · Completado.** 42, inventadas, en los parques y lugares: jugos, guarapo y arepas con su carta. Se suman a la bebida de las estaciones; con una venta al lado manda la venta.
+- **Las canchas · Completado.** Las del mapa se juegan: cinco cobros por lado y muerte súbita, con efecto y atajadas; tres niveles en el menú y la Copa de los Barrios.
 - **La firma de las APK · Completado** (falta la llave del titular): `tools/firma-apk.mjs` y `app/firma.json`.
-- **Guardado:** dos claves nuevas y opcionales, `tiendas` y `canchas`. Nada de lo anterior cambia.
-- **Prueba nueva:** `node tests/tiendas-canchas.mjs`, también en la publicación.
+- **Dos mundos 3D, uno solo · Completado.** Dos sesiones hicieron nativo el 3D a la vez; queda el de `src/3d/motor`.
+- **Guardado:** dos claves nuevas y opcionales, `tiendas` y `canchas`. Prueba nueva: `node tests/tiendas-canchas.mjs`, también en la publicación.
+
+### 22-dic-2026 · v3.18.0 (versionCode 31800) · el 3D, nativo
+- **Pedido:** que EnCicla 3D no dependa de Run City · **Completado**.
+  - El motor 3D vive en `src/3d/motor`: 38 módulos y los datos del valle. `ORIGEN.json` anota de qué commit de Run City nació (`74877529`, la 0.62.0), y `AVISO-LEGAL.md` guarda las atribuciones de los datos.
+  - `tools/build-3d.mjs` y los flujos `publicar.yml` y `android-3d.yml` ya no clonan Run City.
+  - Las mejoras de Run City se traen a propósito con `node tools/motor-3d-traer.mjs <carpeta>`.
+- **Prueba de física más fiel:** la de las calles angostas medía cada punto desde la altura del jugador, y una calle en pendiente salía tapada según dónde estuviera parado. Ahora mide cada punto a la altura de su calle (0 tapados de 1.966) · **Completado**.
+- Comprobado: el 3D compila; la prueba completa de EnCicla 3D, en verde.
 
 ### 22-dic-2026 · v3.17.2 (versionCode 31702) · Fase 1: estabilizar
 - **Run City al día** en EnCicla 3D: del commit `5ee823da` (0.44.0) al `74877529`. Las carreras 3D pasan en verde · **Completado**.
@@ -2667,6 +2674,12 @@ El B5 del pedido del autor del 12‑dic, llevado a EnCicla 3D sin tocar su inter
 - Alcance: documentación; sin cambios de juego, motor ni guardados. No se ejecutaron pruebas del juego por esta edición documental.
 
 Formato: fecha · versión · qué cambió · qué se probó · qué falta.
+
+### 22-dic-2026 · v3.19.0 · La agenda del valle y las tiendas de barrio (Claude)
+- **Completado:** la **agenda del valle** (propuesta del autor del 17‑dic): 9 entradas de ejemplo (2 vacantes con su oficio jugable, 2 de deporte del INDER, una biblioteca, cultura, 2 museos y la Feria de las Flores) como lugares a los que se va en bici, con su ficha, su reto (el oficio, 3 preguntas o la visita) y «cómo seguir en la vida real». Está en «Hoy en el valle», en «📣 Agenda» del Escalafón y, al pasar cerca, en el botón «Agenda». Cada entidad la cambia editando `contenido/guion/agenda.json`, sin tocar código; lo que no es oficial dice «Ejemplo».
+- **Completado:** las **tiendas de barrio** junto a cada estación: «Bebida» (5 🍃) recupera la energía del modo libre.
+- **Probado:** `node tests/run.js` (con la V11) y `node tests/encicla3d.mjs` en verde.
+- Nota: otra sesión trajo el mundo 3D al repositorio en paralelo (`src/3d/motor`, v3.18.0); se dejó esa y se descartó la copia duplicada (`src/3d/rc`).
 
 ### 20-dic-2026 · v3.17.1 (sin cambio del juego) · Proyecto estabilizado (Claude)
 - **Completado:** unidas en `main` las 5 ramas pendientes (la sección centrada con relevo y biblia, las dos entregas de Eon del 17‑dic, el dossier institucional y el estado del portafolio).

@@ -1,5 +1,5 @@
 /* =====================================================================
-   LAS VENTAS DEL VALLE (3.18.0) · tomar algo en la calle devuelve la energía.
+   LAS VENTAS DEL VALLE · tomar algo en la calle devuelve la energía.
    - En los parques y los lugares del valle hay ventas de tres clases: jugos, guarapo y arepas. Son inventadas: los nombres son
      del juego, no de negocios reales, y no anuncian nada.
    - Se paga con las hojas verdes que se recogen al pedalear (la misma moneda de la tienda de «Mi ciclista»). Quien llega sin
@@ -93,7 +93,8 @@ LOGROS.push({ id: 'ventas5', name: 'Cliente de la casa', desc: 'Toma algo en 5 v
   ModeUsuarioR.prototype.actions = function () {
     const a = _act.call(this); if (!this.free || this.sub || this.sitting || !this.ride || this.mirador || this.net || (typeof Paseo !== 'undefined' && Paseo.on(this))) return a;
     if (this.ride.p.v > this.ride.stats_().max * .5) return a;
-    const t = Tiendas.cerca(this); if (t) a.push({ id: 'venta', icon: 'hoja', label: t.ic + ' Tomar algo', fn: () => Tiendas.abrir(this, t) });
+    const t = Tiendas.cerca(this); if (t) { const i = a.findIndex(q => q.id === 'bebida'); if (i >= 0) a.splice(i, 1); }   /* con una venta al lado manda su carta, no la bebida de la estación */
+    if (t) a.push({ id: 'venta', icon: 'hoja', label: t.ic + ' Tomar algo', fn: () => Tiendas.abrir(this, t) });
     return a;
   };
   if (typeof HUD21 !== 'undefined' && !HUD21.CTX.includes('venta')) HUD21.CTX.unshift('venta');

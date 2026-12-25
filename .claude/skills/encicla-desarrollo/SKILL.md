@@ -6,7 +6,7 @@ description: Cómo trabajar el código de Juega EnCicla y EnCicla 3D (Bicicletas
 
 ## Mapa
 - `src/js/NN-*.js`: el juego. Se concatenan en orden alfabético con `node tools/build.js` y salen en `dist/juega-encicla.html` (un solo HTML que funciona sin red). Las capas tardías (`9x-*.js`) envuelven las anteriores: `const _f = X.prototype.f; X.prototype.f = function () { … _f.call(this, …) }`.
-- `src/3d/*.js`: la capa 3D (three.js de Run City). `node tools/build-3d.mjs` arma `dist/3d/` con el valle que vive en `src/3d/rc/` (módulos y paquetes con huellas; no se edita a mano). Una versión nueva del valle se trae con `node tools/traer-mundo.mjs --de <carpeta de Run City> --commit <sha>`.
+- `src/3d/*.js`: la capa 3D de EnCicla. `src/3d/motor/`: el motor 3D propio (three.js, el valle, los modelos y los datos; nació en Run City, ver `ORIGEN.json`). `node tools/build-3d.mjs` arma `dist/3d/` sin otro repositorio. Para traer mejoras de Run City: `node tools/motor-3d-traer.mjs <carpeta-de-run-city>`.
 - `contenido/guion/*.json`: textos y trama, embebidos como `GUION`.
 - `motor-valle/` y `motor-city/`: los motores del mapa (no se editan los datos generados a mano).
 - Guardado: `localStorage` `juegaencicla.v1`. Campos nuevos con valor por defecto; nunca renombrar.
@@ -17,7 +17,7 @@ description: Cómo trabajar el código de Juega EnCicla y EnCicla 3D (Bicicletas
 3. Revisa que cada función nueva esté conectada (quién la llama, en qué orden carga el archivo).
 
 ## Pruebas largas (solo si el autor lo pide, o antes de publicar en main)
-- `node tests/run.js` (180 comprobaciones) y `node tests/encicla3d.mjs [--solo-carreras|--solo-fisica|--solo-bici]`, `node tests/tiendas-canchas.mjs` (Playwright está en `/opt/node22/lib/node_modules`; usa `NODE_PATH`).
+- `node tests/run.js` (180 comprobaciones) y `node tests/encicla3d.mjs [--solo-carreras|--solo-fisica]` (Playwright está en `/opt/node22/lib/node_modules`; usa `NODE_PATH`).
 
 ## Publicar
 - Push a `main` → `.github/workflows/publicar.yml` compila, prueba y publica en `gh-pages` (conserva `/metro/`, `/descargas/` y `CNAME`). Si falla por tiempo en el servidor, relanza los trabajos fallidos; nunca fuerces una publicación en rojo.

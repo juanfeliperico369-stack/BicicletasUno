@@ -22,8 +22,8 @@
    tocar otra vez las flechas (o WASD) también pedalea, igual que J; Espacio tocado es el timbre de siempre y sostenido es el salto
    (más tiempo, más alto; rodando, más de medio segundo levanta la rueda: el caballito); B frena. En EnCicla la palanca apunta
    hacia dónde ir (no es un manubrio): «hacia atrás» es dar la vuelta, por eso el caballito sale de Saltar sostenido. */
-import { Bici } from '../rc/comun/bici/pedaleo.js';
-import { MUNDO_CURVO } from '../rc/juego/src/motor.js';
+import { Bici } from '../motor/comun/bici/pedaleo.js';
+import { MUNDO_CURVO } from '../motor/juego/src/motor.js';
 import { THREE } from './mundo3d.js';
 import { Actores, aValle } from './actores.js';
 
