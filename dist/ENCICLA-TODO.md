@@ -2284,6 +2284,14 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 - **Cambia:** quien empieza una partida nueva arranca con lo básico. A quien ya tenía partida se le respeta lo abierto, y «Todo liberado» sigue en Más.
 - **Sin compras ni anuncios:** EnCicla es pública y gratuita.
 
+### 22-dic-2026 · v3.20.0 (versionCode 32000) · la bici de mundo abierto, las ventas y las canchas
+- **La bici de mundo abierto en 3D · Completado.** `src/3d/bici3d.js` sobre `src/3d/motor/comun/bici/pedaleo.js`: pedalear a toques, salto de conejo, caballito, derrape y caídas suaves que se pueden apagar. Su prueba: `tests/bici3d.mjs`.
+- **Las ventas · Completado.** 42, inventadas, en los parques y lugares: jugos, guarapo y arepas con su carta. Se suman a la bebida de las estaciones; con una venta al lado manda la venta.
+- **Las canchas · Completado.** Las del mapa se juegan: cinco cobros por lado y muerte súbita, con efecto y atajadas; tres niveles en el menú y la Copa de los Barrios.
+- **La firma de las APK · Completado** (falta la llave del titular): `tools/firma-apk.mjs` y `app/firma.json`.
+- **Dos mundos 3D, uno solo · Completado.** Dos sesiones hicieron nativo el 3D a la vez; queda el de `src/3d/motor`.
+- **Guardado:** dos claves nuevas y opcionales, `tiendas` y `canchas`. Prueba nueva: `node tests/tiendas-canchas.mjs`, también en la publicación.
+
 ### 22-dic-2026 · v3.18.0 (versionCode 31800) · el 3D, nativo
 - **Pedido:** que EnCicla 3D no dependa de Run City · **Completado**.
   - El motor 3D vive en `src/3d/motor`: 38 módulos y los datos del valle. `ORIGEN.json` anota de qué commit de Run City nació (`74877529`, la 0.62.0), y `AVISO-LEGAL.md` guarda las atribuciones de los datos.

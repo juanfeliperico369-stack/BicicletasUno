@@ -1,6 +1,6 @@
 # La biblia de EnCicla
 
-> **Versión 3.17.1 · 19‑dic‑2026.** Juega EnCicla y EnCicla 3D en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
+> **Versión 3.20.0 · 22‑dic‑2026.** Juega EnCicla y EnCicla 3D en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
 > **Todo junto, con el código:** `node tools/biblia.mjs` arma un MD y un HTML únicos en `dist/biblia/`.
 > Quien lleva el proyecto empieza por `docs/RELEVO-SECCION-ENCICLA.md`. Si algo de aquí choca con un pedido del autor, manda el pedido.
 
@@ -92,9 +92,9 @@ Los propósitos, como los presentó el 16‑dic:
 
 | Capa | Tecnología |
 |---|---|
-| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 100 archivos en `src/js` (≈18.900 líneas) que se unen en un solo `<script>` |
+| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 103 archivos en `src/js` (≈19.300 líneas) que se unen en un solo `<script>` |
 | Datos | `src/data` (`valle.bin`, `vias.bin` y sus JSON), `contenido/guion` (los textos) |
-| Edición 3D | `src/3d` (8 módulos, ≈1.600 líneas) sobre el valle de Run City con three.js y WebGL |
+| Edición 3D | `src/3d` (8 módulos propios) sobre el motor 3D del repositorio (`src/3d/motor`) con three.js y WebGL |
 | Mapas | Python (`motor-valle/geo`), solo para preparar los datos |
 | Android | Capacitor, Java y Gradle (`app/`). `com.juanfeliperico.juegaencicla` y `com.juanfeliperico.juegaencicla3d` |
 | Pruebas | Node y Playwright con Chromium |
@@ -109,9 +109,11 @@ Los propósitos, como los presentó el 16‑dic:
 - `66-historia.js`, `83-guion.js`: la historia y el guion;
 - `69-libre.js`, `82-prestamo.js`: el modo libre y el préstamo;
 - `70-net.js`, `72-qr.js`, `76-red-libre.js`, `77-piloto.js`: la red, los QR, el mundo en red y Bluetooth;
+- `99zz3-agenda.js`, `99zz3-tiendas.js` y `99zz4-canchas.js`: la agenda, las ventas y las canchas del valle;
 - `88-camara.js`: la cámara; `90-bot.js`: el bot que juega las pruebas; `99-boot.js`: el arranque.
 
 **`src/3d`:**
+- `bici3d.js`: la bici de mundo abierto (toques, saltos, caballito, derrape y caídas);
 - `encicla3d.js`: la entrada; el juego no cambia, solo el mapa;
 - `mundo3d.js`: el valle en un lienzo WebGL debajo del de la interfaz;
 - `actores.js`: tú, el tráfico, la gente, las estaciones y los chevrones de la guía;

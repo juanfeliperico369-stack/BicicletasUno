@@ -83,10 +83,16 @@ class MGParque extends MGPausa {
   P.actions = function () {
     const a = _act.apply(this, arguments); if (!vale(this) || this.sub || this.sitting || this.agua == null) return a; const i = a.findIndex(x => x.id === 'bebida'); if (i >= 0) a.splice(i, 1);
     const p = this.ride.p; if (p.v > 6) return a; if (!(Math.abs(this.t - (this._coT || -9)) < .5)) { this._coT = this.t; const s = typeof Hoy !== 'undefined' ? Hoy.estacionCerca(this, p.x, p.y) : null, L = this.nearLM(); this._co = s && dist(s.x, s.y, p.x, p.y) < 40 * WK ? 'Tienda de ' + s.name : L ? 'Puesto de ' + L.name.split(' · ')[0] : ''; }
-    const v = this.ride.tileAt(), parque = v === TT.PLAZA || v === TT.GRASS; if (this._co) a.push({ id: 'comer', icon: 'hoja', label: 'Comer', fn: () => Fisico.abrir(this, this._co) });
+    const v = this.ride.tileAt(), parque = v === TT.PLAZA || v === TT.GRASS; if (this._co && !a.some(x => x.id === 'venta')) a.push({ id: 'comer', icon: 'hoja', label: 'Comer', fn: () => Fisico.abrir(this, this._co) });
     if (parque) { if (this.agua < 80) a.push({ id: 'bebedero', icon: 'hoja', label: 'Agua', fn: () => { this.agua = 100; Snd.sfx('ok'); UI.toast('💧 Agua fresca del bebedero'); } }); if (!(this._ejT > this.t) && this.energy > 15) a.push({ id: 'ejercicio', icon: 'usuario', label: 'Ejercicio', fn: () => Fisico.entrenar(this) }); }
     return a;
   };
+  /* las ventas del valle (99zz3-tiendas.js) también cuentan para el cuerpo: agua y estado físico según lo que se tome */
+  if (typeof Tiendas !== 'undefined') {
+    const V = { agua: [60, .3], guarapo: [40, -.2], mango: [42, .5], salpicon: [38, .7], arepa: [0, .3] }, efecto = (M, id) => { if (M.agua == null || !V[id]) return; M.agua = clamp(M.agua + V[id][0], 0, 100); Fisico.sumar(V[id][1]); };
+    const _co = Tiendas.comprar; Tiendas.comprar = function (M, t, id) { const r = _co.apply(this, arguments); if (r) efecto(M, id); return r; };
+    const _ag = Tiendas.agua; Tiendas.agua = function (M) { const r = _ag.apply(this, arguments); if (r) efecto(M, 'agua'); return r; };
+  }
   const _info = P.info; P.info = function () { const i = _info.apply(this, arguments); if (vale(this) && this.agua != null && this.agua < 50 && i.chips) i.chips.splice(2, 0, { t: '💧 ' + Math.round(this.agua) + '%', c: this.agua < 15 ? 'bad' : 'warn' }); return i; };
   /* el avatar: el estado físico al lado del personaje */
   const _av = UI.avatar; UI.avatar = function (first) { const r = _av.apply(this, arguments), c = $('#avPrev'); if (c && !first && !$('.fisB')) c.insertAdjacentHTML('afterend', '<div class="fisB">' + Fisico.barras() + '</div>'); return r; };

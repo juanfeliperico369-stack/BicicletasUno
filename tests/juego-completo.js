@@ -13,6 +13,7 @@ module.exports = async function (page, ok) {
       const t = Pistas.limpia(Pistas.FIJAS[1]); o.pista = JSON.stringify(Pistas.leer(Pistas.codigo(t))) === JSON.stringify(t) && Pistas.leer('PISTA1.zzzzzzzzzzzzzz') === null && Pistas.limpia({ n: '<b>x', p: [[6.24, -75.57], [6.25, -75.57]], v: 99, veh: 'x', r: 9 }).v === 5;
       o.caminos = Pistas.FIJAS.every(f => { Pistas.E = f; return Pistas.trazo() === 0; });
       JE.headless = true; Game.start('libre', 1, { seed: 3, nov: NOVEDADES[0], comp: { k: 'historia', h: 'serenata' } }); const M = Game.mode; cancelAnimationFrame(Game.raf); M.irA(0); for (let i = 0; i < 4; i++) M.coger(i, 0); const p1 = M.paso; M.countdown = 0; M.tick(.1); const p2 = M.paso; M.ride.p.x = M.mk[0].x; M.ride.p.y = M.mk[0].y; M.tick(.1); o.historia = p1 === 1 && p2 === 2 && M.ganada && !!M.val; Game.stop(); JE.headless = false;
+      Game.start('libre', 1, { seed: 4, nov: NOVEDADES[0] }); const Q = Game.mode; cancelAnimationFrame(Game.raf); S.stats.leaves = (S.stats.leaves | 0) + 60; Q.agua = 20; Q.energy = 100; const f0 = Fisico.d().f; o.venta = Tiendas.comprar(Q, Tiendas.lista()[0], 'salpicon') && Q.agua === 58 && Fisico.d().f > f0; Q.agua = 100; o.venta = o.venta && !Tiendas.comprar(Q, Tiendas.lista()[0], 'agua'); Game.stop();
       const F = PlanRed.foto(); o.red = F.viajes > 1000 && F.cobertura > .2 && F.cobertura < .6; S.propuestas = null; PlanRed.mias().L.push({ la: 6.24, lo: -75.57, m: 1, f: 0 }); const cod = PlanRed.codigo(); o.propuesta = PlanRed.leer(cod).length === 1 && !cod.includes(S.profile.name);
       Idioma.cargar('en'); o.en = Idioma.t('▶ Jugar') === '▶ Play' && Idioma.t('1. Algo en la canasta') === '1. Something in the basket' && Idioma.t('12 de 100 niveles') === '12 of 100 levels' && G.caps.every(c => c.dice.every(d => Idioma.t(d[1]) !== d[1])); Idioma.cargar('ja'); o.ja = Idioma.t('Cerrar') === '閉じる'; Idioma.cargar('es'); o.es = Idioma.t('Jugar') === 'Jugar';
     } catch (e) { o.error = e.message + ' ' + (e.stack || '').split('\n')[1]; }
@@ -23,6 +24,7 @@ module.exports = async function (page, ok) {
   ok(r.guion && r.cine && r.tomas === 22 && r.comic && r.ruta, 'la campaña: guion completo, cinemáticas que se saltan, viñetas, decisión y ruta', r);
   ok(r.pista && r.caminos, 'tus carreras: el código va y vuelve, se limpia lo que llega y las pistas tienen camino', r);
   ok(r.historia, 'una historia con amigos se termina: repartir, votar y reunirse', r);
+  ok(r.venta, 'las ventas del valle cuentan para el agua y el estado físico', r);
   ok(r.red && r.propuesta, 'la red calcula y la propuesta de estación no lleva el nombre', r);
   ok(r.en && r.ja && r.es, 'los idiomas: inglés con la campaña completa, japonés, y el español intacto', r);
 };

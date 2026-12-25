@@ -1,0 +1,4 @@
+{
+  "nota": "Huella pública SHA-256 del certificado con que se firman las APK. Ver tools/firma-apk.mjs.",
+  "sha256": ""
+}

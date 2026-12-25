@@ -1,10 +1,9 @@
 node_modules/
 tests/out/
 dist/web/
-# EnCicla 3D (node tools/build-3d.mjs): el juego con su capa 3D y lo que se toma de Run City
+# EnCicla 3D (node tools/build-3d.mjs): el juego con su capa 3D y el valle abierto de src/3d/rc
 dist/3d/
 dist/app-3d/
-.run-city/
 dist/capacitor/
 android/app/build/
 android/build/
