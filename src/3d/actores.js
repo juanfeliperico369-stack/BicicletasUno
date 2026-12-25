@@ -349,6 +349,8 @@ export class Actores {
       const q = T.trail[T.trail.length - 14], side = q.a + Math.PI / 2, off = 7 * (typeof WK !== 'undefined' ? WK : 1);
       this._otro('tutor', { x: q.x - Math.cos(side) * off, y: q.y - Math.sin(side) * off, a: q.a }, dt, { camisa: T.role !== 'usuario' ? '#0e2d55' : (T.C && T.C[5]) || '#ffc93c', casco: '#ffffff', pintura: '#7ab800' });
     }
+    const G = typeof Guia !== 'undefined' && R.mode === (typeof Game !== 'undefined' && Game.mode) && !R.mode.sub ? Guia.pos : null;   /* la guía de las estaciones, que rueda adelante */
+    if (G && cerca(G.x, G.y, alc)) this._otro('guia', G, dt, { camisa: '#0e2d55', piel: '#c68a5c', casco: '#ffffff', pintura: '#7ab800' });
     for (const n of R.npcB || []) { if (!cerca(n.x, n.y, alc)) continue; const [x, zv] = aValle(n.x, n.y); this.ciclistas.poner(x, this.y(x, zv), -zv, giroDe(n.a != null ? n.a : Math.atan2(n.vy || 0, n.vx || 1)), K.bike * this.escalaGente, n.shirt || n.col || '#ff8fc7'); }
     const red = typeof Net !== 'undefined' && Net.peers ? Net.peers : null;
     if (red) for (const [id, o] of Object.entries(red)) { if (!o || o.x == null || !cerca(o.x, o.y, alc)) continue; this._otro('red' + id, o, dt, { camisa: o.shirt || '#56c7ff', casco: '#ffffff', pintura: '#7ab800' }); }

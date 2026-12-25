@@ -44,6 +44,7 @@ Los propósitos, como los presentó el 16‑dic:
 
 **Lo que trae la 4.0,** cada cosa en su sitio desde el botón «📖 Campaña, niveles y más»:
 - **Mundo libre** (▶ Jugar): sin tutorial obligatorio. Ahora también se come, se bebe y se hace ejercicio en los parques, y eso cambia la energía y el estado físico.
+- **Guía de estaciones:** Santi rueda contigo, te lleva a las estaciones que no conoces (de todo el valle o de un municipio) y te cuenta cómo funciona cada una y qué hay cerca.
 - **Campaña, «La libreta de Amparo»:** 12 capítulos en viñetas, cinemáticas, decisiones, tres orígenes y tres finales (`HISTORIA-LA-LIBRETA-DE-AMPARO.md`).
 - **El gran viaje:** 100 niveles en cinco temporadas y 100 premios distintos. Se empieza con lo básico y todo se gana jugando.
 - **Planea la red y Propón tu estación:** simulador y consulta (`SIMULADOR-DE-RED.md`).

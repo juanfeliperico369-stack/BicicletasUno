@@ -232,3 +232,26 @@ El valle|The valley|O vale
 El valle sigue teniendo esquinas|The valley still has corners|O vale ainda tem esquinas
 Escenas|Scenes|Cenas
 Saltar|Skip|Pular
+Esta es {0}, en {1}.|This is {0}, in {1}.|Esta é {0}, em {1}.
+Aquí te atiende un anfitrión, como yo.|A host helps you here, just like me.|Aqui um anfitrião atende você, como eu.
+Es automática: tiene anclajes y tótem.|It's automatic: it has docks and a kiosk.|É automática: tem travas e totem.
+También presta bicis eléctricas.|It lends electric bikes too.|Também empresta bicicletas elétricas.
+A unos pasos está el metro {0}.|{0} metro station is a few steps away.|A poucos passos fica o metrô {0}.
+Cerca puedes conocer {0}.|You can visit {0} nearby.|Perto você pode conhecer {0}.
+Vamos juntos. Te muestro {0}, a {1}.|Let's ride together. I'll show you {0}, {1} away.|Vamos juntos. Vou mostrar {0}, a {1}.
+Sigue {0}, a {1}.|Next is {0}, {1} away.|Agora vem {0}, a {1}.
+Ya conoces todas las de {0}. Sigamos por el valle.|You know every station in {0}. Let's keep going around the valley.|Você já conhece todas de {0}. Vamos seguir pelo vale.
+¡Conoces todas las estaciones del valle! Ahora eres tú quien puede guiar.|You know every station in the valley! Now you can be the guide.|Você conhece todas as estações do vale! Agora é você quem pode guiar.
+{0} completo · +17 hojas|{0} complete · +17 leaves|{0} completo · +17 folhas
+Guía de estaciones|Station guide|Guia das estações
+Guía|Guide|Guia
+Ya conoces todas las estaciones. Puedes recorrerlas cuando quieras.|You know every station. Ride around them whenever you like.|Você já conhece todas as estações. Pode percorrê-las quando quiser.
+Te acompaño en bici y te muestro cada estación: cuál es, cómo funciona y qué hay cerca.|I'll ride with you and show you each station: which one it is, how it works and what's nearby.|Eu acompanho você de bicicleta e mostro cada estação: qual é, como funciona e o que há por perto.
+# de # estaciones|# of # stations|# de # estações
+Seguir juntos|Keep riding together|Continuar juntos
+Ir a otra estación|Go to another station|Ir a outra estação
+Seguir sin guía|Ride without the guide|Continuar sem guia
+Acompáñame a la más cercana|Take me to the nearest one|Leve-me à mais próxima
+O elige un municipio|Or choose a municipality|Ou escolha um município
+Sigues por tu cuenta. La guía queda en ⋯ Más|You're on your own now. The guide is under ⋯ More|Você segue por conta própria. O guia fica em ⋯ Mais
+anfitrión de estación|station host|anfitrião de estação

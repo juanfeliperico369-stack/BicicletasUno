@@ -2276,6 +2276,8 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 | Campaña interactiva con decisiones y origen del personaje | **Completado** (`99zz8`, `campana.json`) |
 | Cinemáticas en partes de la historia | **Completado** (`99zz8c`: 9 escenas, 22 tomas) |
 | Estética de novela gráfica | **Completado** en lo nuevo; las pantallas antiguas conservan la suya |
+| Una guía que acompañe y muestre las estaciones | **Completado** (`99zz8d-guia.js`, con cuerpo en 3D) |
+| Unir lo de la otra IA (3.19.0 y 3.20.0) | **Completado**; las ventas cuentan para el agua y el físico |
 | Idiomas | **En proceso**: interfaz en diez, campaña en español, inglés y portugués |
 | Paquete para Windows, Mac y Linux | **Completado** (`tools/paquete-pc.mjs`, en cada release) |
 | Quitar nombres de juegos ajenos de los textos | **Completado** |
