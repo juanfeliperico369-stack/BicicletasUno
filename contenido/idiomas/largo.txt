@@ -1,0 +1,330 @@
+es|en
+Oficios, modos, álbum y partidas|Jobs, modes, album and games
+Sitios para conocer y cómo llegar en EnCicla|Places to visit and how to get there on EnCicla
+Edición especial|Special edition
+Navidad y Alumbrados|Christmas and City Lights
+hasta el # de enero|until January #
+Hola, Ciclista|Hello, Cyclist
+Agenda del valle|Valley agenda
+vacantes, deporte, bibliotecas y cultura|jobs, sport, libraries and culture
+Carreras y acción|Races and action
+Carrera de postales|Postcard race
+Corredores reales en #D: esquiva, salta y recoge hojas. La cámara cambia entre el manubrio y detrás de la bici.|Real corridors in #D: dodge, jump and collect leaves. Switch the camera between the handlebars and behind the bike.
+Carrera de la ciclorruta|Bike path race
+Tres carriles sobre una ciclorruta real: hojas, regalos, huecos, conos, motos y perros.|Three lanes on a real bike path: leaves, gifts, potholes, cones, motorbikes and dogs.
+Copa del Valle|Valley Cup
+Domicilio Sostenible|Green Delivery
+Laberinto de Moravia|Moravia Maze
+Semaforero del Valle|Traffic Lights
+Despacho del Valle|Valley Dispatch
+Maquinista Línea A|Line A Switches
+Circuito LED EnCicla|EnCicla LED Circuit
+El Planeador|The Planner
+Bajada Las Palmas|Las Palmas Descent
+Ruta a Guatapé en bici|Riding to Guatapé
+Metro #D Lateral|Side-view Metro
+Turno Roguelite|Roguelite Shift
+Juegos para pensar|Thinking games
+Paseos tranquilos|Relaxed rides
+Los # oficios de EnCicla|The # EnCicla jobs
+Del primer préstamo a supervisar el sistema: cada oficio con sus turnos|From your first loan to supervising the system: every job with its shifts
+Primer préstamo|First loan
+Dos viajes|Two trips
+Día de ciclista|A cyclist's day
+Turno intermedio|Mid shift
+Equipo de reparación|Repair team
+Equipo de ensamble|Assembly team
+Turno de apertura|Opening shift
+Turno de cierre|Closing shift
+Turno de rescate|Rescue shift
+Sala de control|Control room
+Atención al cliente|Customer service
+Apertura y relevos|Opening and relief
+Relevos y cierre|Relief and closing
+Brigada mensual|Monthly crew
+Ciudadanía|Citizens
+Operación de estación|Station operations
+Operación de campo|Field operations
+Taller|Workshop
+Bienestar|Wellbeing
+Centro de control|Control centre
+Coordinación|Coordination
+Con # ★|Needs # ★
+Las escaleras|The stairs
+Los techos|The rooftops
+A toda|Full speed
+Mañana Tranquila|Quiet Morning
+Mediodía Activo|Busy Midday
+Hora Pico #|Rush Hour #
+Ajustes, reto y más|Settings, challenge and more
+Manejo, ritmo y controles|Riding, pace and controls
+Controles y flexibilidad|Controls and options
+Joystick, flechas o inclinar; giro, velocidad, lado y tamaño del joystick|Joystick, arrows or tilt; steering, speed, side and joystick size
+Corrige un poco el rumbo para no estrellarte contra las paredes|Gently corrects your line so you don't hit walls
+Tranquilo: más tiempo (niños y abuelos)|Relaxed: more time (kids and grandparents)
+Mano guía (ayudas)|Guiding hand (hints)
+Tu viaje, la historia y los amigos|Your journey, the story and friends
+Escenas de la historia|Story scenes
+Una escena corta al aprobar cada turno por primera vez|A short scene when you pass each shift for the first time
+¿Qué es EnCicla?|What is EnCicla?
+La historia|The story
+Mi ciclista y tienda|My cyclist and shop
+Jugar con amigos|Play with friends
+Apoya la bici pública|Support public bikes
+Cámaras, vista y gráficos|Cameras, view and graphics
+Desde arriba|From above
+Inclinada|Tilted
+Baja|Low
+Detrás de la bici|Behind the bike
+Zoom del mapa|Map zoom
+lejos|far
+cerca|near
+Ciudad #D|#D city
+Pixel clásico|Classic pixel
+Sonido y música|Sound and music
+Automático cambia según el momento del juego|Automatic changes with the moment of the game
+Electrónica|Electronic
+Lectura y accesibilidad|Reading and accessibility
+Pequeño deja ver más el juego|Small shows more of the game
+Textos y bordes marcados, mapa más nítido|Bold text and borders, sharper map
+Paleta segura y etiquetas en los juegos de colores|Safe palette and labels in colour games
+Todo abierto, medir y probar|Unlock, measure and test
+Oficios, turnos, juegos y la tienda abiertos desde el principio|Jobs, shifts, games and shop open from the start
+Medir este celular|Measure this device
+Medir|Measure
+Modo prueba|Test mode
+Ver|View
+¿Sabías que?|Did you know?
+Descarga, verifica y organiza cada caja.|Unload, check and sort every box.
+Carga el pedido EXACTO del taller.|Load the EXACT workshop order.
+Maneja el camión hasta el taller.|Drive the truck to the workshop.
+Desliza o usa las flechas para cambiar de carril.|Swipe or use the arrows to change lanes.
+Arriba o la barra para saltar; abajo para agacharte.|Up or space to jump; down to duck.
+V cambia la cámara: primera o tercera persona.|V switches the camera: first or third person.
+Toca un premio para ponértelo o quitártelo.|Tap a reward to put it on or take it off.
+en la libreta|in the notebook
+Vuelta al estadio|Stadium lap
+Del río a la plaza|From the river to the square
+Ruta del conocimiento|Knowledge route
+Noche del sur|Southern night
+Aguacero en Belén|Downpour in Belén
+# puntos|# points
+# vueltas|# laps
+# vuelta|# lap
+rival tranquilo|relaxed rival
+rival veloz|fast rival
+rival turbo|turbo rival
+contra el reloj|against the clock
+Con dos, tres o cuatro personas se reparten el trabajo. Si estás sin compañía, también se dejan jugar.|With two, three or four people you share the work. You can also play them on your own.
+Toca el mapa: el primer punto es la salida|Tap the map: the first point is the start
+Mi carrera|My race
+Bici EnCicla|EnCicla bike
+Hay otra estación a # m|There is another station # m away
+Automática|Automatic
+Camiones de Balance|Rebalancing trucks
+Equipos del taller|Workshop teams
+# % de las veces hay bici y anclaje donde se necesitan.|# % of the time there is a bike and a dock where needed.
+# % de las bicis están en buen estado.|# % of the bikes are in good condition.
+La operación completa cuesta $# M al mes. La asignación pública es de $# M.|Running everything costs $# M a month. Public funding is $# M.
+Metas de la red|Network goals
+Llega a # viajes al día|Reach # trips a day
+Remodela # estaciones|Upgrade # stations
+Traza tu primera ciclorruta|Draw your first bike path
+Consigue # % de bicis disponibles|Get # % bike availability
+Abre # estaciones nuevas|Open # new stations
+Lleva bicis eléctricas a # estaciones|Bring e-bikes to # stations
+Sube la opinión de la gente a #|Raise public opinion to #
+Suma # km de ciclorruta|Add # km of bike paths
+Cubre el # % de la demanda a menos de # m|Cover # % of demand within # m
+Cubre el # % de la demanda|Cover # % of demand
+Se dejan de emitir unas # toneladas de CO₂ al día.|About # tonnes of CO₂ avoided every day.
+Empezar de cero|Start from zero
+En ritmo|In rhythm
+Cuéntanos de ti|Tell us about you
+¿Qué edad tienes?|How old are you?
+Niño o niña|Child
+Joven|Young
+Adulto|Adult
+Adulto mayor|Senior
+¿Dónde vives?|Where do you live?
+¿Vas al colegio?|Do you go to school?
+Sí, voy al colegio|Yes, I go to school
+¿Vas a la universidad? ¿A cuál?|Do you go to university? Which one?
+¿Trabajas? ¿Dónde?|Do you work? Where?
+No trabajo|I don't work
+Empezar con un personaje nuevo|Start with a new character
+Contextura|Build
+Delgada|Slim
+Media|Medium
+Gruesa|Heavy
+Estatura|Height
+Alta|Tall
+Piel|Skin
+Peinado|Hairstyle
+Corto|Short
+Largo|Long
+Gorra|Cap
+Rapado|Shaved
+Coleta|Ponytail
+Moño|Bun
+Trenzas|Braids
+Crespo|Curly
+Color de pelo|Hair colour
+Cara|Face
+Sin barba|No beard
+Bigote|Moustache
+Barba|Beard
+Gafas|Glasses
+Sin gafas|No glasses
+Gafas de sol|Sunglasses
+Estilo|Style
+Manga larga|Long sleeve
+Chaleco EnCicla|EnCicla vest
+Tienda|Shop
+# hojas|# leaves
+Las hojas verdes se ganan pedaleando y con las estrellas de cada turno. Lo que tiene precio se compra con dos toques.|You earn green leaves by riding and with the stars of each shift. Tap twice to buy anything with a price.
+Color de tu bici propia|Colour of your own bike
+Tu rango|Your rank
+Ciclista novato|Rookie cyclist
+El valle|The valley
+Mis marcas|My records
+Por oficio|By job
+Usuaria|Rider
+Récords|Records
+Lo que has vivido|What you've lived
+Todavía nada: sal al valle. Lo que hagas quedará aquí.|Nothing yet: go out into the valley. What you do will be kept here.
+Invitar|Invite
+Carrera|Race
+Turno en equipo|Team shift
+Carrera, mundo libre o turno en equipo|Race, free world or team shift
+Conexión|Connection
+Misma red o zona Wi-Fi (sin internet)|Same Wi-Fi network (no internet)
+Reto con código|Challenge by code
+Crear reto con QR|Create QR challenge
+Jugar ese código|Play that code
+Toma una bici y recorre el valle por las ciclorrutas. Devuélvela antes de # minutos.|Take a bike and ride the valley's bike paths. Return it within # minutes.
+Abre o cierra cada estación: tótem, anclajes e inventario.|Open or close each station: terminal, docks and inventory.
+En la ventanilla: tarjeta, bici con luz verde y sillín a la medida.|At the window: card, a green-light bike and the right saddle height.
+Las bicis dañadas van al TALLER.|Damaged bikes go to the WORKSHOP.
+Reparación: diagnostica (?) y usa la herramienta del color de la falla.|Repair: diagnose (?) and use the tool that matches the fault's colour.
+Ensamble: sigue el manual paso a paso.|Assembly: follow the manual step by step.
+Las tuercas se aprietan en la zona verde.|Tighten nuts in the green zone.
+Los relevos tienen hora límite.|Reliefs have a deadline.
+Los inventarios de control suman: ¡hazlos seguido!|Stock checks score: do them often!
+Aro rojo: falla en la estación.|Red ring: station fault.
+Batería baja: lleva un power bank.|Low battery: bring a power bank.
+Recarga power banks en Casa EnCicla.|Recharge power banks at EnCicla House.
+Sigue las órdenes numeradas de Monitoreo.|Follow the numbered orders from the control room.
+El carro solo va por las vías.|The truck only drives on roads.
+Las bicis dañadas van al taller de Casa EnCicla.|Damaged bikes go to the EnCicla House workshop.
+Toca una estación y manda la orden.|Tap a station and send the order.
+Cada hora: revisa qué inventario no cuadra.|Every hour: check which inventory doesn't add up.
+En llamadas: lee el sistema y elige la solución.|On calls: read the system and choose the fix.
+Arma cada tula: llave de su color y celular cargado.|Pack each bag: matching key and a charged phone.
+Atiende los avisos antes de que venzan.|Answer alerts before they expire.
+A las # p. m. recoge las tulas.|At # p.m. collect the bags.
+Ve a cada estación marcada en el mapa.|Go to each station marked on the map.
+Ve a cada estación marcada.|Go to each marked station.
+Haz cada movimiento cuando la tarjeta llegue al círculo.|Do each move when the card reaches the circle.
+Desliza el dedo o toca las flechas; mantén oprimido en «Respira».|Swipe or tap the arrows; hold on “Breathe”.
+Ve al punto donde reportaron la bici.|Go to where the bike was reported.
+Revísala: si está buena, a la estación más cercana; si está dañada, a una estación con anfitrión para que Balance la lleve al taller.|Check it: if it's fine, take it to the nearest station; if damaged, to a staffed station so the truck can pick it up.
+Llévala sin caerte: ◀ ▶ para equilibrar, sin curvas bruscas.|Bring it without falling: ◀ ▶ to balance, no sharp turns.
+Elige la herramienta y toca lo que está sucio.|Choose the tool and tap what's dirty.
+Tus compañeros de brigada también limpian: ¡terminen rápido!|Your crew is cleaning too: finish fast!
+Izq. y Der. para cambiar de carril; Salta para los huecos y los charcos.|Left and Right to change lanes; Jump over potholes and puddles.
+A motos, perros y chazas hay que esquivarlos.|Dodge motorbikes, dogs and street stalls.
+Tres errores terminan la carrera. Vista cambia entre la canasta y el ciclista.|Three mistakes end the race. View switches between basket and rider.
+Arrastra el dedo a los lados (o flechas) para ir por la berma, a la derecha de la línea blanca.|Drag sideways (or arrows) to stay on the shoulder, right of the white line.
+Arriba pedaleas más fuerte (y te da más sed); abajo frenas. Sin tocar nada, la bici pedalea suave sola.|Up pedals harder (and makes you thirstier); down brakes. Hands off, the bike cruises gently.
+En cada fonda (💧) toca «Parar a tomar agua»: sin agua pedaleas con la mitad de fuerza.|At each inn (💧) stop for water: without it you pedal at half strength.
+Ve por la orilla: los carros deben dejarte # m al adelantarte. Si vas por la mitad, pitan.|Keep to the edge: cars must leave you # m when overtaking. In the middle, they honk.
+Toca para saltar; desliza hacia abajo para pasar bajo las cuerdas de ropa.|Tap to jump; swipe down to pass under clothes lines.
+En el aire, desliza ← → ↑ ↓ o haz un círculo: cada gesto es un truco. Frente a un mural, sale en la foto.|In the air, swipe ← → ↑ ↓ or draw a circle: each gesture is a trick. In front of a mural it makes the photo.
+Si caes de muy alto, desliza ↓ antes de tocar el piso: una rodada.|Falling from high up? Swipe ↓ before landing to roll.
+Toca un semáforo para cambiar entre verde y rojo.|Tap a traffic light to switch green and red.
+Deja pasar pelotones ordenados sin cruzar vías al tiempo.|Let groups through without crossing streams.
+Evita que se acumulen filas largas o choques.|Avoid long queues and crashes.
+Toca los nodos de desvío para cambiar hacia dónde dobla la ruta.|Tap the junctions to change where the route turns.
+Cada vehículo debe llegar a la estación de su mismo color.|Each vehicle must reach the station of its colour.
+Encadena aciertos para multiplicar el puntaje.|Chain hits to multiply your score.
+Toca los cambiavías para abrir la ruta correcta de cada tren.|Tap the switches to open the right route for each train.
+Sincroniza las llegadas por color de estación.|Match arrivals by station colour.
+Mantén la línea fluida en hora pico.|Keep the line flowing at rush hour.
+Toca una baldosa para rotarla #°.|Tap a tile to rotate it #°.
+Une todos los cables sin dejar puntas abiertas.|Join all the wires with no loose ends.
+Relajante y sin límite de tiempo punitivo.|Relaxing, with no harsh time limit.
+Desliza o toca hacia la casilla vecina para avanzar.|Swipe or tap the next square to move.
+Recoge las flores para ganar bonos.|Pick flowers for bonuses.
+Llega al punto verde de salida sin estrés.|Reach the green exit, no stress.
+Supera cada reto corto sin perder tu única vida.|Beat each short challenge without losing your only life.
+Al terminar cada ronda elige # de # mejoras.|After each round choose # of # upgrades.
+Si llevas Escudo Cívico resistes un tropiezo.|The Civic Shield survives one slip.
+Sigue los chevrons verdes hacia cada vértice del circuito.|Follow the green chevrons to each corner of the circuit.
+Pégate detrás de un rival para activar ¡Rebufo! y adelantar.|Tuck in behind a rival to slipstream and overtake.
+Completa las vueltas en el podio y rompe tu récord.|Finish the laps on the podium and beat your record.
+Sigue la flecha naranja gigante hacia el cliente.|Follow the giant orange arrow to the customer.
+Cada entrega a tiempo suma +# s al reloj y multiplica tu racha.|Each on-time delivery adds +# s and multiplies your streak.
+Evita golpes para mantener el pedido perfecto.|Avoid bumps to keep the order perfect.
+Elige la unidad correcta abajo y toca el incidente en el mapa.|Choose the right unit below and tap the incident on the map.
+Cada ícono indica qué unidad resuelve mejor la novedad.|Each icon shows which unit solves it best.
+Atiende los reportes antes de que se agote su anillo rojo.|Answer reports before their red ring runs out.
+Elige una obra abajo y toca un sector del mapa para construirla.|Choose a project below and tap a sector to build it.
+Conectar sectores vecinos da bonos extra de red y aire limpio.|Connecting neighbouring sectors gives network and clean-air bonuses.
+Alcanza la meta de cobertura antes de agotar el presupuesto.|Reach the coverage goal before the budget runs out.
+Mantén ▶ Acelerar en los tramos rectos y 🛑 Frenar al acercarte al andén.|Hold ▶ to accelerate on straights and 🛑 to brake near the platform.
+Detente bajo la cubierta verde para recoger viajeros.|Stop under the green roof to pick up passengers.
+Disfruta el paisaje de las montañas del Valle al atardecer.|Enjoy the valley mountains at sunset.
+Toca derecha (o Espacio) para saltar resaltos.|Tap right (or Space) to jump speed bumps.
+Mantén izquierda para moderar antes de las curvas cerradas.|Hold left to slow down before sharp bends.
+Atrapa las brisas verdes y disfruta la puesta de sol sobre Medellín.|Catch the green breezes and enjoy the sunset over Medellín.
+Corre las pistas que crean los jugadores.|Race the tracks players create.
+Sigue la línea de punto en punto.|Follow the line from point to point.
+Pasa por cada postal en el orden indicado.|Pass each postcard in order.
+Las ciclorrutas son más rápidas: ¡úsalas!|Bike paths are faster: use them!
+Llega primero a la estación EnCicla de meta.|Reach the finish station first.
+Monitoreo toca una estación y manda la orden.|The control room taps a station and sends the order.
+Balance recibe la orden y maneja hasta la estación.|The truck receives the order and drives there.
+Si el camión está vacío o lleno, pasa por la BASE.|If the truck is empty or full, go to BASE.
+Pedalea donde quieras: tus amigos aparecen con su nombre.|Ride anywhere: your friends appear with their names.
+Toca el timbre para saludar.|Ring the bell to say hello.
+En competencia, mira el marcador de abajo.|In competition, watch the scoreboard below.
+Partido en el Atanasio|Match at the stadium
+Ciclovía|Open streets day
+Alumbrados navideños|Christmas lights
+Vista general|Overview
+Vista panorámica|Panoramic view
+Barrio nuevo|New neighbourhood
+llevas #|# so far
+Terminen|Finish
+Sin choques graves|No serious crashes
+Que sobre un minuto|Finish with a minute to spare
+Gana la carrera|Win the race
+Completa la pista|Complete the track
+Pasa por los # puntos|Pass all # points
+en carrera|racing
+pendiente|pending
+Primer pedalazo|First pedal stroke
+Termina tu primer turno|Finish your first shift
+Devuelve la bici a tiempo (≤ # min)|Return the bike on time (≤ # min)
+Rueda ≥ #% por ciclorruta|Ride ≥ #% on bike paths
+Recoge # hojas verdes|Collect # green leaves
+Préstamo # min|Loan # min
+Parche|Patch
+Bomba|Pump
+Cadena|Chain
+Llave|Wrench
+Bombillo|Bulb
+No pasa nada: hasta el mejor se cae de la bici. Respira y vuelve a intentarlo.|It's all right: even the best fall off the bike. Breathe and try again.
+Te faltó poco. Inténtalo de nuevo, sin afán.|So close. Try again, no rush.
+No salió como querías, y no pasa nada: la historia puede seguir.|It didn't go as planned, and that's fine: the story can go on.
+Historia terminada. El valle sigue teniendo esquinas.|Story finished. The valley still has corners.
+Volver a ver el final|Watch the ending again
+Lo que te movió|What moved you
+Volver a rodar|Back to riding
+Otra esquina|Another corner
+La libreta|The notebook
+La última estación|The last station
+Cien estaciones, de sur a norte. Saliste con lo puesto y llegaste con todo.|A hundred stations, south to north. You left with the clothes on your back and arrived with everything.
+El valle sigue ahí, y ahora lo conoces de memoria.|The valley is still there, and now you know it by heart.
+Seguir rodando|Keep riding

@@ -6,9 +6,9 @@
 |---|---|---|
 | **0 · Estabilizar** | Un documento vigente por tema y el resto marcado como historia; un registro corto (cada pedido en una línea con su estado); skills integradas; el prompt de relevo al día; la línea del trabajo en `Todo/docs/REGISTRO.md` | No completado |
 | **1 · Completar la versión 3D** | Lo que falte para que la versión 3D quede completa y profesional, sobre el mundo del valle de Run City | Lo define la sección |
-| **2 · Profundidad y diversión** | Que el juego sea divertido, atractivo, intuitivo y profundo: progresión, misiones y retos | No completado |
+| **2 · Profundidad y diversión** | Que el juego sea divertido, atractivo, intuitivo y profundo: progresión, misiones y retos | Completado en la 4.0.0; falta que el autor lo juegue |
 | **3 · Pulido y arte** | Diseño gráfico original, 30 fps en un Android de gama media y accesibilidad | No completado |
-| **4 · Cierre y publicación** | Prueba completa, APK con firma estable, web, documentos y enlaces | No completado |
+| **4 · Cierre y publicación** | Prueba completa, APK con firma estable, web, documentos y enlaces | En proceso: falta la firma estable |
 
 **Del motor:** si necesitan algo de Motor City, se pide por el buzón de `motorcity` (`coord/buzon/`).
 

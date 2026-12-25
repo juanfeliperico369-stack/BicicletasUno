@@ -296,7 +296,7 @@ class ModeMecanico extends ModeSub {
 class ModeBodega extends ModeSub {
   constructor(role, T, opt) {
     super(role, T, opt);
-    if (T === 3) { // turno 3: bandas con desvíos (estilo Package Inc)
+    if (T === 3) { // turno 3: bandas con desvíos
       const S = this.sub = new MGRutas(this, { dur: 120 * this.timeMul }); this.view = S.view; S.min = 420;
       this.goal('Entrega 28 piezas en su bahía', true, () => S.ok >= 28, () => S.ok + '/28');
       this.goal('Precisión ≥ 85%', false, () => S.acc() * 100 >= 85, () => Math.round(S.acc() * 100) + '%');
@@ -610,7 +610,7 @@ class ModeSupervisor extends MapMode {
       case 'bici': this.runSub(new MGMecanico(this, { turno: 1, short: true, target: 2, maxBikes: 3, dur: 40, faults: [1, 2], timePer: 18 }), done); break;
       case 'anclaje': this.runSub(new MGCables(this, { n: 3 + (this.turno > 2 ? 1 : 0) }), mg => { if (it.s) it.s.broken = false; done(mg); }); break;
       case 'bodega': this.runSub(this.rng.f() < .5 ? new MGBodega(this, { turno: 1, dur: 22 }) : new MGRutas(this, { dur: 25 }), done); break;
-      case 'transito': this.runSub(new MGTraffix(this, { dur: 28, target: 8 + this.turno * 2 }), done); break;
+      case 'transito': this.runSub(new MGSemaforos(this, { dur: 28, target: 8 + this.turno * 2 }), done); break;
       case 'balance':
         if (this.ride.p.veh === 'truck') { const s = it.s, P = this.ride.p, need = Math.round(s.cap * .5 - s.bikes); if (need > 0) { const k = Math.min(need, P.load); P.load -= k; s.bikes += k; } else { const k = Math.min(-need, P.cap - P.load); P.load += k; s.bikes -= k; } done({ score: 10, errors: 0 }); }
         else JE.ui && JE.ui.toast('Toca 🚚 en la lista de avisos para enviar un camión, o ven en camión.');

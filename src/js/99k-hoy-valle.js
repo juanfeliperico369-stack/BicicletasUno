@@ -67,11 +67,11 @@ const Hoy = JE.hoy = {
   const _init = ModeUsuarioR.prototype.libreInit;
   /* sola, solo cuando no hay ya un destino marcado (si el juego ya te guía, no se suma otra cosa en pantalla) y después de los
      avisos de la entrada; y al LLEGAR a un destino, que es cuando uno se pregunta «¿y ahora qué?» */
-  ModeUsuarioR.prototype.libreInit = function () { const r = _init.apply(this, arguments); if (this.free && !this.net && !JE.headless) setTimeout(() => { const R = this.ride; if (Game.mode === this && !this.sub && R && !R.way && !R.target && !this.sitting) Hoy.mostrar(this); }, 5000); return r; };
+  ModeUsuarioR.prototype.libreInit = function () { const r = _init.apply(this, arguments); if (this.free && !this.net && !JE.headless) setTimeout(() => { const R = this.ride; if (Game.mode === this && !this.sub && R && !R.way && !R.target && !this.sitting && !(JE.guia && JE.guia.activa(this))) Hoy.mostrar(this); }, 5000); return r; };
   const _upd = Ride.prototype.update;
   Ride.prototype.update = function (dt, dir) {
     const w0 = this.way, r = _upd.call(this, dt, dir), M = this.mode;
-    if (w0 && !this.way && M && M.free && M.ride === this && !JE.headless && dist(w0.x, w0.y, this.p.x, this.p.y) < 30 * WK) setTimeout(() => { if (Game.mode === M && !M.sub && !this.way && !M.sitting) Hoy.mostrar(M); }, 2600);
+    if (w0 && !this.way && M && M.free && M.ride === this && !JE.headless && dist(w0.x, w0.y, this.p.x, this.p.y) < 30 * WK) setTimeout(() => { if (Game.mode === M && !M.sub && !this.way && !M.sitting && !(JE.guia && JE.guia.activa(M))) Hoy.mostrar(M); }, 2600);
     return r;
   };
   /* el botón 🧭 en la barra de la izquierda; la tarjeta se va si entras a un minijuego o sales del valle */

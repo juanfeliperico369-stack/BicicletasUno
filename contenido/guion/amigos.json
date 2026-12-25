@@ -1,0 +1,44 @@
+{
+ "historias": [
+  {
+   "id": "serenata", "ic": "🎶", "t": "La serenata perdida", "inicio": "udea",
+   "intro": "El grupo de Santi toca esta noche, y los instrumentos quedaron repartidos por media ciudad. Ustedes son los únicos con bici.",
+   "pasos": [
+    { "k": "repartir", "txt": "Recojan los instrumentos antes de que cierren", "lugares": [["botanico", "🎸 Guitarra"], ["explora", "🥁 Bombo"], ["moravia", "🎺 Trompeta"], ["unal", "🪗 Acordeón"]], "seg": 420 },
+    { "k": "voto", "txt": "Falta el cantante. Doña Luz dice que sabe la letra, y Kevin dice que él se la aprende en el camino. ¿Quién canta?", "op": [["Doña Luz", "luz"], ["Kevin", "kevin"]] },
+    { "k": "juntos", "txt": "Nos vemos todos en la Plaza Botero", "lugar": "botero", "seg": 360 }
+   ],
+   "finales": { "luz": "Doña Luz cantó como si la plaza fuera la sala de su casa. Nadie se quiso ir.", "kevin": "Kevin olvidó media letra y la inventó. Fue la mejor parte de la noche." }
+  },
+  {
+   "id": "apagon", "ic": "🔦", "t": "El apagón", "inicio": "estadio",
+   "intro": "Se fue la luz en el occidente y tres estaciones quedaron a oscuras. La ingeniera Paola necesita manos y piernas.",
+   "pasos": [
+    { "k": "voto", "txt": "Solo hay batería para empezar por un lado. ¿A quién ayudamos primero?", "op": [["A los que salen del estadio", "estadio"], ["A los que salen de clase", "clase"]] },
+    { "k": "repartir", "txt": "Lleven las lámparas a cada punto", "lugares": [["laureles", "🔦 Lámpara 1"], ["estadio", "🔦 Lámpara 2"], ["unidadbelen", "🔦 Lámpara 3"]], "seg": 480 },
+    { "k": "juntos", "txt": "Reúnanse en el Primer Parque de Laureles para prender el sistema", "lugar": "laureles", "seg": 360 }
+   ],
+   "finales": { "estadio": "La hinchada los despidió con cantos. Desde entonces, en la tribuna saben sus nombres.", "clase": "Los estudiantes llegaron a la casa a tiempo. Al otro día había una nota pegada en la estación: gracias." }
+  },
+  {
+   "id": "mural", "ic": "🎨", "t": "El mural del río", "inicio": "pies",
+   "intro": "Van a pintar un mural enorme junto al río, y cada barrio manda un color. Alguien tiene que ir por ellos.",
+   "pasos": [
+    { "k": "repartir", "txt": "Traigan un color de cada lugar", "lugares": [["luces", "🟡 Amarillo"], ["teatro", "🔵 Azul"], ["cerro", "🟢 Verde"], ["coltejer", "🔴 Rojo"], ["mamm", "🟣 Morado"]], "seg": 540 },
+    { "k": "voto", "txt": "Con todos los colores listos, ¿qué pintamos?", "op": [["Una bici del tamaño de un bus", "bici"], ["Las manos de la gente del barrio", "manos"]] },
+    { "k": "juntos", "txt": "Todos al Parque de los Pies Descalzos, que empieza la pintada", "lugar": "pies", "seg": 360 }
+   ],
+   "finales": { "bici": "Ahora hay una bici gigante mirando al río. Dicen que de noche se le oye el timbre.", "manos": "Cada quien dejó su mano en la pared. La tuya quedó al lado de la de Rosalba." }
+  },
+  {
+   "id": "domingo", "ic": "🧺", "t": "El paseo del domingo", "inicio": "envigado",
+   "intro": "Don Rubén cumple años y no sabe que le tienen un paseo de olla. Hay que llegar con todo, y sin que se entere.",
+   "pasos": [
+    { "k": "repartir", "txt": "Consigan lo del almuerzo", "lugares": [["envigado", "🍗 La gallina"], ["otraparte", "🥔 Las papas"], ["eafit", "🌽 La mazorca"], ["poblado", "🎂 La torta"]], "seg": 600 },
+    { "k": "voto", "txt": "Don Rubén los vio pasar con la olla. ¿Qué le dicen?", "op": [["La verdad, y que se haga el sorprendido", "verdad"], ["Que es para un estudio del agua", "agua"]] },
+    { "k": "juntos", "txt": "¡Sorpresa en el Parque de Envigado!", "lugar": "envigado", "seg": 420 }
+   ],
+   "finales": { "verdad": "Actuó la sorpresa tan mal que todos lloraron de la risa.", "agua": "Llegó con un frasco para la muestra. Todavía lo guarda, con la fecha escrita." }
+  }
+ ]
+}

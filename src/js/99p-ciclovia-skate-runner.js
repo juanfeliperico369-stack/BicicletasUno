@@ -2,17 +2,17 @@
    MODOS EVOLUCIÓN 3.3 + 5 SKATEPARKS ABIERTOS + RUNNER EN CICLORRUTA
    Armonizado con 99c-trucos.js, 99h-valle-vivo.js y 99r-ciclo-geometria.js.
    Incluye los 6 modos clave pedidos por el autor y el plan (§ 4–6):
-   1) 🏆 Copa del Valle (Super Arcade Racing · referente #1): 3 circuitos callejeros reales en JE.map,
+   1) 🏆 Copa del Valle: 3 circuitos callejeros reales en JE.map,
       3 rivales, rebufo (slipstream), flechas de vértice en el asfalto y banderas en el mundo abierto.
-   2) 🍔 Domicilio Sostenible (Crazy Taxi / Parcel Corps / #DRIVE): entregas contrarreloj de sabores paisas
+   2) 🍔 Domicilio Sostenible: entregas contrarreloj de sabores paisas
       en JE.map con flecha diegética, recarga de reloj por racha y bono de frescura.
-   3) 📡 Monitoreo 911 del Valle (911 Operator / CityRT): despacho táctico en tiempo real de camiones,
+   3) 📡 Monitoreo 911 del Valle: despacho táctico en tiempo real de camiones,
       técnicos, anfitriones y agentes de tránsito ante incidentes sobre las 6 comunas.
-   4) 🏙️ El Planeador del Valle (Cities: Skylines / Townscaper): estrategia cívica colocando estaciones,
+   4) 🏙️ El Planeador del Valle: estrategia cívica colocando estaciones,
       tótems solares, ciclorrutas y plazas guayacán dentro del presupuesto para elevar cobertura y aire limpio.
-   5) 🚇 Metro 2D Lateral (Tiny Rails / TrainChu): recorrido lateral pixel/2D por las estaciones reales
+   5) 🚇 Metro 2D Lateral: recorrido lateral pixel/2D por las estaciones reales
       de la Línea A del Metro de Medellín con acelerador, freno de precisión en andén y pasajeros.
-   6) 🌅 Bajada por Las Palmas (Alto's Odyssey + Ley 1811): descenso lateral al atardecer con curvas,
+   6) 🌅 Bajada por Las Palmas (Ley 1811): descenso lateral al atardecer con curvas,
       resaltos saltables, brisas de impulso y distancia segura de 1,5 m.
    + 5 skateparks físicos con rampas, barandas y parkour en JE.map + mejoras de anchos y cruces en MGRunner3D.
    ===================================================================== */
@@ -103,7 +103,7 @@
     }
   };
 
-  /* Circuitos callejeros reales de Copa del Valle (Super Arcade Racing) en JE.map */
+  /* Circuitos callejeros reales de Copa del Valle en JE.map */
   const COPAS_DEF = [
     { id: 'laureles', n: 'Circuito Laureles', lat: 6.2448, lon: -75.5955, col: '#ff8a3d', laps: 2,
       pts: [[6.2448, -75.5955], [6.2492, -75.5920], [6.2465, -75.5865], [6.2412, -75.5905]] },
@@ -166,7 +166,7 @@
         c.save();
         c.strokeStyle = cp.col; c.lineWidth = 2; c.setLineDash([4, 3]);
         c.beginPath(); c.arc(sx, sy, 16, 0, TAU); c.stroke(); c.setLineDash([]);
-        /* Cuadrícula ajedrezada de salida estilo Super Arcade Racing */
+        /* Cuadrícula ajedrezada de salida */
         for (let r = 0; r < 2; r++) for (let k = 0; k < 4; k++) {
           c.fillStyle = (r + k) % 2 ? '#0a2342' : '#ffffff';
           c.fillRect(sx - 8 + k * 4, sy - 4 + r * 4, 4, 4);
@@ -326,7 +326,7 @@
      ===================================================================== */
   if (!JE.modos || typeof ModeSub === 'undefined' || typeof MapMode === 'undefined') return;
 
-  /* ---------- 1) 🏆 COPA DEL VALLE (Super Arcade Racing · Referente #1) ---------- */
+  /* ---------- 1) 🏆 COPA DEL VALLE ---------- */
   class ModeCopa extends MapMode {
     constructor(role, turno, opt) {
       super(role, turno, opt);
@@ -442,7 +442,7 @@
       else if (this.t > this.limit) { this.end(); }
     }
     hud2(V) {
-      /* Chevrons luminosos estilo Super Arcade Racing hacia el siguiente vértice */
+      /* Chevrons luminosos hacia el siguiente vértice */
       const T = this.ride.target;
       if (T && !this.ride.big) {
         const c = V.ctx, P = this.ride.p, ang = Math.atan2(T.y - P.y, T.x - P.x);
@@ -466,10 +466,10 @@
   }
   JE.modos.registrar({ id: 'copa', name: 'Copa del Valle', cls: ModeCopa, emoji: '🏆', icon: 'estrella',
     niveles: ['Circuito Laureles', 'Sprint Ciudad del Río', 'Circuito Atanasio'],
-    desc: 'Carreras callejeras arcade (estilo Super Arcade Racing) sobre calles reales de Medellín con rivales y rebufo.',
+    desc: 'Carreras callejeras arcade sobre calles reales de Medellín con rivales y rebufo.',
     how: ['Sigue los chevrons verdes hacia cada vértice del circuito.', 'Pégate detrás de un rival para activar ¡Rebufo! y adelantar.', 'Completa las vueltas en el podio y rompe tu récord.'] });
 
-  /* ---------- 2) 🍔 DOMICILIO SOSTENIBLE CONTRARRELOJ (Crazy Taxi / Parcel Corps / #DRIVE) ---------- */
+  /* ---------- 2) 🍔 DOMICILIO SOSTENIBLE CONTRARRELOJ ---------- */
   const PEDIDOS = [
     ['🍲 Bandeja Paisa', 'Restaurante El Rancherito'], ['🫓 Arepa con Quesito', 'Esquina de Laureles'],
     ['☕ Café de Origen', 'Tostadora Ciudad del Río'], ['🍩 Buñuelos Calientes', 'Panadería del Parque'],
@@ -539,10 +539,10 @@
   }
   JE.modos.registrar({ id: 'domicilio', name: 'Domicilio Sostenible', cls: ModeDomicilio, emoji: '🍔', icon: 'usuario',
     niveles: ['Almuerzo Centro (3)', 'Ruta Laureles (5)', 'Cena Hora Pico (7)'],
-    desc: 'Entregas contrarreloj en bici (estilo Crazy Taxi / Parcel Corps): sigue la flecha gigante y suma segundos por cada entrega.',
+    desc: 'Entregas contrarreloj en bici: sigue la flecha gigante y suma segundos por cada entrega.',
     how: ['Sigue la flecha naranja gigante hacia el cliente.', 'Cada entrega a tiempo suma +18 s al reloj y multiplica tu racha.', 'Evita golpes para mantener el pedido perfecto.'] });
 
-  /* ---------- 3) 📡 MONITOREO 911 DEL VALLE (911 Operator / CityRT) ---------- */
+  /* ---------- 3) 📡 MONITOREO 911 DEL VALLE ---------- */
   const UNID_911 = [
     { id: 'camion', ic: '🚚', n: 'Balance', col: '#9bd341' },
     { id: 'tecnico', ic: '🛠️', n: 'Técnico', col: '#56c7ff' },
@@ -696,10 +696,10 @@
   }
   JE.modos.registrar({ id: 'monitoreo911', name: 'Monitoreo 911', cls: ModoMonitoreo911, emoji: '📡', icon: 'monitoreo',
     niveles: ['Mañana Tranquila', 'Mediodía Activo', 'Hora Pico 911'],
-    desc: 'Despacha camiones, técnicos, anfitriones y agentes en tiempo real sobre Medellín (estilo 911 Operator / CityRT).',
+    desc: 'Despacha camiones, técnicos, anfitriones y agentes en tiempo real sobre Medellín.',
     how: ['Elige la unidad correcta abajo y toca el incidente en el mapa.', 'Cada ícono indica qué unidad resuelve mejor la novedad.', 'Atiende los reportes antes de que se agote su anillo rojo.'] });
 
-  /* ---------- 4) 🏙️ EL PLANEADOR DEL VALLE (Cities: Skylines / Townscaper) ---------- */
+  /* ---------- 4) 🏙️ EL PLANEADOR DEL VALLE ---------- */
   const OBRAS_PL = [
     { id: 'estacion', ic: '🚲', n: 'Estación', cost: 25, cob: 18, aire: 8, col: '#9bd341' },
     { id: 'ciclo', ic: '🟢', n: 'Ciclorruta', cost: 20, cob: 14, aire: 12, col: '#56c7ff' },
@@ -798,10 +798,10 @@
   }
   JE.modos.registrar({ id: 'planeador', name: 'El Planeador', cls: ModoPlaneador, emoji: '🏙️', icon: 'mapa',
     niveles: ['Plan Centro', 'Red Metropolitana', 'Valle Sostenible'],
-    desc: 'Diseña la red de movilidad del Valle (Cities: Skylines / Townscaper): conecta estaciones, ciclorrutas y guayacanes.',
+    desc: 'Diseña la red de movilidad del Valle: conecta estaciones, ciclorrutas y guayacanes.',
     how: ['Elige una obra abajo y toca un sector del mapa para construirla.', 'Conectar sectores vecinos da bonos extra de red y aire limpio.', 'Alcanza la meta de cobertura antes de agotar el presupuesto.'] });
 
-  /* ---------- 5) 🚇 METRO 2D LATERAL (Tiny Rails / TrainChu) ---------- */
+  /* ---------- 5) 🚇 METRO 2D LATERAL ---------- */
   const EST_LINEA_A = ['Niquía', 'Bello', 'Madera', 'Acevedo', 'Tricentenario', 'Caribe', 'Universidad', 'Hospital', 'Prado', 'Parque Berrío', 'San Antonio', 'Alpujarra', 'Exposiciones', 'Industriales', 'Poblado', 'Aguacatala', 'Ayurá', 'Envigado', 'Itagüí', 'Sabaneta', 'La Estrella'];
   class MGMetro2D extends MG {
     constructor(parent, o = {}) {
@@ -932,10 +932,10 @@
   }
   JE.modos.registrar({ id: 'metro2d', name: 'Metro 2D Lateral', cls: ModoMetro2D, emoji: '🚇', icon: 'supervisor',
     niveles: ['Norte (Niquía–Acevedo)', 'Centro (Hospital–Alpujarra)', 'Sur (Poblado–La Estrella)'],
-    desc: 'Viaje lateral 2D contemplativo por la Línea A del Metro de Medellín (estilo Tiny Rails): frena exacto en cada andén.',
+    desc: 'Viaje lateral 2D contemplativo por la Línea A del Metro de Medellín: frena exacto en cada andén.',
     how: ['Mantén ▶ Acelerar en los tramos rectos y 🛑 Frenar al acercarte al andén.', 'Detente bajo la cubierta verde para recoger viajeros.', 'Disfruta el paisaje de las montañas del Valle al atardecer.'] });
 
-  /* ---------- 6) 🌅 BAJADA POR LAS PALMAS AL ATARDECER (Alto's Odyssey + Ley 1811) ---------- */
+  /* ---------- 6) 🌅 BAJADA POR LAS PALMAS AL ATARDECER (Ley 1811) ---------- */
   class MGPalmas extends MG {
     constructor(parent, o = {}) {
       super(parent, o);
@@ -1061,6 +1061,6 @@
   }
   JE.modos.registrar({ id: 'palmas', name: 'Bajada Las Palmas', cls: ModoPalmas, emoji: '🌅', icon: 'usuario',
     niveles: ['Mirador Las Palmas', 'Descenso El Poblado', 'Atardecer Completo'],
-    desc: 'Descenso lateral contemplativo al atardecer desde Las Palmas (estilo Alto\'s Odyssey + Ley 1811).',
+    desc: 'Descenso lateral contemplativo al atardecer desde Las Palmas con la Ley 1811 en cada curva.',
     how: ['Toca derecha (o Espacio) para saltar resaltos.', 'Mantén izquierda para moderar antes de las curvas cerradas.', 'Atrapa las brisas verdes y disfruta la puesta de sol sobre Medellín.'] });
 })();

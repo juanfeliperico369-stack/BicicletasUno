@@ -38,7 +38,7 @@ function rumboLibre({ Z, max = 180 }) {
 function registrar() {
   const B = ENCICLA3D.bici, J = ENCICLA3D.actores.jug, r = J.modelo.raiz, R = Game.mode.ride;
   if (window.__bici) window.__bici.vivo = false;
-  const w = window.__bici = { vivo: true, y0: r.position.y, maxY: 0, maxModelo: 0, maxCab: 0, maxPitch: 0, maxDerrape: 0, maxYaw: 0, maxCad: 0, maxRinde: 0, maxRazon: 0, maxAcc: 0, maxKmh: 0, maxV: 0, aMax: 0, flotantes: [], cuadros: 0, hist: [] };
+  const w = window.__bici = { vivo: true, y0: r.position.y, maxY: 0, maxModelo: 0, maxCab: 0, maxPitch: 0, maxDerrape: 0, maxYaw: 0, vFreno: null, giroFreno: 0, cuadrosFreno: 0, maxCad: 0, maxRinde: 0, maxRazon: 0, maxAcc: 0, maxKmh: 0, maxV: 0, aMax: 0, flotantes: [], cuadros: 0, hist: [] };
   const vistos = new Set();
   const f = () => {
     if (!w.vivo) return; requestAnimationFrame(f);
@@ -46,6 +46,7 @@ function registrar() {
     w.maxY = Math.max(w.maxY, b.y); w.maxModelo = Math.max(w.maxModelo, r.position.y - w.y0);
     w.maxCab = Math.max(w.maxCab, b.cab.arriba ? b.cab.ang : 0); w.maxPitch = Math.max(w.maxPitch, r.rotation.x);
     w.maxDerrape = Math.max(w.maxDerrape, Math.abs(b.derrape));
+    if (b.frenando) { w.cuadrosFreno++; if (w.vFreno == null) w.vFreno = m.v / m.maxCrudo; w.giroFreno = Math.max(w.giroFreno, Input.joy.on ? Math.abs(angDiff(R.p.a, Math.atan2(Input.joy.y - Input.joy.oy, Input.joy.x - Input.joy.ox) + (R.rot || 0))) : 0); }
     /* la cola que se va: el giro del modelo contra el rumbo del juego (giroDe de actores.js) */
     const psi = Math.atan2(-Math.cos(R.p.a), -Math.sin(R.p.a)); let dy = Math.abs(r.rotation.y - psi) % (2 * Math.PI); if (dy > Math.PI) dy = 2 * Math.PI - dy;
     w.maxYaw = Math.max(w.maxYaw, dy);
@@ -131,18 +132,18 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
        Ocho toques son 2 s: menos calle de la que hay libre */
     const toques = [];
     for (let i = 0; i < 8; i++) { toques.push(poner(2, P.cx, P.cy)); await p.waitForTimeout(70); toques.push(quitar(2)); await p.waitForTimeout(170); }
-    await Promise.all(toques);
+    /* 5 · el derrape: Frenar con la palanca de lado, rápido. Va pegado al último toque y el registro (que guarda los máximos) se lee
+       después: leerlo en medio tarda, y con la máquina lenta la bici ya casi no rodaba al frenar */
+    toques.push(mover(1, O.x - uy * 30, O.y + ux * 30), poner(2, F.cx, F.cy)); await Promise.all(toques);   // el pulgar, de lado (90°), y Frenar, a la vez
+    await quieta();
+    await quitarTodos();
     const g4 = await reg(), e4 = await estado();
     ok(g4.maxCad >= 0.6 && g4.maxRinde >= 1.4, 'Pedalear a toques sube la cadencia y lo que rinde la bici (hasta ' + g4.maxRinde.toFixed(2) + ' veces el paseo)', { cadencia: g4.maxCad, rinde: g4.maxRinde, aliento: e4.aliento });
     ok(g4.maxRazon >= 1.35 && g4.maxAcc >= 1.5, 'el original lo usa: su máxima y su aceleración crecen con lo que rinde', { maxima: g4.maxRazon, aceleracion: g4.maxAcc });
     ok(g4.aMax >= 1.2, 'y la bici acelera más que con el pedal de siempre (' + g4.aMax.toFixed(2) + ' veces su aceleración)', { aMax: g4.aMax, v: g4.maxV, kmh: g4.maxKmh, rumbo: ru.L });
 
-    /* 5 · el derrape: Frenar con la palanca de lado, rápido */
-    await Promise.all([mover(1, O.x - uy * 30, O.y + ux * 30), poner(2, F.cx, F.cy)]);   // el pulgar, de lado (90°), y Frenar, a la vez
-    await quieta();
-    await quitarTodos();
     const g5 = await reg(), e5 = await estado();
-    ok(e5.derrapes >= 1 && g5.maxDerrape >= 0.1, 'Frenar rápido y con la palanca de lado derrapa: la cola se va (' + Math.round(g5.maxDerrape * 57.3) + '°)', { derrapes: e5.derrapes, derrape: g5.maxDerrape, giroDelModelo: g5.maxYaw, vAlFrenar: g4.maxV });
+    ok(e5.derrapes >= 1 && g5.maxDerrape >= 0.1, 'Frenar rápido y con la palanca de lado derrapa: la cola se va (' + Math.round(g5.maxDerrape * 57.3) + '°)', { derrapes: e5.derrapes, derrape: g5.maxDerrape, giroDelModelo: g5.maxYaw, vMax: g4.maxV, vAlFrenar: g5.vFreno, palanca: g5.giroFreno, cuadrosFrenando: g5.cuadrosFreno, caidas: e5.caidas });
 
     /* 6 · el caballito: rodando, Saltar (Espacio) sostenido levanta la rueda; Pedalear sostenido la mantiene, y Frenar la baja */
     const ru2 = await p.evaluate(rumboLibre, { Z: Z_NORTE });

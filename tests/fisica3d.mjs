@@ -242,14 +242,22 @@ export async function probarFisica({ p, ctx, ok, espera, foto, Z_NORTE, log = co
     reja = plan3;
     const r3 = await manejar(plan3, 'hasta la reja', { llegar: 2.5, tope: 16 });
     ok(r3.llego, 'llega frente a la reja de un cerramiento (colegio, universidad, unidad deportiva o cementerio)', { reja: plan3.reja, ...r3 });
+    /* primero se detiene: si llega con impulso, con la máquina lenta (4 cuadros por segundo) daba la vuelta y solo rozaba la reja */
+    await espera(() => Game.mode.ride.p.v / PXM < 0.4, null, 15000);
     const B = plan3.reja, rm = plan3.rm, c0 = await estado();
-    /* el dedo empuja de frente contra la reja (hacia adentro del lote) mientras el juego corre 3 s de su reloj. Se mide lo más cerca
+    /* el dedo empuja de frente contra la reja (hacia adentro del lote) mientras el juego corre 6 s de su reloj. Se mide lo más cerca
        que pasa la bici de la reja (de cualquiera de sus tramos), cuánto rato queda pegada a ella y si el camino cruza alguna reja (el
        desatasque del original buscaba un hueco hacia donde se empuja, y del otro lado de la reja lo hay) */
-    let dx = -B.n[0], dy = B.n[1]; if (c0.rot) { const c = Math.cos(-c0.rot), n = Math.sin(-c0.rot); [dx, dy] = [dx * c - dy * n, dx * n + dy * c]; }
-    await dedo('touchStart', 150, 560); await dedo('touchMove', 150 + dx * 30, 560 + dy * 30);
-    const tFin = c0.t + 3, camino = [[c0.x, c0.z]];
-    for (let i = 0; i < 400; i++) { const e = await estado(); if (!e) break; camino.push([e.x, e.z]); if (e.t >= tFin && !e.pausa) break; await p.waitForTimeout(50); }
+    /* apunta al centro del tramo desde donde vaya la bici (llega a 2,5 m del frente, no siempre al mismo punto): con el rumbo fijo, si
+       quedaba corrida a un lado, empujaba contra el muro vecino y nunca tocaba la reja */
+    const mx = (B.a[0] + B.b[0]) / 2 - B.n[0] * 0.5, mz = (B.a[1] + B.b[1]) / 2 - B.n[1] * 0.5;
+    const hacia = async e => { let dx = mx - e.x, dy = -(mz - e.z); const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L; if (e.rot) { const c = Math.cos(-e.rot), n = Math.sin(-e.rot); [dx, dy] = [dx * c - dy * n, dx * n + dy * c]; } await dedo('touchMove', 150 + dx * 30, 560 + dy * 30); };
+    await dedo('touchStart', 150, 560); await hacia(c0);
+    /* el recorrido lo anota la página en cada cuadro: leído desde afuera, con la máquina lenta quedaban dos o tres puntos */
+    await p.evaluate(Z => { const w = window.__camino = { vivo: true, c: [] }, f = () => { if (!w.vivo) return; const P = Game.mode.ride.p; if (!Game.paused) w.c.push([P.x / PXM, Z - P.y / PXM]); requestAnimationFrame(f); }; f(); }, Z_NORTE);
+    const tFin = c0.t + 6;
+    for (let i = 0; i < 400; i++) { const e = await estado(); if (!e) break; if (e.t >= tFin && !e.pausa) break; await hacia(e); await p.waitForTimeout(50); }
+    const camino = await p.evaluate(() => { window.__camino.vivo = false; return window.__camino.c; });
     await dedo('touchEnd');
     const c1 = await estado(), golpe = c1.golpe && c1.golpe.t > c0.t, { cruces, menor, pegada } = await p.evaluate(contraRejas, { camino, rm });
     ok(golpe && cruces === 0 && pegada >= 3 && menor >= rm - 0.15, 'contra la reja la bici choca y no la atraviesa (lo más cerca: ' + menor + ' m de ella, radio ' + rm + ' m; cruces: ' + cruces + ')', { menor, pegada, cruces, golpe: c1.golpe, alto: B.alto, desatascos: c1.desatascos - c0.desatascos });

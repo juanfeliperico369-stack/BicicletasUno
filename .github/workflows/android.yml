@@ -104,4 +104,5 @@ jobs:
         run: |
           TAG="v$(node -p "require('./dist/build.json').version")"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "Juega EnCicla $TAG" --notes "APK de depuración de Juega EnCicla."
-          gh release upload "$TAG" "${{ steps.apk.outputs.path }}" --clobber
+          node tools/paquete-pc.mjs
+          gh release upload "$TAG" "${{ steps.apk.outputs.path }}" dist/pc/*.zip --clobber

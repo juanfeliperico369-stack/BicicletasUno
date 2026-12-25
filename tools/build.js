@@ -15,6 +15,9 @@ const VALLE = `const VALLE_META = ${rd('data/valle.json')};\nconst VALLE_BIN = '
 // guion del juego (contenido/guion/*.json): historia "Un día del valle", frases de la ciudad, tutor, fiestas y Metro
 const GDIR = path.join(ROOT, 'contenido', 'guion');
 const GUION = fs.existsSync(GDIR) ? Object.fromEntries(fs.readdirSync(GDIR).filter(f => f.endsWith('.json')).sort().map(f => [f.slice(0, -5), JSON.parse(fs.readFileSync(path.join(GDIR, f), 'utf8'))])) : {};
+// los idiomas (contenido/idiomas/*.txt): una fila por texto, columnas separadas por |
+const IDIR = path.join(ROOT, 'contenido', 'idiomas');
+const IDIOMAS = fs.existsSync(IDIR) ? Object.fromEntries(fs.readdirSync(IDIR).filter(f => f.endsWith('.txt')).sort().map(f => { const t = fs.readFileSync(path.join(IDIR, f), 'utf8').trim(), n = t.split('\n')[0].split('|').length; t.split('\n').forEach((l, i) => { if (l.split('|').length !== n) throw new Error(`${f}:${i + 1} tiene ${l.split('|').length} columnas y debe tener ${n}`); }); return [f.slice(0, -4), t]; })) : {};
 // Las capas opcionales se incrustan y el juego conserva su funcionamiento sin ellas.
 const CAPAS = require('./capas').obtener();
 // lo que va en alto (motor-valle/geo/alturas.py): tramos del metro en viaducto y puentes de las vías
@@ -36,7 +39,7 @@ const EDIF = (() => {
   const meta = { v: M.v, ligero: true, motor: M.motor, R: M.R, nx: M.nx, ny: M.ny, n: M.n, Q: M.Q, kinds: M.kinds, biomas: M.biomas, len: M.len, raw: M.raw, src: M.src };
   return `const EDIF_META = ${JSON.stringify(meta)};\nconst EDIF_BIN = '${comp.toString('base64')}';\n`;
 })();
-js = VALLE + EDIF + `const GUION = ${JSON.stringify(GUION)};\nconst CAPAS_EMBEBIDAS = ${JSON.stringify(CAPAS.data)};\nconst ALTURAS = ${ALT};\nconst MP_REAL = ${MPR};\nconst RED_M = ${REDM};\n` + js;
+js = VALLE + EDIF + `const GUION = ${JSON.stringify(GUION)};\nconst IDIOMAS = ${JSON.stringify(IDIOMAS)};\nconst CAPAS_EMBEBIDAS = ${JSON.stringify(CAPAS.data)};\nconst ALTURAS = ${ALT};\nconst MP_REAL = ${MPR};\nconst RED_M = ${REDM};\n` + js;
 const version = (js.match(/version: '([^']+)'/) || [])[1] || '0.0.0';
 const b64 = f => fs.readFileSync(path.join(SRC, 'assets', f)).toString('base64');
 const fonts = `@font-face{font-family:"Titulos";font-weight:300 700;font-stretch:75% 125%;src:url(data:font/woff2;base64,${b64('titulos.woff2')}) format("woff2");font-display:swap}@font-face{font-family:"Cuerpo";font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,${b64('cuerpo.woff2')}) format("woff2")}`;

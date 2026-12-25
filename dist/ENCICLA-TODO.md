@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v3.20.0 · compilado el 2026-12-25.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v4.0.0 · compilado el 2026-12-25.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v3.20.0)
+## 2.3 Estado actual (v4.0.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-25 | Claude Code | documento creado (v3.20.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-25 | Claude Code | documento creado (v4.0.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2264,6 +2264,27 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 # Anexo C · Bitácora de desarrollo
 
 ## BITÁCORA · Juega EnCicla
+
+### 25-dic-2026 · v4.0.0 (versionCode 40000) · el juego completo
+| Pedido | Estado |
+|---|---|
+| Simulador de red que ayude a saber dónde quiere la gente una estación | **Completado** (`99zz4`, `docs/SIMULADOR-DE-RED.md`) |
+| Comer, beber y ejercitarse, con efecto en el físico | **Completado** (`99zz5`) |
+| 100 niveles, temporadas, premios y empezar de cero | **Completado** (`99zz6`) |
+| Editor para crear carreras y compartirlas | **Completado** (`99zz7`) |
+| Historias para jugar con amigos | **Completado** (`99zz7`, `amigos.json`) |
+| Campaña interactiva con decisiones y origen del personaje | **Completado** (`99zz8`, `campana.json`) |
+| Cinemáticas en partes de la historia | **Completado** (`99zz8c`: 9 escenas, 22 tomas) |
+| Estética de novela gráfica | **Completado** en lo nuevo; las pantallas antiguas conservan la suya |
+| Una guía que acompañe y muestre las estaciones | **Completado** (`99zz8d-guia.js`, con cuerpo en 3D) |
+| Unir lo de la otra IA (3.19.0 y 3.20.0) | **Completado**; las ventas cuentan para el agua y el físico |
+| Idiomas | **En proceso**: interfaz en diez, campaña en español, inglés y portugués |
+| Paquete para Windows, Mac y Linux | **Completado** (`tools/paquete-pc.mjs`, en cada release) |
+| Quitar nombres de juegos ajenos de los textos | **Completado** |
+| Lanzamiento, comunidad e historia para leer | **Completado** (`docs/`) |
+
+- **Cambia:** quien empieza una partida nueva arranca con lo básico. A quien ya tenía partida se le respeta lo abierto, y «Todo liberado» sigue en Más.
+- **Sin compras ni anuncios:** EnCicla es pública y gratuita.
 
 ### 22-dic-2026 · v3.20.0 (versionCode 32000) · la bici de mundo abierto, las ventas y las canchas
 - **La bici de mundo abierto en 3D · Completado.** `src/3d/bici3d.js` sobre `src/3d/motor/comun/bici/pedaleo.js`: pedalear a toques, salto de conejo, caballito, derrape y caídas suaves que se pueden apagar. Su prueba: `tests/bici3d.mjs`.

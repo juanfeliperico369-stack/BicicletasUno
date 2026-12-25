@@ -42,10 +42,11 @@ const Tiendas = JE.tiendas = {
   rinde(t, p) { return Math.round(p.e * (p.casa === t.clase ? this.CASA : 1)); },
   comprar(M, t, id) {
     const p = this.CARTA.find(q => q.id === id); if (!p || !M || !M.ride) return false; const S = Save.data, e0 = M.energy;
-    if (e0 >= 99.5) { if (JE.ui) JE.ui.toast('💪 Tienes la energía llena: vuelve cuando la necesites'); return false; }
+    if (this.llena(M)) { if (JE.ui) JE.ui.toast('💪 Tienes la energía llena: vuelve cuando la necesites'); return false; }
     if (hojas() < p.hojas) { Snd.sfx('bad'); if (JE.ui) JE.ui.toast('🍃 ' + (p.hojas - hojas() === 1 ? 'Te falta 1 hoja' : 'Te faltan ' + (p.hojas - hojas()) + ' hojas') + '. Se recogen pedaleando por las ciclorrutas'); return false; }
     S.spent = (S.spent | 0) + p.hojas; return this._tomar(M, t, p.n, p.ic, this.rinde(t, p));
   },
+  llena(M) { return M.energy >= 99.5 && !(M.agua < 80); },   /* con sed se puede tomar aunque la energía esté llena */
   /* sin hojas y cansado: agua de la casa */
   invita(M) { return hojas() < 1 && M.energy < 40; },
   agua(M, t) { return this.invita(M) ? this._tomar(M, t, 'Vaso de agua', '💧', 25) : false; },
@@ -60,7 +61,7 @@ const Tiendas = JE.tiendas = {
     Game.paused = true; const seguir = () => { UI.closeModal(); Game.resume(); };
     const pinta = () => {
       const e = Math.round(M.energy), D = this.d(), H = hojas(), libre = this.invita(M);
-      const fila = p => { const r = this.rinde(t, p), casa = p.casa === t.clase, no = H < p.hojas || e >= 100; return `<button class="btn ${casa ? 'amb' : 'gh'}" data-tomar="${p.id}" ${no ? 'disabled' : ''} style="display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;text-align:left;min-height:56px;width:100%${no ? ';opacity:.55' : ''}"><span style="font-size:26px">${p.ic}</span><span><b>${esc(p.n)}</b>${casa ? ' ⭐' : ''}<br><small>+${r} de energía</small></span><b>🍃 ${p.hojas}</b></button>`; };
+      const fila = p => { const r = this.rinde(t, p), casa = p.casa === t.clase, no = H < p.hojas || this.llena(M); return `<button class="btn ${casa ? 'amb' : 'gh'}" data-tomar="${p.id}" ${no ? 'disabled' : ''} style="display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;text-align:left;min-height:56px;width:100%${no ? ';opacity:.55' : ''}"><span style="font-size:26px">${p.ic}</span><span><b>${esc(p.n)}</b>${casa ? ' ⭐' : ''}<br><small>+${r} de energía</small></span><b>🍃 ${p.hojas}</b></button>`; };
       UI.modal(`<h2>${t.ic} ${esc(t.name)}</h2><p class="m" style="margin:2px 0 8px">${esc(t.donde)} · tienes 🍃 ${H} ${H === 1 ? 'hoja' : 'hojas'}</p>
         <div role="meter" aria-label="Energía" aria-valuenow="${e}" aria-valuemin="0" aria-valuemax="100" style="height:16px;border-radius:8px;background:#0a234233;overflow:hidden;margin-bottom:4px"><div style="height:100%;width:${e}%;background:${e < 25 ? PAL.cor : e < 60 ? PAL.amb : PAL.vd}"></div></div>
         <p class="m" style="margin:0 0 10px">⚡ ${e} de 100</p>
