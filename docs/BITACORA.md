@@ -11,6 +11,7 @@
 - **Sin costo:** ninguna llamada de dibujo de más; el cuadro mide lo mismo que en la 4.0.0. En teléfonos sencillos la textura va a la mitad.
 - **Arreglado:** en el 3D las ventanas nunca se prendían de noche; ahora siguen la hora del juego.
 - **Arreglado:** al saltar lejos sin que la cámara llegara con el jugador, «Preparando el valle…» no terminaba nunca.
+- **Documentos al día:** ficha técnica nueva (`docs/FICHA-TECNICA-ENCICLA.md`), la biblia, el README y el plan por fases.
 - **Arreglado:** las dos APK se lanzaban a la vez y una fallaba al crear la publicación.
 
 ## 25-dic-2026 · v4.0.0 (versionCode 40000) · el juego completo

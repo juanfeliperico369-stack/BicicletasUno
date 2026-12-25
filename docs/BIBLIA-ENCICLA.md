@@ -1,6 +1,6 @@
 # La biblia de EnCicla
 
-> **Versión 3.20.0 · 22‑dic‑2026.** Juega EnCicla y EnCicla 3D en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
+> **Versión 4.1.0 · 25‑dic‑2026.** Juega EnCicla y EnCicla 3D en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
 > **Todo junto, con el código:** `node tools/biblia.mjs` arma un MD y un HTML únicos en `dist/biblia/`.
 > Quien lleva el proyecto empieza por `docs/RELEVO-SECCION-ENCICLA.md`. Si algo de aquí choca con un pedido del autor, manda el pedido.
 
@@ -22,8 +22,8 @@
 
 | | Web | APK de prueba |
 |---|---|---|
-| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.0.0/JuegaEnCicla-v4.0.0-debug.apk |
-| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.0.0/EnCicla3D-v4.0.0-debug.apk |
+| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.1.0/JuegaEnCicla-v4.1.0-debug.apk |
+| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.1.0/EnCicla3D-v4.1.0-debug.apk |
 
 ---
 
@@ -85,6 +85,7 @@ Los propósitos, como los presentó el 16‑dic:
 - **El transporte:** Metro A y B en viaducto, tranvía de Ayacucho, Metrocables y Metroplús con sus andenes reales (de El Metro), tráfico, semáforos, motos, buses y ciclistas.
 - **Las estaciones de EnCicla:** 133, **en posiciones aproximadas por barrio**. Con la lista oficial solo cambian sus coordenadas (`src/js/19-lugares.js`).
 - **La pendiente cuenta:** la bici pierde velocidad en subida, la eléctrica no, y en las bajadas fuertes hay que soltar.
+- **Los barrios en 3D:** cada uno con su carácter (ladrillo en Laureles, torres en El Poblado, colores en San Javier y Moravia, casonas en los parques de los municipios), con trece superficies de Medellín y las ventanas prendidas de noche.
 - **En EnCicla 3D:** el valle 3D (fachadas, rejas, puentes, ciclorrutas encima de la calle, luz que sigue el reloj del juego) con las estaciones de EnCicla y sus bicis de la simulación, y la física que choca con lo que se ve. La cámara arranca cenital y se ajusta hasta casi tercera persona. La firma de EnCicla en el acabado: tinta azul de noche, sombras azules y luces de ámbar.
 
 ---
@@ -93,7 +94,7 @@ Los propósitos, como los presentó el 16‑dic:
 
 | Capa | Tecnología |
 |---|---|
-| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 103 archivos en `src/js` (≈19.300 líneas) que se unen en un solo `<script>` |
+| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 111 archivos en `src/js` (≈20.400 líneas) que se unen en un solo `<script>` |
 | Datos | `src/data` (`valle.bin`, `vias.bin` y sus JSON), `contenido/guion` (los textos) |
 | Edición 3D | `src/3d` (8 módulos propios) sobre el motor 3D del repositorio (`src/3d/motor`) con three.js y WebGL |
 | Mapas | Python (`motor-valle/geo`), solo para preparar los datos |
@@ -149,7 +150,7 @@ Las del § 3 de `docs/RELEVO-SECCION-ENCICLA.md`. En corto: nada directo a `main
 ---
 
 ## 7. La seguridad
-`SECURITY.md`: no hay llaves en el repositorio, GitHub escanea secretos y no hay flujos peligrosos. Falta la firma estable de los APK, fijar `softprops/action-gh-release` a su commit, y los ajustes que solo puede hacer el titular.
+`SECURITY.md`: no hay llaves en el repositorio, GitHub escanea secretos y no hay flujos peligrosos. Falta la firma estable de los APK y los ajustes que solo puede hacer el titular.
 
 ---
 
@@ -162,7 +163,7 @@ Las del § 3 de `docs/RELEVO-SECCION-ENCICLA.md`. En corto: nada directo a `main
 ---
 
 ## 9. Lo que falta
-La lista en orden está en `docs/RELEVO-SECCION-ENCICLA.md` § 5: la firma de los APK, el mundo 3D nativo del repositorio, subir el commit de Run City, las pruebas en teléfonos y en red, los datos oficiales de las estaciones y las propuestas del autor para EnCicla como actividades jugables.
+La lista en orden está en `docs/RELEVO-SECCION-ENCICLA.md` § 5: la firma de los APK, las pruebas en teléfonos y en red, los datos oficiales de las estaciones, los textos largos en otros idiomas, validar la consulta con la entidad y preparar Google Play.
 
 ---
 
@@ -170,7 +171,9 @@ La lista en orden está en `docs/RELEVO-SECCION-ENCICLA.md` § 5: la firma de lo
 | Para | Lee |
 |---|---|
 | Continuar el proyecto | `docs/RELEVO-SECCION-ENCICLA.md` |
-| La ficha técnica entregada a TI | `docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md` |
+| La historia de la campaña | `docs/HISTORIA-LA-LIBRETA-DE-AMPARO.md` |
+| La ficha técnica al día | `docs/FICHA-TECNICA-ENCICLA.md` |
+| La ficha técnica entregada a TI el 17‑dic | `docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md` |
 | El código archivo por archivo y los detalles de cada oficio | `docs/GUIA.md` |
 | Todo lo que se ha hecho, versión por versión | `docs/BITACORA.md` |
 | Google Play | `docs/PLAY_STORE.md` |
