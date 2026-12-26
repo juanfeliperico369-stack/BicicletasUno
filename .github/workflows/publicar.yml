@@ -1,6 +1,6 @@
 # K-3 · OpenAI GPT-6 / Codex · EnCicla.
 # main -> gh-pages tras pruebas; ramas -> gh-pages-ensayo; /metro y /descargas intocables.
-# Desde la 3.11.1 publica también EnCicla 3D en /3d/ (tools/build-3d.mjs y tests/encicla3d.mjs).
+# Desde la 5.0.0 es un solo juego: el mapa 3D es una opción y va en la misma página; /3d/ solo lleva para allá (tools/build-3d.mjs).
 name: Publicar EnCicla con pruebas
 on:
   push:
@@ -36,28 +36,46 @@ jobs:
         run: node tests/tiendas-canchas.mjs
       - name: Exigir p95 menor que 50ms y peor cuadro menor que 120ms en 2km CPU×4
         run: node tests/benchmark-2km-gpt6.mjs --cpu=4 --km=2 --step=12 --assert
-      - name: EnCicla 3D, construida y probada (el juego entero, el valle 3D, las dos carreras y su ícono)
-        run: |
-          node tools/build-3d.mjs
-          node tests/encicla3d.mjs
-          cp -a dist/3d dist/web/3d
       - name: Comprobar salida web
         run: |
           test -s dist/web/index.html
           test -f dist/web/.nojekyll
           test -s dist/web/manifest.webmanifest
           test ! -e dist/web/metro
-          test -s dist/web/3d/index.html
+          test -s dist/web/e3d/encicla3d.js
+          test -s dist/web/motor/mundo/valle/ciudad/indice.json
+          grep -q 'name="valle3d"' dist/web/index.html
+          grep -q 'mapa=3d' dist/web/3d/index.html
           test -s dist/web/3d/sw.js
-          grep -q '<title>EnCicla 3D</title>' dist/web/3d/index.html
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: encicla-web-validado
           path: dist/web/
           include-hidden-files: true
           retention-days: 5
+  # el mapa 3D, jugado: cada parte en su propia máquina, para que el tiempo de una no le quite cuadros a otra
+  mapa3d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [mapa, fisica, bici, carreras]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Chromium y Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Compilar
+        run: node tools/build.js
+      - name: Jugar el mapa 3D
+        run: node tests/encicla3d.mjs --solo-${{ matrix.parte }}
   publicar:
-    needs: comprobar
+    needs: [comprobar, mapa3d]
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:

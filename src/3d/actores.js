@@ -1,4 +1,4 @@
-/* EnCicla 3D · lo que se mueve en el mapa, en 3D. Cada cuadro se lee del juego (Ride: sus listas, en px del mapa de EnCicla) y
+/* El mapa 3D · lo que se mueve en el mapa, en 3D. Cada cuadro se lee del juego (Ride: sus listas, en px del mapa de EnCicla) y
    se pone en el valle con los modelos de Run City. El juego no cambia: aquí solo se mira y se dibuja.
    - Tú: el cuerpo articulado de Run City (comun/modelos/personaje.js) con tu ropa de EnCicla (Art.me: piel, camisa, pantalón,
      casco y pelo) en tu vehículo de EnCicla: la bici verde, la eléctrica, el patinete, el monopatín, la tabla, los patines, a pie
@@ -230,7 +230,7 @@ export class Actores {
   /* la altura del suelo en un punto del mapa de EnCicla (en la calle; o en el puente si va arriba) */
   /* lo que cae en un sector aún sin armar (lejos) toma la altura del jugador: así nada queda 1 400 m bajo el valle */
   y(x, zv, arriba = false) { const h = this.m3.suelo(x, zv, arriba); return Number.isFinite(h) ? h : this.jugY != null ? this.jugY : 0; }
-  _err(k, e) { if (this.errores.has(k)) return; this.errores.add(k); try { (JE.errors || []).push('EnCicla 3D · ' + k + ': ' + e.message); } catch { } console.warn('EnCicla 3D · ' + k, e); }
+  _err(k, e) { if (this.errores.has(k)) return; this.errores.add(k); try { (JE.errors || []).push('mapa 3D · ' + k + ': ' + e.message); } catch { } console.warn('Mapa 3D · ' + k, e); }
 
   /* ---------- tú ---------- */
   /* el color del cuadro de tu vehículo, como en EnCicla (99o): la bici del préstamo es verde y la tuya del color que elegiste */

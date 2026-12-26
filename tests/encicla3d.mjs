@@ -1,47 +1,44 @@
 #!/usr/bin/env node
-/* Prueba de EnCicla 3D (dist/3d, de node tools/build-3d.mjs). Es honesta: entra por los botones del juego (▶ Jugar, 🏆 Escalafón,
-   el nivel y ▶ Jugar), maneja con el teclado, espera por estado (nunca por tiempo) y no mueve al jugador a mano.
-   Comprueba lo que pidió el autor el 9‑dic‑2026:
-   - es Juega EnCicla entero: el mismo código del juego, byte a byte, más la capa 3D; su portada con el Escalafón; su ícono;
+/* Prueba del mapa 3D de Juega EnCicla (dist/web, de node tools/build.js). Es honesta: entra por los botones del juego (▶ Jugar,
+   🏆 Escalafón, el nivel y ▶ Jugar), maneja con el teclado, espera por estado (nunca por tiempo) y no mueve al jugador a mano.
+   Comprueba:
+   - que es un solo juego: una página, un nombre, un ícono, y el 3D como opción del mapa, que se cambia en plena partida; sin
+     escogerlo no se descarga nada suyo, y si no llega se sigue con el mapa dibujado;
    - el mapa jugable es el valle 3D, y nada del 2D queda encima del jugador (el lienzo del juego es transparente donde estás);
    - las dos carreras de las ciclorrutas corren en el valle 3D, con la cámara detrás;
    - (13‑dic, B2) la Carrera 3D es el sin fin de Run Scooter: sus 4 carriles, sus obstáculos y su bot, en la calle de verdad;
    - sin «Orbe» ni «Run City» a la vista, sin errores y con el guardado de siempre (juegaencicla.v1).
    - (12‑dic, B1) en la ciudad se choca con el valle: las calles angostas y las laderas se recorren con el dedo sin quedar
      atrapado, y una reja de colegio no se atraviesa (tests/fisica3d.mjs).
-   Uso: node tests/encicla3d.mjs [--capturas] [--solo-fisica | --solo-bici | --solo-carreras]   (antes: node tools/build.js && node tools/build-3d.mjs) */
+   Uso: node tests/encicla3d.mjs [--capturas] [--solo-mapa | --solo-fisica | --solo-bici | --solo-carreras]   (antes: node tools/build.js) */
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http';
-import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
+import { fileURLToPath } from 'node:url';
 import { probarFisica } from './fisica3d.mjs';
 import { probarBici } from './bici3d.mjs';
 
 const require = createRequire(import.meta.url), { chromium } = require('playwright');
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIR = path.join(ROOT, 'dist', '3d'), WEB = path.join(ROOT, 'dist', 'web');
-const OUT = path.join(ROOT, 'tests', 'out'), CAPTURAS = process.argv.includes('--capturas'), SOLO_FISICA = process.argv.includes('--solo-fisica'), SOLO_CARRERAS = process.argv.includes('--solo-carreras'), SOLO_BICI = process.argv.includes('--solo-bici'); fs.mkdirSync(OUT, { recursive: true });
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIR = path.join(ROOT, 'dist', 'web');
+const OUT = path.join(ROOT, 'tests', 'out'), CAPTURAS = process.argv.includes('--capturas'), SOLO_FISICA = process.argv.includes('--solo-fisica'), SOLO_CARRERAS = process.argv.includes('--solo-carreras'), SOLO_BICI = process.argv.includes('--solo-bici'), SOLO_MAPA = process.argv.includes('--solo-mapa'); fs.mkdirSync(OUT, { recursive: true });
 let fallas = 0; const ok = (c, m, extra) => { console.log((c ? '  ✓ ' : '  ✗ ') + m + (extra !== undefined ? ' ' + JSON.stringify(extra) : '')); if (!c) fallas++; };
 const t0 = Date.now(), seg = () => ((Date.now() - t0) / 1000).toFixed(0) + ' s';
-if (!fs.existsSync(path.join(DIR, 'index.html'))) { console.error('✗ falta dist/3d: node tools/build.js && node tools/build-3d.mjs'); process.exit(1); }
+if (!fs.existsSync(path.join(DIR, 'e3d', 'encicla3d.js'))) { console.error('✗ falta el mapa 3D en dist/web: node tools/build.js'); process.exit(1); }
 
-console.log('1) La página: Juega EnCicla entero, con su título y su ícono');
-const html3 = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8'), htmlW = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
-const scripts = h => [...h.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map(m => m[1]);
-const s3 = scripts(html3), sW = scripts(htmlW);
-ok(s3.length === sW.length && s3.every((s, i) => s === sW[i]), 'el código del juego es el de Juega EnCicla, byte a byte (' + sW.length + ' bloques, ' + (sW.join('').length / 1048576).toFixed(1) + ' MB)');
-const externos = [...html3.matchAll(/<script[^>]*\bsrc="([^"]+)"/g)].map(m => m[1]);
-ok(externos.length === 1 && externos[0] === 'e3d/encicla3d.js', 'lo único que se suma es la capa 3D', externos);
+console.log('1) Un solo juego: una página, un nombre y el 3D como opción');
+const html = fs.readFileSync(path.join(DIR, 'index.html'), 'utf8');
+ok(/<title>Juega EnCicla<\/title>/.test(html) && !/EnCicla 3D<\/(title|h1)>|e3d-marca/.test(html), 'la página se llama «Juega EnCicla», sin edición aparte');
+ok(/<meta name="valle3d" content="e3d\/encicla3d\.js">/.test(html) && !/<script[^>]*\bsrc=/.test(html), 'la página sabe dónde está el mapa 3D y no carga nada suyo por su cuenta');
 const man = JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.webmanifest'), 'utf8'));
-const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
-const ICONO = path.join(ROOT, 'app', 'android', 'app', 'src', 'main', 'res', 'mipmap-xxxhdpi', 'ic_launcher.png');
-ok(man.name === 'EnCicla 3D' && /<title>EnCicla 3D<\/title>/.test(html3), 'se llama «EnCicla 3D»', { manifiesto: man.name });
-ok(sha(path.join(DIR, man.icons[0].src)) === sha(ICONO), 'su ícono es el de la app de EnCicla, no el de Run City');
+ok(man.name === 'Juega EnCicla' && !fs.existsSync(path.join(DIR, '3d', 'manifest.webmanifest')), 'una sola app instalable', { manifiesto: man.name });
 const capa = fs.readdirSync(path.join(DIR, 'e3d')).map(f => fs.readFileSync(path.join(DIR, 'e3d', f), 'utf8')).join('\n');
 const textos = [...capa.matchAll(/(['"`])((?:(?!\1)[^\\\n]|\\.){3,})\1/g)].map(m => m[2]).filter(t => /\s/.test(t) && !/^[.#\w-]+[{:\s]/.test(t));
 ok(!textos.some(t => /Orbe|Run City/i.test(t)), 'la capa 3D no le muestra «Orbe» ni «Run City» al jugador', textos.filter(t => /Orbe|Run City/i.test(t)).slice(0, 3));
 
 /* un servidor de la carpeta, como GitHub Pages */
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml', '.css': 'text/css', '.woff2': 'font/woff2' };
+const pedidos = []; let sin3D = false;
 const srv = http.createServer((q, r) => {
   let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html';
+  if (/\/(e3d|motor)\//.test(p)) { pedidos.push(p); if (sin3D) { r.writeHead(404); r.end(); return; } }
   const f = path.join(DIR, path.normalize(p).replace(/^(\.\.[/\\])+/, ''));
   if (!f.startsWith(DIR)) { r.writeHead(403); r.end(); return; }
   fs.stat(f, (e, st) => { if (e || !st.isFile()) { r.writeHead(404); r.end(); return; } r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream', 'content-length': st.size }); fs.createReadStream(f).pipe(r); });
@@ -101,11 +98,31 @@ const alEscalafon = async () => {
 };
 const Z_NORTE = (6.46 - 6.015) * 110574;   // el norte del valle (src/3d/mundo3d.js): la escena va en metros desde ahí
 
+/* el mapa se cambia en la pausa y la partida sigue: el mismo modo, el mismo puntaje y el mismo sitio */
+async function probarMapas() {
+  console.log('3b) Cambiar de mapa en plena partida');
+  const donde = () => p.evaluate(() => { const M = Game.mode, P = M.ride.p; M._marca = M._marca || Math.random(); return { marca: M._marca, x: P.x / PXM, y: P.y / PXM, choca: M.ride.blocked(P.x, P.y, M.ride.stats_().r), capa: ENCICLA3D.estado.capa, valle: getComputedStyle(document.getElementById('e3d')).display, gfx: GFX() }; });
+  const cambiar = async k => { await p.click('#bPause'); await p.click('#pMapa [data-mapa="' + k + '"]'); await p.click('#pGo'); await espera(m => !Game.paused && Mapa.modo() === m && (m === '3d') === (ENCICLA3D.estado.capa === 'ciudad'), k, 60000); return donde(); };
+  const a = await donde(), d = await cambiar('2d'), x = await cambiar('pixel'), t = await cambiar('3d'), cerca = (q, w) => Math.hypot(q.x - w.x, q.y - w.y) < 110;
+  ok(d.marca === a.marca && d.capa === null && d.valle === 'none' && d.gfx === '3d' && !d.choca && cerca(a, d), 'de 3D a dibujado: la misma partida, sin quedar metido en una pared', d);
+  ok(x.marca === a.marca && x.gfx === 'pixel' && x.valle === 'none', 'a pixel', { gfx: x.gfx });
+  ok(t.marca === a.marca && t.capa === 'ciudad' && t.valle === 'block' && cerca(d, t), 'y de vuelta al 3D', { capa: t.capa });
+  /* otra persona, con el mapa dibujado: no se pide ni un archivo del 3D; y si el 3D no llega, se sigue jugando en el dibujado */
+  const c2 = await b.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }), q = await c2.newPage(), n0 = pedidos.length;
+  await q.goto(URL0 + '?mapa=2d'); await q.waitForFunction(() => window.JE && JE.ready); await q.click('#bPlay'); await q.waitForFunction(() => Game.mode && Game.mode.t > 0.5);
+  ok(pedidos.length === n0 && await q.evaluate(() => !window.ENCICLA3D), 'con el mapa dibujado no se descarga nada del 3D');
+  sin3D = true; await q.evaluate(() => Mapa.poner('3d')); const t1 = await q.evaluate(() => Game.mode.t);
+  const sigue = await q.waitForFunction(t => Mapa.estado === 'falla' && Mapa.modo() === '2d' && !Game.paused && Game.mode.t > t + 0.3, t1, { timeout: 20000 }).then(() => true, () => false);
+  ok(sigue, 'si los archivos del 3D no llegan, la partida sigue en el mapa dibujado'); sin3D = false;
+  await q.evaluate(() => Mapa.poner('3d')); ok(await q.waitForFunction(() => window.ENCICLA3D && ENCICLA3D.estado.capa === 'ciudad' && !Game.paused, null, { timeout: 120000 }).then(() => true, () => false), 'y al escogerlo otra vez, entra');
+  await c2.close();
+}
+
 try {
   console.log('2) La portada de siempre, con el Escalafón');
-  await p.goto(URL0); ok(await espera(() => window.JE && JE.ready, null, 90000), 'el juego arranca (' + seg() + ')');
-  const portada = await p.evaluate(() => ({ titulo: document.title, h1: [...document.querySelectorAll('#sCover h1')].map(h => h.textContent).join(' '), visible: !!document.getElementById('sCover').offsetParent, capa: !!window.ENCICLA3D }));
-  ok(portada.visible && portada.titulo === 'EnCicla 3D' && /EnCicla 3D/.test(portada.h1), 'la portada dice «EnCicla 3D»', portada);
+  await p.goto(URL0 + '3d/'); ok(await espera(() => window.JE && JE.ready, null, 90000), 'la dirección de antes (/3d/) abre el juego con el 3D escogido (' + seg() + ')', p.url().replace(URL0, '/'));
+  const portada = await p.evaluate(() => ({ titulo: document.title, h1: [...document.querySelectorAll('#sCover h1')].map(h => h.textContent).join(' '), visible: !!document.getElementById('sCover').offsetParent, mapas: [...document.querySelectorAll('#mapaPortada [data-mapa]')].map(b => b.textContent + (b.classList.contains('on') ? '*' : '')).join(' ') }));
+  ok(portada.visible && portada.titulo === 'Juega EnCicla' && portada.mapas === '3D* Dibujado Pixel', 'la portada deja escoger el mapa: 3D, dibujado o pixel', portada);
   const play = await tam('#bPlay'), esc = await tam('#bOficios');
   ok(play && play.visible && esc && esc.visible && Math.min(play.h, esc.h) >= 44, '▶ Jugar y 🏆 Escalafón en la portada, de 44 px o más', { play, esc });
   ok(!(await aLaVista()), 'sin «Orbe» ni «Run City» en la portada');
@@ -136,12 +153,13 @@ try {
   const sigue = await p.evaluate(Z_NORTE => { const R = Game.mode.ride, J = ENCICLA3D.actores.jug.modelo.raiz.position, k = typeof PXM !== 'undefined' ? PXM : 1.6; return { m: +Math.hypot(J.x - R.p.x / k, J.z - (R.p.y / k - Z_NORTE)).toFixed(2) }; }, Z_NORTE);
   ok(anduvo && sigue.m < 2, 'con ⬆ el ciclista avanza por el valle y el 3D lo sigue (menos de 2 m de diferencia)', sigue);
   await foto('3-manejando');
-  if (!SOLO_BICI) await probarFisica({ p, ctx, ok, espera, foto, Z_NORTE });
-  if (!SOLO_FISICA) await probarBici({ p, ctx, ok, espera, foto, Z_NORTE });
+  if (!SOLO_FISICA && !SOLO_BICI) await probarMapas();
+  if (!SOLO_BICI && !SOLO_MAPA) await probarFisica({ p, ctx, ok, espera, foto, Z_NORTE });
+  if (!SOLO_FISICA && !SOLO_MAPA) await probarBici({ p, ctx, ok, espera, foto, Z_NORTE });
   ok(await salir(), 'al terminar vuelves a los menús de siempre y el valle se esconde');
   }
 
-  for (const [rol, nombre, tipo] of SOLO_FISICA || SOLO_BICI ? [] : [['run3d', 'Run EnCicla 3D', 'Carrera 3D'], ['ciclovia', 'Carrera de la ciclorruta', 'Carrera de la ciclorruta']]) {
+  for (const [rol, nombre, tipo] of SOLO_FISICA || SOLO_BICI || SOLO_MAPA ? [] : [['run3d', 'Run EnCicla 3D', 'Carrera 3D'], ['ciclovia', 'Carrera de la ciclorruta', 'Carrera de la ciclorruta']]) {
     console.log('4) ' + nombre + ', desde el Escalafón');
     await alEscalafon();
     const boton = `button[data-juego="${rol}"][data-lv="1"]`, seccion = '#tab-ruta details.ruta-sec[data-sec="accion"]';
@@ -181,5 +199,5 @@ try {
   console.log('     cuadro 3D de la ciudad: ' + fin.ms + ' ms en promedio (WebGL por software)');
 } catch (e) { ok(false, 'la prueba se detuvo: ' + e.message.split('\n')[0]); await foto('error').catch(() => {}); }
 await b.close(); srv.close();
-console.log(fallas ? '\n✗ ' + fallas + ' FALLAS (' + seg() + ')' : '\n✓ EnCicla 3D: todo en verde (' + seg() + ')');
+console.log(fallas ? '\n✗ ' + fallas + ' FALLAS (' + seg() + ')' : '\n✓ Mapa 3D: todo en verde (' + seg() + ')');
 process.exit(fallas ? 1 : 0);

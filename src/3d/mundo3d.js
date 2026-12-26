@@ -1,4 +1,4 @@
-/* EnCicla 3D · el mundo: el valle 3D de Run City (su motor three.js, sus sectores, su luz y su acabado), en un lienzo WebGL
+/* El mapa 3D · el mundo: el valle 3D de Run City (su motor three.js, sus sectores, su luz y su acabado), en un lienzo WebGL
    debajo del lienzo del juego. El lienzo del juego queda para la interfaz (el tablero, el minimapa, los letreros y los botones).
    - El valle es el de Run City tal cual, con dos cosas de EnCicla: sus estaciones (las dibuja actores.js, con las bicis que hay
      de verdad en cada una) y sus semáforos (los de EnCicla, que son los que paran a los carros y cuentan los pasos en rojo). Por
@@ -66,7 +66,7 @@ export class Mundo3D {
       if (m.mar) m.mar.visible = false; m.conMar = false;
       await m.asegurar(x, zv, progreso);
       this.listo = true;
-    } catch (err) { this.error = err; console.error('EnCicla 3D · el valle:', err); }
+    } catch (err) { this.error = err; console.error('Mapa 3D · el valle:', err); }
   }
   /* ¿está armado el sector de este punto? */
   armado(x, zv) { const m = this.mundo; return !!(this.listo && m && m.sectores.get(m.idSector(x, zv))); }

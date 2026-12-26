@@ -1,4 +1,4 @@
-/* EnCicla 3D · la bici de mundo abierto: la arrancada a toques, el salto de conejo, el caballito, el derrape y las caídas suaves.
+/* El mapa 3D · la bici de mundo abierto: la arrancada a toques, el salto de conejo, el caballito, el derrape y las caídas suaves.
    La lógica es la de Run City (comun/bici/pedaleo.js, con su prueba juego/pruebas/bici-pedaleo.mjs): la potencia de verdad en el
    aire de Medellín, la cadencia a toques, el aliento, el salto de conejo, el caballito, el derrape, el rebufo y las caídas suaves.
    Aquí va encima de la lógica del original, solo en la ciudad 3D, en la bici y para quien juega. No toca al bot ni a las pruebas
@@ -325,11 +325,11 @@ export function instalarBici({ E3D, M3 }) {
         const S = Save.data.settings, cerrar = document.getElementById('mClose'), fila = cerrar && cerrar.closest('.col');
         if (!fila || document.getElementById('b3dCaidas')) return r;
         const box = document.createElement('div'); box.id = 'b3dCaidas';
-        box.innerHTML = '<p class="pag">🚲 Caídas en la bici (EnCicla 3D)</p><div class="seg wrap">' + [[1, 'Sí'], [0, 'No']].map(([v, n]) => '<button data-b3d="' + v + '" class="' + ((S.caidas3d === false ? 0 : 1) === v ? 'on' : '') + '">' + n + '</button>').join('') + '</div>'
+        box.innerHTML = '<p class="pag">🚲 Caídas en la bici (mapa 3D)</p><div class="seg wrap">' + [[1, 'Sí'], [0, 'No']].map(([v, n]) => '<button data-b3d="' + v + '" class="' + ((S.caidas3d === false ? 0 : 1) === v ? 'on' : '') + '">' + n + '</button>').join('') + '</div>'
           + '<p class="m" style="font-size:12.5px;margin-top:6px">En la ciudad 3D, con la bici: <b>Pedalear</b> sostenido pasea y tocado seguido arranca (las flechas o J, tocadas otra vez); <b>Saltar</b> sostenido salta más alto y, rodando, levanta la rueda (Espacio sostenido: tocado sigue siendo el timbre); <b>Frenar</b> con la palanca de lado derrapa (B).</p>';
         fila.before(box);
         box.querySelectorAll('[data-b3d]').forEach(b => b.onclick = () => { S.caidas3d = b.dataset.b3d === '1'; bici.caidas = S.caidas3d; Save.save(); Snd.sfx('tap'); this.controles(inGame); });
-      } catch (e) { console.warn('EnCicla 3D, la bici en Controles:', e); }
+      } catch (e) { console.warn('Mapa 3D, la bici en Controles:', e); }
       return r;
     };
   }

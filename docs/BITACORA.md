@@ -1,5 +1,20 @@
 # BITÁCORA · Juega EnCicla
 
+## 26-dic-2026 · v5.0.0 (versionCode 50000) · un solo juego
+| Pedido | Estado |
+|---|---|
+| Evitar dos versiones: la definitiva, que une la original y la 3D | **Completado** |
+| Que el tipo de mapa sea opcional | **Completado**: 3D, dibujado o pixel |
+| Todo nativo, único y completo | **Completado** en web, Android y computador; falta probarlo en teléfonos |
+
+- **El mapa a escoger** (`src/js/99zz9a-mapa.js`): en la portada, en la pausa y en Más. Se cambia en plena partida y sigue el mismo turno, puntaje y sitio; si la calle del otro mapa no coincide, sales a la más cercana. Sin escoger, el juego usa el 3D si el equipo puede con él. Hay un ajuste de detalle del 3D.
+- **El 3D es parte del juego:** `src/3d` pregunta si le toca el cuadro y, si no, deja pasar al original. No se descarga hasta escogerlo; si no llega, se sigue en el dibujado y se puede volver a intentar.
+- **Una página:** `/3d/` lleva al juego con el 3D escogido y retira su service worker viejo. El nuevo guarda el 3D aparte: una versión que no cambie el valle no obliga a bajarlo otra vez.
+- **Una app:** `com.juanfeliperico.juegaencicla`, con los tres mapas. Se retiraron `android-3d.yml` y `tools/app-3d.mjs`. Quien tenga la app EnCicla 3D pasa su partida con Exportar e Importar.
+- **Computador:** el ZIP trae el 3D y se abre con doble clic, sin servidor.
+- **Limpieza en Más:** se fueron las seis cámaras y la vista panorámica, que ya no hacían nada desde la cámara única.
+- **Publicación:** la 4.2.1 falló a la primera porque la prueba de física no alcanzó en un servidor lento, y salió al relanzarla. Las pruebas del 3D corren ahora en cuatro máquinas a la vez, y la app reintenta si Maven rechaza la descarga.
+
 ## 26-dic-2026 · v4.2.1 (versionCode 40201) · lista para Google Play
 - **Pedido:** revisar las ramas viejas, terminar lo que tuvieran pendiente y dejar todo listo · **Completado** en lo que depende del código.
 - **Android 16:** compila y apunta a la API 36, que Google Play exige desde el 31‑ago‑2026. Con los secretos de firma, los dos flujos publican también el paquete AAB, firmado y comprobado.

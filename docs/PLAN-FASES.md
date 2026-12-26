@@ -1,4 +1,4 @@
-# Juega EnCicla y EnCicla 3D · el plan por fases (20‑dic‑2026)
+# Juega EnCicla · el plan por fases (20‑dic‑2026)
 
 > Lo dejó el Claude central (el motor) por pedido del autor: **esta sección se encarga de su juego**. Es una base para que la sección la ajuste con lo que sabe de su juego. Es flexible: las ideas nuevas y los fallos entran en la fase que toque.
 

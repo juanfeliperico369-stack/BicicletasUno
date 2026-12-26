@@ -3276,3 +3276,9 @@ Vista|View
 Zona|Zone
 sábado # de diciembre|Saturday, December #
 # a. m. a # p. m. y recibe hasta las # p. m.|# a.m. to # p.m. and receives until # p.m.
+Calles, edificios y ciclorrutas en 3D|Streets, buildings and bike lanes in 3D
+Mapa dibujado. En la pausa puedes volver al 3D|Illustrated map. You can go back to 3D from the pause menu
+Es la misma partida con otro dibujo. El dibujado gasta menos batería y datos|The same game, drawn differently. The illustrated map uses less battery and data
+Este equipo no tiene WebGL, que el mapa 3D necesita|This device has no WebGL, which the 3D map needs
+El mapa 3D viene en la app y en la página del juego|The 3D map comes with the app and the game's website
+Bájalo si se siente lento. Al cambiarlo, el juego se vuelve a abrir|Lower it if the game feels slow. The game reopens when you change it

@@ -54,3 +54,26 @@ jobs:
           path: tests/out/
           if-no-files-found: ignore
           retention-days: 7
+
+  # el mapa 3D, antes de unir: cada parte en su propia máquina
+  mapa3d:
+    if: github.event_name != 'push'   # en main las corre publicar.yml
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [mapa, fisica, bici, carreras]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Chromium y Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Compilar
+        run: node tools/build.js
+      - name: Jugar el mapa 3D
+        run: node tests/encicla3d.mjs --solo-${{ matrix.parte }}
