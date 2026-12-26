@@ -18,5 +18,10 @@ La portada es excelente: identidad, luces de Navidad, jerarquía clara. «Jugar�
 - **Ayudas y accesos:** `?unlock=1` y «Todo liberado» abren todo; quitan sentido a los premios. Decidir si es a propósito.
 - **Campaña (C, lectura):** el capítulo avanza aunque no se logre, y el juego lo dice. Es una decisión amable; conviene que lograrlo se note. Cerrar el planeador también da por hecho el capítulo (`99zz8-campana.js:80`), sin jugarlo (**D**).
 
+## Segunda pasada: cada oficio jugado por el robot
+Los 30 modos, en sus turnos: 76 partidas simuladas, sin ningún error del programa (C). Esto prueba que no se caen, **no** que sean divertidos ni que las metas se puedan cumplir. Modo libre y algunos turnos de balance no terminan en el tiempo simulado; no se cuenta como falla.
+
+- **Opinión:** «Salir del turno» no pide confirmación; salirse antes de perder evita que se corte la racha (**D**).
+
 ## Primer cambio que haría
 «Jugar» → viaje de dos minutos: estación cercana, prestar, 300 m por ciclorruta, devolver. Después, mundo libre.

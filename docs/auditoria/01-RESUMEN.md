@@ -20,7 +20,7 @@ Varias se apoyan en lectura parcial (ver `00-ESTADO.md`).
 | Idiomas | 5 | Diez en la interfaz, con restos en español e inglés mezclados | Cerrar los textos sueltos y revisión nativa |
 | Arte | 7 | Portada y cinemáticas muy buenas; el mapa pixel baja el conjunto | Unificar o retirar el pixel |
 | Sonido | sin nota | No se pudo oír | |
-| Interfaz | 6 | Menús limpios; en juego, fichas diminutas e íconos sin explicar | Agrandar y rotular |
+| Interfaz | 5 | Menús limpios, pero en el celular hay opciones recortadas; fichas diminutas e íconos sin explicar | Arreglar los recortes, agrandar y rotular |
 | Accesibilidad | 5 | Tiene contraste alto, daltonismo, texto grande y ritmo; quedan letras de 9 a 11 px | Mínimo de 12–14 px y prueba con TalkBack |
 | Seguridad | 6 | Sin servidor ni rastreo; falta validar lo importado | Validar todo lo que se importa |
 | Documentación | 6 | Abundante y franca; pesada, repetida y a veces desfasada | Una sola fuente corta |
@@ -39,6 +39,12 @@ Varias se apoyan en lectura parcial (ver `00-ESTADO.md`).
 3. Un guardado ilegible se reemplaza por uno nuevo sin avisar (E-003).
 4. En festivos el juego anuncia servicio que no existe (E-004).
 5. El juego anuncia «Donaciones: próximamente» a nombre de EnCicla (E-006).
+
+## Hallado en la segunda pasada
+- El mapa «Pixel» queda fuera de la pantalla en el celular (E-021).
+- El «reto del día» cambia según el jugador (E-020).
+- Las frases de los personajes no se traducen (E-022).
+- «Planea la red» se puede trabar (E-018).
 
 ## Qué hacer primero
 E-001, E-002, E-003, E-006, E-004 y E-005, en ese orden. Ver `10-PLAN-DE-ARREGLOS.md`.

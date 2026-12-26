@@ -8,7 +8,7 @@
 | Inventario y documentos base | Parcial | `GUIA.md`, `HISTORIA` y casi toda `BITACORA.md` no se leyeron |
 | Compilar y probar | Hecho | |
 | Primera impresión y juego | Parcial | No se jugaron turnos completos, campaña completa, niveles, multijugador ni editor de carreras de punta a punta |
-| Código | **Parcial (lo más pendiente)** | Ver cobertura |
+| Código | **Parcial** | Ver cobertura: una sexta parte leída entera |
 | Seguridad | Parcial | Revisar `src/3d`, Bluetooth nativo y el resto de `innerHTML` |
 | Rendimiento | Parcial | Sin teléfono real, sin prueba de 20 minutos, 3D sin medir |
 | Verosimilitud | Parcial | Calles, barrios, relieve, Metro y cables sin contrastar |
@@ -16,7 +16,7 @@
 | Arte e interfaz | Parcial | Sonido sin oír |
 | Destino y negocio | Entregado en privado | |
 
-**Próximo paso:** terminar la lectura de código (`30-ride`, `50-modes`, `60-ui`, `99zz4-planeacion`, `src/3d`), jugar la campaña completa y probar en dos teléfonos reales.
+**Próximo paso:** probar en dos teléfonos reales y jugar la campaña completa; la lectura del código restante queda pendiente.
 
 ## Cobertura real
 El encargo pedía leer entero todo el código propio. **No se cumplió.** `src/js` tiene 112 archivos, unas 20.200 líneas muy largas (1,9 MB).
@@ -30,7 +30,9 @@ El encargo pedía leer entero todo el código propio. **No se cumplió.** `src/j
 
 **Segunda pasada (26-dic):** leídos enteros `99zz4-planeacion.js`, `99zz6-viaje.js` y `99zz8-campana.js`; salieron E-018 y E-019. Además, las 46 combinaciones de oficio y turno que usan los 100 niveles arrancan sin errores (no se jugaron hasta el final).
 
-Por volumen, lo leído es una fracción pequeña del código (del orden de una décima parte o menos; estimación). Puede haber fallas serias que no aparecen aquí.
+**Cierre de la segunda pasada (26-dic):** además se leyeron enteros `30-ride.js`, `50-modes.js`, `60-ui.js`, `65-extra.js`, `76-red-libre.js` y `3d/mundo3d.js`; por partes `69-libre.js`, `99p`, `3d/fisica3d.js` y `3d/encicla3d.js`. Se recorrieron 76 partidas automáticas (30 modos), 36 pantallas en cuatro tamaños y los 10 idiomas. Salieron E-020 a E-023.
+
+Por volumen, los archivos de `src/js` leídos enteros suman 322 KB de 1.951 KB: **cerca de una sexta parte**. El resto se revisó solo con el analizador, búsquedas y las pruebas de uso. No es una lectura completa; puede haber fallas que no aparecen aquí.
 
 ## Lo que no se pudo probar
 | Qué | Por qué | Qué se necesita |

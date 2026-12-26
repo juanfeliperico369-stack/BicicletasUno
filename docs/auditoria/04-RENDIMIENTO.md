@@ -28,5 +28,8 @@
 4. El tablero se rehace seguido (las metas, 8 veces en 3 s). Menos tirones y toques perdidos.
 5. 16 capas en `Ride.update` y 14 en `drawGround`. Ganancia probablemente pequeña; el beneficio es de mantenimiento.
 
+## Segunda pasada: pantallas
+36 pantallas en 320×568, 412×860, 740×360 y 1280×720: sin errores ni textos salidos (C). La comprobación automática no detectó botones recortados dentro de su grupo; esos se hallaron mirando la captura (E-021). Hay 21 textos por debajo de 12 px.
+
 ## Cómo repetir
 `node tools/build.js`, servir `dist/web`, abrir en Chromium con Playwright a 412×860, frenar con `Emulation.setCPUThrottlingRate`, medir intervalos de `requestAnimationFrame` durante 8 s manejando y leer `JE.arranque`.

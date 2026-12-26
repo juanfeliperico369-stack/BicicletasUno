@@ -13,6 +13,9 @@ Se traduce por encima del texto en español ya pintado, buscando la frase exacta
 | `71-tutor.js:73` | «🎓 Con Don Jairo (tutorial)» | Sin traducción | «With Don Jairo (tutorial)» | Alta |
 | Japonés, tablero | «利用者 · First loan» | Mezcla de idiomas | 利用者・はじめての利用 | Media |
 
+## Segunda pasada: los 10 idiomas
+Se cambió a cada idioma y se recorrieron 36 pantallas (C). Sin errores del programa y sin textos salidos de la pantalla. En los nueve idiomas distintos del español quedan las mismas frases de bienvenida y cargos sin traducir (E-022). No se evaluó la calidad de la traducción en esta pasada.
+
 ## Por idioma
 | Idioma | Revisado | Hallazgo | Necesita nativo |
 |---|---|---|---|
@@ -24,4 +27,4 @@ Se traduce por encima del texto en español ya pintado, buscando la frase exacta
 | Italiano | Tabla de interfaz | Sin errores claros | Sí |
 | Japonés, chino, coreano, ruso | Tabla de interfaz | No domino lo suficiente para certificar | **Sí, obligatorio** |
 
-No se revisó la ortografía línea por línea de historia y textos largos, ni el desborde de texto en pt, fr, it, zh, ru y ko.
+No se revisó la ortografía línea por línea de historia y textos largos, . El desborde se revisó en la segunda pasada, solo en menús y fichas, no durante el juego.

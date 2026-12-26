@@ -75,3 +75,23 @@ Gravedad: Crítico / Alto / Medio / Bajo. **C** comprobado, **D** deducido leyen
 - **Pasos:** empezar el nivel 1 de El gran viaje, salir y jugar el mismo oficio y turno por fuera: el juego sigue contando esa partida como el nivel.
 - **Archivo:** `src/js/99zz6-viaje.js`, envoltura de `Game.start` (solo suelta el nivel si cambia el oficio o el turno); patrón parecido en `99zz8-campana.js`.
 - **Arreglo:** soltar el nivel o capítulo al salir al menú.
+
+## E-020 · El «reto del día» no es el mismo para todos — Medio · C
+- **Prueba:** el mismo día, una partida nueva (0 estrellas) recibió «Usuario» y una con 27 estrellas, «Limpieza».
+- **Causa:** `src/js/60-ui.js:201`, `reto()` escoge entre los oficios que cada jugador tiene desbloqueados, y el turno depende de su avance. Las ventajas propias también entran en la ficha (**D**).
+- **Efecto:** compartir la marca con «¿Me superas?» compara retos distintos.
+- **Arreglo:** escoger oficio y turno solo con la fecha, entre una lista igual para todos, y jugar el reto sin ventajas.
+
+## E-021 · En el celular, el mapa «Pixel» y el ritmo «arcade» quedan fuera de la pantalla — Medio · C
+- **Pasos:** pestaña «Más».
+- **Medido:** a 412×860, «Pixel» se ve 0 de 48 px, «arcade» 25 de 59 y «Dibujado» 53 de 73. A 360 px de ancho, «arcade» se ve 3 px. A 768 y 1280 px se ven completos. El contenedor recorta y no deja deslizar.
+- **Matiz:** en el código hay otro botón que alterna Pixel dentro del juego (`99o-mundo3d-camaras.js:67`); no lo verifiqué en celular.
+- **Arreglo:** permitir que esos grupos de botones pasen a una segunda línea, como el de velocidad.
+
+## E-022 · Las frases de bienvenida de los oficios salen en español en los otros idiomas — Medio · C
+- **Prueba:** en inglés quedan en español las frases de Santi, Don Jairo, Yuli, Kevin, Maryi, Doña Marta, Ing. Paola, Jhon, Wilson, Cata y Don Rubén, sus cargos, los botones «🎓 Con … (tutorial)», el crédito del mapa y el aviso de El Metro. La revisión automática de frases en español dio 40 restos (incluye algunos nombres propios).
+- **Arreglo:** buscar la frase sin las comillas «», y añadir las filas que falten a `idiomas/`.
+
+## E-023 · En la app de Android, exportar da texto pero importar pide un archivo — Bajo · D
+- **Archivo:** `src/js/60-ui.js`, `exportSave()`: el aviso dice copiar el texto y luego «usa Importar con un archivo .json».
+- **Arreglo:** permitir pegar el texto al importar.

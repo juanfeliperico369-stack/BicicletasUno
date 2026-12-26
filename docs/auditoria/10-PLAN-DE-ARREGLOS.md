@@ -12,6 +12,8 @@ Esfuerzo: S (menos de una hora), M (un día), L (varios días). Estimado.
 | E-004 festivos y E-005 eléctrica | S |
 | E-007 menú encima y E-008 ciclovía | S |
 | E-018 decisión sin salida | S |
+| E-020 reto igual para todos | S |
+| E-021 botones «Pixel» y «arcade» recortados | S |
 
 ## 2. Antes de publicar en tienda
 | Qué | Esfuerzo |
@@ -19,7 +21,8 @@ Esfuerzo: S (menos de una hora), M (un día), L (varios días). Estimado.
 | Autorización escrita de la marca, o nombre propio | depende de terceros |
 | Probar en dos teléfonos: atrás (E-011), arranque, 3D, multijugador, sonido | M |
 | Primer viaje guiado y botones rotulados | L |
-| Textos sin traducir; revisión nativa | M + terceros |
+| Textos sin traducir (E-017, E-022); revisión nativa | M + terceros |
+| E-023 importar pegando texto | S |
 | Letras mínimas y fichas más grandes | M |
 | Declaración de datos y público infantil | S |
 

@@ -1,5 +1,7 @@
 # Código y arquitectura
 
+**Segunda pasada:** un analizador (ESLint) sobre todo `src/js` unido, buscando claves repetidas, código inalcanzable y funciones reasignadas, dio un solo aviso, al parecer intencional. El código propio del 3D que se leyó (`mundo3d.js`, parte de `fisica3d.js` y `encicla3d.js`) está ordenado y bien comentado; no encontré fallas en él.
+
 **Comprobado**
 - Compila: `node tools/build.js` produce un HTML de 10,5 MB. `node --check` pasa en todos los `src/js`.
 - `node tests/run.js`: salida 0, 193 ✓, 0 ✗. `node tests/encicla3d.mjs`: salida 0, todo en verde.
