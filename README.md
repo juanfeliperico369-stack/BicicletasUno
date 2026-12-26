@@ -8,7 +8,7 @@ Recorre el camino del Usuario al Supervisor: 9 oficios y 19 turnos principales, 
 - **APK para Android y paquete para computador:** [última publicación](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/latest)
 - **Archivo único sin internet:** `dist/juega-encicla.html` (ábrelo en cualquier navegador)
 - **Documentos:** [ficha técnica](docs/FICHA-TECNICA-ENCICLA.md) · [la historia](docs/HISTORIA-LA-LIBRETA-DE-AMPARO.md) · [propuesta institucional](docs/PROPUESTA-INSTITUCIONAL-ENCICLA.md) · [la biblia](docs/BIBLIA-ENCICLA.md)
-- **Para continuar el proyecto:** [relevo](docs/RELEVO-SECCION-ENCICLA.md) · [guía del código](docs/GUIA.md) · [bitácora](docs/BITACORA.md) · [seguridad](SECURITY.md)
+- **Para continuar el proyecto:** [la biblia](docs/BIBLIA-ENCICLA.md) (reglas y pendientes) · [guía del código](docs/GUIA.md) · [bitácora](docs/BITACORA.md) · [seguridad](SECURITY.md)
 
 ```bash
 node tools/build.js && node tools/assets.js   # construir

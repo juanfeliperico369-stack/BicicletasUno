@@ -18,7 +18,6 @@ const version = (gradle.match(/versionName "([^"]+)"/) || [, '?'])[1];
 
 const DOCUMENTOS = [
   ['docs/BIBLIA-ENCICLA.md', 'La biblia'],
-  ['docs/RELEVO-SECCION-ENCICLA.md', 'El relevo de la sección'],
   ['CLAUDE.md', 'Lo vigente para las IA'],
   ['docs/FICHA-TECNICA-ENCICLA.md', 'La ficha técnica'],
   ['docs/HISTORIA-LA-LIBRETA-DE-AMPARO.md', 'La historia'],

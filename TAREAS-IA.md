@@ -1,10 +1,9 @@
 # Tareas de cada IA · Juega EnCicla
 
 > **Lo vigente (19‑dic‑2026), manda sobre todo lo de abajo:** EnCicla tiene su sección propia (el autor, 15‑dic).
-> - **Empieza por `docs/RELEVO-SECCION-ENCICLA.md`**: el prompt, los repositorios, las reglas, el estado (v3.17.1) y lo que falta, en orden.
-> - **El juego entero, en un documento:** `docs/BIBLIA-ENCICLA.md`. Con todo el código: `node tools/biblia.mjs` → `dist/biblia/`.
+> - **Empieza por `docs/BIBLIA-ENCICLA.md`**: el juego entero, las reglas (§ 6) y lo que falta, en orden (§ 9). Con todo el código: `node tools/biblia.mjs` → `dist/biblia/`.
 > - **La ficha técnica al día:** `docs/FICHA-TECNICA-ENCICLA.md` (la entregada a TI el 17‑dic: `docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md`).
-> - Lo de abajo y las rondas de noviembre son historia donde choquen con el relevo (su § 7). Siguen en pie el pedido del 25‑nov sobre la cámara y el arte, y las reglas de publicación.
+> - Lo de abajo y las rondas de noviembre son historia donde choquen con la biblia. Siguen en pie el pedido del 25‑nov sobre la cámara y el arte, y las reglas de publicación.
 
 > **Lo primero (pedido del autor, 1‑dic‑2026):** el mundo jugable. Llevar a EnCicla la ciudad semi‑3D de El Metro (la de su mapa y su Ciudad Libre 3.13.0), con las casas fieles a Medellín y el mapa grande igual. Los pasos, en orden, están en `docs/BITACORA.md`, en la entrada del 1‑dic.
 

@@ -2265,13 +2265,17 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 
 ## BITÁCORA · Juega EnCicla
 
+### 26-dic-2026 · sin versión nueva · los documentos privados, fuera del repositorio
+- **Pedido:** quitar del repositorio público los documentos de trabajo privados del autor · **Completado**. Las reglas y lo que falta quedaron en `docs/BIBLIA-ENCICLA.md` (§ 6 y § 9), que es ahora el punto de entrada.
+- El juego no cambia.
+
 ### 25-dic-2026 · v4.2.0 (versionCode 40200) · cara propia
 | Pedido | Estado |
 |---|---|
 | Diseños que no parezcan hechos por una IA | **Completado** |
 | Tipografías nuevas | **Completado** |
 | Dibujos más originales, detallando sin rehacer todo | **Completado** |
-| Terminar lo que faltaba | **Completado** en lo que depende del código; lo del titular está en el relevo § 6 |
+| Terminar lo que faltaba | **Completado** en lo que depende del código; lo del titular está en la biblia § 9 |
 | Optimizar | **Completado** en el arranque; falta medir en teléfonos |
 
 - **Letras nuevas:** los títulos con aire de aviso pintado (Sansita y Sansita Swashed), el texto en Asap y la libreta de Amparo escrita a mano (Shantell Sans). Se generan con `tools/letras.py`.
@@ -2354,17 +2358,16 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 ### 19-dic-2026 · sin versión nueva · la sección de EnCicla, centrada
 
 **Qué cambió** (pedido del autor: «centrar el proyecto como estoy haciendo con todos»):
-- `docs/RELEVO-SECCION-ENCICLA.md`: el punto de entrada de la sección, con el prompt, los repositorios, las reglas, el estado de la v3.17.1, lo que falta en orden, lo que solo puede hacer el titular y qué documentos quedan como historia.
+- El punto de entrada de la sección, con las reglas, el estado y lo que falta en orden (desde el 26‑dic, en `docs/BIBLIA-ENCICLA.md`).
 - `docs/BIBLIA-ENCICLA.md`: las dos ediciones en un documento. `tools/biblia.mjs` la arma con los documentos vigentes, el inventario de archivos y el código en `dist/biblia/` (MD y HTML; no se sube).
 - `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `TAREAS-IA.md` y `README.md` apuntan primero al relevo y a la biblia.
-- La entrada del 17‑dic nombra la presentación, la propuesta y el acuerdo y costos: esos borradores no quedaron en `main`; los reemplazó la ficha técnica única y siguen en sus ramas (el relevo, § 4).
 - **No cambia el juego:** ni el código, ni el guardado, ni el commit fijo de Run City.
 
 **Qué se probó:** `node tools/biblia.mjs`, `node tools/comentarios-tragados.mjs`, `node tools/build.js` y `node tests/run.js`.
 
 ### 17-dic-2026 · evaluación para TI tras la presentación del 16 de diciembre
 
-- Documentos de revisión técnica, propuesta pública y escenarios económicos en `docs/archivo/PRESENTACION-TI-2026-12-17.md`, `docs/archivo/PROPUESTA-ENCICLA-2026-12-17.md` y `docs/ACUERDO-Y-COSTOS-2026-12-17.md`. Los términos del traslado de cargo y del uso del juego siguen pendientes de acuerdo escrito.
+- Documentos de revisión técnica y propuesta pública en `docs/archivo/PRESENTACION-TI-2026-12-17.md` y `docs/archivo/PROPUESTA-ENCICLA-2026-12-17.md`.
 - La portada del repositorio distingue la edición original de la edición 3D. El texto del menú multijugador describe la dependencia de STUN para conexiones entre redes y la posible necesidad de TURN.
 - Comentarios de compilación y flujo Android expresados por su función, sin modificar atribuciones en el historial ni los alias de compatibilidad. La procedencia del trabajo asistido queda descrita en el expediente para TI.
 - Verificación local: `node tools/build.js` y `node tests/run.js --n=100`, con todas las pruebas en verde, incluidas tres instancias WebRTC simuladas en Chromium. La distribución Android y los datos operativos requieren validación de TI en dispositivos y con fuentes oficiales.
