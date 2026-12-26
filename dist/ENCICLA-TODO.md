@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v5.0.0 · compilado el 2026-12-26.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v5.0.1 · compilado el 2026-12-26.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v5.0.0)
+## 2.3 Estado actual (v5.0.1)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-26 | Claude Code | documento creado (v5.0.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-26 | Claude Code | documento creado (v5.0.1) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2265,6 +2265,12 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 
 ## BITÁCORA · Juega EnCicla
 
+### 26-dic-2026 · v5.0.1 (versionCode 50001) · dos fallas de los controles
+- **[Completado] El joystick se quedaba muerto:** si otro dedo tocaba el mapa con el pulgar puesto (por ejemplo, un poco por fuera de Pedalear), el juego lo tomaba como el gesto de zoom y no devolvía el joystick hasta levantar el pulgar. Ahora, si ese dedo solo tocó, el joystick vuelve (`88-camara.js`, `devolver`).
+- **[Completado] Los botones de la bici desaparecían con un tirón** de más de 0,4 s y soltaban lo oprimido. Ahora se cuentan cuadros, no tiempo (`src/3d/bici3d.js`, `quietos`).
+- **Cómo aparecieron:** la prueba del derrape fallaba a veces en GitHub. Un registro de los dedos mostró que los toques a Pedalear caían en el mapa. Las dos fallas tienen ya su comprobación.
+- **Pruebas:** en las carreras, si el que esquiva se choca en una máquina lenta, se vuelve a empezar (máximo tres veces): perder es del juego. Los documentos dicen ya 12 oficios, 22 turnos y Android 6.
+
 ### 26-dic-2026 · v5.0.0 (versionCode 50000) · un solo juego
 | Pedido | Estado |
 |---|---|
@@ -2278,6 +2284,7 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 - **Una app:** `com.juanfeliperico.juegaencicla`, con los tres mapas. Se retiraron `android-3d.yml` y `tools/app-3d.mjs`. Quien tenga la app EnCicla 3D pasa su partida con Exportar e Importar.
 - **Computador:** el ZIP trae el 3D y se abre con doble clic, sin servidor.
 - **Limpieza en Más:** se fueron las seis cámaras y la vista panorámica, que ya no hacían nada desde la cámara única.
+- **[Completado 26‑dic] Publicada:** web, APK y paquete de computador (publicación `v5.0.0`).
 - **Publicación:** la 4.2.1 falló a la primera porque la prueba de física no alcanzó en un servidor lento, y salió al relanzarla. Las pruebas del 3D corren ahora en cuatro máquinas a la vez, y la app reintenta si Maven rechaza la descarga.
 
 ### 26-dic-2026 · v4.2.1 (versionCode 40201) · lista para Google Play

@@ -168,6 +168,20 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
     if (g5.maxDerrape < 0.1) log('     los dedos: ' + JSON.stringify(await p.evaluate(() => __dedos.slice(-45))));
     ok(paro, 'Frenar sostenido la detiene del todo, también con la palanca puesta');
 
+    /* 5b · un segundo dedo que toca el mapa no deja sin joystick al pulgar que sigue puesto, y un tirón no esconde los botones */
+    await quieta(); await poner(1, O.x, O.y); await espera(() => Input.joy.on, null, 3000); await mover(1, O.x + 30, O.y);
+    const enMapa = await p.evaluate(() => { for (const [x, y] of [[300, 520], [260, 600], [220, 480], [330, 420]]) if (document.elementFromPoint(x, y) === document.getElementById('cv')) return [x, y]; return null; });
+    await poner(3, ...(enMapa || [300, 520])); const vio = await espera(() => Cam.ptr.size === 2 || Cam.joy0, null, 3000); await quitar(3);
+    const vuelve = await espera(() => Input.joy.on && Input.joy.x - Input.joy.ox >= 25 && Cam.ptr.size === 1, null, 3000);
+    await quitarTodos();
+    ok(enMapa && vio && vuelve && await espera(() => !Input.joy.on, null, 3000), 'tocar el mapa con otro dedo no suelta el joystick, y al levantar el pulgar se suelta', { enMapa, vio, vuelve });
+    const quedan = await p.evaluate(() => new Promise(res => {
+      let quito = false; const mo = new MutationObserver(() => { if (!document.body.classList.contains('b3d-on')) quito = true; }); mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      const u = Ctrl.draw; Ctrl.draw = function () { const r = u.apply(this, arguments); Ctrl.draw = u; window.__tiron = true; const t = performance.now(); while (performance.now() - t < 600); return r; };
+      setTimeout(() => { mo.disconnect(); res(!!window.__tiron && !quito && document.body.classList.contains('b3d-on')); }, 1800);
+    }));
+    ok(quedan, 'con un tirón de 0,6 s los botones de la bici siguen en su sitio');
+
     /* 6 · el caballito: rodando, Saltar (Espacio) sostenido levanta la rueda; Pedalear sostenido la mantiene, y Frenar la baja */
     const ru2 = await p.evaluate(rumboLibre, { Z: Z_NORTE });
     log('     rumbo para el caballito: ' + JSON.stringify(ru2));

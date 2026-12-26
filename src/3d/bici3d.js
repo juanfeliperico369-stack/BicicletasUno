@@ -39,7 +39,7 @@ export function instalarBici({ E3D, M3 }) {
   const R0 = Ride.prototype, upd0 = R0.update, st0 = R0.stats_, crash0 = R0.crash;
   const bici = new Bici();
   const B = E3D.bici = {
-    activa: false, R: null, golpe: null, ultimo: 0, ultTruco: -9, pistas: new Set(), caidas: 0, saltos: 0, caballitos: 0, derrapes: 0,
+    activa: false, R: null, golpe: null, quietos: 9, ultTruco: -9, pistas: new Set(), caidas: 0, saltos: 0, caballitos: 0, derrapes: 0,
     bici,
     /* para las pruebas: lo mismo que los botones */
     toque: () => bici.toque(), pedalear: on => bici.pedalear(on), saltar: on => bici.saltar(on), frenar: on => bici.frenar(on),
@@ -99,7 +99,7 @@ export function instalarBici({ E3D, M3 }) {
   R0.update = function (dt, dir) {
     if (!activa(this)) { if (B.R === this) { B.activa = false; bici.reiniciar(); } return upd0.call(this, dt, dir); }
     if (B.R !== this) { B.R = this; bici.reiniciar(); B.golpe = this.golpe; }
-    B.activa = true; B.ultimo = performance.now(); bici.caidas = caidasOn();
+    B.activa = true; B.quietos = 0; bici.caidas = caidasOn();
     const P = this.p, S = S0(this), vc = bici.vCrucero, d = dir || QUIETO;
     /* el golpe del paso anterior (fisica3d.js deja R.golpe), con la rapidez de antes de golpear */
     let golpe = 0, vg = P.v; const g = this.golpe;
@@ -225,7 +225,9 @@ export function instalarBici({ E3D, M3 }) {
   /* ---------- los botones y el teclado ---------- */
   const caja = botones();
   const tecla = { espacio: 0, salto: false };
-  const enJuego = () => B.activa && !Game.paused && performance.now() - B.ultimo < 400 && !document.querySelector('#modal:not([hidden]) .box, #modal.on');
+  /* «quietos»: cuadros seguidos sin mover la bici (un minijuego, otra vista). Se cuentan cuadros y no tiempo: con un tirón de medio
+     segundo los botones se escondían y soltaban lo oprimido */
+  const enJuego = () => B.activa && !Game.paused && B.quietos < 4 && !document.querySelector('#modal:not([hidden]) .box, #modal.on');
   addEventListener('keydown', e => {
     if (!enJuego() || e.ctrlKey || e.metaKey || e.altKey) return;
     const c = e.code;
@@ -254,7 +256,7 @@ export function instalarBici({ E3D, M3 }) {
   const draw0 = Game.draw;
   let visto = null, alientoVisto = -1, cadVista = -1;
   Game.draw = function () {
-    const r = draw0.apply(this, arguments);
+    const r = draw0.apply(this, arguments); B.quietos++;
     try {
       const ver = !!(enJuego() && E3D.activo && E3D.estado && E3D.estado.capa === 'ciudad');
       if (ver !== visto) { visto = ver; document.body.classList.toggle('b3d-on', ver); caja.setAttribute('aria-hidden', ver ? 'false' : 'true'); if (!ver) caja.soltarTodo(); }

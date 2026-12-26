@@ -1,6 +1,6 @@
 # Juega EnCicla · ficha técnica
 
-**Autor:** Juan Felipe Rico Vieira · **versión:** 5.0.0 · **corte:** 26 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
+**Autor:** Juan Felipe Rico Vieira · **versión:** 5.0.1 · **corte:** 26 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
 
 > Es una demostración independiente y no oficial. Los datos y los procedimientos deben contrastarse con la operación antes de un uso institucional. La ficha que se entregó a TI el 17 de diciembre (3.17.1) se conserva aparte, como registro.
 
@@ -11,10 +11,10 @@ Un videojuego gratuito, sin anuncios, compras ni cuentas, sobre la bicicleta pú
 | Dónde | Enlace o archivo |
 |---|---|
 | Web | [Jugar](https://juanfeliperico369-stack.github.io/BicicletasUno/) |
-| Android | `JuegaEnCicla-v5.0.0` (APK) |
-| Computador | `Juega-EnCicla-5.0.0-PC.zip` (Windows, Mac y Linux) |
+| Android | `JuegaEnCicla-v5.0.1` (APK) |
+| Computador | `Juega-EnCicla-5.0.1-PC.zip` (Windows, Mac y Linux) |
 
-Los tres traen los tres mapas y están en la [publicación 5.0.0](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v5.0.0). La dirección de la antigua edición 3D (`/3d/`) lleva al mismo juego. El HTML suelto (`dist/juega-encicla.html`) trae el dibujado y el pixel.
+Los tres traen los tres mapas y están en la [publicación 5.0.1](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v5.0.1). La dirección de la antigua edición 3D (`/3d/`) lleva al mismo juego. El HTML suelto (`dist/juega-encicla.html`) trae el dibujado y el pixel.
 
 ## Qué trae
 - **Doce oficios y 22 turnos**, del Usuario al Supervisor, con tres metas cada uno.

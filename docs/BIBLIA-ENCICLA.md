@@ -1,6 +1,6 @@
 # La biblia de EnCicla
 
-> **Versión 5.0.0 · 26‑dic‑2026.** Juega EnCicla en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
+> **Versión 5.0.1 · 26‑dic‑2026.** Juega EnCicla en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
 > **Todo junto, con el código:** `node tools/biblia.mjs` arma un MD y un HTML únicos en `dist/biblia/`.
 > Quien lleva el proyecto empieza por aquí: las reglas en el § 6 y lo que falta en el § 9. Si algo de aquí choca con un pedido del autor, manda el pedido.
 

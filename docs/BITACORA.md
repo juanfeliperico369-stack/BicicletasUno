@@ -1,5 +1,11 @@
 # BITÁCORA · Juega EnCicla
 
+## 26-dic-2026 · v5.0.1 (versionCode 50001) · dos fallas de los controles
+- **[Completado] El joystick se quedaba muerto:** si otro dedo tocaba el mapa con el pulgar puesto (por ejemplo, un poco por fuera de Pedalear), el juego lo tomaba como el gesto de zoom y no devolvía el joystick hasta levantar el pulgar. Ahora, si ese dedo solo tocó, el joystick vuelve (`88-camara.js`, `devolver`).
+- **[Completado] Los botones de la bici desaparecían con un tirón** de más de 0,4 s y soltaban lo oprimido. Ahora se cuentan cuadros, no tiempo (`src/3d/bici3d.js`, `quietos`).
+- **Cómo aparecieron:** la prueba del derrape fallaba a veces en GitHub. Un registro de los dedos mostró que los toques a Pedalear caían en el mapa. Las dos fallas tienen ya su comprobación.
+- **Pruebas:** en las carreras, si el que esquiva se choca en una máquina lenta, se vuelve a empezar (máximo tres veces): perder es del juego. Los documentos dicen ya 12 oficios, 22 turnos y Android 6.
+
 ## 26-dic-2026 · v5.0.0 (versionCode 50000) · un solo juego
 | Pedido | Estado |
 |---|---|
@@ -14,7 +20,6 @@
 - **Computador:** el ZIP trae el 3D y se abre con doble clic, sin servidor.
 - **Limpieza en Más:** se fueron las seis cámaras y la vista panorámica, que ya no hacían nada desde la cámara única.
 - **[Completado 26‑dic] Publicada:** web, APK y paquete de computador (publicación `v5.0.0`).
-- **[En proceso] Una prueba inestable:** la del derrape falló dos veces en GitHub y ninguna aquí. No cambia el juego; ahora guarda los dedos que vio la página para dar con la causa.
 - **Publicación:** la 4.2.1 falló a la primera porque la prueba de física no alcanzó en un servidor lento, y salió al relanzarla. Las pruebas del 3D corren ahora en cuatro máquinas a la vez, y la app reintenta si Maven rechaza la descarga.
 
 ## 26-dic-2026 · v4.2.1 (versionCode 40201) · lista para Google Play
