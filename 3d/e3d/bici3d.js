@@ -111,6 +111,7 @@ export function instalarBici({ E3D, M3 }) {
     /* lo que la palanca le pide al original */
     let d2 = d;
     if (bici.cayendo) { P.stun = Math.max(P.stun || 0, bici.caida); d2 = QUIETO; }
+    else if (bici.freno && P.v < 0.05 * S.max) { P.v = 0; d2 = QUIETO; }   // casi parada: el freno la detiene del todo
     else if (bici.freno) d2 = d.m > 0 ? { x: d.x, y: d.y, m: 0.02 } : { x: Math.cos(P.a), y: Math.sin(P.a), m: 0.02 };
     else if (bici.sigue) d2 = d.m > 0 ? { x: d.x, y: d.y, m: 1 } : { x: Math.cos(P.a), y: Math.sin(P.a), m: 1 };
     return upd0.call(this, dt, d2);
@@ -275,7 +276,7 @@ export function instalarBici({ E3D, M3 }) {
     st.textContent = '#b3dBici{position:absolute;bottom:calc(var(--sab,0px) + 26px);display:none;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:10px;z-index:21;touch-action:none;-webkit-user-select:none;user-select:none}'
       + '#b3dBici[data-lado=izq]{left:calc(14px + var(--sal,0px))}#b3dBici[data-lado=der]{right:calc(14px + var(--sar,0px));bottom:calc(var(--sab,0px) + 240px)}'
       + 'body.b3d-on #b3dBici{display:grid}'
-      + '.b3d-b{all:unset;box-sizing:border-box;display:grid;place-items:center;border-radius:50%;color:#fff;font:800 11px/1.05 var(--fd,system-ui),system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-align:center;background:#0a2342b0;border:2.5px solid #ffffffb0;box-shadow:0 3px 10px #0a234255;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;touch-action:none;transition:transform .06s,background-color .12s}'
+      + '.b3d-b{all:unset;box-sizing:border-box;display:grid;place-items:center;border-radius:50%;color:#fff;font:700 12px/1.05 var(--fb,system-ui),system-ui,sans-serif;text-align:center;background:#0a2342b0;border:2.5px solid #ffffffb0;box-shadow:0 3px 10px #0a234255;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;touch-action:none;transition:transform .06s,background-color .12s}'
       + '.b3d-b svg{width:26px;height:26px;margin-bottom:2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}'
       + '.b3d-b.on{transform:scale(.93);background:#0e2d55f2}.b3d-b:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}'
       + '.b3d-b[data-b=saltar]{width:60px;height:60px;grid-column:1;grid-row:1;justify-self:end}'
