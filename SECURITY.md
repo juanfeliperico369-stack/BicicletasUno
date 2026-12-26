@@ -1,4 +1,4 @@
-# Seguridad · Juega EnCicla y EnCicla 3D
+# Seguridad · Juega EnCicla
 
 > Revisado el 15‑dic‑2026 por el Claude central, a pedido del autor («crea una buena seguridad y no lo dejes con fugas»). El
 > repositorio lo lleva ahora la sección de EnCicla: esto es solo la revisión y lo que queda por hacer.

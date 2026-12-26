@@ -196,7 +196,7 @@ informes de errores o un servidor, **hay que actualizar este formulario y `priva
 Play usa **Firma de apps de Play**: Google guarda la llave con la que se firma la app que reciben los usuarios, y tú firmas
 cada AAB con tu **llave de subida**. Si pierdes la llave de subida, se puede pedir a Google que la restablezca; aun así, respáldala.
 
-- La llave ya existe: `encicla.jks`, alias `encicla`, la misma para las dos apps. El titular tiene el archivo y la contraseña; nunca van al repositorio.
+- La llave ya existe: `encicla.jks`, alias `encicla`. El titular tiene el archivo y la contraseña; nunca van al repositorio.
 - Los flujos `android.yml` y `android-3d.yml` la leen de los secretos `ENCICLA_FIRMA_CLAVE` y `ENCICLA_FIRMA_PASS`, y publican la APK y el AAB firmados.
 
 ## 7. Firmar en un computador (opcional; `app/keystore.properties` NO se sube a git)
