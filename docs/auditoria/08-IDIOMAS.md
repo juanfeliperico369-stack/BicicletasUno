@@ -27,4 +27,4 @@ Se cambió a cada idioma y se recorrieron 36 pantallas (C). Sin errores del prog
 | Italiano | Tabla de interfaz | Sin errores claros | Sí |
 | Japonés, chino, coreano, ruso | Tabla de interfaz | No domino lo suficiente para certificar | **Sí, obligatorio** |
 
-No se revisó la ortografía línea por línea de historia y textos largos, . El desborde se revisó en la segunda pasada, solo en menús y fichas, no durante el juego.
+No se revisó la ortografía línea por línea de historia y textos largos. El desborde se revisó en la segunda pasada, solo en menús y fichas, no durante el juego.
