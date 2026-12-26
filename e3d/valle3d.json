@@ -1,0 +1,15 @@
+{
+ "version": "5.0.0",
+ "capa": "valle3d-capa-c8693669",
+ "datos": "valle3d-datos-9cefc7d3",
+ "motor": {
+  "origen": {
+   "repo": "juanfeliperico369-stack/run-city",
+   "commit": "74877529d33a38cee1a3e1b66f7dc59dfba4e3f7",
+   "fecha": "2026-12-22"
+  }
+ },
+ "modulos": 48,
+ "sectores": 5789,
+ "bytes": 167704416
+}

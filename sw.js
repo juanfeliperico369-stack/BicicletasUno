@@ -1,14 +1,22 @@
 /* Service worker de Juega EnCicla: guarda el juego para jugar sin internet */
-const CACHE = 'juega-encicla-v4.2.1-93cffa90';
+const CACHE = 'juega-encicla-v5.0.0-28abb144';
+/* el mapa 3D (tools/build-3d.mjs): se guarda cuando el jugador lo escoge; sus sectores, donde juega */
+const V3D = {"capa":"valle3d-capa-c8693669","datos":"valle3d-datos-9cefc7d3","casco":["./e3d/actores.js","./e3d/bici3d.js","./e3d/camara.js","./e3d/carrera3d.js","./e3d/encicla3d.js","./e3d/fisica3d.js","./e3d/mundo3d.js","./e3d/sinfin3d.js","./motor/comun/bici/pedaleo.js","./motor/comun/calles-reales.js","./motor/comun/modelos/arquitectura.js","./motor/comun/modelos/bus-alimentador.js","./motor/comun/modelos/ciudad.js","./motor/comun/modelos/cuerpo.js","./motor/comun/modelos/gente-calle.js","./motor/comun/modelos/hitos-valle.js","./motor/comun/modelos/hitos.js","./motor/comun/modelos/malla.js","./motor/comun/modelos/objetos.js","./motor/comun/modelos/paradero-bus.js","./motor/comun/modelos/personaje.js","./motor/comun/modelos/vehiculos.js","./motor/comun/sector-formato.js","./motor/comun/sin-fin/corredor.js","./motor/comun/sin-fin/escena.js","./motor/comun/sin-fin/fuente-valle.js","./motor/comun/sin-fin/run-scooter.js","./motor/comun/three.js","./motor/juego/src/acabado.js","./motor/juego/src/bordes.js","./motor/juego/src/calle-viva.js","./motor/juego/src/calzadas.js","./motor/juego/src/fachadas.js","./motor/juego/src/indice-sectores.js","./motor/juego/src/inicio-carrera.js","./motor/juego/src/motor.js","./motor/juego/src/mundo.js","./motor/juego/src/personas.js","./motor/juego/src/procedural.js","./motor/juego/src/provisional/bucle.js","./motor/juego/src/registro-sectorial.js","./motor/juego/src/texturas.js","./motor/juego/src/trafico-principal.js","./motor/juego/src/valle-compartido.js","./motor/motor/src/fisica/manejo-carrera.js","./motor/motor/src/fisica/seguridad.js","./motor/motor/src/mundo/gps.js","./motor/motor/vendor/three.module.min.js","./motor/contenido/run-city/zonas.json","./motor/contenido/run-city/hitos-valle.json","./motor/contenido/run-city/tipologias-medellin.json","./motor/contenido/run-city/arte-barrios-valle.json","./motor/contenido/run-city/personalidades-valle.json","./motor/mundo/valle/ciudad/buses.json","./motor/mundo/valle/ciudad/cables.json","./motor/mundo/valle/ciudad/indice.json","./motor/mundo/valle/ciudad/rieles.json"]};
 const FILES = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './compartir.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-192.png', './icons/icon-maskable-512.png', './icons/favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('juega-encicla-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+const vieja = k => (k.startsWith('juega-encicla-') && k !== CACHE) || k.startsWith('encicla-3d-') || (V3D && k.startsWith('valle3d-') && k !== V3D.capa && k !== V3D.datos);
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(vieja).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+const cajon = u => !V3D ? CACHE : /\/e3d\/|\/motor\/.*\.js$/.test(u) ? V3D.capa : /\/motor\//.test(u) ? V3D.datos : CACHE;
+self.addEventListener('message', e => {
+  if (!V3D || !e.data || e.data.guardar !== 'valle3d') return;
+  e.waitUntil(Promise.all(V3D.casco.map(u => caches.open(cajon(u.slice(1))).then(c => c.match(u).then(ya => ya || c.add(u))).catch(() => null))));
+});
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
   const p = new URL(r.url).pathname, base = new URL('./', location).pathname;
-  if (p.startsWith(base + 'metro/') || p.startsWith(base + '3d/')) return;   // El Metro (/metro/) y EnCicla 3D (/3d/) tienen su propio service worker
+  if (p.startsWith(base + 'metro/') || p.startsWith(base + '3d/')) return;   // El Metro (/metro/) tiene su propio service worker; /3d/ solo trae para acá
   // el juego (./ o index.html) sale de la caché; las demás páginas (pagina.html, privacidad.html) van a la red primero
   if (r.mode === 'navigate' && (p === base || p === base + 'index.html')) { e.respondWith(caches.match('./index.html').then(c => c || fetch(r)).catch(() => caches.match('./index.html'))); return; }
   if (r.mode === 'navigate' || /\.apk$/.test(p)) { e.respondWith(fetch(r).catch(() => caches.match(r, { ignoreSearch: true }))); return; }
-  e.respondWith(caches.match(r, { ignoreSearch: true }).then(c => c || fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(ca => ca.put(r, cp)); } return res; })));
+  e.respondWith(caches.match(r, { ignoreSearch: true }).then(c => c || fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(cajon(p)).then(ca => ca.put(r, cp)); } return res; })));
 });
