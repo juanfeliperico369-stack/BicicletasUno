@@ -1,7 +1,7 @@
 {
- "version": "4.2.0",
+ "version": "4.2.1",
  "edicion": "EnCicla 3D",
- "cache": "encicla-3d-v4.2.0-3176d135",
+ "cache": "encicla-3d-v4.2.1-49d4f651",
  "motor": {
   "origen": {
    "repo": "juanfeliperico369-stack/run-city",
