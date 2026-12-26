@@ -28,6 +28,8 @@ El encargo pedía leer entero todo el código propio. **No se cumplió.** `src/j
 | Solo búsquedas o sin abrir | la mayoría de `src/js`, los 8 módulos de `src/3d` y todo su motor |
 | Muestreados | datos generados (no se revisaron sus generadores) |
 
+**Segunda pasada (26-dic):** leídos enteros `99zz4-planeacion.js`, `99zz6-viaje.js` y `99zz8-campana.js`; salieron E-018 y E-019. Además, las 46 combinaciones de oficio y turno que usan los 100 niveles arrancan sin errores (no se jugaron hasta el final).
+
 Por volumen, lo leído es una fracción pequeña del código (del orden de una décima parte o menos; estimación). Puede haber fallas serias que no aparecen aquí.
 
 ## Lo que no se pudo probar

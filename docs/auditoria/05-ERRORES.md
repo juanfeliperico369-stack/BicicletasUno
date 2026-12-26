@@ -63,3 +63,15 @@ Gravedad: Crítico / Alto / Medio / Bajo. **C** comprobado, **D** deducido leyen
 
 ## E-017 · Textos sin traducir — Medio · C
 - Ver `08-IDIOMAS.md`.
+
+## E-018 · «Planea la red» se traba en una decisión que no se puede pagar — Medio · C
+- **Pasos:** cada tres meses sale una decisión. En 5 de las 10, las dos opciones cuestan dinero. Si la caja no alcanza para ninguna, los botones solo avisan «Faltan… de presupuesto»; no hay botón para cerrar y tocar el fondo no cierra.
+- **Prueba:** comprando camiones y equipos cada vez que alcanzaba, quedó trabado en el mes 57 (caja −7,4; opciones de $80 M y $20 M). La compra se automatizó con las mismas reglas de los botones.
+- **Salida:** Escape en computador. En teléfono, **D:** solo cerrando la app o recargando.
+- **Archivo:** `src/js/99zz4-planeacion.js`, `decidir()` y `paga()`.
+- **Arreglo:** ofrecer siempre una opción sin costo («Aplazar») cuando no alcance.
+
+## E-019 · Un nivel o capítulo abandonado se completa jugando otra cosa igual — Bajo · C (nivel), D (capítulo)
+- **Pasos:** empezar el nivel 1 de El gran viaje, salir y jugar el mismo oficio y turno por fuera: el juego sigue contando esa partida como el nivel.
+- **Archivo:** `src/js/99zz6-viaje.js`, envoltura de `Game.start` (solo suelta el nivel si cambia el oficio o el turno); patrón parecido en `99zz8-campana.js`.
+- **Arreglo:** soltar el nivel o capítulo al salir al menú.

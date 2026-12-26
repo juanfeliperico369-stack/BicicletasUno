@@ -11,6 +11,7 @@ Esfuerzo: S (menos de una hora), M (un día), L (varios días). Estimado.
 | Falla de importación (detalle privado) | S |
 | E-004 festivos y E-005 eléctrica | S |
 | E-007 menú encima y E-008 ciclovía | S |
+| E-018 decisión sin salida | S |
 
 ## 2. Antes de publicar en tienda
 | Qué | Esfuerzo |
