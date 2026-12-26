@@ -1,0 +1,42 @@
+# Auditoría de Juega EnCicla · estado
+
+**Fecha:** 26-dic-2026 · **Versión:** 5.0.1 · **Commit auditado:** `ae07f4c03b91f2513cc07245c4ddb02f860b39e8` · **Auditor:** Claude (externo, no modificó el juego)
+
+## Fases
+| Fase | Estado | Qué falta |
+|---|---|---|
+| Inventario y documentos base | Parcial | `GUIA.md`, `HISTORIA` y casi toda `BITACORA.md` no se leyeron |
+| Compilar y probar | Hecho | |
+| Primera impresión y juego | Parcial | No se jugaron turnos completos, campaña completa, niveles, multijugador ni editor de carreras de punta a punta |
+| Código | **Parcial (lo más pendiente)** | Ver cobertura |
+| Seguridad | Parcial | Revisar `src/3d`, Bluetooth nativo y el resto de `innerHTML` |
+| Rendimiento | Parcial | Sin teléfono real, sin prueba de 20 minutos, 3D sin medir |
+| Verosimilitud | Parcial | Calles, barrios, relieve, Metro y cables sin contrastar |
+| Idiomas | Parcial | Sin revisión línea por línea de `historia.txt` y `largo.txt` |
+| Arte e interfaz | Parcial | Sonido sin oír |
+| Destino y negocio | Entregado en privado | |
+
+**Próximo paso:** terminar la lectura de código (`30-ride`, `50-modes`, `60-ui`, `99zz4-planeacion`, `src/3d`), jugar la campaña completa y probar en dos teléfonos reales.
+
+## Cobertura real
+El encargo pedía leer entero todo el código propio. **No se cumplió.** `src/js` tiene 112 archivos, unas 20.200 líneas muy largas (1,9 MB).
+
+| Alcance | Archivos |
+|---|---|
+| Leídos enteros o casi | `CLAUDE.md`, `PROTOCOLO-AUTOR.md`, `BIBLIA-ENCICLA.md`, `FICHA-TECNICA-ENCICLA.md`, `SIMULADOR-DE-RED.md`, `AVISO-LEGAL.md`, `SECURITY.md`, `00-core.js`, `70-net.js`, `82-prestamo.js`, `idiomas/interfaz.txt` |
+| Leídos por partes | unos 20 archivos de `src/js` (mapa, recorrido, interfaz, calendario, campaña, pistas, idioma, arranque, música), `tests/run.js`, `publicar.yml`, `pruebas.yml`, política de privacidad |
+| Solo búsquedas o sin abrir | la mayoría de `src/js`, los 8 módulos de `src/3d` y todo su motor |
+| Muestreados | datos generados (no se revisaron sus generadores) |
+
+Por volumen, lo leído es una fracción pequeña del código (del orden de una décima parte o menos; estimación). Puede haber fallas serias que no aparecen aquí.
+
+## Lo que no se pudo probar
+| Qué | Por qué | Qué se necesita |
+|---|---|---|
+| Teléfonos reales, APK instalada, botón atrás, llamada entrante, varios dedos | No hay aparatos | Un Android modesto y uno medio |
+| Multijugador entre aparatos y redes | Igual | Dos o tres teléfonos en redes distintas |
+| Sonido y música | El entorno no reproduce audio | Escuchar 30 minutos |
+| Web publicada en vivo | El entorno la bloquea; se revisó la rama `gh-pages`, que es lo que se publica | Abrirla en un teléfono |
+| Rendimiento del 3D | Sin tarjeta gráfica | Teléfono real |
+| Traducciones por nativos | El auditor no es hablante nativo | Una persona por idioma |
+| Lector de pantalla, contraste medido | No se hizo | TalkBack y un medidor de contraste |
