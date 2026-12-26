@@ -62,7 +62,7 @@ jobs:
         working-directory: app/android
         run: |
           chmod +x gradlew
-          if [ "${{ steps.firma.outputs.tipo }}" = release ]; then ./gradlew assembleRelease --no-daemon; else ./gradlew assembleDebug --no-daemon; fi
+          if [ "${{ steps.firma.outputs.tipo }}" = release ]; then ./gradlew assembleRelease bundleRelease --no-daemon; else ./gradlew assembleDebug --no-daemon; fi
           rm -f ../keystore.properties
 
       - name: Name APK
@@ -71,6 +71,10 @@ jobs:
           VERSION=$(node -p "require('./dist/build.json').version")
           if [ "${{ steps.firma.outputs.tipo }}" = release ]; then
             NAME="JuegaEnCicla-v${VERSION}.apk"; SRC=app/android/app/build/outputs/apk/release/app-release.apk
+            # El paquete que pide Google Play, firmado con la misma llave
+            cp app/android/app/build/outputs/bundle/release/app-release.aab "dist/JuegaEnCicla-v${VERSION}.aab"
+            jarsigner -verify "dist/JuegaEnCicla-v${VERSION}.aab" | grep -q "jar verified"
+            echo "aab=dist/JuegaEnCicla-v${VERSION}.aab" >> "$GITHUB_OUTPUT"
           else
             NAME="JuegaEnCicla-v${VERSION}-debug.apk"; SRC=app/android/app/build/outputs/apk/debug/app-debug.apk
           fi
@@ -87,14 +91,18 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ steps.apk.outputs.name }}
-          path: ${{ steps.apk.outputs.path }}
+          path: |
+            ${{ steps.apk.outputs.path }}
+            ${{ steps.apk.outputs.aab }}
           if-no-files-found: error
 
       - name: Attach APK to GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
         with:
-          files: ${{ steps.apk.outputs.path }}
+          files: |
+            ${{ steps.apk.outputs.path }}
+            ${{ steps.apk.outputs.aab }}
 
       # La ejecución manual también crea la release v<versión del juego> y adjunta la APK.
       - name: Release al lanzarlo a mano
@@ -105,4 +113,4 @@ jobs:
           TAG="v$(node -p "require('./dist/build.json').version")"
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "Juega EnCicla $TAG" --notes "APK de depuración de Juega EnCicla." || gh release view "$TAG" >/dev/null
           node tools/paquete-pc.mjs
-          gh release upload "$TAG" "${{ steps.apk.outputs.path }}" dist/pc/*.zip --clobber
+          gh release upload "$TAG" "${{ steps.apk.outputs.path }}" ${{ steps.apk.outputs.aab }} dist/pc/*.zip --clobber

@@ -1,5 +1,13 @@
 # BITÁCORA · Juega EnCicla
 
+## 26-dic-2026 · v4.2.1 (versionCode 40201) · lista para Google Play
+- **Pedido:** revisar las ramas viejas, terminar lo que tuvieran pendiente y dejar todo listo · **Completado** en lo que depende del código.
+- **Android 16:** compila y apunta a la API 36, que Google Play exige desde el 31‑ago‑2026. Con los secretos de firma, los dos flujos publican también el paquete AAB, firmado y comprobado.
+- **Tienda:** ficha nueva en `docs/PLAY_STORE.md`, con la de EnCicla 3D. `tools/store.js` toma seis capturas sin avisos y un gráfico que ya no nombra al Área Metropolitana.
+- **Página:** la descarga apunta a la última publicación (ofrecía la 3.11.1), están los 12 oficios y sale el aviso de donaciones. La política de privacidad explica el permiso de Bluetooth.
+- **Ramas:** lo de `ccr-6f184fb6-vtpkye` y `claude/great-meitner-ari2r3` ya estaba en `main`. Los tres pedidos anotados en `claude/dazzling-heisenberg-k1rjyd` (historias con amigos, editor de carreras con salida libre, comida y estado físico) se hicieron en la 4.0.0.
+- **Pruebas:** las dos apps compiladas y firmadas; `tests/run.js` y la batería del 3D.
+
 ## 26-dic-2026 · sin versión nueva · los documentos privados, fuera del repositorio
 - **Pedido:** quitar del repositorio público los documentos de trabajo privados del autor · **Completado**. Las reglas y lo que falta quedaron en `docs/BIBLIA-ENCICLA.md` (§ 6 y § 9), que es ahora el punto de entrada.
 - El juego no cambia.

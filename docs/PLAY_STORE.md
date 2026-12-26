@@ -1,17 +1,18 @@
 # Publicar Juega EnCicla en Google Play
 
 > Guía práctica para la ficha de Play, los formularios de la Consola y la firma del AAB.
-> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 4 de noviembre de 2026.
+> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 26 de diciembre de 2026 (versión 4.2.1).
+> EnCicla 3D es otra app (`com.juanfeliperico.juegaencicla3d`), con su propia ficha: la del § 1b. Lo demás vale para las dos.
 > Las reglas de Play cambian seguido: si la Consola dice algo distinto a esta guía, manda la Consola.
 
 ## 0. Lista rápida
 
 | Paso | Dónde | Listo cuando |
 |---|---|---|
-| Llave de subida creada y respaldada | fuera del repo (`~/llaves/`) | existen 2 copias del `.jks` y las contraseñas están en un gestor |
-| `app/keystore.properties` | local, **nunca en git** | `git check-ignore -v app/keystore.properties` lo muestra ignorado |
+| Llave de firma respaldada | fuera del repo | existen 2 copias de `encicla.jks` y la contraseña está en un gestor |
+| Secretos `ENCICLA_FIRMA_CLAVE` y `ENCICLA_FIRMA_PASS` | GitHub → Settings → Secrets → Actions | los flujos de Android publican un `.aab` |
 | Versión subida | `src/js/00-core.js` + `app/android/app/build.gradle` | `versionName` = versión del juego y `versionCode` mayor que el anterior |
-| AAB firmado | `app/android/app/build/outputs/bundle/release/app-release.aab` | `jarsigner -verify` dice `jar verified` |
+| AAB firmado | la publicación `v<versión>` de GitHub | están `JuegaEnCicla-v….aab` y `EnCicla3D-v….aab` |
 | Imágenes de la ficha | `dist/store/` (`node tools/store.js`) | ícono, gráfico de funciones y 6 capturas |
 | Política de privacidad publicada | `https://juanfeliperico369-stack.github.io/BicicletasUno/privacidad.html` | abre en el navegador (ver nota del service worker en la sección 9) |
 | Formularios de «Contenido de la app» | Play Console → Política → Contenido de la app | todo en verde |
@@ -31,48 +32,54 @@ Juega EnCicla
 ### Descripción breve (máx. 80 caracteres)
 
 ```text
-Vive los 9 oficios de la bici pública del Valle de Aburrá, incluso sin internet.
+Pedalea Medellín, vive los 12 oficios de la bici pública y planea tu red.
 ```
-80 caracteres.
+73 caracteres.
 
 ### Descripción completa (máx. 4000 caracteres)
 
 ```text
-¿Sabes cuántas bicis mueve tu ciudad? Juega EnCicla es un videojuego arcade en pixel art sobre el sistema de bicicletas públicas del Valle de Aburrá. Empiezas pedaleando como usuario y descubres todo lo que pasa detrás de cada préstamo, hasta llegar a supervisor.
+¿Sabes cuántas bicis mueve tu ciudad? Juega EnCicla es un videojuego arcade sobre el sistema de bicicletas públicas del Valle de Aburrá. Empiezas pedaleando y terminas a cargo de todo el sistema.
 
-DEL USUARIO AL SUPERVISOR: 9 OFICIOS, 27 TURNOS
+LA LIBRETA DE AMPARO
+Una libreta vieja aparece en la canasta de una bici, con un mapa lleno de cruces. Síguela en 12 capítulos con decisiones, cinemáticas y tres finales.
+
+DEL USUARIO AL SUPERVISOR: 12 OFICIOS
 • Usuario: recorre el valle por las ciclorrutas y devuelve la bici a tiempo.
-• Anfitrión: atiende la ventanilla, revisa tarjetas y presta bicis en buen estado.
-• Mecánico: repara cada falla con la herramienta correcta, contra el reloj.
-• Bodega: clasifica repuestos y carga bicis nuevas al camión.
-• Apoyo: abre estaciones automáticas, haz relevos y verifica estaciones.
-• Técnico: llega rápido a las estaciones dañadas y repáralas.
-• Balance: maneja el camión y equilibra estaciones vacías y llenas.
-• Monitoreo: desde la sala de control, decide a dónde van los camiones.
-• Supervisor: abre y cierra el sistema y resuelve todo lo que pase en el día.
+• Anfitrión: atiende la ventanilla y presta bicis en buen estado.
+• Mecánico, Bodega y Técnico: repara, clasifica y mantén las estaciones andando.
+• Apoyo, Rescate y Balance: lleva cada bici a donde hace falta.
+• Pausas Activas y Limpieza: cuida al equipo y las estaciones.
+• Monitoreo y Supervisor: dirige la operación de un día entero.
 
-CARRERA DE POSTALES
-Pasa por 4 lugares del valle y llega primero a la meta. Juega contra un bot (3 niveles) o contra un amigo en otro celular: los dos dispositivos se conectan directo, sin servidor del juego.
+UN VALLE PARA RECORRER
+Rueda libre de Caldas a Barbosa por calles reales, con ciclorrutas, metro, tranvía, Metrocable, parques, canchas, ventas y fiestas de la ciudad. Lo que comes y el agua que tomas cambian cómo pedaleas.
 
-UN VALLE LLENO DE VIDA
-Ciclorrutas, metro, tranvía, Metrocable, semáforos, peatones y noches con luces. Cada turno trae una novedad: aguacero, día sin carro, hora pico, partido en el estadio, Feria de las Flores o ciclovía.
+MUCHO POR HACER
+• El gran viaje: 100 niveles y 100 premios.
+• Planea la red: abre estaciones donde la gente las necesita y cuida el presupuesto.
+• Tus carreras: trázalas en el mapa y compártelas con un código.
+• Con amigos: carreras e historias en equipo, sin crear cuentas.
 
-PARA TODA LA FAMILIA
-• Se juega con un dedo y la dificultad sube poco a poco.
-• Mano guía, letra grande y ritmo tranquilo para quien lo necesite.
-• Logros, álbum de postales y reto del día.
-• Funciona sin internet.
-• Sin anuncios, sin compras y sin cuentas.
+PARA TODO EL MUNDO
+Se juega con un dedo y sin internet. Tiene letra grande, alto contraste, modo para daltonismo y ritmo tranquilo. La interfaz está en diez idiomas.
 
 TU PRIVACIDAD
-El juego no recopila datos personales. Tu progreso se guarda solo en tu dispositivo y puedes exportarlo como respaldo.
+Sin anuncios, sin compras y sin cuentas. No recopila datos personales: tu progreso se guarda solo en tu dispositivo y lo puedes exportar.
 
 AVISO
-Juega EnCicla es una demo no oficial creada por Juan Felipe Rico y propuesta a EnCicla. No está afiliada, patrocinada ni avalada por EnCicla ni por el Área Metropolitana del Valle de Aburrá. El mapa es estilizado y los datos son aproximados, con fines didácticos.
+Juega EnCicla es una demo no oficial creada por Juan Felipe Rico y propuesta a EnCicla. No está afiliada, patrocinada ni avalada por EnCicla ni por el Área Metropolitana del Valle de Aburrá. Los datos son aproximados y tienen fines didácticos.
 
 Usa casco, respeta los semáforos y cuida la bici pública: ¡es de todos!
 ```
-Unos 2.100 caracteres (cabe con holgura en el límite de 4.000).
+1966 caracteres.
+
+### 1b. EnCicla 3D
+
+- **Nombre:** `EnCicla 3D`
+- **Descripción breve (77 caracteres):** `El valle de Aburrá en 3D: pedalea, vive los oficios de la bici y tu historia.`
+- **Descripción completa:** la misma, con este primer párrafo: «EnCicla 3D es Juega EnCicla sobre el Valle de Aburrá en tres dimensiones: montañas, barrios, metro y calles reales, con la bici a la vista. Comparte reglas e historia con la edición original, y puedes pasar tu partida con «Exportar».» Pide un teléfono con WebGL 2.
+- Las capturas se toman en un teléfono real, que también sirve para medir la fluidez.
 
 ### Otros campos de la ficha
 
@@ -80,7 +87,7 @@ Unos 2.100 caracteres (cabe con holgura en el límite de 4.000).
 |---|---|
 | Tipo | Juego · Gratis |
 | Categoría | **Juegos › Simulación** (recomendada, ver abajo) |
-| Etiquetas (hasta 5) | Simulación, Arcade, Pixel art, Un jugador, Casual (elige las que la Consola ofrezca) |
+| Etiquetas (hasta 5) | Simulación, Arcade, Un jugador, Multijugador, Casual (elige las que la Consola ofrezca) |
 | Sitio web | `https://juanfeliperico369-stack.github.io/BicicletasUno/pagina.html` |
 | Correo de contacto (obligatorio y público) | un correo creado para el proyecto; **no** uses el personal |
 | Política de privacidad | `https://juanfeliperico369-stack.github.io/BicicletasUno/privacidad.html` |
@@ -103,7 +110,7 @@ Se regeneran con `node tools/build.js && node tools/assets.js && node tools/stor
 | Capturas de tablet 7" y 10" | opcionales (necesarias para destacar en tablets) | no generadas aún |
 | Video promocional | opcional, enlace de YouTube | — |
 
-Orden de las capturas: 1 portada · 2 escalafón · 3 Usuario · 4 Anfitrión · 5 Monitoreo · 6 Carrera.
+Orden de las capturas: 1 portada · 2 recorrido · 3 historia · 4 Planea la red · 5 Anfitrión · 6 Carrera.
 Las mismas capturas, más livianas (540×960), quedan en `landing/capturas/` para la página web.
 
 ## 3. Clasificación de contenido (cuestionario IARC)
@@ -136,12 +143,12 @@ El juego está pensado para todas las edades, pero **incluir menores de 13 años
 **Recomendación para la primera publicación: Opción A.**
 
 - **Opción A (recomendada ahora): 13 a 15, 16 a 17 y 18 o más.**
-  Publicación más rápida. Si la Consola pregunta si la ficha «podría atraer a niños sin querer», responde con la verdad (el pixel art
-  puede atraerlos): Play puede pedir una revisión adicional, pero el juego ya cumple lo esencial (sin anuncios, sin datos, con política).
+  Publicación más rápida. Si la Consola pregunta si la ficha «podría atraer a niños sin querer», responde con la verdad (los dibujos
+  pueden atraerlos): Play puede pedir una revisión adicional, pero el juego ya cumple lo esencial (sin anuncios, sin datos, con política).
 - **Opción B (más adelante): agregar 6 a 8 y 9 a 12 (público mixto) y cumplir Familias.**
   Antes de elegirla:
   - Sin anuncios ni SDK de terceros: ✔ (no hay).
-  - No recopilar datos de menores ni identificadores (Android ID, ID de publicidad, etc.): ✔. El manifiesto solo pide `INTERNET`.
+  - No recopilar datos de menores ni identificadores (Android ID, ID de publicidad, etc.): ✔. El manifiesto pide internet, cámara y Bluetooth, y la política explica para qué.
   - Política de privacidad pública que hable de menores: ✔ (`privacidad.html`, sección 7).
   - **Pendiente:** la Carrera en red permite intercambiar un apodo de texto libre con otra persona. Para menores, Play pide una acción
     de un adulto (por ejemplo, «Pídele a un adulto que escriba el resultado de 7 × 8») antes de crear o unirse a una sala, o bien limitar
@@ -196,26 +203,17 @@ informes de errores o un servidor, **hay que actualizar este formulario y `priva
 Play usa **Firma de apps de Play**: Google guarda la llave con la que se firma la app que reciben los usuarios, y tú firmas
 cada AAB con tu **llave de subida**. Si pierdes la llave de subida, se puede pedir a Google que la restablezca; aun así, respáldala.
 
-```bash
-mkdir -p ~/llaves
-keytool -genkeypair -v \
-  -keystore ~/llaves/juegaencicla-upload.jks \
-  -alias upload -keyalg RSA -keysize 2048 -validity 10000 \
-  -dname "CN=Juan Felipe Rico, O=Juega EnCicla, L=Medellin, C=CO"
-# keytool pide la contraseña del almacén (y la de la llave). Usa contraseñas largas y guárdalas en un gestor.
-```
+- La llave ya existe: `encicla.jks`, alias `encicla`, la misma para las dos apps. El titular tiene el archivo y la contraseña; nunca van al repositorio.
+- Los flujos `android.yml` y `android-3d.yml` la leen de los secretos `ENCICLA_FIRMA_CLAVE` y `ENCICLA_FIRMA_PASS`, y publican la APK y el AAB firmados.
 
-- Guarda el `.jks` **fuera del repositorio** y haz al menos una copia en otro lugar (USB cifrada o nube privada).
-- `.gitignore` ya ignora `keystore.properties`, `*.jks`, `*.keystore` y `*.aab`.
-
-## 7. `app/keystore.properties` (NO se sube a git)
+## 7. Firmar en un computador (opcional; `app/keystore.properties` NO se sube a git)
 
 Crea `app/keystore.properties` con:
 
 ```properties
-storeFile=/home/TU_USUARIO/llaves/juegaencicla-upload.jks
+storeFile=/ruta/a/encicla.jks
 storePassword=la-contraseña-del-almacen
-keyAlias=upload
+keyAlias=encicla
 keyPassword=la-contraseña-de-la-llave
 ```
 
@@ -236,6 +234,8 @@ keyPassword=la-contraseña-de-la-llave
 - Se edita a mano en `app/android/app/build.gradle` (`defaultConfig { versionCode … versionName … }`) en cada versión.
 
 ### Compilar el AAB firmado
+
+En GitHub: Actions → «Android APK» y «Android APK · EnCicla 3D» → Run workflow. En un computador:
 
 ```bash
 node tools/build.js && node tools/assets.js        # dist/juega-encicla.html con la versión nueva
@@ -260,8 +260,8 @@ jarsigner -verify app/android/app/build/outputs/bundle/release/app-release.aab  
 2. Completa **Contenido de la app** (secciones 3 a 5) y la **ficha de Play Store** (secciones 1 y 2).
 3. **Pruebas → Prueba interna → Testers**: crea una lista de correos (hasta 100) y copia el enlace de participación.
 4. **Prueba interna → Crear versión**. La primera vez, acepta la **Firma de apps de Play** (llave generada por Google).
-5. Sube `app-release.aab`. Nombre de la versión: `0.4.0 (400)`. Notas de la versión en `es-419`, por ejemplo:
-   `<es-419>Primera versión de prueba: 9 oficios, Carrera de postales y juego sin internet.</es-419>`
+5. Sube `JuegaEnCicla-v4.2.1.aab`. Nombre de la versión: `4.2.1 (40201)`. Notas de la versión en `es-419`, por ejemplo:
+   `<es-419>Primera versión de prueba: campaña, 12 oficios, mundo libre y Planea la red.</es-419>`
 6. **Guardar → Revisar versión → Iniciar lanzamiento en Prueba interna.** Los testers abren el enlace, aceptan y la instalan desde Play
    (suele estar disponible en minutos).
 
@@ -269,9 +269,7 @@ jarsigner -verify app/android/app/build/outputs/bundle/release/app-release.aab  
 
 - Las **cuentas personales de desarrollador** creadas desde nov. 2023 deben hacer una **prueba cerrada con al menos 12 testers
   durante 14 días seguidos** antes de poder pedir acceso a producción (la Consola muestra el contador).
-- Play exige un `targetSdkVersion` mínimo que sube cada año (a finales de agosto). El proyecto usa **35** (`app/android/variables.gradle`).
-  Si la Consola rechaza el AAB por nivel de API, sube `compileSdkVersion`/`targetSdkVersion` (instala la plataforma con `sdkmanager`)
-  y prueba bien el juego en Android 16 (el modo de pantalla completa de borde a borde es obligatorio ahí).
+- Play exige apuntar a **Android 16 (API 36)** desde el 31‑ago‑2026 ([requisito](https://developer.android.com/google/play/requirements/target-sdk)). El proyecto usa **36** desde la 4.2.1 (`app/android/variables.gradle`); el mínimo sube cada agosto.
 
 ## 9. Notas para el desarrollador principal
 
@@ -279,12 +277,4 @@ jarsigner -verify app/android/app/build/outputs/bundle/release/app-release.aab  
   instaló tendrá que **desinstalarlo** antes de instalar la versión de Play, y perderá su progreso (el `localStorage` vive en los datos
   de la app). Recomienda «Exportar partidas» antes. Para evitarlo: en Play Console → **Explorador de paquetes de aplicaciones** →
   descarga el **APK universal firmado** (con la llave de Play) y publica ese archivo como `descargas/JuegaEnCicla.apk`.
-- **Cámara / «Escanear»:** si la 0.4.0 lee el QR con la cámara dentro de la app Android, agrega en `AndroidManifest.xml`
-  `<uses-permission android:name="android.permission.CAMERA" />` y
-  `<uses-feature android:name="android.hardware.camera" android:required="false" />` (para que se pueda instalar en equipos sin cámara).
-  Capacitor pide el permiso en tiempo de ejecución cuando la página llama a `getUserMedia`.
-- **Service worker y páginas extra:** `dist/web/sw.js` responde **toda** navegación con `index.html` en caché. Quien ya abrió el juego verá
-  el juego (y no la página) al visitar `pagina.html` o `privacidad.html`. Conviene que el SW solo sirva `index.html` para `./` e `index.html`
-  y deje pasar las demás navegaciones a la red (Play revisa la política desde un navegador limpio, pero los usuarios no).
-- **CI:** `.github/workflows/android.yml` solo compila el APK debug. Para firmar en GitHub Actions habría que guardar el `.jks` en base64
-  y las contraseñas como *secrets*, y escribir `app/keystore.properties` en el job; no es necesario para publicar desde un equipo local.
+- **CI:** con los dos secretos, los flujos firman y publican APK y AAB; sin ellos, sale una APK de prueba.

@@ -18,7 +18,7 @@
 @font-face{font-family:"Titulos";font-weight:300 700;font-stretch:75% 125%;src:url(fuentes/titulos.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Cuerpo";font-weight:100 900;src:url(fuentes/cuerpo.woff2) format("woff2");font-display:swap}
 :root{--az:#0a2342;--az1:#0e2d55;--az3:#2a5a92;--vd:#9bd341;--vd1:#c4ec7c;--vd2:#5e9a1e;--bl:#fff;--bl2:#dfe9f5;--dim:#8aa3c4;--crema:#f4efd8;--amb:#ffc93c;
---fd:"Titulos","Arial Narrow",Impact,sans-serif;--fb:"Cuerpo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fs:Georgia,"Times New Roman",serif;color-scheme:dark}
+--fd:"Titulos","Arial Narrow",Impact,sans-serif;--fb:"Cuerpo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--fs:var(--fb);color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;background:var(--az)}
 body{margin:0;background:var(--az);color:var(--bl);font:16px/1.6 var(--fb)}
@@ -32,19 +32,19 @@ a:focus-visible{outline:3px solid var(--amb);outline-offset:3px}
 .cband>div{flex:1;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.28em;font-size:11px;text-transform:uppercase;text-align:center;padding:4px 8px}
 .cband>div+div{background:var(--az);color:var(--vd1);border:3px solid var(--vd);margin:5px;letter-spacing:.18em;font-weight:700}
 .mast{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:4px solid var(--vd);background:var(--az1);padding-top:8px;padding-bottom:8px}
-.brand{font-family:var(--fd);font-size:26px;text-transform:uppercase;color:var(--bl);text-decoration:none;white-space:nowrap}
+.brand{font-family:var(--fd);font-size:26px;color:var(--bl);text-decoration:none;white-space:nowrap}
 .brand b{color:var(--vd);font-weight:400}
-.btn{display:inline-flex;align-items:center;justify-content:center;border:3px solid var(--az);padding:6px 12px;font-family:var(--fd);font-size:17px;text-transform:uppercase;color:var(--az);background:var(--vd);box-shadow:3px 3px 0 #000a;min-height:44px;text-decoration:none}
-.mega{font-family:var(--fd);font-weight:400;text-transform:uppercase;line-height:.86;margin:0;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:3px solid var(--az);padding:6px 12px;font-family:var(--fd);font-size:17px;color:var(--az);background:var(--vd);box-shadow:3px 3px 0 #000a;min-height:44px;text-decoration:none}
+.mega{font-family:var(--fd);font-weight:400;line-height:.86;margin:0;letter-spacing:-.01em}
 .g{color:var(--vd)}
 .pag{font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--dim);text-transform:uppercase;margin:26px 0 6px}
 h1.mega{font-size:clamp(46px,13vw,88px)}
 .fecha{font-family:var(--fs);font-style:italic;color:var(--amb);font-size:18px;margin:12px 0 18px}
 .resumen{background:var(--crema);color:var(--az);border:4px solid var(--az);box-shadow:8px 8px 0 var(--vd2);padding:14px 16px;margin:0 0 26px}
-.resumen h2{font-family:var(--fd);font-weight:400;text-transform:uppercase;font-size:28px;line-height:1;margin:0 0 8px}
+.resumen h2{font-family:var(--fd);font-weight:400;font-size:28px;line-height:1;margin:0 0 8px}
 .resumen ul{margin:0;padding-left:20px}
 .resumen li{margin:4px 0}
-main h2{font-family:var(--fd);font-weight:400;text-transform:uppercase;font-size:clamp(26px,7vw,34px);line-height:1;margin:30px 0 8px;padding-left:12px;border-left:6px solid var(--vd)}
+main h2{font-family:var(--fd);font-weight:400;font-size:clamp(26px,7vw,34px);line-height:1;margin:30px 0 8px;padding-left:12px;border-left:6px solid var(--vd)}
 main p,main li{color:var(--bl2)}
 main ul{padding-left:22px}
 main li{margin:5px 0}
@@ -66,7 +66,7 @@ footer p{margin:6px 0}
  <div class="wrap">
   <p class="pag">Web · Android · iPhone</p>
   <h1 class="mega">Política de <span class="g">privacidad</span></h1>
-  <p class="fecha">Vigente desde el 4 de noviembre de 2026</p>
+  <p class="fecha">Vigente desde el 26 de diciembre de 2026</p>
 
   <section class="resumen" aria-labelledby="t-resumen">
    <h2 id="t-resumen">En pocas palabras</h2>
@@ -78,7 +78,7 @@ footer p{margin:6px 0}
    </ul>
   </section>
 
-  <p>Esta política explica cómo trata la información el videojuego <b>Juega EnCicla</b> (en adelante, «el juego»), en su versión web (https://juanfeliperico369-stack.github.io/BicicletasUno/), en su app para Android (com.juanfeliperico.juegaencicla) y en el archivo único que funciona sin internet.</p>
+  <p>Esta política explica cómo trata la información el videojuego <b>Juega EnCicla</b> (en adelante, «el juego»), en su versión web (https://juanfeliperico369-stack.github.io/BicicletasUno/), en su app para Android (com.juanfeliperico.juegaencicla y EnCicla 3D, com.juanfeliperico.juegaencicla3d) y en el archivo único que funciona sin internet.</p>
   <p>El juego es una demo no oficial creada por Juan Felipe Rico, desarrollador independiente, y propuesta a EnCicla. No está afiliado, patrocinado ni avalado por EnCicla ni por el Área Metropolitana del Valle de Aburrá.</p>
 
   <h2>1. Datos que recopilamos</h2>
@@ -111,6 +111,7 @@ footer p{margin:6px 0}
    <tbody>
     <tr><td>Internet</td><td>Solo para el multijugador en red y para abrir los enlaces que tú tocas. El juego funciona sin internet.</td></tr>
     <tr><td>Cámara</td><td>Solo para escanear el código QR de una sala, si tú tocas «Escanear». Se pide en ese momento y puedes negarlo.</td></tr>
+    <tr><td>Bluetooth</td><td>Solo para jugar en una sala con otro celular que ya emparejaste, si tú eliges «Bluetooth». El juego no busca otros aparatos ni usa tu ubicación.</td></tr>
    </tbody>
   </table></div>
 

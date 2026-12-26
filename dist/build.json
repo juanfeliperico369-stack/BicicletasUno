@@ -1,7 +1,7 @@
 {
- "version": "4.2.0",
- "hash": "ea2a13e7",
- "cache": "juega-encicla-v4.2.0-ea2a13e7",
+ "version": "4.2.1",
+ "hash": "93cffa90",
+ "cache": "juega-encicla-v4.2.1-93cffa90",
  "files": [
   "00-core.js",
   "00b-sonido-guardian.js",

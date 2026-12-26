@@ -1,6 +1,6 @@
 # Juega EnCicla y EnCicla 3D · ficha técnica
 
-**Autor:** Juan Felipe Rico Vieira · **versión:** 4.2.0 · **corte:** 25 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
+**Autor:** Juan Felipe Rico Vieira · **versión:** 4.2.1 · **corte:** 26 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
 
 > Es una demostración independiente y no oficial. Los datos y los procedimientos deben contrastarse con la operación antes de un uso institucional. La ficha que se entregó a TI el 17 de diciembre (3.17.1) se conserva aparte, como registro.
 
@@ -11,13 +11,13 @@ Un videojuego gratuito, sin anuncios, compras ni cuentas, sobre la bicicleta pú
 | | Original | 3D |
 |---|---|---|
 | Web | [Jugar](https://juanfeliperico369-stack.github.io/BicicletasUno/) | [Jugar en 3D](https://juanfeliperico369-stack.github.io/BicicletasUno/3d/) |
-| Android (APK de prueba) | `JuegaEnCicla-v4.2.0-debug.apk` | `EnCicla3D-v4.2.0-debug.apk` |
-| Computador | `Juega-EnCicla-4.2.0-PC.zip` (Windows, Mac y Linux) | En el navegador |
+| Android | `JuegaEnCicla-v4.2.1` (APK) | `EnCicla3D-v4.2.1` (APK) |
+| Computador | `Juega-EnCicla-4.2.1-PC.zip` (Windows, Mac y Linux) | En el navegador |
 
-Las APK y el paquete están en la [publicación 4.2.0](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v4.2.0).
+Las APK y el paquete están en la [publicación 4.2.1](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v4.2.1).
 
 ## Qué trae
-- **Nueve oficios y 19 turnos**, del Usuario al Supervisor, con tres metas cada uno.
+- **Doce oficios y 22 turnos**, del Usuario al Supervisor, con tres metas cada uno.
 - **Mundo libre** de Caldas a Barbosa: préstamo, comida, estado físico, canchas, ventas y agenda del valle.
 - **Campaña** de 12 capítulos con decisiones, cinemáticas y tres finales.
 - **El gran viaje:** 100 niveles en cinco temporadas y 100 premios.
@@ -31,7 +31,7 @@ Las APK y el paquete están en la [publicación 4.2.0](https://github.com/juanfe
 | Juego e interfaz | HTML, CSS y JavaScript, sin librerías: 111 archivos y unas 20.400 líneas en `src/js` |
 | Ciudad 3D | Módulos ES con Three.js 0.170 (WebGL2), incluido en el proyecto: `src/3d` y su motor en `src/3d/motor` |
 | Datos | JSON y binarios propios, preparados antes con Python |
-| Android | Capacitor, Java y Gradle; desde Android 6 (API 23), dirigido a la API 35 |
+| Android | Capacitor, Java y Gradle; desde Android 6 (API 23), dirigido a la API 36 (Android 16) |
 | Construcción y pruebas | Node.js y Playwright con Chromium |
 
 **Tamaños:** la original es un solo HTML de 10,6 MB. La web 3D ocupa unos 188 MB en total, pero el teléfono solo baja la zona por la que se rueda.
@@ -59,6 +59,6 @@ El detalle, archivo por archivo, está en `GUIA.md`; la seguridad, en `../SECURI
 2. **Multijugador** entre dos o más teléfonos y entre redes distintas.
 3. **Las 133 estaciones** están en posiciones aproximadas por barrio: falta la lista oficial.
 4. **El simulador** usa pesos supuestos: falta calibrarlo con préstamos reales.
-5. **La firma de las APK:** hoy salen de prueba, y Android puede pedir desinstalar la anterior para actualizar.
+5. **La firma de las APK:** la llave ya existe; falta guardarla en los secretos de GitHub. Al pasar de una APK de prueba a la firmada, Android pide desinstalar la anterior.
 6. **Las traducciones** necesitan revisión de personas nativas; los textos de la ciudad están en español e inglés, y en los demás idiomas se ven en inglés.
 7. **La marca:** el uso del nombre, el logo y los datos de EnCicla necesita autorización escrita.
