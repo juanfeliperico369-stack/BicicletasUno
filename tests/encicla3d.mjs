@@ -164,19 +164,28 @@ try {
     await alEscalafon();
     const boton = `button[data-juego="${rol}"][data-lv="1"]`, seccion = '#tab-ruta details.ruta-sec[data-sec="accion"]';
     if (!(await p.isVisible(boton)) && (await p.$(seccion)) && !(await p.$eval(seccion, d => d.open))) await p.click(seccion + ' > summary');   // «🏁 Carreras y acción», plegada
-    await p.click(boton); await p.click('#bGo');
-    const corre = await espera(t => window.ENCICLA3D && ENCICLA3D.estado.capa === 'carrera' && ENCICLA3D.carrera && ENCICLA3D.carrera.tipo === t && ENCICLA3D.carrera.d > 25 && !Game.paused, tipo);
-    const c = await p.evaluate(() => Object.assign({ jugador3D: !!(ENCICLA3D.actores.jug && ENCICLA3D.actores.jug.modelo.raiz.visible) }, ENCICLA3D.carrera));
+    /* un choque acaba la partida (o tres, en la ciclorruta), y en una máquina lenta el que esquiva alcanza tarde: perder así es del
+       juego, no una falla, y se vuelve a empezar, máximo tres veces. Todo lo demás sigue siendo falla */
+    let c, corre, cambia, avanza, esquiva;
+    for (let vez = 1; ; vez++) {
+      if (vez > 1) { await alEscalafon(); if (!(await p.isVisible(boton))) await p.click(seccion + ' > summary'); }
+      await p.click(boton); await p.click('#bGo');
+      corre = await espera(t => window.ENCICLA3D && ENCICLA3D.estado.capa === 'carrera' && ENCICLA3D.carrera && ENCICLA3D.carrera.tipo === t && ENCICLA3D.carrera.d > 25 && !Game.paused, tipo);
+      c = await p.evaluate(() => Object.assign({ jugador3D: !!(ENCICLA3D.actores.jug && ENCICLA3D.actores.jug.modelo.raiz.visible) }, ENCICLA3D.carrera));
+      esquiva = rol === 'run3d' ? esquivarRS() : null;
+      const carrilDe = () => p.evaluate(() => { const s = Game.mode && Game.mode.sub; return s ? (s.lane != null ? s.lane : s.carril) : null; });
+      const carril0 = await carrilDe();
+      await p.keyboard.press(carril0 > -1 ? 'ArrowLeft' : 'ArrowRight');
+      cambia = carril0 != null && await espera(c0 => { const s = Game.mode.sub, c = s.lane != null ? s.lane : s.carril; return c !== c0; }, carril0, 10000);
+      if (!esquiva) esquiva = esquivar();
+      const lejos = await p.evaluate(() => ENCICLA3D.carrera ? ENCICLA3D.carrera.d : null);
+      avanza = lejos != null && await espera(d => ENCICLA3D.carrera.d > d + 20, lejos, 60000);
+      if ((cambia && avanza) || vez === 3 || !(await espera(() => !Game.mode && !!document.getElementById('sResult').offsetParent, null, 4000))) break;
+      esquivando = false; await esquiva; console.log('     se chocó y la carrera se acabó: va otra vez (' + vez + ')');
+    }
     ok(corre && c.ruta >= 2 && c.largo > 100 && c.jugador3D, nombre + ': corre en el valle 3D por su ruta, contigo en 3D (' + seg() + ')', c);
-    const esquivaRS = rol === 'run3d' ? esquivarRS() : null;
-    const carril0 = await p.evaluate(() => { const s = Game.mode.sub; return s.lane != null ? s.lane : s.carril; });
-    await p.keyboard.press(carril0 > -1 ? 'ArrowLeft' : 'ArrowRight');
-    ok(await espera(c0 => { const s = Game.mode.sub, c = s.lane != null ? s.lane : s.carril; return c !== c0; }, carril0, 10000), nombre + ': con ⬅ ➡ cambias de carril');
-    /* (10‑dic) en la Carrera de la ciclorruta el bot esquiva como una persona, con ⬅ ➡: la carrera se acaba al perder las 3 vidas, y
-       sin esquivar, según los obstáculos que salieran, a veces terminaba antes de las comprobaciones (y el botón de pausa ya no estaba) */
-    const esquiva = rol === 'ciclovia' ? esquivar() : esquivaRS;
-    const lejos = await p.evaluate(() => ENCICLA3D.carrera.d);
-    ok(await espera(d => ENCICLA3D.carrera.d > d + 20, lejos, 60000), nombre + ': la carrera avanza por la ciclorruta');
+    ok(cambia, nombre + ': con ⬅ ➡ cambias de carril');
+    ok(avanza, nombre + ': la carrera avanza por la ciclorruta');
     await foto('4-' + rol);
     if (rol === 'ciclovia') {
       /* (10‑dic) si el valle falla mientras la carrera espera su tramo, la carrera sigue en 2D y no queda en pausa para siempre: se

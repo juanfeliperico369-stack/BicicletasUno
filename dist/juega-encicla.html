@@ -706,7 +706,7 @@ const RED_M = {"fuente":"El Metro (MetroZero/src/data/red.js 2026-11 y rutas_cal
 /* =====================================================================
    JUEGA EN CICLA · núcleo (utilidades, guardado, sonido, entrada, vista)
    ===================================================================== */
-const JE = window.JE = { version: '5.0.0', errors: [], headless: false, arranque: { codigo: Math.round(performance.now()) } };   /* arranque: los tiempos del inicio en ms (3.9.1, 99-boot.js) */
+const JE = window.JE = { version: '5.0.1', errors: [], headless: false, arranque: { codigo: Math.round(performance.now()) } };   /* arranque: los tiempos del inicio en ms (3.9.1, 99-boot.js) */
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -11029,10 +11029,10 @@ const Cam = JE.cam = {
     const cv = $('#cv'); if (!cv || this.bound) return; this.bound = 1;
     const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     cv.addEventListener('pointerdown', e => {
-      const R = this.ride(); if (!R || Game.paused) return; const p = pos(e); if (e.isPrimary) { this.ptr.clear(); this.g = null; this.pan = null; }   // primer dedo: empieza un gesto nuevo
+      const R = this.ride(); if (!R || Game.paused) return; const p = pos(e); if (e.isPrimary) { this.ptr.clear(); this.g = null; this.pan = null; this.joy0 = null; }   // primer dedo: empieza un gesto nuevo
       if (e.pointerType === 'mouse' && e.button > 0) { this.orb = { id: e.pointerId, x: p.x, y: p.y }; try { cv.setPointerCapture(e.pointerId); } catch (er) { } return; }   // botón derecho o del medio: girar e inclinar
       this.ptr.set(e.pointerId, p);
-      if (this.ptr.size === 2) { if (Ctrl.clear) Ctrl.clear(); else Input.joy.on = false; this.pan = null; this.g = this.gesto0(); }
+      if (this.ptr.size === 2) { this.joy0 = Input.joy.on ? { ...Input.joy } : null; if (Ctrl.clear) Ctrl.clear(); else Input.joy.on = false; this.pan = null; this.g = this.gesto0(); }
       else if (this.ptr.size === 1 && R.libre && R.libre.on) { this.pan = { id: e.pointerId, x: p.x, y: p.y }; try { cv.setPointerCapture(e.pointerId); } catch (er) { } }
     });
     cv.addEventListener('pointermove', e => {
@@ -11042,7 +11042,7 @@ const Cam = JE.cam = {
       if (this.g && this.ptr.size >= 2) return this.gesto();
       const P = this.pan; if (P && e.pointerId === P.id && R.libre && R.libre.on) { const d = R.girarDir({ x: p.x - P.x, y: p.y - P.y, m: 1 }), s = View.s || 2; R.cam.x -= d.x / s; R.cam.y -= d.y / s; this.limita(R); P.x = p.x; P.y = p.y; }
     });
-    const up = e => { if (this.orb && e.pointerId === this.orb.id) { this.orb = null; Save.save(); } if (!this.ptr.delete(e.pointerId)) return; if (this.g) { this.g = null; Save.save(); } if (this.pan && this.pan.id === e.pointerId) this.pan = null; };
+    const up = e => { if (this.orb && e.pointerId === this.orb.id) { this.orb = null; Save.save(); } if (!this.ptr.delete(e.pointerId)) return; if (this.g) { this.devolver(); this.g = null; Save.save(); } if (this.pan && this.pan.id === e.pointerId) this.pan = null; };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('wheel', e => { if (!this.ride()) return; e.preventDefault(); this.zoom(Math.exp(-clamp(e.deltaY, -120, 120) / 600)); this.guardaT(); }, { passive: false });
     window.addEventListener('keydown', e => {
@@ -11055,6 +11055,8 @@ const Cam = JE.cam = {
       this.guardaT();
     });
   },
+  /* el segundo dedo solo tocó (ni zoom, ni giro, ni inclinación): el pulgar que sigue puesto recupera el joystick */
+  devolver() { const j = this.joy0, q = j && this.ptr.get(j.id); this.joy0 = null; if (q && !this.g.lock && this.ride() && !Game.paused) Input.joy = { ...j, x: q.x, y: q.y }; },
   guardaT() { clearTimeout(this._sv); this._sv = setTimeout(() => Save.save(), 600); },
   gesto0() { const [a, b] = [...this.ptr.values()], C = this.cfg(); return { d0: Math.hypot(b.x - a.x, b.y - a.y) || 1, a0: Math.atan2(b.y - a.y, b.x - a.x), m0: (a.y + b.y) / 2, z0: C.z || 1, r0: C.r || 0, t0: C.t || 0, lock: null, zl: Save.data.settings.zoom | 0 }; },
   /* dos dedos: separar o juntar = zoom; girar = girar la cámara; subir o bajar juntos = inclinar */

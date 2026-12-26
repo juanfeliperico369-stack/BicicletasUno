@@ -1,6 +1,6 @@
 # Juega EnCicla · ficha técnica
 
-**Autor:** Juan Felipe Rico Vieira · **versión:** 5.0.0 · **corte:** 26 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
+**Autor:** Juan Felipe Rico Vieira · **versión:** 5.0.1 · **corte:** 26 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
 
 > Es una demostración independiente y no oficial. Los datos y los procedimientos deben contrastarse con la operación antes de un uso institucional. La ficha que se entregó a TI el 17 de diciembre (3.17.1) se conserva aparte, como registro.
 
@@ -11,10 +11,10 @@ Un videojuego gratuito, sin anuncios, compras ni cuentas, sobre la bicicleta pú
 | Dónde | Enlace o archivo |
 |---|---|
 | Web | [Jugar](https://juanfeliperico369-stack.github.io/BicicletasUno/) |
-| Android | `JuegaEnCicla-v5.0.0` (APK) |
-| Computador | `Juega-EnCicla-5.0.0-PC.zip` (Windows, Mac y Linux) |
+| Android | `JuegaEnCicla-v5.0.1` (APK) |
+| Computador | `Juega-EnCicla-5.0.1-PC.zip` (Windows, Mac y Linux) |
 
-Los tres traen los tres mapas y están en la [publicación 5.0.0](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v5.0.0). La dirección de la antigua edición 3D (`/3d/`) lleva al mismo juego. El HTML suelto (`dist/juega-encicla.html`) trae el dibujado y el pixel.
+Los tres traen los tres mapas y están en la [publicación 5.0.1](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v5.0.1). La dirección de la antigua edición 3D (`/3d/`) lleva al mismo juego. El HTML suelto (`dist/juega-encicla.html`) trae el dibujado y el pixel.
 
 ## Qué trae
 - **Doce oficios y 22 turnos**, del Usuario al Supervisor, con tres metas cada uno.
@@ -28,7 +28,7 @@ Los tres traen los tres mapas y están en la [publicación 5.0.0](https://github
 ## Con qué está hecho
 | Capa | Tecnología |
 |---|---|
-| Juego e interfaz | HTML, CSS y JavaScript, sin librerías: 111 archivos y unas 20.400 líneas en `src/js` |
+| Juego e interfaz | HTML, CSS y JavaScript, sin librerías: 112 archivos y unas 20.600 líneas en `src/js` |
 | Mapa 3D | Módulos ES con Three.js 0.170 (WebGL2), incluido en el proyecto: `src/3d` y su motor en `src/3d/motor` |
 | Datos | JSON y binarios propios, preparados antes con Python |
 | Android | Capacitor, Java y Gradle; desde Android 6 (API 23), dirigido a la API 36 (Android 16) |

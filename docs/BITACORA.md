@@ -1,5 +1,12 @@
 # BITÁCORA · Juega EnCicla
 
+## 26-dic-2026 · v5.0.1 (versionCode 50001) · fallas de los controles y de los puentes
+- **[Completado] El joystick se quedaba muerto:** si otro dedo tocaba el mapa con el pulgar puesto (por ejemplo, un poco por fuera de Pedalear), el juego lo tomaba como el gesto de zoom y no devolvía el joystick hasta levantar el pulgar. Ahora, si ese dedo solo tocó, el joystick vuelve (`88-camara.js`, `devolver`).
+- **[Completado] Los botones de la bici desaparecían con un tirón** de más de 0,4 s y soltaban lo oprimido. Ahora se cuentan cuadros, no tiempo (`src/3d/bici3d.js`, `quietos`).
+- **[Completado] La bici quedaba presa en la calle, sin nada a la vista (mapa 3D):** el juego seguía usando los puentes del mapa dibujado, que están en otro sitio y con otro ancho. Al pasar despacio por la punta de uno, una baranda invisible la jalaba de vuelta. Por lo mismo, a algunos puentes del valle no se podía subir. Ahora en el 3D cuentan solo los puentes que se ven: se sube por la rampa, sujetan sus barandas y por debajo se pasa (`src/3d/fisica3d.js`, `tableroEn` y `baranda`).
+- **Cómo aparecieron las dos primeras:** la prueba del derrape fallaba a veces en GitHub. Un registro de los dedos mostró que los toques a Pedalear caían en el mapa. La de los puentes salió de la prueba de manejo, que se atascaba a veces en el mismo punto. Las tres tienen ya su comprobación, que falla con el código anterior.
+- **Pruebas:** el planificador de rutas miraba todo a la altura del arranque y trazaba caminos a través de edificios más bajos; ya mira cada punto a la altura de su calle. El salto se mide en cada paso de la física. En las carreras, si el que esquiva se choca en una máquina lenta, se vuelve a empezar (máximo tres veces): perder es del juego. Los documentos dicen ya 12 oficios, 22 turnos y Android 6.
+
 ## 26-dic-2026 · v5.0.0 (versionCode 50000) · un solo juego
 | Pedido | Estado |
 |---|---|
@@ -13,6 +20,7 @@
 - **Una app:** `com.juanfeliperico.juegaencicla`, con los tres mapas. Se retiraron `android-3d.yml` y `tools/app-3d.mjs`. Quien tenga la app EnCicla 3D pasa su partida con Exportar e Importar.
 - **Computador:** el ZIP trae el 3D y se abre con doble clic, sin servidor.
 - **Limpieza en Más:** se fueron las seis cámaras y la vista panorámica, que ya no hacían nada desde la cámara única.
+- **[Completado 26‑dic] Publicada:** web, APK y paquete de computador (publicación `v5.0.0`).
 - **Publicación:** la 4.2.1 falló a la primera porque la prueba de física no alcanzó en un servidor lento, y salió al relanzarla. Las pruebas del 3D corren ahora en cuatro máquinas a la vez, y la app reintenta si Maven rechaza la descarga.
 
 ## 26-dic-2026 · v4.2.1 (versionCode 40201) · lista para Google Play

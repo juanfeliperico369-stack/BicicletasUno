@@ -1,7 +1,7 @@
 {
- "version": "5.0.0",
- "hash": "28abb144",
- "cache": "juega-encicla-v5.0.0-28abb144",
+ "version": "5.0.1",
+ "hash": "28dd9aad",
+ "cache": "juega-encicla-v5.0.1-28dd9aad",
  "files": [
   "00-core.js",
   "00b-sonido-guardian.js",
@@ -117,8 +117,8 @@
   "99zz9a-mapa.js"
  ],
  "bytes": {
-  "single": 11034941,
-  "web": 11035965,
-  "js": 10640146
+  "single": 11035324,
+  "web": 11036348,
+  "js": 10640529
  }
 }

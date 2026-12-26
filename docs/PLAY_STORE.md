@@ -1,7 +1,7 @@
 # Publicar Juega EnCicla en Google Play
 
 > Guía práctica para la ficha de Play, los formularios de la Consola y la firma del AAB.
-> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 26 de diciembre de 2026 (versión 5.0.0).
+> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 26 de diciembre de 2026 (versión 5.0.1).
 > Es una sola app con los tres mapas. La de `com.juanfeliperico.juegaencicla3d` se retiró en la 5.0.0 y no se sube.
 > Las reglas de Play cambian seguido: si la Consola dice algo distinto a esta guía, manda la Consola.
 
@@ -253,7 +253,7 @@ jarsigner -verify app/android/app/build/outputs/bundle/release/app-release.aab  
 2. Completa **Contenido de la app** (secciones 3 a 5) y la **ficha de Play Store** (secciones 1 y 2).
 3. **Pruebas → Prueba interna → Testers**: crea una lista de correos (hasta 100) y copia el enlace de participación.
 4. **Prueba interna → Crear versión**. La primera vez, acepta la **Firma de apps de Play** (llave generada por Google).
-5. Sube `JuegaEnCicla-v5.0.0.aab`. Nombre de la versión: `5.0.0 (50000)`. Notas de la versión en `es-419`, por ejemplo:
+5. Sube `JuegaEnCicla-v5.0.1.aab`. Nombre de la versión: `5.0.1 (50001)`. Notas de la versión en `es-419`, por ejemplo:
    `<es-419>Primera versión de prueba: campaña, 12 oficios, mundo libre en 3D, dibujado o pixel, y Planea la red.</es-419>`
 6. **Guardar → Revisar versión → Iniciar lanzamiento en Prueba interna.** Los testers abren el enlace, aceptan y la instalan desde Play
    (suele estar disponible en minutos).

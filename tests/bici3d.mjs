@@ -19,7 +19,7 @@
 /* lo que corre en la página: el rumbo (de 24) con más calle libre y derecha desde donde estás, como planear() de fisica3d.mjs */
 function rumboLibre({ Z, max = 180 }) {
   const E = ENCICLA3D, M3 = E.mundo, R = Game.mode.ride, k = PXM, S = R.stats_();
-  const X0 = R.p.x / k, Z0 = Z - R.p.y / k, ocupa = (x, z) => !M3.armado(x, z) || R.blocked(x * k, (Z - z) * k, S.r);
+  const X0 = R.p.x / k, Z0 = Z - R.p.y / k, ocupa = (x, z) => { if (!M3.armado(x, z)) return true; const y = [R._fisYx, R._fisYy, R._fisY]; R._fisYx = R.p.x; R._fisYy = R.p.y; R._fisY = M3.suelo(x, z); const o = R.blocked(x * k, (Z - z) * k, S.r); [R._fisYx, R._fisYy, R._fisY] = y; return o; };
   let mejor = { L: 0, dx: 0, dz: 1 };
   for (let i = 0; i < 24; i++) {
     const a = i / 24 * 2 * Math.PI, dx = Math.sin(a), dz = Math.cos(a);   // a: desde el norte hacia el este (x al este, z al norte)
@@ -38,14 +38,14 @@ function rumboLibre({ Z, max = 180 }) {
 function registrar() {
   const B = ENCICLA3D.bici, J = ENCICLA3D.actores.jug, r = J.modelo.raiz, R = Game.mode.ride;
   if (window.__bici) window.__bici.vivo = false;
-  const w = window.__bici = { vivo: true, y0: r.position.y, maxY: 0, maxModelo: 0, maxCab: 0, maxPitch: 0, maxDerrape: 0, maxYaw: 0, vFreno: null, giroFreno: 0, cuadrosFreno: 0, maxCad: 0, maxRinde: 0, maxRazon: 0, maxAcc: 0, maxKmh: 0, maxV: 0, aMax: 0, choco: 0, flotantes: [], cuadros: 0, hist: [] };
+  const w = window.__bici = { vivo: true, y0: r.position.y, maxY: 0, maxYCuadro: 0, maxModelo: 0, maxCab: 0, maxPitch: 0, maxDerrape: 0, maxYaw: 0, vFreno: null, giroFreno: 0, cuadrosFreno: 0, maxCad: 0, maxRinde: 0, maxRazon: 0, maxAcc: 0, maxKmh: 0, maxV: 0, aMax: 0, choco: 0, flotantes: [], cuadros: 0, hist: [] };
   const vistos = new Set();
-  /* el derrape se mide en cada paso del juego, no en cada cuadro: con cuadros largos el pico quedaba entre dos */
-  const bb = B.bici; if (!bb._medido) { bb._medido = true; const paso0 = bb.paso; bb.paso = function () { const ev = paso0.apply(this, arguments), q = window.__bici, e = arguments[1]; if (q && q.vivo) { q.maxDerrape = Math.max(q.maxDerrape, Math.abs(this.derrape)); if (e && e.golpe > 0.3 && q.vFreno == null && !this.frenando) q.choco++; } return ev; }; }
+  /* el derrape y la altura del salto se miden en cada paso del juego, no en cada cuadro: con cuadros largos el pico quedaba entre dos */
+  const bb = B.bici; if (!bb._medido) { bb._medido = true; const paso0 = bb.paso; bb.paso = function () { const ev = paso0.apply(this, arguments), q = window.__bici, e = arguments[1]; if (q && q.vivo) { q.maxY = Math.max(q.maxY, this.y); q.maxDerrape = Math.max(q.maxDerrape, Math.abs(this.derrape)); if (e && e.golpe > 0.3 && q.vFreno == null && !this.frenando) q.choco++; } return ev; }; }
   const f = () => {
     if (!w.vivo) return; requestAnimationFrame(f);
     const b = B.bici, m = B.medir(); if (!m) return; w.cuadros++;
-    w.maxY = Math.max(w.maxY, b.y); w.maxModelo = Math.max(w.maxModelo, r.position.y - w.y0);
+    w.maxY = Math.max(w.maxY, b.y); w.maxYCuadro = Math.max(w.maxYCuadro, b.y); w.maxModelo = Math.max(w.maxModelo, r.position.y - w.y0);
     w.maxCab = Math.max(w.maxCab, b.cab.arriba ? b.cab.ang : 0); w.maxPitch = Math.max(w.maxPitch, r.rotation.x);
     if (b.frenando) { w.cuadrosFreno++; if (w.vFreno == null) w.vFreno = m.v / m.maxCrudo; w.giroFreno = Math.max(w.giroFreno, Input.joy.on ? Math.abs(angDiff(R.p.a, Math.atan2(Input.joy.y - Input.joy.oy, Input.joy.x - Input.joy.ox) + (R.rot || 0))) : 0); }
     /* la cola que se va: el giro del modelo contra el rumbo del juego (giroDe de actores.js) */
@@ -120,7 +120,7 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
     const e2 = await estado(), g2 = await reg(), esc = await p.evaluate(() => ENCICLA3D.actores.jug.modelo.raiz.scale.x);
     const conejo = g2.flotantes.find(t => /Salto de conejo/.test(t));
     ok(cargo && cayo && g2.maxY >= 0.4 && e2.alto >= 0.4 && e2.saltos === e1.saltos + 1 && !!conejo, 'Saltar sostenido hasta cargar: el salto de conejo de ' + Math.round(g2.maxY * 100) + ' cm, limpio, y el juego lo celebra', { maxY: g2.maxY, alto: e2.alto, saltos: [e1.saltos, e2.saltos], flotante: conejo || g2.flotantes });
-    ok(g2.maxModelo >= 0.85 * g2.maxY * esc, 'el ciclista 3D sube con la bici (' + Math.round(g2.maxModelo * 100) + ' cm en el valle, a la escala del ciclista)', { maxModelo: g2.maxModelo, maxY: g2.maxY, escala: esc });
+    ok(g2.maxYCuadro > 0.05 && g2.maxModelo >= 0.85 * g2.maxYCuadro * esc, 'el ciclista 3D sube con la bici (' + Math.round(g2.maxModelo * 100) + ' cm en el valle, a la escala del ciclista)', { maxModelo: g2.maxModelo, maxY: g2.maxYCuadro, escala: esc });
 
     /* 4 · la arrancada a toques: un pulgar en el joystick, hacia la calle más larga, y el otro tocando Pedalear unas 4 veces por segundo */
     const P = bot.r.pedal, F = bot.r.frenar; let ru, paro;
@@ -135,6 +135,13 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
          Se toca hasta ir de verdad rápido (0,8 de la máxima de siempre) y con la cadencia arriba, y ahí mismo se frena. Con un número fijo
          de toques, la máquina lenta frenaba a media marcha y la rápida se acababa la calle (la bici se caía antes de frenar) */
       const toques = [];
+      /* los dedos que ve la página, para saber qué pasó si el derrape falla: en una máquina ajena a veces la palanca queda en 0 */
+      await p.evaluate(() => {
+        const t0 = performance.now(), n = k => __dedos.push([Math.round(performance.now() - t0), k, Input.joy.id + (Input.joy.on ? '+' : '-'), Math.round(Input.joy.x - Input.joy.ox), Math.round(Input.joy.y - Input.joy.oy)]);
+        const primera = !window.__dedos; window.__dedos = []; if (!primera) return;
+        for (const k of ['pointerdown', 'pointerup', 'pointercancel', 'lostpointercapture', 'pointermove']) window.addEventListener(k, e => n(k.replace('pointer', '') + e.pointerId + ':' + (e.target.dataset && e.target.dataset.b || e.target.id)), true);
+        window.addEventListener('blur', () => n('blur'));
+      });
       let rapida = false;
       const midiendo = p.waitForFunction(() => { const m = ENCICLA3D.bici.medir(), w = window.__bici; return m && m.v >= 0.8 * m.maxCrudo && w.maxCad >= 0.6 && w.maxRinde >= 1.4 && w.maxRazon >= 1.35 && w.maxAcc >= 1.5; }, null, { timeout: 9000, polling: 'raf' }).then(() => { rapida = true; }, () => { });
       const espero = ms => Promise.race([midiendo, p.waitForTimeout(ms)]);
@@ -158,7 +165,22 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
     const g5 = await reg(), e5 = await estado();
     ok(e5.derrapes >= 1 && g5.maxDerrape >= 0.1, 'Frenar rápido y con la palanca de lado derrapa: la cola se va (' + Math.round(g5.maxDerrape * 57.3) + '°)', { derrapes: e5.derrapes, derrape: g5.maxDerrape, giroDelModelo: g5.maxYaw, vMax: g4.maxV, vAlFrenar: g5.vFreno, palanca: g5.giroFreno, cuadrosFrenando: g5.cuadrosFreno, caidas: e5.caidas });
 
+    if (g5.maxDerrape < 0.1) log('     los dedos: ' + JSON.stringify(await p.evaluate(() => __dedos.slice(-45))));
     ok(paro, 'Frenar sostenido la detiene del todo, también con la palanca puesta');
+
+    /* 5b · un segundo dedo que toca el mapa no deja sin joystick al pulgar que sigue puesto, y un tirón no esconde los botones */
+    await quieta(); await poner(1, O.x, O.y); await espera(() => Input.joy.on, null, 3000); await mover(1, O.x + 30, O.y);
+    const enMapa = await p.evaluate(() => { for (const [x, y] of [[300, 520], [260, 600], [220, 480], [330, 420]]) if (document.elementFromPoint(x, y) === document.getElementById('cv')) return [x, y]; return null; });
+    await poner(3, ...(enMapa || [300, 520])); const vio = await espera(() => Cam.ptr.size === 2 || Cam.joy0, null, 3000); await quitar(3);
+    const vuelve = await espera(() => Input.joy.on && Input.joy.x - Input.joy.ox >= 25 && Cam.ptr.size === 1, null, 3000);
+    await quitarTodos();
+    ok(enMapa && vio && vuelve && await espera(() => !Input.joy.on, null, 3000), 'tocar el mapa con otro dedo no suelta el joystick, y al levantar el pulgar se suelta', { enMapa, vio, vuelve });
+    const quedan = await p.evaluate(() => new Promise(res => {
+      let quito = false; const mo = new MutationObserver(() => { if (!document.body.classList.contains('b3d-on')) quito = true; }); mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      const u = Ctrl.draw; Ctrl.draw = function () { const r = u.apply(this, arguments); Ctrl.draw = u; window.__tiron = true; const t = performance.now(); while (performance.now() - t < 600); return r; };
+      setTimeout(() => { mo.disconnect(); res(!!window.__tiron && !quito && document.body.classList.contains('b3d-on')); }, 1800);
+    }));
+    ok(quedan, 'con un tirón de 0,6 s los botones de la bici siguen en su sitio');
 
     /* 6 · el caballito: rodando, Saltar (Espacio) sostenido levanta la rueda; Pedalear sostenido la mantiene, y Frenar la baja */
     const ru2 = await p.evaluate(rumboLibre, { Z: Z_NORTE });
