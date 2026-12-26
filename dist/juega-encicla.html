@@ -21379,7 +21379,7 @@ const Mapa = JE.mapa = {
   estado: 'fuera',   // la capa 3D: 'fuera' (sin pedir), 'cargando', 'lista' o 'falla'
   lenta: 45000,      // ms: pasado este tiempo sin la capa, se sigue con el mapa dibujado
   webgl() { if (this._gl == null) { let g = null; try { const c = document.createElement('canvas'); g = c.getContext('webgl2'); const x = g && g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { } this._gl = !!g; } return this._gl; },
-  ruta() { const m = document.querySelector('meta[name="valle3d"]'); return m ? m.content : ''; },
+  ruta() { if (this._ruta == null) { const m = document.querySelector('meta[name="valle3d"]'); this._ruta = m ? m.content : ''; } return this._ruta; },   // se pregunta varias veces por cuadro
   hay3D() { return !JE.headless && !!this.ruta() && this.webgl(); },
   /* sin escoger: 3D si el equipo puede con él y no pidió ahorrar datos */
   sugerido() { const n = navigator, c = n.connection; return this.hay3D() && (n.deviceMemory || 8) >= 4 && (n.hardwareConcurrency || 8) >= 4 && !(c && c.saveData) ? '3d' : '2d'; },

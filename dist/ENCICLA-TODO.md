@@ -2278,7 +2278,7 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 - **Una app:** `com.juanfeliperico.juegaencicla`, con los tres mapas. Se retiraron `android-3d.yml` y `tools/app-3d.mjs`. Quien tenga la app EnCicla 3D pasa su partida con Exportar e Importar.
 - **Computador:** el ZIP trae el 3D y se abre con doble clic, sin servidor.
 - **Limpieza en Más:** se fueron las seis cámaras y la vista panorámica, que ya no hacían nada desde la cámara única.
-- **Publicación:** la 4.2.1 no salió en la web porque la prueba de física no alcanzó en un servidor lento. Las pruebas del 3D corren ahora en cuatro máquinas a la vez, y la app reintenta si Maven rechaza la descarga.
+- **Publicación:** la 4.2.1 falló a la primera porque la prueba de física no alcanzó en un servidor lento, y salió al relanzarla. Las pruebas del 3D corren ahora en cuatro máquinas a la vez, y la app reintenta si Maven rechaza la descarga.
 
 ### 26-dic-2026 · v4.2.1 (versionCode 40201) · lista para Google Play
 - **Pedido:** revisar las ramas viejas, terminar lo que tuvieran pendiente y dejar todo listo · **Completado** en lo que depende del código.

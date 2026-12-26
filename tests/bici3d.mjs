@@ -142,6 +142,9 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
       /* 5 · el derrape: Frenar con la palanca de lado, rápido. Va pegado al último toque y el registro (que guarda los máximos) se lee
          después: leerlo en medio tarda, y con la máquina lenta la bici ya casi no rodaba al frenar */
       toques.push(mover(1, O.x - uy * 30, O.y + ux * 30), poner(2, F.cx, F.cy)); await Promise.all(toques);   // el pulgar, de lado (90°), y Frenar, a la vez
+      /* un pulgar de verdad nunca está quieto del todo: con un solo aviso de movimiento, una máquina lenta a veces lo pierde y la palanca
+         queda como iba, de frente */
+      for (let i = 1; i <= 4; i++) { await mover(1, O.x - uy * (30 + i), O.y + ux * (30 + i)); await p.waitForTimeout(40); }
       paro = await espera(() => Game.mode.ride.p.v === 0, null, 20000);
       await quitarTodos(); await midiendo;
       const g = await reg(); if (!g.choco || g.maxDerrape >= 0.1) break;
