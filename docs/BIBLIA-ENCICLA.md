@@ -1,6 +1,6 @@
 # La biblia de EnCicla
 
-> **Versión 4.2.0 · 25‑dic‑2026.** Juega EnCicla y EnCicla 3D en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
+> **Versión 4.2.1 · 26‑dic‑2026.** Juega EnCicla y EnCicla 3D en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
 > **Todo junto, con el código:** `node tools/biblia.mjs` arma un MD y un HTML únicos en `dist/biblia/`.
 > Quien lleva el proyecto empieza por aquí: las reglas en el § 6 y lo que falta en el § 9. Si algo de aquí choca con un pedido del autor, manda el pedido.
 
@@ -22,8 +22,8 @@
 
 | | Web | APK de prueba |
 |---|---|---|
-| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.2.0/JuegaEnCicla-v4.2.0-debug.apk |
-| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.2.0/EnCicla3D-v4.2.0-debug.apk |
+| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/latest |
+| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/latest |
 
 ---
 
@@ -176,7 +176,7 @@ En el navegador: `?unlock=1` abre todos los oficios; `window.JE` expone el mapa,
 3. **[Espera datos oficiales] Las 133 estaciones** están por barrio (`src/js/19-lugares.js`, `ESTACIONES`); con la lista oficial solo cambian latitud y longitud. También los horarios y supuestos de `docs/GUIA.md` § 4.
 4. **[En proceso] Idiomas:** la interfaz está en diez, la campaña en tres y los textos de la ciudad en español e inglés. Falta la revisión de una persona nativa.
 5. **[No completado] La consulta ciudadana:** quién recibe los códigos y cómo se publica (`docs/SIMULADOR-DE-RED.md`).
-6. **[No completado] Google Play:** `docs/PLAY_STORE.md`, con la llave del punto 1.
+6. **[En proceso] Google Play:** listos el paquete AAB firmado, Android 16 (API 36), la ficha, las imágenes y la política (`docs/PLAY_STORE.md`). Falta la cuenta de desarrollador, el permiso de la marca y la prueba cerrada.
 
 ---
 
