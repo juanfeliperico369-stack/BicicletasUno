@@ -30,6 +30,9 @@
    - la media vuelta pegado a una pared: el giro va por el lado más corto y, si ese lado es la pared, el choque que desliza
      alineaba el rumbo con ella en cada cuadro y la bici se iba raspándola. Con el dedo hacia atrás y pegado a algo, gira por el
      lado libre, como haría quien maneja.
+   - los puentes son los que se ven. El mapa dibujado tiene los suyos (76-altura.js), en otro sitio y con otro ancho: al pasar
+     despacio por la punta de uno, te daba por subido y su baranda, invisible aquí, te jalaba de vuelta en cada paso. En el valle
+     vas por un puente si llegas a la altura de su tablero (por su rampa), y solo sujetan las barandas dibujadas.
    La lógica del juego no cambia: las mismas cuentas de velocidad, giro, golpes, rachas, semáforos, oficios y guardado. */
 import { muroDePendiente, pendienteMaxima } from '../motor/motor/src/fisica/seguridad.js';
 import { Z_NORTE } from './mundo3d.js';
@@ -38,6 +41,7 @@ import { dentroXZ } from '../motor/juego/src/mundo.js';
 
 /* el radio real de cada vehículo de EnCicla, en metros (los de Run City, jugador.js: RADIO, con la bici un poco más delgada) */
 export const RADIO_REAL = { bike: 0.5, ebike: 0.5, scooter: 0.42, emonopatin: 0.45, skate: 0.42, patines: 0.38, walk: 0.35, truck: 1.25 };
+const BARANDA = 1.2;   // m: un tablero lleva barandas donde va más alto que esto sobre el suelo (mundo.js, _puentes)
 /* el tope de pendiente fuera de la vía (fisica/seguridad.js) con los nombres de Run City */
 const ID_RC = { bike: 'bike', ebike: 'ebike', scooter: 'scooter', emonopatin: 'escooter', skate: 'skate', patines: 'inline', walk: 'foot', truck: 'camion' };
 const PX = () => (typeof PXM !== 'undefined' ? PXM : 1.6);   // px del mapa de EnCicla por metro (74-sistema.js)
@@ -62,6 +66,33 @@ export function instalarFisica({ E3D, M3, ciudad3D }) {
     return !muroDePendiente({ desde: [x0, z0], quiso: [x1, z1], suelo: (a, b) => m.sueloSeguridad(a, b, y), limite: topeDe(veh) }).muro;
   };
 
+  /* el tablero del valle bajo [X, Z] que pisa quien va a la altura y: el más alto que no quede a más de 1 m por encima y que vaya
+     sobre el suelo. Pasar por debajo de un puente no es subirse a él */
+  const tableroEn = (m, X, Z, y) => {
+    const lp = m.rejPuente && m.rejPuente.get(Math.floor(X / 40) * 100000 + Math.floor(Z / 40)); let mejor = null; if (!lp) return null;
+    const piso = m.altura(X, Z);
+    for (const p of lp) {
+      const dx = p.b[0] - p.a[0], dz = p.b[1] - p.a[1], l2 = dx * dx + dz * dz; let t = l2 ? ((X - p.a[0]) * dx + (Z - p.a[1]) * dz) / l2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t;
+      const qx = p.a[0] + dx * t, qz = p.a[1] + dz * t, d = Math.hypot(X - qx, Z - qz); if (d > p.r) continue;
+      const h = p.ha + (p.hb - p.ha) * t + 0.12; if (h > y + 1 || h <= piso || (mejor && h <= mejor.h)) continue; mejor = { h, d, qx, qz, r: p.r, alto: h - piso };
+    }
+    return mejor;
+  };
+  /* la baranda: yendo por un tablero en alto (desde [x, z]), el paso a [nx, nz] no se sale de él. Devuelve a dónde deja, por dentro
+     de la baranda dibujada, o null si el paso vale (sigue en ese tablero o en otro, o ya va a ras del suelo) */
+  const baranda = (m, x, z, nx, nz, y, rm) => {
+    const de = tableroEn(m, x, z, y); if (!de || de.alto <= BARANDA) return null;
+    const lim = t => Math.max(0.3, t.r - 0.15 - rm), a = tableroEn(m, nx, nz, y); if (a && a.d <= lim(a)) return null;
+    if (!a && y - M3.suelo(nx, nz) <= BARANDA) return null;
+    const lp = m.rejPuente.get(Math.floor(nx / 40) * 100000 + Math.floor(nz / 40)) || []; let mejor = null, falta = Infinity;
+    for (const p of lp) {
+      const dx = p.b[0] - p.a[0], dz = p.b[1] - p.a[1], l2 = dx * dx + dz * dz; let t = l2 ? ((nx - p.a[0]) * dx + (nz - p.a[1]) * dz) / l2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t;
+      const qx = p.a[0] + dx * t, qz = p.a[1] + dz * t, h = p.ha + (p.hb - p.ha) * t + 0.12; if (Math.abs(h - y) > 1) continue;
+      const d = Math.hypot(nx - qx, nz - qz), l = lim(p); if (d <= l) return null; if (d - l < falta) { falta = d - l; mejor = [qx + (nx - qx) * l / d, qz + (nz - qz) * l / d]; }
+    }
+    return mejor || [x, z];
+  };
+
   /* ¿esta partida se juega en la ciudad 3D, con el valle de [X, Z] armado? */
   const enValle = (R, X, Z) => !!(M3.listo && M3.mundo && ciudad3D(R) && M3.armado(X, Z));
   const radioDe = R => RADIO_REAL[R.p.veh] || 0.45;
@@ -70,9 +101,13 @@ export function instalarFisica({ E3D, M3, ciudad3D }) {
      dibuja la bici (alturaValle) */
   const alturaDe = R => {
     const P = R.p; if (R._fisY != null && R._fisYx === P.x && R._fisYy === P.y) return R._fisY;
-    const [X, Z] = aValle(P.x, P.y), arriba = (P.lvl || 0) > 0 || !!R._puente3D; let h = M3.suelo(X, Z, arriba);
-    if (Number.isFinite(h) && !arriba && M3.mundo) { const ya = R._yAnda, hp = pisoPieza(M3.mundo, X, Z, Number.isFinite(ya) && Math.abs(ya - h) < 6 ? Math.max(h, ya) : h); if (hp > h) h = hp; }
-    R._fisYx = P.x; R._fisYy = P.y; R._fisY = Number.isFinite(h) ? h : (E3D.actores && E3D.actores.jugY) || 0; R._yAnda = R._fisY; return R._fisY;
+    const [X, Z] = aValle(P.x, P.y), m = M3.mundo;
+    /* la memoria no vale si te llevaron lejos (un viaje, el arranque): se empieza en la calle */
+    if (R._yAnda != null && !(Math.hypot(P.x - R._yx, P.y - R._yy) < 15 * PX())) R._yAnda = null;
+    const ya = R._yAnda, tab = m && Number.isFinite(ya) ? tableroEn(m, X, Z, ya) : null, arriba = !tab && !!R._puente3D; R._tablero = !!tab || arriba;
+    let h = tab ? tab.h : M3.suelo(X, Z, arriba);
+    if (Number.isFinite(h) && !R._tablero && m) { const hp = pisoPieza(m, X, Z, Number.isFinite(ya) && Math.abs(ya - h) < 6 ? Math.max(h, ya) : h); if (hp > h) h = hp; }
+    R._fisYx = R._yx = P.x; R._fisYy = R._yy = P.y; R._fisY = Number.isFinite(h) ? h : (E3D.actores && E3D.actores.jugY) || 0; R._yAnda = R._fisY; return R._fisY;
   };
   R0.alturaValle = function () { return alturaDe(this); };
   /* ¿hay una vía de carros (o un puente) bajo [X, Z]? */
@@ -132,10 +167,11 @@ export function instalarFisica({ E3D, M3, ciudad3D }) {
         }
         if (!sigue) break;
       }
+      const b = baranda(m, x, z, qx, qz, y, rm); if (b) [qx, qz] = b;
       x = qx; z = qz;
     }
     /* el muro de pendiente (fuera de la vía y del puente, una ladera más empinada que el tope del vehículo) */
-    if (!((P.lvl || 0) > 0) && !this._puente3D && (x !== x0 || z !== z0)) {
+    if (!this._tablero && (x !== x0 || z !== z0)) {
       const mu = muroDePendiente({ desde: [x0, z0], quiso: [x, z], suelo: (a, b) => m.sueloSeguridad(a, b, y), limite: topeDe(P.veh) });
       if (mu.muro) {
         /* donde deja el muro va sobre la recta desde donde saliste: si esa recta cortaba una esquina, se resuelve; si no queda libre,
@@ -246,9 +282,16 @@ export function instalarFisica({ E3D, M3, ciudad3D }) {
     };
   }
 
+  /* el nivel (arriba de un puente o en la calle) lo dice el tablero del valle que pisas; el del mapa dibujado, fuera de él */
+  const nivel0 = R0.nivel;
+  R0.nivel = function () {
+    if (!fis.activa || fis.R !== this) return nivel0.call(this);
+    const P = this.p; alturaDe(this); P.deck = null; P.z = 0; P.lvl = this._tablero ? 1 : 0;
+  };
+
   R0.update = function (dt, dir) {
     const P = this.p, [X, Z] = aValle(P.x, P.y), on = enValle(this, X, Z);
-    if (!on) { if (fis.R === this) fis.R = null; fis.activa = false; return upd0.call(this, dt, dir); }
+    if (!on) { if (fis.R === this) { fis.R = null; this._tablero = false; this._yAnda = null; P.deck = null; P.lvl = 0; P.z = 0; } fis.activa = false; return upd0.call(this, dt, dir); }
     const m = M3.mundo; fis.activa = true; fis.R = this; this._fisY = null;
     this._puente3D = !!(m.agua(X, Z) && m.superficie(X, Z, Infinity).puente);
     /* ¿dentro de una fachada, de una reja o en el agua? (al llegar a la ciudad 3D o al cambiar de vehículo) */
