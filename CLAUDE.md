@@ -3,10 +3,9 @@
 > **Protocolo del autor (vale para toda IA y manda sobre lo viejo): `PROTOCOLO-AUTOR.md`.** Las skills del ecosistema están en `.claude/skills/` y `.agents/skills/`; cómo instalarlas en cada IA: `docs/SKILLS-ECOSISTEMA.md`.
 
 > **Lo vigente (25‑dic‑2026), manda sobre todo lo de abajo:** EnCicla tiene su sección propia (el autor, 15‑dic).
-> - **Empieza por `docs/RELEVO-SECCION-ENCICLA.md`**: el prompt, los repositorios, las reglas, el estado (v4.2.0) y lo que falta, en orden.
-> - **El juego entero, en un documento:** `docs/BIBLIA-ENCICLA.md`. Con todo el código: `node tools/biblia.mjs` → `dist/biblia/`.
+> - **Empieza por `docs/BIBLIA-ENCICLA.md`**: el juego entero, las reglas (§ 6) y lo que falta, en orden (§ 9). Con todo el código: `node tools/biblia.mjs` → `dist/biblia/`.
 > - **La ficha técnica al día:** `docs/FICHA-TECNICA-ENCICLA.md` (la entregada a TI el 17‑dic: `docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md`).
-> - Lo de abajo y las rondas de noviembre son historia donde choquen con el relevo (su § 7). Siguen en pie el pedido del 25‑nov sobre la cámara y el arte, y las reglas de publicación.
+> - Lo de abajo y las rondas de noviembre son historia donde choquen con la biblia. Siguen en pie el pedido del 25‑nov sobre la cámara y el arte, y las reglas de publicación.
 
 - **Pedido vigente del autor (25‑nov‑2026), manda sobre lo demás:** `motor-city/docs/PEDIDO-DEL-AUTOR-2026-11-25.md` (la fuente es motorcity). Pide el mundo 3D cenital con **una sola cámara** que se acerca hasta casi tercera persona, y las demás cámaras se eliminaron. Pide también que **nada quede pintado en el suelo** y que el 2D y el pixel queden solo en los modos ya establecidos. Léelo antes de tocar cámaras, vistas o el arte del mundo.
 

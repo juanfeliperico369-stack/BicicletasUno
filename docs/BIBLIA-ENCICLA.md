@@ -2,7 +2,7 @@
 
 > **Versión 4.2.0 · 25‑dic‑2026.** Juega EnCicla y EnCicla 3D en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
 > **Todo junto, con el código:** `node tools/biblia.mjs` arma un MD y un HTML únicos en `dist/biblia/`.
-> Quien lleva el proyecto empieza por `docs/RELEVO-SECCION-ENCICLA.md`. Si algo de aquí choca con un pedido del autor, manda el pedido.
+> Quien lleva el proyecto empieza por aquí: las reglas en el § 6 y lo que falta en el § 9. Si algo de aquí choca con un pedido del autor, manda el pedido.
 
 ---
 
@@ -145,7 +145,15 @@ En el navegador: `?unlock=1` abre todos los oficios; `window.JE` expone el mapa,
 ---
 
 ## 6. Las reglas
-Las del § 3 de `docs/RELEVO-SECCION-ENCICLA.md`. En corto: nada directo a `main`, ni push forzado; nada en rojo; no romper `juegaencicla.v1`; las dos ediciones son el mismo juego; una sola cámara y nada pintado en el suelo; español de Colombia y todo público, sin nombres de IA en el juego; código limpio; sin llaves ni datos personales.
+- **Nadie sube directo a `main`:** rama, PR y pruebas en verde. Nunca se fuerza un push ni se reescribe la historia.
+- **No se publica en rojo**, y al publicar se conservan `/metro/`, `/descargas/` y `CNAME`.
+- **El guardado no se rompe:** `juegaencicla.v1`. Lo nuevo va con valores por omisión.
+- **Las dos ediciones son el mismo juego.** El 3D solo cambia el mapa jugable; las reglas, los textos y la interfaz son los del original.
+- **Una sola cámara y nada pintado en el suelo:** la guía del camino son chevrones en el aire.
+- **Lo que ve el jugador:** español de Colombia y todo público, sin nombres de IA ni notas de trabajo.
+- **Un solo HTML, sin internet ni librerías**, en la original. El 3D lleva three.js empaquetado y sus sectores.
+- **Seguridad:** ni llaves, ni contraseñas, ni datos personales, ni conversaciones de negocio en el repositorio, que es público.
+- **Cada entrega:** versión en `src/js/00-core.js` y `app/android/app/build.gradle`, pruebas en verde y entrada en `docs/BITACORA.md`.
 
 ---
 
@@ -163,14 +171,19 @@ Las del § 3 de `docs/RELEVO-SECCION-ENCICLA.md`. En corto: nada directo a `main
 ---
 
 ## 9. Lo que falta
-La lista en orden está en `docs/RELEVO-SECCION-ENCICLA.md` § 5: la firma de los APK, las pruebas en teléfonos y en red, los datos oficiales de las estaciones, los textos largos en otros idiomas, validar la consulta con la entidad y preparar Google Play.
+1. **[En proceso] La firma estable de las APK.** Los flujos `android.yml` y `android-3d.yml` ya firman con los secretos `ENCICLA_FIRMA_CLAVE` (la llave `.jks` en base64, alias `encicla`) y `ENCICLA_FIRMA_PASS`. Falta que el titular los guarde en GitHub. La primera APK firmada dice su huella y se copia a `app/firma.json`; desde ahí, una APK con otra firma no se publica.
+2. **[No completado] Teléfonos reales:** carga inicial, fluidez y multijugador entre dos o más; entre redes distintas, decidir si hace falta un servidor TURN.
+3. **[Espera datos oficiales] Las 133 estaciones** están por barrio (`src/js/19-lugares.js`, `ESTACIONES`); con la lista oficial solo cambian latitud y longitud. También los horarios y supuestos de `docs/GUIA.md` § 4.
+4. **[En proceso] Idiomas:** la interfaz está en diez, la campaña en tres y los textos de la ciudad en español e inglés. Falta la revisión de una persona nativa.
+5. **[No completado] La consulta ciudadana:** quién recibe los códigos y cómo se publica (`docs/SIMULADOR-DE-RED.md`).
+6. **[No completado] Google Play:** `docs/PLAY_STORE.md`, con la llave del punto 1.
 
 ---
 
 ## 10. Dónde está lo demás
 | Para | Lee |
 |---|---|
-| Continuar el proyecto | `docs/RELEVO-SECCION-ENCICLA.md` |
+| Continuar el proyecto | Los § 6 y 9 de este documento |
 | La historia de la campaña | `docs/HISTORIA-LA-LIBRETA-DE-AMPARO.md` |
 | La ficha técnica al día | `docs/FICHA-TECNICA-ENCICLA.md` |
 | La ficha técnica entregada a TI el 17‑dic | `docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md` |
