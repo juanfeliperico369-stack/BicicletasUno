@@ -1,4 +1,4 @@
-/* EnCicla 3D · las carreras de las ciclorrutas en el valle de verdad.
+/* El mapa 3D · las carreras de las ciclorrutas en el valle de verdad.
    - La Carrera 3D (MGRunner3D, en 91-runner.js, con lo que le suman 99p, 99r y 94-revolucion) es desde el 13‑dic el sin fin de Run
      Scooter, con la interfaz, las hojas y el timbre de EnCicla: está en sinfin3d.js.
    - La Carrera de la ciclorruta (CarreraCiclovia, 92-ciclovia.js) sigue aquí. Su juego no cambia: los tres carriles, el salto,
@@ -92,9 +92,11 @@ export function instalarCarrera({ E3D, M3, act, carga, estado }) {
     if (!Clase || !Clase.prototype || !Clase.prototype.render) return;
     const render0 = Clase.prototype.render;
     Clase.prototype.render = function (V) {
-      /* sin valle, la carrera de siempre en 2D. Si el valle falló mientras la carrera esperaba su tramo, se suelta la pausa que puso
+      /* con otro mapa escogido, o sin valle, la carrera de siempre en 2D. Si el valle falló mientras la carrera esperaba su tramo, se suelta la pausa que puso
          esa espera: sin esto, el juego quedaba en pausa para siempre */
-      if (!M3.listo || M3.error) { if (R) for (const k in R) R[k].count = 0; if (pausaMia) { pausaMia = false; Game.paused = false; Game.last = performance.now(); carga.ocultar(); } return render0.call(this, V); }
+      if (!E3D.elegido() || M3.error) { if (R) for (const k in R) R[k].count = 0; if (pausaMia) { pausaMia = false; Game.paused = false; Game.last = performance.now(); carga.ocultar(); } return render0.call(this, V); }
+      /* el valle aún se abre: se espera con la carrera en pausa (nunca primero un mapa y luego el otro) */
+      if (!M3.listo) { M3.montar(V.cv); estado.capa = 'carrera'; M3.mostrar(false); carga.mostrar(); if (!Game.paused && !(Game.meta && Game.meta.net)) { Game.paused = true; pausaMia = true; } return; }
       if (this._ruta3d === undefined) this._ruta3d = L.ruta(this) || null;
       const ruta = this._ruta3d; if (!ruta) return render0.call(this, V);
       const t0 = performance.now(), dt = Math.min(0.1, Math.max(0.001, (t0 - ult) / 1000)); ult = t0;
@@ -113,7 +115,7 @@ export function instalarCarrera({ E3D, M3, act, carga, estado }) {
       if (entrada && performance.now() - entrada < 7000 && !(Game.meta && Game.meta.net) && !M3.vestido(px, pz)) {
         carga.mostrar(); carga.avance(0.8 + 0.2 * (M3.vestidos || 0));
         if (!Game.paused) { Game.paused = true; pausaMia = true; }
-        try { M3.mundo.actualizar(px, pz, 34); } catch (e) { console.warn('EnCicla 3D, vestir el tramo:', e); entrada = 0; }
+        try { M3.mundo.actualizar(px, pz, 34); } catch (e) { console.warn('Mapa 3D, vestir el tramo:', e); entrada = 0; }
       } else { entrada = 0; if (pausaMia) { pausaMia = false; Game.paused = false; Game.last = performance.now(); } carga.ocultar(); }
       armar(); act.vaciar();
       const suelo = (x, z) => { const h = M3.suelo(x, z); return Number.isFinite(h) ? h : (act.jugY != null ? act.jugY : 0); };

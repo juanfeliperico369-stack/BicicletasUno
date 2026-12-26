@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v4.2.1 · compilado el 2026-12-26.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v5.0.0 · compilado el 2026-12-26.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v4.2.1)
+## 2.3 Estado actual (v5.0.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-26 | Claude Code | documento creado (v4.2.1) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-26 | Claude Code | documento creado (v5.0.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -1998,7 +1998,7 @@ Para depurar en el navegador: `?unlock=1` desbloquea todos los oficios. En conso
 - **Calles rectas** (`CityMap.vectorize`, al cargar): la red de vías y de ciclorrutas se rastrea casilla por casilla, se simplifica a tramos rectos (Ramer-Douglas-Peucker, tolerancia 0,95 casillas)
   y se guarda en `CityMap.chains` con un índice por celdas (`chainsNear`). Las casillas bajo cada tramo pasan a ser vía, para que la física siga la misma línea que se dibuja.
   Antes, `CityMap.bridge` une puntas sueltas de calles (hasta 3 casillas) y de ciclorrutas (hasta 5), y vuelve andén los retazos de ciclorruta de 1 o 2 casillas.
-- **Ciudad 3D** (`GFX() === '3d'`, por defecto; Más > Gráficos: Ciudad 3D o Pixel clásico): suelo dibujado con andenes en losas, sardinel, asfalto, bordes y línea de centro
+- **Ciudad 3D** (`GFX() === '3d'`; desde la 5.0.0 es el mapa «Dibujado», junto a «3D» y «Pixel»: `99zz9a-mapa.js`): suelo dibujado con andenes en losas, sardinel, asfalto, bordes y línea de centro
   (amarilla en avenidas, blanca en autopistas), cebras en los semáforos, ciclorrutas verdes, árboles con sombra, sombras de edificios y metro elevado.
   Los edificios (`CityMap.blocks`: rectángulos por manzana de 4×4 casillas y casas de 2×2) se dibujan en cada cuadro con **perspectiva desde el jugador** (`Ride.draw3D`):
   muros con pisos, techos con tanques, aires y helipuertos; más altos en el Centro, El Poblado y los centros municipales (`TALL`). De noche las ventanas se encienden.
@@ -2264,6 +2264,21 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 # Anexo C · Bitácora de desarrollo
 
 ## BITÁCORA · Juega EnCicla
+
+### 26-dic-2026 · v5.0.0 (versionCode 50000) · un solo juego
+| Pedido | Estado |
+|---|---|
+| Evitar dos versiones: la definitiva, que une la original y la 3D | **Completado** |
+| Que el tipo de mapa sea opcional | **Completado**: 3D, dibujado o pixel |
+| Todo nativo, único y completo | **Completado** en web, Android y computador; falta probarlo en teléfonos |
+
+- **El mapa a escoger** (`src/js/99zz9a-mapa.js`): en la portada, en la pausa y en Más. Se cambia en plena partida y sigue el mismo turno, puntaje y sitio; si la calle del otro mapa no coincide, sales a la más cercana. Sin escoger, el juego usa el 3D si el equipo puede con él. Hay un ajuste de detalle del 3D.
+- **El 3D es parte del juego:** `src/3d` pregunta si le toca el cuadro y, si no, deja pasar al original. No se descarga hasta escogerlo; si no llega, se sigue en el dibujado y se puede volver a intentar.
+- **Una página:** `/3d/` lleva al juego con el 3D escogido y retira su service worker viejo. El nuevo guarda el 3D aparte: una versión que no cambie el valle no obliga a bajarlo otra vez.
+- **Una app:** `com.juanfeliperico.juegaencicla`, con los tres mapas. Se retiraron `android-3d.yml` y `tools/app-3d.mjs`. Quien tenga la app EnCicla 3D pasa su partida con Exportar e Importar.
+- **Computador:** el ZIP trae el 3D y se abre con doble clic, sin servidor.
+- **Limpieza en Más:** se fueron las seis cámaras y la vista panorámica, que ya no hacían nada desde la cámara única.
+- **Publicación:** la 4.2.1 no salió en la web porque la prueba de física no alcanzó en un servidor lento. Las pruebas del 3D corren ahora en cuatro máquinas a la vez, y la app reintenta si Maven rechaza la descarga.
 
 ### 26-dic-2026 · v4.2.1 (versionCode 40201) · lista para Google Play
 - **Pedido:** revisar las ramas viejas, terminar lo que tuvieran pendiente y dejar todo listo · **Completado** en lo que depende del código.

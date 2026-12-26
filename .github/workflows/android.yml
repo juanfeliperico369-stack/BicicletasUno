@@ -12,6 +12,7 @@ permissions:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
@@ -25,13 +26,10 @@ jobs:
           java-version: 21
           cache: gradle
 
-      - name: Build the offline game (dist/juega-encicla.html)
-        run: node tools/build.js
-
-      - name: Copy game into Capacitor web dir
+      - name: Construir el juego y ponerlo en la app (los tres mapas)
         run: |
-          mkdir -p app/www
-          cp dist/juega-encicla.html app/www/index.html
+          node tools/build.js
+          node tools/app.mjs
 
       - name: Install Capacitor
         working-directory: app
@@ -62,7 +60,9 @@ jobs:
         working-directory: app/android
         run: |
           chmod +x gradlew
-          if [ "${{ steps.firma.outputs.tipo }}" = release ]; then ./gradlew assembleRelease bundleRelease --no-daemon; else ./gradlew assembleDebug --no-daemon; fi
+          if [ "${{ steps.firma.outputs.tipo }}" = release ]; then T="assembleRelease bundleRelease"; else T="assembleDebug"; fi
+          # Maven Central a veces responde 429 (demasiadas peticiones): se intenta hasta tres veces
+          for i in 1 2 3; do ./gradlew $T --no-daemon && break; [ $i = 3 ] && exit 1; sleep 45; done
           rm -f ../keystore.properties
 
       - name: Name APK
@@ -111,6 +111,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v$(node -p "require('./dist/build.json').version")"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "Juega EnCicla $TAG" --notes "APK de depuración de Juega EnCicla." || gh release view "$TAG" >/dev/null
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --target "$GITHUB_SHA" --title "Juega EnCicla $TAG" --notes "Juega EnCicla con sus tres mapas: 3D, dibujado y pixel." || gh release view "$TAG" >/dev/null
+          npm install --no-save --no-package-lock esbuild@0.28.2
           node tools/paquete-pc.mjs
           gh release upload "$TAG" "${{ steps.apk.outputs.path }}" ${{ steps.apk.outputs.aab }} dist/pc/*.zip --clobber

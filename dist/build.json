@@ -1,7 +1,7 @@
 {
- "version": "4.2.1",
- "hash": "93cffa90",
- "cache": "juega-encicla-v4.2.1-93cffa90",
+ "version": "5.0.0",
+ "hash": "3f0dc7ff",
+ "cache": "juega-encicla-v5.0.0-3f0dc7ff",
  "files": [
   "00-core.js",
   "00b-sonido-guardian.js",
@@ -113,11 +113,12 @@
   "99zz8-campana.js",
   "99zz8c-cinematicas.js",
   "99zz8d-guia.js",
-  "99zz9-idioma.js"
+  "99zz9-idioma.js",
+  "99zz9a-mapa.js"
  ],
  "bytes": {
-  "single": 11022579,
-  "web": 11023603,
-  "js": 10627784
+  "single": 11034847,
+  "web": 11035871,
+  "js": 10640052
  }
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Imágenes para Google Play y para la página del juego (landing/), con Playwright.
-   Requisitos: dist/juega-encicla.html (node tools/build.js) y dist/web/icons/icon-512.png (node tools/assets.js).
+   Requisitos: dist/web con el mapa 3D (node tools/build.js) y dist/web/icons/icon-512.png (node tools/assets.js).
    Uso: node tools/store.js
    Salida:
      dist/store/phone-1..6.png    capturas de teléfono 1080x1920 (360x640 CSS a 3x) para la ficha de Play
@@ -9,10 +9,10 @@
      landing/capturas/*.png       las mismas capturas a 540x960 (1.5x) para landing/pagina.html
      landing/arte/*.png           arte de portada (400x250) e íconos de los oficios (64x64)
      landing/fuentes/*            copia de las fuentes Titulos y Cuerpo (src/assets) */
-const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.join(__dirname, '..'), DIST = path.join(ROOT, 'dist'), STORE = path.join(DIST, 'store');
 const LAND = path.join(ROOT, 'landing'), CAPS = path.join(LAND, 'capturas'), ARTE = path.join(LAND, 'arte'), FONTS = path.join(LAND, 'fuentes');
-const GAME = path.join(DIST, 'juega-encicla.html'), ICON = path.join(DIST, 'web', 'icons', 'icon-512.png');
+const WEB = path.join(DIST, 'web'), GAME = path.join(WEB, 'e3d', 'encicla3d.js'), ICON = path.join(DIST, 'web', 'icons', 'icon-512.png');
 const ASSETS = path.join(ROOT, 'src', 'assets');
 
 for (const f of [GAME, ICON]) if (!fs.existsSync(f)) { console.error('Falta ' + path.relative(ROOT, f) + ': corre node tools/build.js && node tools/assets.js'); process.exit(1); }
@@ -37,8 +37,15 @@ const libre = (p, h) => p.evaluate(h => { if (JE.game.mode) JE.game.stop(); Save
 const LIMPIA = '#coach,#toast,.toast,#goalsMini{display:none!important}';
 const ESCENAS = [
   { id: 'portada', run: async p => { await saltarIntro(p); await pausa(p, 900); } },
-  { id: 'recorrido', run: async p => { await libre(p); await pausa(p, 3500); } },
-  { id: 'historia', run: async p => { await p.evaluate(() => { JE.game.stop(); UI.go('sHome'); Campana.d().o = null; Campana.abrir(); }); await pausa(p, 1500); } },
+  {   // el valle en 3D, un poco de cerca; las demás, con el mapa dibujado
+    id: 'recorrido', run: async p => {
+      await libre(p); await p.evaluate(() => {   // por la ciclorruta del Velódromo
+        const M = Game.mode, st = JE.map.stations.find(q => q.id === 'floresta'); Object.assign(M.ride.p, { x: st.x + 10, y: st.y + 30, a: 0.25 }); M.ride.cam.x = st.x; M.ride.cam.y = st.y; Mapa.poner('3d'); JE.camaraUnica.obj = 0.95;
+      });
+      await p.waitForFunction(() => window.ENCICLA3D && ENCICLA3D.estado.capa === 'ciudad' && !Game.paused, null, { timeout: 90000 }); await pausa(p, 5000);
+    }
+  },
+  { id: 'historia', run: async p => { await p.evaluate(() => { JE.game.stop(); Mapa.poner('2d'); UI.go('sHome'); Campana.d().o = null; Campana.abrir(); }); await pausa(p, 1500); } },
   { id: 'red', run: async p => { await p.evaluate(() => { UI.closeModal(); UI.go('sHome'); PlanRed.abrir('red'); }); await pausa(p, 1500); await p.evaluate(() => UI.closeModal()); await pausa(p, 1200); } },
   {
     id: 'anfitrion', run: async p => {
@@ -54,10 +61,10 @@ const ESCENAS = [
 
 
 async function abrirJuego(browser, dsf) {
-  const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: dsf, isMobile: true, hasTouch: true, locale: 'es-CO' });
+  const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: dsf, isMobile: true, hasTouch: true, locale: 'es-CO', serviceWorkers: 'block' });
   await ctx.clock.install({ time: new Date('2026-10-06T10:00:00-05:00') });   // un día sin fiestas: la portada no cambia con la temporada
   const p = await ctx.newPage();
-  await p.goto('file://' + GAME);
+  await p.goto(sitio + '?mapa=2d');
   await p.waitForFunction(() => window.JE && JE.ready, null, { timeout: 30000 });
   await p.addStyleTag({ content: LIMPIA });
   await p.evaluate(() => Promise.all([document.fonts.load('100px Titulos'), document.fonts.load('20px Cuerpo')]).then(() => document.fonts.ready));
@@ -81,8 +88,13 @@ body{background:#0a2342;position:relative;color:#fff;font-family:Cuerpo,sans-ser
 <div class="kick">Pedalea Medellín y descubre quién mueve cada bici.</div>
 </body></html>`;
 
+/* el juego se sirve desde dist/web: abierto del disco, el navegador no deja cargar el 3D */
+let sitio = ''; const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
+const servidor = http.createServer((q, r) => { let u = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (u.endsWith('/')) u += 'index.html'; const f = path.join(WEB, path.normalize(u)); if (!f.startsWith(WEB) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); });
+
 (async () => {
-  const browser = await chromium.launch(), hechos = [];
+  await new Promise(ok => servidor.listen(0, '127.0.0.1', ok)); sitio = 'http://127.0.0.1:' + servidor.address().port + '/';
+  const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist'] }), hechos = [];
   const out = (f, buf) => { fs.writeFileSync(f, buf); hechos.push(path.relative(ROOT, f)); };
 
   // 1) capturas de teléfono (Play a 3x y página a 1.5x)
@@ -117,7 +129,7 @@ body{background:#0a2342;position:relative;color:#fff;font-family:Cuerpo,sans-ser
   if (des.length) console.warn('feature.png: elementos fuera del lienzo:', des.join(', '));
   out(path.join(STORE, 'feature.png'), await fp.screenshot());
   await fp.close();
-  await browser.close();
+  await browser.close(); servidor.close();
 
   // 4) ícono 512 y fuentes para la página
   fs.copyFileSync(ICON, path.join(STORE, 'icon-512.png')); hechos.push('dist/store/icon-512.png');

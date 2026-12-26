@@ -125,10 +125,6 @@
     else if (e.code === 'Digit5') Vistas.poner('pano');
     else if (e.code === 'Digit6') Vistas.poner('maqueta');
     else if ((e.code === 'Digit7' || e.code === 'KeyK') && !e.repeat) Vistas.togglePixel();
-    else if (e.code === 'KeyV' && !e.repeat) {
-      const c = Vistas.actual();
-      Vistas.poner(c === '3p' ? '1p' : c === '1p' ? 'cenital' : '3p');
-    }
   });
 
   /* ---------- Conectar el botón 🎥 de #camBar al selector unificado ----------
@@ -179,24 +175,6 @@
     const ref = $('#pVel') || go;
     ref.after(b);
     b.onclick = () => { Snd.sfx('tap'); Vistas.siguiente(); lbl(); };
-  };
-
-  const _mas99o = UI.renderMas;
-  UI.renderMas = function () {
-    _mas99o.call(this);
-    const camRow = $('#tab-mas [data-camang]');
-    if (!camRow || $('#tab-mas [data-v3m]')) return;
-    const row = camRow.closest('.opt'), cur = Vistas.actual(), px = Vistas.esPixel();
-    const d = document.createElement('div');
-    d.className = 'opt';
-    d.style.cssText = 'flex-direction:column;align-items:stretch;gap:8px';
-    d.innerHTML = `<span>Cámaras del mundo 3D y estilo<br><small class="m">Mismo valle real en Cenital, Oblicua, 3.ª/1.ª Persona, Panorámica 2D, Maqueta 2:1 y Pixel World</small></span>` +
-      `<div class="seg wrap">${VISTAS.map(v => `<button data-v3m="${v.id}" class="${cur === v.id ? 'on' : ''}">${v.ic} ${v.n}</button>`).join('')}` +
-      `<button data-vpxm="1" class="${px ? 'on' : ''}">👾 Pixel World</button></div>`;
-    row.after(d);
-    d.querySelectorAll('[data-v3m]').forEach(b => b.onclick = () => { Snd.sfx('tap'); Vistas.poner(b.dataset.v3m, true); this.renderMas(); });
-    const bp = d.querySelector('[data-vpxm]');
-    if (bp) bp.onclick = () => { Snd.sfx('tap'); Vistas.togglePixel(true); this.renderMas(); };
   };
 
   /* ---------- Controles coherentes en 3P y 1P ----------

@@ -1,20 +1,20 @@
-# Juega EnCicla y EnCicla 3D · ficha técnica
+# Juega EnCicla · ficha técnica
 
-**Autor:** Juan Felipe Rico Vieira · **versión:** 4.2.1 · **corte:** 26 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
+**Autor:** Juan Felipe Rico Vieira · **versión:** 5.0.0 · **corte:** 26 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
 
 > Es una demostración independiente y no oficial. Los datos y los procedimientos deben contrastarse con la operación antes de un uso institucional. La ficha que se entregó a TI el 17 de diciembre (3.17.1) se conserva aparte, como registro.
 
 ## Qué es
-Un videojuego gratuito, sin anuncios, compras ni cuentas, sobre la bicicleta pública del Valle de Aburrá. Son dos ediciones del mismo juego: la original, en 2D, y la 3D. Comparten reglas, textos, música y guardado; solo cambia el mundo por el que se rueda.
+Un videojuego gratuito, sin anuncios, compras ni cuentas, sobre la bicicleta pública del Valle de Aburrá. Es un solo juego con tres mapas para escoger: el valle en 3D, dibujado o en pixel. Se cambia en la portada o en la pausa, y la partida sigue donde iba.
 
 ## Dónde está
-| | Original | 3D |
-|---|---|---|
-| Web | [Jugar](https://juanfeliperico369-stack.github.io/BicicletasUno/) | [Jugar en 3D](https://juanfeliperico369-stack.github.io/BicicletasUno/3d/) |
-| Android | `JuegaEnCicla-v4.2.1` (APK) | `EnCicla3D-v4.2.1` (APK) |
-| Computador | `Juega-EnCicla-4.2.1-PC.zip` (Windows, Mac y Linux) | En el navegador |
+| Dónde | Enlace o archivo |
+|---|---|
+| Web | [Jugar](https://juanfeliperico369-stack.github.io/BicicletasUno/) |
+| Android | `JuegaEnCicla-v5.0.0` (APK) |
+| Computador | `Juega-EnCicla-5.0.0-PC.zip` (Windows, Mac y Linux) |
 
-Las APK y el paquete están en la [publicación 4.2.1](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v4.2.1).
+Los tres traen los tres mapas y están en la [publicación 5.0.0](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v5.0.0). La dirección de la antigua edición 3D (`/3d/`) lleva al mismo juego. El HTML suelto (`dist/juega-encicla.html`) trae el dibujado y el pixel.
 
 ## Qué trae
 - **Doce oficios y 22 turnos**, del Usuario al Supervisor, con tres metas cada uno.
@@ -29,12 +29,12 @@ Las APK y el paquete están en la [publicación 4.2.1](https://github.com/juanfe
 | Capa | Tecnología |
 |---|---|
 | Juego e interfaz | HTML, CSS y JavaScript, sin librerías: 111 archivos y unas 20.400 líneas en `src/js` |
-| Ciudad 3D | Módulos ES con Three.js 0.170 (WebGL2), incluido en el proyecto: `src/3d` y su motor en `src/3d/motor` |
+| Mapa 3D | Módulos ES con Three.js 0.170 (WebGL2), incluido en el proyecto: `src/3d` y su motor en `src/3d/motor` |
 | Datos | JSON y binarios propios, preparados antes con Python |
 | Android | Capacitor, Java y Gradle; desde Android 6 (API 23), dirigido a la API 36 (Android 16) |
 | Construcción y pruebas | Node.js y Playwright con Chromium |
 
-**Tamaños:** la original es un solo HTML de 10,6 MB. La web 3D ocupa unos 188 MB en total, pero el teléfono solo baja la zona por la que se rueda.
+**Tamaños:** el juego es un solo HTML de 10,5 MB. El mapa 3D suma unos 160 MB en el servidor, pero en la web el teléfono solo baja unos 3 MB al escogerlo y después la zona por la que se rueda. La app y el paquete de computador lo traen completo.
 
 ## Datos personales y permisos
 - **No hay servidor, cuenta ni analítica.** La partida se guarda en el aparato (`juegaencicla.v1`) y se puede exportar e importar.
@@ -44,18 +44,17 @@ Las APK y el paquete están en la [publicación 4.2.1](https://github.com/juanfe
 
 ## Cómo revisarlo
 ```bash
-node tools/build.js                 # la original
-node tools/build-3d.mjs             # la 3D
+node tools/build.js                 # el juego con sus tres mapas
 node tests/run.js                   # reglas, 100 partidas con el bot, interfaz y rendimiento
 node tests/tiendas-canchas.mjs      # ventas y canchas
-node tests/encicla3d.mjs            # la batería de la 3D
+node tests/encicla3d.mjs            # el mapa 3D y el cambio de mapa
 ```
 El detalle, archivo por archivo, está en `GUIA.md`; la seguridad, en `../SECURITY.md`; los derechos y las licencias de los datos, en `../AVISO-LEGAL.md`.
 
 **Cada publicación pasa por estas pruebas.** Si una falla, la web no se actualiza.
 
 ## Lo que falta comprobar
-1. **Teléfonos reales:** carga inicial, fluidez y memoria, sobre todo en la 3D. Hasta ahora se midió en computador con el procesador limitado.
+1. **Teléfonos reales:** carga inicial, fluidez y memoria, sobre todo en el mapa 3D. Hasta ahora se midió en computador con el procesador limitado.
 2. **Multijugador** entre dos o más teléfonos y entre redes distintas.
 3. **Las 133 estaciones** están en posiciones aproximadas por barrio: falta la lista oficial.
 4. **El simulador** usa pesos supuestos: falta calibrarlo con préstamos reales.

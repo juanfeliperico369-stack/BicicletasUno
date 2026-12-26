@@ -1,8 +1,9 @@
-/* EnCicla 3D · la entrada. El juego es Juega EnCicla, entero y sin cambios: su portada, el Escalafón, los oficios, el modo libre,
-   las carreras, los minijuegos, sus textos, su música y su guardado (juegaencicla.v1). Lo único que cambia es el mapa jugable:
-   cuando juegas en la ciudad, el mundo es el valle 3D y todo lo que se mueve en él es 3D (actores.js), con la cámara de EnCicla
-   puesta como la de un mundo abierto visto desde arriba (camara.js). La Carrera 3D de las ciclorrutas también corre en el valle
-   (carrera3d.js). El tablero, el minimapa, los letreros, los botones y el joystick son los de EnCicla, encima, en su lienzo.
+/* El mapa 3D de Juega EnCicla · la entrada. Es la opción «3D» del mapa (src/js/99zz9a-mapa.js): la partida, los oficios, las
+   carreras, los textos, la música y el guardado son los mismos; cambia cómo se ve y se recorre el valle. Mientras el jugador tiene
+   escogido otro mapa, cada punto de abajo deja pasar al original sin hacer nada, y por eso se puede cambiar en plena partida.
+   Cuando juegas en la ciudad, el mundo es el valle 3D y todo lo que se mueve en él es 3D (actores.js), con la cámara de EnCicla
+   puesta como la de un mundo abierto visto desde arriba (camara.js). La Carrera 3D y la de la ciclorruta también corren en el valle
+   (carrera3d.js). El tablero, el minimapa, los letreros, los botones y el joystick son los de siempre, encima, en su lienzo.
    Cómo entra (los mismos puntos por donde el EnCicla original ya cambiaba a su vista 3D, 99d-mundo3d.js):
    - Game.draw: cada cuadro empieza sin capa 3D; la ciudad o la carrera la piden si les toca. Si nadie la pide (la portada, un
      minijuego, el mapa grande), el valle se esconde y todo es el EnCicla de siempre.
@@ -21,52 +22,51 @@ import { CalleViva } from '../motor/juego/src/calle-viva.js';
 import { Personas } from '../motor/juego/src/personas.js';
 
 const BERRIO = [14563, 26007];   // Parque Berrío en el valle: se empieza a cargar mientras se está en la portada
-const hayWebGL = (() => { try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); } catch { return false; } })();
 const calidad = (() => {
-  const q = new URLSearchParams(location.search).get('calidad'); if (q === 'baja' || q === 'media' || q === 'alta') return q;
+  const q = new URLSearchParams(location.search).get('calidad') || (Save.data && Save.data.settings.cal3d); if (q === 'baja' || q === 'media' || q === 'alta') return q;
   return Math.min(innerWidth, innerHeight) < 600 || (navigator.hardwareConcurrency || 8) <= 4 ? 'media' : 'alta';
 })();
 
 const E3D = window.ENCICLA3D = { activo: false, listo: false, error: null, cuadros: 0, calidad, ms: 0, version: 2 };
-/* la puerta de la portada (tools/build-3d.mjs) se abre aquí: con la capa instalada (o sin poder instalarla) ▶ Jugar ya entra */
-try {
-  if (typeof Ride === 'undefined' || typeof View === 'undefined' || typeof Game === 'undefined') console.warn('EnCicla 3D: no encontré el juego');
-  else if (!hayWebGL) { E3D.error = 'sin WebGL'; addEventListener('load', () => { try { UI.toast('Este celular no tiene WebGL: EnCicla 3D sigue con el mapa de siempre'); } catch { } }); }
-  else instalar();
-} catch (e) { E3D.error = String((e && e.message) || e); console.error('EnCicla 3D:', e); }
-finally { document.documentElement.setAttribute('data-e3d', E3D.error ? 'no' : 'si'); }
+/* ¿el jugador tiene escogido el mapa 3D? */
+const elegido = E3D.elegido = () => JE.mapa.es3D();
+try { instalar(); JE.mapa.puesta(null); }
+catch (e) { E3D.error = String((e && e.message) || e); console.error('El mapa 3D:', e); JE.mapa.puesta(E3D.error); }
 
 function instalar() {
   const M3 = E3D.mundo = new Mundo3D({ calidad }), cam = E3D.camara = new CamaraE3D(M3.camara), act = E3D.actores = new Actores(M3.escena, M3);
   const estado = E3D.estado = { capa: null };   // la capa 3D de este cuadro: 'ciudad', 'carrera' o ninguna
-  estilos(); const carga = cargador();
-  let ultimoT = performance.now(), focoActual = null, esperando = false, pausaMia = false, avisado = false;
+  estilos(); const carga = JE.mapa.carga;
+  let ultimoT = performance.now(), focoActual = null, esperando = false, pausaMia = false;
   /* (9‑dic, noche; el autor: «la estación sigue en la cancha») las estaciones de EnCicla mandan sobre las canchas del valle: cada
      una con su largo (los puestos y el tótem) y 1,5 m de holgura por lado; la cancha que las pisa se corre o se achica */
   const estaciones = async () => { for (let i = 0; i < 200 && !(window.JE && JE.map && JE.map.stations && JE.map.stations.length); i++) await new Promise(r => setTimeout(r, 50)); return ((window.JE && JE.map && JE.map.stations) || []).map(st => { const L = Math.max(4, (st.cap || 10) * 0.62 + 1.4) + 2.4; return { c: aValle(st.x, st.y), frente: st.v ? [0, 1] : [1, 0], largo: L + 3, ancho: 2.6 + 3 }; }); };
-  const abierto = M3.abrir(...BERRIO, p => carga.avance(p), estaciones).then(() => {
+  const abrir = () => M3.abrir(...BERRIO, p => carga.avance(p), estaciones).then(() => {
     E3D.listo = M3.listo; E3D.error = M3.error && String(M3.error.message || M3.error);
     /* la calle viva de Run Scooter: los quioscos, las ventas y las carretas, la gente que trota, patina y monta en bici
        por las ciclorrutas, y los perros. Solo se ve: la interfaz de EnCicla no cambia (sin pregones ni avisos) */
-    if (M3.listo && M3.mundo) try { E3D.calle = new CalleViva({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 23, estaciones: M3.mundo.indice?.estaciones || [] }); } catch (e) { console.warn('EnCicla 3D, la calle viva:', e); }
+    if (M3.listo && M3.mundo) try { E3D.calle = new CalleViva({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 23, estaciones: M3.mundo.indice?.estaciones || [] }); } catch (e) { console.warn('Mapa 3D, la calle viva:', e); }
     /* la gente con sentido de Run City, quieta: la que se sienta en las bancas de los parques y las plazas, espera en los
        paraderos de las avenidas, compra en las ventas, conversa en las esquinas y ve el partido. La que camina y cruza sigue siendo la
        de EnCicla, con sus semáforos; esta no cruza (andan: false). Solo se ve: la interfaz no cambia */
     if (M3.listo && M3.mundo) fetch('motor/contenido/run-city/personalidades-valle.json').then(r => r.ok ? r.json() : null).catch(() => null).then(P => {
-      if (P) try { E3D.personas = new Personas({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 31, personalidades: P, calleViva: E3D.calle, andan: false }); } catch (e) { console.warn('EnCicla 3D, la gente:', e); }
+      if (P) try { E3D.personas = new Personas({ escena: M3.escena, mundo: M3.mundo, calidad, semilla: 31, personalidades: P, calleViva: E3D.calle, andan: false }); } catch (e) { console.warn('Mapa 3D, la gente:', e); }
     });
   });
+  let abierto = abrir();
+  /* volver a escoger el 3D después de una falla (sin señal, por ejemplo) lo intenta otra vez */
+  E3D.reabrir = () => { const falto = !M3.listo; M3.error = E3D.error = null; if (falto) abierto = abrir(); };
 
   /* cada cuadro empieza sin capa 3D; al final, si nadie la pidió, el valle se esconde */
   const draw0 = Game.draw;
   Game.draw = function () {
     estado.capa = null;
     try { return draw0.apply(this, arguments); }
-    finally { if (!estado.capa) { M3.mostrar(false); if (!esperando) carga.ocultar(); soltarPausa(); } E3D.activo = !!estado.capa; document.body.classList.toggle('e3d-on', !!estado.capa); }
+    finally { if (!estado.capa) { M3.mostrar(false); soltarPausa(!elegido()); } E3D.activo = !!estado.capa; document.body.classList.toggle('e3d-on', !!estado.capa); }
   };
 
   /* ¿estás en la ciudad, con el mapa a la vista? (la misma pregunta que se hacía el 3D del original) */
-  const enCiudad = R => !!(R && R.mode && R.mode.ride === R && !R.mode.sub && !R.big && View.kind === 'map' && !(typeof panoOn === 'function' && panoOn(R)));
+  const enCiudad = R => !!(elegido() && R && R.mode && R.mode.ride === R && !R.mode.sub && !R.big && View.kind === 'map' && !(typeof panoOn === 'function' && panoOn(R)));
   const ciudad3D = R => estado.capa === 'ciudad' && enCiudad(R) && cam.listo;
 
   /* el foco de la cámara: el de EnCicla (R.cam, que sigue al jugador y anticipa un poco su rumbo, o se queda en la cámara libre),
@@ -88,7 +88,7 @@ function instalar() {
   let entrada = 0;   // desde cuándo se espera a que el valle de aquí esté vestido (0: ya lo está)
   Ride.prototype.render = function (V, min) {
     if (!enCiudad(this)) return render0.call(this, V, min);
-    if (M3.error) { if (!avisado) { avisado = true; try { UI.toast('No se pudo abrir el valle 3D: sigues con el mapa de siempre'); } catch { } } return render0.call(this, V, min); }
+    if (M3.error) { soltarPausa(true); JE.mapa.fallar(M3.error.message || M3.error); return render0.call(this, V, min); }
     const llega = !E3D.activo;   // el primer cuadro en la ciudad (al empezar, o al volver del mapa grande, un minijuego o la vista panorámica)
     M3.montar(V.cv); estado.capa = 'ciudad';
     loDelDibujo(this, min); cuentaDeLaVista(this, V);
@@ -107,10 +107,11 @@ function instalar() {
          Con un tope de 7 s, por si un sector no llega */
       carga.mostrar(); carga.avance(0.8 + 0.2 * (M3.vestidos || 0));
       if (!Game.paused) { Game.paused = true; pausaMia = true; }
-      try { M3.mundo.actualizar(x, zv, 34); } catch (e) { console.warn('EnCicla 3D, vestir el valle:', e); entrada = 0; }
+      try { M3.mundo.actualizar(x, zv, 34); } catch (e) { console.warn('Mapa 3D, vestir el valle:', e); entrada = 0; }
     } else { entrada = 0; soltarPausa(); }
   };
-  function soltarPausa() { if (pausaMia && !esperando) { pausaMia = false; Game.paused = false; Game.last = performance.now(); } if (!esperando) carga.ocultar(); }
+  /* deYa: el jugador cambió de mapa mientras se esperaba el valle, y la partida sigue sin él */
+  function soltarPausa(deYa) { if (esperando && !deYa) return; if (pausaMia) { pausaMia = false; Game.paused = false; Game.last = performance.now(); } carga.ocultar(); }
   /* al terminar o dejar una partida el juego deja de dibujar: el valle se esconde ya, sin esperar otro cuadro */
   for (const k of ['stop', 'finish']) {
     const f = Game[k]; if (typeof f !== 'function') continue;
@@ -154,7 +155,7 @@ function instalar() {
       if (E3D.personas) { const [jx, jzv] = aValle(this.p.x, this.p.y); E3D.personas.paso(Game.paused ? 0 : dt, { x: jx, z: jzv, velocidad: 0 }, { hora: (min / 60) % 24, lluvia: this.mode.mods && this.mode.mods.rain ? 1 : 0 }); }
       M3.dibujar([fx, focoActual[1], fzv], jug); M3.mostrar(true); E3D.cuadros++;
       lluvia(this, V);
-    } catch (e) { if (!E3D._err) { E3D._err = 1; JE.errors.push('EnCicla 3D: ' + e.message); console.error(e); } }
+    } catch (e) { if (!E3D._err) { E3D._err = 1; JE.errors.push('mapa 3D: ' + e.message); console.error(e); } }
     E3D.ms = E3D.ms * 0.9 + (performance.now() - t0) * 0.1;
   };
 
@@ -189,26 +190,8 @@ function instalar() {
   instalarBici({ E3D, M3 });
 
   /* el valle sigue cargando hacia donde vas aunque el cuadro aún no lo pida (en la portada se queda con Berrío) */
-  setInterval(() => { const R = Game.mode && Game.mode.ride; if (M3.listo && R && R.p && !esperando && !estado.capa) { const [x, zv] = aValle(R.p.x, R.p.y); M3.mundo.actualizar(x, zv, 3); } }, 500);
+  setInterval(() => { const R = Game.mode && Game.mode.ride; if (elegido() && M3.listo && R && R.p && !esperando && !estado.capa) { const [x, zv] = aValle(R.p.x, R.p.y); M3.mundo.actualizar(x, zv, 3); } }, 500);
 }
 
-/* los estilos de la capa 3D: la espera y el «3D» del título de la portada */
-function estilos() { const st = document.createElement('style'); st.id = 'e3dEstilos'; st.textContent = '#e3dCarga{position:absolute;inset:0;display:none;place-items:center;background:#0a2342e6;z-index:30;pointer-events:auto;transition:opacity .25s ease-out}#e3dCarga.e3d-sale{opacity:0;pointer-events:none}#e3dCarga .e3d-c{display:grid;gap:10px;justify-items:center;padding:22px 26px;border-radius:7px;background:#0e2d55;box-shadow:inset 0 0 0 4px #0e2d55,inset 0 0 0 5.5px #9bd34199;color:#fff;font:600 16px Cuerpo,system-ui,sans-serif;min-width:220px}#e3dCarga b{font:800 26px Rotulo,Titulos,system-ui,sans-serif;color:#9bd341}#e3dCarga i{display:block;width:180px;height:8px;border-radius:2px;background:#ffffff22;overflow:hidden}#e3dCarga u{display:block;height:100%;width:8%;background:#7ab800;transition:width .2s}.e3d-marca{color:#ffc93c}body.e3d-on #hud .ttl{color:#c4ec86}body.e3d-on #hud .chip,body.e3d-on #hud .ttl{background:#0a2342b8;-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2);box-shadow:0 1px 0 #ffffff1f inset,0 2px 8px #0a234240}body.e3d-on #hud .ttl{border-color:#ffffff55}body.e3d-on #bPause{background:#0a2342b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #camBar button{background:#0a2342a8;border-color:#ffffff70;box-shadow:0 2px 8px #0a234240;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #camBar button.on{background:var(--vd);color:var(--az)}body.e3d-on .abtn{background:#0a2342b0;border-color:#ffffffb0;box-shadow:0 3px 10px #0a234255;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #goalsMini div{background:#0a2342b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:0 8px 8px 0}body.e3d-on #coach.mini{background:#f6efd9d9;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}@media (prefers-reduced-transparency:reduce){body.e3d-on #hud .chip,body.e3d-on #hud .ttl,body.e3d-on #camBar button,body.e3d-on .abtn,body.e3d-on #goalsMini div{background:#0a2342f2;-webkit-backdrop-filter:none;backdrop-filter:none}}'; document.head.appendChild(st); }
-
-/* la espera, con la cara de EnCicla (azul de noche y verde EnCicla), solo si al entrar a jugar el valle de ese punto aún no está */
-function cargador() {
-  let caja = null, barra = null, n = 0;
-  const armar = () => {
-    if (caja) return; caja = document.createElement('div'); caja.id = 'e3dCarga'; caja.setAttribute('role', 'status'); caja.setAttribute('aria-live', 'polite');
-    caja.innerHTML = '<div class="e3d-c"><b>EnCicla 3D</b><span>Preparando el valle…</span><i><u></u></i></div>';
-    barra = caja.querySelector('u');
-    const g = document.getElementById('sGame') || document.body; g.appendChild(caja);
-  };
-  /* la espera se va con un fundido de un cuarto de segundo (antes se cortaba de golpe) */
-  let fundido = 0;
-  return {
-    mostrar() { armar(); if (fundido) { clearTimeout(fundido); fundido = 0; caja.classList.remove('e3d-sale'); } if (caja.style.display !== 'grid') { n = 0; caja.style.display = 'grid'; } },
-    ocultar() { if (!caja || caja.style.display === 'none' || fundido) return; caja.classList.add('e3d-sale'); fundido = setTimeout(() => { fundido = 0; caja.classList.remove('e3d-sale'); caja.style.display = 'none'; }, 260); },
-    avance(p) { if (!barra) return; n = Math.max(n, typeof p === 'number' ? p : (p && (p.hechos / Math.max(1, p.total))) || 0); barra.style.width = Math.round(8 + 92 * Math.min(1, n)) + '%'; }
-  };
-}
+/* los estilos del tablero sobre el valle 3D (la espera es de src/js/99zz9a-mapa.js) */
+function estilos() { const st = document.createElement('style'); st.id = 'e3dEstilos'; st.textContent = 'body.e3d-on #hud .ttl{color:#c4ec86}body.e3d-on #hud .chip,body.e3d-on #hud .ttl{background:#0a2342b8;-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2);box-shadow:0 1px 0 #ffffff1f inset,0 2px 8px #0a234240}body.e3d-on #hud .ttl{border-color:#ffffff55}body.e3d-on #bPause{background:#0a2342b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #camBar button{background:#0a2342a8;border-color:#ffffff70;box-shadow:0 2px 8px #0a234240;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #camBar button.on{background:var(--vd);color:var(--az)}body.e3d-on .abtn{background:#0a2342b0;border-color:#ffffffb0;box-shadow:0 3px 10px #0a234255;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}body.e3d-on #goalsMini div{background:#0a2342b8;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:0 8px 8px 0}body.e3d-on #coach.mini{background:#f6efd9d9;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}@media (prefers-reduced-transparency:reduce){body.e3d-on #hud .chip,body.e3d-on #hud .ttl,body.e3d-on #camBar button,body.e3d-on .abtn,body.e3d-on #goalsMini div{background:#0a2342f2;-webkit-backdrop-filter:none;backdrop-filter:none}}'; document.head.appendChild(st); }

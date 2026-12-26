@@ -1,4 +1,4 @@
-/* EnCicla 3D · la cámara: la cámara única de EnCicla (88-camara.js y 99zz-camara-unica.js), puesta sobre el mundo 3D como la de
+/* El mapa 3D · la cámara: la cámara única de EnCicla (88-camara.js y 99zz-camara-unica.js), puesta sobre el mundo 3D como la de
    un juego de mundo abierto visto desde arriba. Se maneja igual que siempre:
    pellizcar acerca y aleja, dos dedos giran e inclinan, el 🎥 pasa por los acercamientos, 📷 la suelta y ⬆ vuelve al norte.
    - Arranca cenital, mirando derecho hacia abajo (el pedido del autor del 13‑dic: «en EnCicla naturalmente la cámara sea

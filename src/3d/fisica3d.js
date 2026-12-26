@@ -1,4 +1,4 @@
-/* EnCicla 3D · la física del valle (B1, 12‑dic‑2026). El autor: «en muchas calles angostas se queda atrapado el jugador, esto es
+/* El mapa 3D · la física del valle (B1, 12‑dic‑2026). El autor: «en muchas calles angostas se queda atrapado el jugador, esto es
    problema de que el personaje sigue estando en 2D y no 3D viendo que el mundo ya se intercambió, por lo cual es más grande y sin
    físicas, así mismo los demás vehículos».
    El original choca con las casillas de su mapa 2D (10 m cada una) y con un radio de 1,6 m en la bici (3 m el camión). En el valle
@@ -13,7 +13,7 @@
      R.golpe para el sonido y el polvo. La normal es la de la pared 3D, y el paso se parte en tramos más cortos que el radio:
      a toda marcha no se atraviesa una reja delgada. Encima va el muro de pendiente de Run City (motor 5.9.0,
      fisica/seguridad.js): fuera de la vía, una ladera más empinada que el tope es una pared. Siempre se puede bajar de ella.
-     En EnCicla 3D el tope es de 70 % o el del vehículo, si es mayor: la cámara de arriba no deja ver una ladera del 40 % (el tope
+     En el mapa 3D el tope es de 70 % o el del vehículo, si es mayor: la cámara de arriba no deja ver una ladera del 40 % (el tope
      de la bici en Run City), y en los parques aún sin aplanar eso eran paredes invisibles en un pasto que se ve plano. El original
      no tenía muros de pendiente; la pendiente sí frena y empuja (CityMap.slope, abajo).
    - tileAt(): el suelo que pisas en el valle. La ciclorruta 3D cuenta como ciclorruta: rinde más y suma a la racha. Una calle 3D

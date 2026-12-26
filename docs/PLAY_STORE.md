@@ -1,8 +1,8 @@
 # Publicar Juega EnCicla en Google Play
 
 > Guía práctica para la ficha de Play, los formularios de la Consola y la firma del AAB.
-> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 26 de diciembre de 2026 (versión 4.2.1).
-> EnCicla 3D es otra app (`com.juanfeliperico.juegaencicla3d`), con su propia ficha: la del § 1b. Lo demás vale para las dos.
+> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 26 de diciembre de 2026 (versión 5.0.0).
+> Es una sola app con los tres mapas. La de `com.juanfeliperico.juegaencicla3d` se retiró en la 5.0.0 y no se sube.
 > Las reglas de Play cambian seguido: si la Consola dice algo distinto a esta guía, manda la Consola.
 
 ## 0. Lista rápida
@@ -10,9 +10,9 @@
 | Paso | Dónde | Listo cuando |
 |---|---|---|
 | Llave de firma respaldada | fuera del repo | existen 2 copias de `encicla.jks` y la contraseña está en un gestor |
-| Secretos `ENCICLA_FIRMA_CLAVE` y `ENCICLA_FIRMA_PASS` | GitHub → Settings → Secrets → Actions | los flujos de Android publican un `.aab` |
+| Secretos `ENCICLA_FIRMA_CLAVE` y `ENCICLA_FIRMA_PASS` | GitHub → Settings → Secrets → Actions | el flujo de Android publica un `.aab` |
 | Versión subida | `src/js/00-core.js` + `app/android/app/build.gradle` | `versionName` = versión del juego y `versionCode` mayor que el anterior |
-| AAB firmado | la publicación `v<versión>` de GitHub | están `JuegaEnCicla-v….aab` y `EnCicla3D-v….aab` |
+| AAB firmado | la publicación `v<versión>` de GitHub | está `JuegaEnCicla-v….aab` |
 | Imágenes de la ficha | `dist/store/` (`node tools/store.js`) | ícono, gráfico de funciones y 6 capturas |
 | Política de privacidad publicada | `https://juanfeliperico369-stack.github.io/BicicletasUno/privacidad.html` | abre en el navegador (ver nota del service worker en la sección 9) |
 | Formularios de «Contenido de la app» | Play Console → Política → Contenido de la app | todo en verde |
@@ -52,8 +52,8 @@ DEL USUARIO AL SUPERVISOR: 12 OFICIOS
 • Pausas Activas y Limpieza: cuida al equipo y las estaciones.
 • Monitoreo y Supervisor: dirige la operación de un día entero.
 
-UN VALLE PARA RECORRER
-Rueda libre de Caldas a Barbosa por calles reales, con ciclorrutas, metro, tranvía, Metrocable, parques, canchas, ventas y fiestas de la ciudad. Lo que comes y el agua que tomas cambian cómo pedaleas.
+UN VALLE PARA RECORRER, COMO TÚ QUIERAS VERLO
+Escoge el mapa: el valle en 3D, dibujado o en pixel, y cámbialo sin salir de la partida. Rueda libre de Caldas a Barbosa por calles reales, con ciclorrutas, metro, tranvía, Metrocable, parques, canchas, ventas y fiestas de la ciudad. Lo que comes y el agua que tomas cambian cómo pedaleas.
 
 MUCHO POR HACER
 • El gran viaje: 100 niveles y 100 premios.
@@ -72,14 +72,7 @@ Juega EnCicla es una demo no oficial creada por Juan Felipe Rico y propuesta a E
 
 Usa casco, respeta los semáforos y cuida la bici pública: ¡es de todos!
 ```
-1966 caracteres.
-
-### 1b. EnCicla 3D
-
-- **Nombre:** `EnCicla 3D`
-- **Descripción breve (77 caracteres):** `El valle de Aburrá en 3D: pedalea, vive los oficios de la bici y tu historia.`
-- **Descripción completa:** la misma, con este primer párrafo: «EnCicla 3D es Juega EnCicla sobre el Valle de Aburrá en tres dimensiones: montañas, barrios, metro y calles reales, con la bici a la vista. Comparte reglas e historia con la edición original, y puedes pasar tu partida con «Exportar».» Pide un teléfono con WebGL 2.
-- Las capturas se toman en un teléfono real, que también sirve para medir la fluidez.
+2078 caracteres.
 
 ### Otros campos de la ficha
 
@@ -235,10 +228,10 @@ keyPassword=la-contraseña-de-la-llave
 
 ### Compilar el AAB firmado
 
-En GitHub: Actions → «Android APK» y «Android APK · EnCicla 3D» → Run workflow. En un computador:
+En GitHub: Actions → «Android APK» → Run workflow. En un computador:
 
 ```bash
-node tools/build.js && node tools/assets.js        # dist/juega-encicla.html con la versión nueva
+node tools/build.js && node tools/assets.js        # dist/web con la versión nueva
 cd app
 ANDROID_HOME=/opt/android-sdk npm run build:release  # sync + bundleRelease + assembleRelease
 ```
@@ -260,8 +253,8 @@ jarsigner -verify app/android/app/build/outputs/bundle/release/app-release.aab  
 2. Completa **Contenido de la app** (secciones 3 a 5) y la **ficha de Play Store** (secciones 1 y 2).
 3. **Pruebas → Prueba interna → Testers**: crea una lista de correos (hasta 100) y copia el enlace de participación.
 4. **Prueba interna → Crear versión**. La primera vez, acepta la **Firma de apps de Play** (llave generada por Google).
-5. Sube `JuegaEnCicla-v4.2.1.aab`. Nombre de la versión: `4.2.1 (40201)`. Notas de la versión en `es-419`, por ejemplo:
-   `<es-419>Primera versión de prueba: campaña, 12 oficios, mundo libre y Planea la red.</es-419>`
+5. Sube `JuegaEnCicla-v5.0.0.aab`. Nombre de la versión: `5.0.0 (50000)`. Notas de la versión en `es-419`, por ejemplo:
+   `<es-419>Primera versión de prueba: campaña, 12 oficios, mundo libre en 3D, dibujado o pixel, y Planea la red.</es-419>`
 6. **Guardar → Revisar versión → Iniciar lanzamiento en Prueba interna.** Los testers abren el enlace, aceptan y la instalan desde Play
    (suele estar disponible en minutos).
 

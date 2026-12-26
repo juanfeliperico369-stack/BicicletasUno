@@ -1,4 +1,4 @@
-/* EnCicla 3D · Run EnCicla 3D es el sin fin de Run Scooter («El de EnCicla no es como el
+/* El mapa 3D · Run EnCicla 3D es el sin fin de Run Scooter («El de EnCicla no es como el
    de Run Scooter, y debe serlo»).
    La Carrera 3D de EnCicla (MGRunner3D, 91-runner.js) juega en el valle con la lógica entera de Run Scooter: la del Escalafón
    («Run EnCicla 3D»), la del 🏁 del modo libre y la de la trama. Es el módulo común de Run City (comun/sin-fin), el mismo de su
@@ -215,6 +215,8 @@ export function instalarSinFin({ E3D, M3, act, carga, estado }) {
   };
 
   P0.render = function (V) {
+    /* el mapa se decide al arrancar: una carrera empezada termina en el suyo, porque la ruta y los obstáculos son otros */
+    if (this._sf === undefined && !E3D.elegido()) { soltar(); this._sf = null; }
     if (this._sf === null) return de.render.call(this, V);
     if (M3.error) { soltar(); if (this._sf) terminar(this, 'el valle'); else this._sf = null; return de.render.call(this, V); }
     M3.montar(V.cv); estado.capa = 'carrera'; activo = this;

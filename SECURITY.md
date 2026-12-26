@@ -4,7 +4,7 @@
 > repositorio lo lleva ahora la sección de EnCicla: esto es solo la revisión y lo que queda por hacer.
 
 ## Lo propio de este repositorio
-- **Las firmas de los APK** (`android.yml` y `android-3d.yml`) cambian de una versión a otra: la v3.14.0 y la v3.15.0 tienen
+- **Las firmas de los APK** (`android.yml`) cambian de una versión a otra: la v3.14.0 y la v3.15.0 tienen
   firmas distintas y Android no deja instalar la nueva encima. No es una fuga (no hay llave guardada que robar), pero hay que
   arreglarlo antes de Google Play. **El arreglo recomendado,** como el de Run City (`Run-City/.github/workflows/apk-publicar.yml`):
   - una llave propia de EnCicla, creada una vez;

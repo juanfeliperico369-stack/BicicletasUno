@@ -226,3 +226,14 @@ Mi diario y habilidades|My diary and skills|Meu diário e habilidades|Mon journa
 Créditos y aviso|Credits and notice|Créditos e aviso|Crédits et mentions|Credits und Hinweis|Crediti e avviso|クレジットと注意|致谢与声明|Авторы и сведения|크레딧 및 고지
 Ajustar|Adjust|Ajustar|Régler|Anpassen|Regola|調整|调整|Настроить|조정
 Empieza|Start|Comece|Commence|Start|Inizia|スタート|开始|Начать|시작
+Mapa|Map|Mapa|Carte|Karte|Mappa|マップ|地图|Карта|지도
+Dibujado|Illustrated|Ilustrado|Illustré|Gezeichnet|Illustrata|イラスト|手绘|Рисованный|일러스트
+Pixel|Pixel|Pixel|Pixel|Pixel|Pixel|ドット絵|像素|Пиксели|픽셀
+Mapa y cámara|Map and camera|Mapa e câmera|Carte et caméra|Karte und Kamera|Mappa e visuale|マップとカメラ|地图与镜头|Карта и камера|지도와 카메라
+Preparando el valle|Getting the valley ready|Preparando o vale|Préparation de la vallée|Das Tal wird vorbereitet|Preparazione della valle|谷を準備中|正在准备山谷|Готовим долину|계곡 준비 중
+Seguir con el mapa dibujado|Keep playing on the illustrated map|Continuar com o mapa ilustrado|Continuer avec la carte illustrée|Mit der gezeichneten Karte weiterspielen|Continua con la mappa illustrata|イラストマップで続ける|继续使用手绘地图|Продолжить с рисованной картой|일러스트 지도로 계속
+No se pudo abrir el mapa 3D: sigues con el dibujado|The 3D map could not open: you keep playing on the illustrated one|Não foi possível abrir o mapa 3D: você continua no ilustrado|Impossible d'ouvrir la carte 3D : tu continues sur la carte illustrée|Die 3D-Karte ließ sich nicht öffnen: Du spielst auf der gezeichneten weiter|Impossibile aprire la mappa 3D: continui con quella illustrata|3Dマップを開けませんでした。イラストマップで続けます|无法打开3D地图，将继续使用手绘地图|Не удалось открыть 3D-карту: играем на рисованной|3D 지도를 열 수 없어 일러스트 지도로 계속합니다
+Detalle del 3D|3D detail|Detalhe do 3D|Détail de la 3D|3D-Details|Dettaglio del 3D|3Dの細かさ|3D细节|Детализация 3D|3D 디테일
+Bajo|Low|Baixo|Bas|Niedrig|Basso|低|低|Низкая|낮음
+Medio|Medium|Médio|Moyen|Mittel|Medio|中|中|Средняя|중간
+Alto|High|Alto|Élevé|Hoch|Alto|高|高|Высокая|높음

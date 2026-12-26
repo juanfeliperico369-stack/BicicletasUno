@@ -440,7 +440,7 @@ module.exports.v10 = async function (p, ok) {
     out.fondo = !!(JE.fondo && JE.fondo.limite && JE.fondo.turno); out.indice = JE.cicloGeoGPT6 && JE.cicloGeoGPT6.indice ? JE.cicloGeoGPT6.indice() > 0 : null;
     /* 4) Más y Escalafón en secciones, sin perder nada */
     UI.go('sHome'); await new Promise(res => setTimeout(res, 200)); UI.renderMas();
-    const T = document.getElementById('tab-mas'); out.mas = { secciones: T.querySelectorAll('details.mas-sec').length, opciones: T.querySelectorAll('.opt').length, botones: T.querySelectorAll('details.mas-sec button[data-act], details.mas-sec button[data-diario]').length, sueltas: T.querySelectorAll(':scope > .opt').length, flexUnida: !T.querySelector('[data-act="flex"]') && !!T.querySelector('#mCtrl'), alto: T.scrollHeight };
+    const T = document.getElementById('tab-mas'); /* 5.0.0: «Mapa» reemplaza a tres filas (gráficos, vista panorámica y las cámaras retiradas en la 3.10.0): son 20 */ out.mas = { mapa: !!T.querySelector('details[data-sec="vista"] [data-mapa]') && !T.querySelector('[data-v3m],[data-vista],[data-gfx]'), secciones: T.querySelectorAll('details.mas-sec').length, opciones: T.querySelectorAll('.opt').length, botones: T.querySelectorAll('details.mas-sec button[data-act], details.mas-sec button[data-diario]').length, sueltas: T.querySelectorAll(':scope > .opt').length, flexUnida: !T.querySelector('[data-act="flex"]') && !!T.querySelector('#mCtrl'), alto: T.scrollHeight };
     UI.renderRuta(); const E = document.getElementById('tab-ruta');
     out.ruta = { secciones: E.querySelectorAll('details.ruta-sec').length, roles: E.querySelectorAll('details.ruta-sec .role').length, juegos: E.querySelectorAll('details.ruta-sec .paper.juego, details.ruta-sec .paper.race').length, sueltos: E.querySelectorAll(':scope > .role, :scope > .paper.juego').length, oficiosAbiertos: !!E.querySelector('details[data-sec="oficios"][open]') };
     /* 5) placas y capas */
@@ -453,7 +453,7 @@ module.exports.v10 = async function (p, ok) {
   ok(r.lotes.iguales && r.lotes.pasos > 5, 'lotes por partes: el mismo resultado que de una vez, aunque otro trozo se calcule en medio ' + JSON.stringify(r.lotes));
   ok(r.gps.primeroSinTiron && r.gps.iguales, 'GPS por partes: sin tirón y con la misma ruta que de una vez ' + JSON.stringify(r.gps));
   ok(r.fondo && r.indice !== false, 'un presupuesto por cuadro para el trabajo de fondo e índice de ciclorrutas');
-  ok(r.mas.secciones === 6 && r.mas.sueltas === 0 && r.mas.opciones >= 21 && r.mas.botones >= 11 && r.mas.flexUnida, 'la pestaña Más en 6 secciones, sin perder opciones ' + JSON.stringify(r.mas));
+  ok(r.mas.secciones === 6 && r.mas.sueltas === 0 && r.mas.opciones >= 20 && r.mas.mapa && r.mas.botones >= 11 && r.mas.flexUnida, 'la pestaña Más en 6 secciones, sin perder opciones ' + JSON.stringify(r.mas));
   ok(r.ruta.secciones === 4 && r.ruta.roles === 12 && r.ruta.juegos >= 17 && r.ruta.sueltos === 0 && r.ruta.oficiosAbiertos, 'el Escalafón en secciones: 12 oficios abiertos y los juegos agrupados ' + JSON.stringify(r.ruta));
   ok(r.placas === 27 && r.placasUnicas === 27, '27 placas de lo poco conocido, sin repetir');
   ok(r.capas.cieloDelModo, 'el arte lateral va sobre el cielo de cada modo ' + JSON.stringify(r.capas));
