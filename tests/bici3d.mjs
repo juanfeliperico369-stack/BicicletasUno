@@ -135,6 +135,13 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
          Se toca hasta ir de verdad rápido (0,8 de la máxima de siempre) y con la cadencia arriba, y ahí mismo se frena. Con un número fijo
          de toques, la máquina lenta frenaba a media marcha y la rápida se acababa la calle (la bici se caía antes de frenar) */
       const toques = [];
+      /* los dedos que ve la página, para saber qué pasó si el derrape falla: en una máquina ajena a veces la palanca queda en 0 */
+      await p.evaluate(() => {
+        const t0 = performance.now(), n = k => __dedos.push([Math.round(performance.now() - t0), k, Input.joy.id + (Input.joy.on ? '+' : '-'), Math.round(Input.joy.x - Input.joy.ox), Math.round(Input.joy.y - Input.joy.oy)]);
+        const primera = !window.__dedos; window.__dedos = []; if (!primera) return;
+        for (const k of ['pointerdown', 'pointerup', 'pointercancel', 'lostpointercapture', 'pointermove']) window.addEventListener(k, e => n(k.replace('pointer', '') + e.pointerId + ':' + (e.target.dataset && e.target.dataset.b || e.target.id)), true);
+        window.addEventListener('blur', () => n('blur'));
+      });
       let rapida = false;
       const midiendo = p.waitForFunction(() => { const m = ENCICLA3D.bici.medir(), w = window.__bici; return m && m.v >= 0.8 * m.maxCrudo && w.maxCad >= 0.6 && w.maxRinde >= 1.4 && w.maxRazon >= 1.35 && w.maxAcc >= 1.5; }, null, { timeout: 9000, polling: 'raf' }).then(() => { rapida = true; }, () => { });
       const espero = ms => Promise.race([midiendo, p.waitForTimeout(ms)]);
@@ -158,6 +165,7 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
     const g5 = await reg(), e5 = await estado();
     ok(e5.derrapes >= 1 && g5.maxDerrape >= 0.1, 'Frenar rápido y con la palanca de lado derrapa: la cola se va (' + Math.round(g5.maxDerrape * 57.3) + '°)', { derrapes: e5.derrapes, derrape: g5.maxDerrape, giroDelModelo: g5.maxYaw, vMax: g4.maxV, vAlFrenar: g5.vFreno, palanca: g5.giroFreno, cuadrosFrenando: g5.cuadrosFreno, caidas: e5.caidas });
 
+    if (g5.maxDerrape < 0.1) log('     los dedos: ' + JSON.stringify(await p.evaluate(() => __dedos.slice(-45))));
     ok(paro, 'Frenar sostenido la detiene del todo, también con la palanca puesta');
 
     /* 6 · el caballito: rodando, Saltar (Espacio) sostenido levanta la rueda; Pedalear sostenido la mantiene, y Frenar la baja */
