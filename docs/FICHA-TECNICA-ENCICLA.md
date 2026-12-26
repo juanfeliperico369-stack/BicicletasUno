@@ -28,7 +28,7 @@ Los tres traen los tres mapas y están en la [publicación 5.0.0](https://github
 ## Con qué está hecho
 | Capa | Tecnología |
 |---|---|
-| Juego e interfaz | HTML, CSS y JavaScript, sin librerías: 111 archivos y unas 20.400 líneas en `src/js` |
+| Juego e interfaz | HTML, CSS y JavaScript, sin librerías: 112 archivos y unas 20.600 líneas en `src/js` |
 | Mapa 3D | Módulos ES con Three.js 0.170 (WebGL2), incluido en el proyecto: `src/3d` y su motor en `src/3d/motor` |
 | Datos | JSON y binarios propios, preparados antes con Python |
 | Android | Capacitor, Java y Gradle; desde Android 6 (API 23), dirigido a la API 36 (Android 16) |

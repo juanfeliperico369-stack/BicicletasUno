@@ -1,7 +1,7 @@
 # Juega EnCicla
 
 Videojuego arcade, gratuito y sin internet, sobre el sistema de bicicletas públicas **EnCicla** (Valle de Aburrá).
-Recorre el camino del Usuario al Supervisor: 9 oficios y 19 turnos principales, mundo libre, campaña con decisiones, 100 niveles y un simulador para proponer estaciones. El mapa se escoge: 3D, dibujado o pixel, y se cambia sin salir de la partida.
+Recorre el camino del Usuario al Supervisor: 12 oficios y 22 turnos, mundo libre, campaña con decisiones, 100 niveles y un simulador para proponer estaciones. El mapa se escoge: 3D, dibujado o pixel, y se cambia sin salir de la partida.
 
 - **Jugar en la web:** https://juanfeliperico369-stack.github.io/BicicletasUno/
 - **APK para Android y paquete para computador:** [última publicación](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/latest)

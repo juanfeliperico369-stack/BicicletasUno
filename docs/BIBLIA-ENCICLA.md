@@ -16,7 +16,7 @@
 |---|---|
 | **Autor y dueño** | Juan Felipe Rico Vieira: la idea, la dirección y las decisiones. Las IA trabajan por encargo suyo |
 | **Público** | Todo público, español de Colombia. Pensado sobre todo para jóvenes y usuarios del sistema, y accesible para mayores |
-| **Plataformas** | Web (GitHub Pages, también sin internet como un solo HTML) y Android 7 en adelante |
+| **Plataformas** | Web (GitHub Pages, también sin internet como un solo HTML) y Android 6 en adelante |
 | **Guardado** | `juegaencicla.v1` en el aparato, con exportar e importar. Sin cuenta y sin recoger datos |
 | **Estado** | Demo no oficial, presentada a EnCicla el 16‑dic‑2026. La 5.0.0 une las dos ediciones en la definitiva |
 
@@ -52,7 +52,7 @@ Los propósitos, como los presentó el 16‑dic:
 - **Con amigos:** cuatro historias en equipo con votación, además de las carreras.
 - **Idiomas:** la interfaz en diez; la campaña en español, inglés y portugués.
 
-**El escalafón:** nueve oficios y 19 turnos. Cada turno tiene tres metas, la primera obligatoria, y las estrellas abren lo siguiente (máximo 57).
+**El escalafón:** doce oficios y 22 turnos. Cada turno tiene tres metas, la primera obligatoria, y las estrellas abren lo siguiente (máximo 66).
 
 | # | Oficio | Turnos | Se abre con |
 |---|---|---|---|
@@ -61,17 +61,20 @@ Los propósitos, como los presentó el 16‑dic:
 | 3 | Mecánico | Reparación y ensamble | 3 ★ |
 | 4 | Bodega | Recibir, verificar, organizar, cargar y llevar al taller | 5 ★ |
 | 5 | Apoyo | Apertura de zona con relevos; relevos y cierre de zona | 7 ★ |
-| 6 | Técnico | Tótems, luces, celulares y power banks | 10 ★ |
-| 7 | Balance | Apertura con tulas, camión especial de 40 y cierre | 12 ★ |
-| 8 | Monitoreo | Sala de control y atención al cliente | 16 ★ |
-| 9 | Supervisor | Apertura, intermedio y cierre | 20 ★ |
+| 6 | Pausas Activas | Llevar pausas activas a los equipos | 8 ★ |
+| 7 | Limpieza | La brigada mensual | 9 ★ |
+| 8 | Técnico | Tótems, luces, celulares y power banks | 10 ★ |
+| 9 | Rescate | El turno de rescate | 11 ★ |
+| 10 | Balance | Apertura con tulas, camión especial de 40 y cierre | 12 ★ |
+| 11 | Monitoreo | Sala de control y atención al cliente | 16 ★ |
+| 12 | Supervisor | Apertura, intermedio y cierre | 20 ★ |
 
 - **Los turnos** van por fases con la hora del día comprimida: tareas en el mapa con hora límite y minijuegos a pantalla completa.
 - **Las mejoras:** al aprobar un turno se elige una de tres (máximo tres); al fallar se pierden. La **novedad del día** cambia el turno: tráfico, lluvia, ciclovía, partido, Flores, Alumbrados.
 - **Los minijuegos** salen de la operación real: la ventanilla del anfitrión con el sillín a la estatura, el diagnóstico del mecánico, el ensamble, la bodega en cuatro pasos, las tulas, el conteo, las llamadas, los tótems y las luces, la descarga del camión con equilibrio, entre otros.
 - **El modo libre:** el valle abierto, con préstamo de verdad (renovar cada hora, sanciones), misiones del día, energía, fotos, postales de 45 lugares, placas de lo poco conocido, la brigada de limpieza, el paseo guiado, Metro, tranvía y cables, y el calendario real (festivos, ciclovía, festividades).
 - **Las carreras:** la Carrera de postales (contra el bot o en red), la de la ciclorruta y **Run EnCicla**, el sin fin.
-- **La historia:** un capítulo por turno (19), con su elenco, retratos, logros y la tarjeta para compartir.
+- **La historia:** un capítulo por turno, con su elenco, retratos, logros y la tarjeta para compartir.
 - **El personaje:** creador de avatar, vehículos (bici, eléctrica, patinete, monopatín, patines, a pie), música por estilos.
 - **El multijugador:** salas de hasta cuatro con WebRTC y códigos QR, sin servidor. En la misma Wi‑Fi funciona sin internet; entre redes usa STUN y puede necesitar TURN (no configurado). Bluetooth solo en la app Android. Hay turno en equipo (Monitoreo con camiones invitados) y mundo libre en red.
 - **Los controles:** en el celular, arrastrar, joystick o flechas, con tamaño y lado elegibles e inclinación del teléfono; en PC, flechas o WASD. Ritmo tranquilo, normal o arcade; tutor opcional; modo para daltonismo.
@@ -94,7 +97,7 @@ Los propósitos, como los presentó el 16‑dic:
 
 | Capa | Tecnología |
 |---|---|
-| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 111 archivos en `src/js` (≈20.400 líneas) que se unen en un solo `<script>` |
+| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 112 archivos en `src/js` (≈20.600 líneas) que se unen en un solo `<script>` |
 | Datos | `src/data` (`valle.bin`, `vias.bin` y sus JSON), `contenido/guion` (los textos) |
 | El mapa 3D | `src/3d` (8 módulos propios) sobre el motor 3D del repositorio (`src/3d/motor`) con three.js y WebGL |
 | Mapas | Python (`motor-valle/geo`), solo para preparar los datos |
