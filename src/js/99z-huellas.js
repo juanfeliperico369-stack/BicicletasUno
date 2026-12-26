@@ -23,7 +23,7 @@
   let D = null;
   /* se decodifica una sola vez, la primera vez que hace falta (unos 5 MB en memoria) */
   function datos() {
-    if (D) return D; const t0 = performance.now(), bin = atob(EDIF_BIN), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    if (D) return D; const t0 = performance.now(), u8 = deB64(EDIF_BIN);
     const b = inflateRaw(u8, E.raw), nR = E.nx * E.ny, cnt = new Int32Array(nR), i0 = new Int32Array(nR), p0 = new Int32Array(nR), d0 = new Int32Array(nR); let o = 0, ci = 0, cp = 0, cd = 0;
     const uv = () => { let v = 0, sh = 0, c; do { c = b[o++]; v += (c & 127) * 2 ** sh; sh += 7; } while (c & 128); return v; };
     for (let r = 0; r < nR; r++) { cnt[r] = uv(); const pb = uv(), db = uv(); i0[r] = ci; p0[r] = cp; d0[r] = cd; ci += cnt[r]; cp += pb; cd += db; }
@@ -35,13 +35,25 @@
      trozo también dibuja las de sus vecinos que entran en él (cada trozo 2D es un lienzo aparte: sin eso, una casa en el borde
      quedaría cortada). El aspecto sale de la región de cada huella, así que es el mismo en todos los trozos que la dibujan. */
   const RC = new Map();
+  /* el carácter de cada barrio, según el bioma de la huella: los muros y los techos que se ven de verdad desde el aire. La ladera es de
+     ladrillo a la vista con planchas y zinc; lo residencial, de teja y muro claro; el Centro, de concreto y casonas de color; la zona
+     industrial, de lámina; y la montaña, de teja vieja y tapia blanca. Los vecinos de una misma cuadra se parecen entre sí */
+  const ZINC = ['#b9c2c8', '#a7b2b9', '#c6ccce', '#9fa9ad'], OXIDO = ['#b08a72', '#a67c63'], VIEJA = ['#a8593c', '#94503a', '#b8694a'], LAD = [WALLS[0], WALLS[1], WALLS[2], ['#bd7850', '#9f6140']], CLARO = [WALLS[3], WALLS[4], ['#ece4d2', '#cbc2ae'], ['#e6d3ac', '#c4b18c']];
+  const COLOR = [['#d9a13f', '#b5832f'], ['#5f93a8', '#4a7688'], ['#7fa07a', '#668462'], ['#c9705a', '#a85a47'], ['#e8dcc0', '#c6baa0']], TAPIA = [['#f1ece0', '#cfc9bb'], ['#eadfca', '#c7bda8'], ['#dcd3c0', '#b9b09e']];
+  const BARRIO = [   // casas: [techos y su parte], muros; edificios: muros y techos
+    { t: [[TEJA, .4], [LOSA, .3], [ZINC, .3]], m: COLOR, em: [WALLS[5], WALLS[3], WALLS[0], WALLS[6]], et: ROOF },
+    { t: [[LOSA, .42], [ZINC, .3], [TEJA, .2], [OXIDO, .08]], m: LAD, em: LAD, et: LOSA },
+    { t: [[TEJA, .66], [LOSA, .22], [PINTA, .12]], m: CLARO, em: [WALLS[0], WALLS[2], CLARO[2], CLARO[3]], et: ROOF },
+    { t: [[ZINC, .8], [OXIDO, .2]], m: [WALLS[5], ['#c4cbd0', '#a2aab0'], ['#8fa6b5', '#73899a']], em: [WALLS[5], WALLS[6]], et: ZINC },
+    { t: [[VIEJA, .6], [ZINC, .25], [OXIDO, .15]], m: TAPIA, em: [CLARO[2], WALLS[0]], et: LOSA }
+  ];
+  const elige = (L, r) => L[(r * 97 | 0) % L.length], parte = (P, r) => { for (const [L, k] of P) if ((r -= k) < 0) return L; return P[0][0]; };
   function region(M, cx, cy) {
     if (cx < 0 || cy < 0 || cx >= E.nx || cy >= E.ny) return null;
     const r = cy * E.nx + cx; let Lr = RC.get(r); if (Lr) { RC.delete(r); RC.set(r, Lr); return Lr; }
     const d = datos(), n = d.cnt[r], b = d.b, X0 = cx * S, Y0 = cy * S; let o = d.oPos + d.p0[r], od = d.oDim + d.d0[r], px = 0, py = 0, pa = 0, prev = null, salta = false;
     const sv = () => { let v = 0, sh = 0, c; do { c = b[o++]; v += (c & 127) * 2 ** sh; sh += 7; } while (c & 128); return v % 2 ? -(v + 1) / 2 : v / 2; };
     const ud = () => { let v = 0, sh = 0, c; do { c = b[od++]; v += (c & 127) * 2 ** sh; sh += 7; } while (c & 128); return v; };
-    const tc = (cx + .5) * CH, tcy = (cy + .5) * CH, lad = Math.hypot(M.elevT(tc + 4, tcy) - M.elevT(tc - 4, tcy), M.elevT(tc, tcy + 4) - M.elevT(tc, tcy - 4)) / (8 * VM.tile) > .1;
     const ladZ = /Poblado/.test(M.comunaAt(X0 + S / 2, Y0 + S / 2)) || /Envigado|Sabaneta|Itag/.test(M.muniAt(X0 + S / 2, Y0 + S / 2));
     Lr = [];
     for (let j = 0; j < n; j++) {
@@ -54,15 +66,15 @@
       let q;
       if (sigue) q = Object.assign({}, prev, { x, y, ux, uy, nx, ny, w: hw * 2, d: hd * 2, i: j, pal: [], sigue: true });
       else {
-        const k = kf & 15, pis = b[d.oPis + i], q0 = h2(x | 0, y | 0, 43), f = pis || (k === 0 || k === 10 || k === 15 ? 1 + (q0 < .45 ? 1 : 0) : 3), B = f >= 3, rr = q0;
+        const k = kf & 15, pis = b[d.oPis + i], q0 = h2(x | 0, y | 0, 43), f = pis || (k === 0 || k === 10 || k === 15 ? 1 + (q0 < .45 ? 1 : 0) : 3), B = f >= 3, rr = q0, BA = BARRIO[Math.min(4, b[d.oMar + i] >> 1)], cu = h2(j, r, 7) < .45 ? h2(x / 56 | 0, y / 56 | 0, 11) : h2(x | 0, y | 0, 13);   // cu: casi la mitad sigue a su cuadra
         q = { x, y, ux, uy, nx, ny, w: hw * 2, d: hd * 2, B, real: true, k: q0, id: r, i: j, r: 0, sd: 1, pal: [], pis: f, tipo: E.kinds[k] || 'casa', confiable: !!(kf & 64) };
         if (B) {   /* edificio: la misma regla de alturas y colores de los lotes (75-graficos.js), con sus pisos reales */
           q.z = clamp(.05 + Math.max(2, f) * .03, .1, 1.15);
-          const wi = q.z > .62 ? (ladZ && rr < .72 ? ((rr * 97) | 0) % 3 : 6 + ((rr * 7) | 0) % 2) : ((rr * 97) | 0) % 6; q.roof = ROOF[((rr * 31) | 0) % ROOF.length]; q.wa = WALLS[wi][0]; q.wb = WALLS[wi][1];
+const torre = q.z > .62, w = torre && !(ladZ && rr < .72) ? WALLS[6 + ((rr * 7) | 0) % 2] : elige(BA.em, cu); q.roof = elige(BA.et, rr); q.wa = w[0]; q.wb = w[1];
         } else {   /* casa: techo de teja, losa o pintado, como las del lote */
           q.z = .045 + clamp(f - 1, 0, 3) * .025;
-          q.roof = lad ? (rr < .3 ? TEJA[(rr * 9 | 0) % TEJA.length] : rr < .9 ? LOSA[(rr * 13 | 0) % LOSA.length] : PINTA[(rr * 17 | 0) % PINTA.length]) : rr < .55 ? TEJA[(rr * 9 | 0) % TEJA.length] : rr < .88 ? LOSA[(rr * 13 | 0) % LOSA.length] : PINTA[(rr * 17 | 0) % PINTA.length];
-          const wi = (lad ? rr < .8 : rr < .6) ? (rr * 31 | 0) % 3 : 3 + (rr * 37 | 0) % 3; q.wa = WALLS[wi][0]; q.wb = WALLS[wi][1];
+          /* la bodega de lámina: la casa enorme que en realidad es una nave */
+          q.roof = elige(hw * hd * 4 > 1500 ? ZINC : parte(BA.t, cu), rr); const w = elige(BA.m, cu); q.wa = w[0]; q.wb = w[1];
         }
         prev = q;
       }

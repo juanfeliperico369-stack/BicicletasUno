@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v4.1.1 · compilado el 2026-12-25.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v4.2.0 · compilado el 2026-12-26.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v4.1.1)
+## 2.3 Estado actual (v4.2.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-25 | Claude Code | documento creado (v4.1.1) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-26 | Claude Code | documento creado (v4.2.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2011,7 +2011,7 @@ Para depurar en el navegador: `?unlock=1` desbloquea todos los oficios. En conso
 - **Controles** (`81-controles.js`, `UI.controles`, botón en la pausa y en Más): joystick fijo (por defecto, también se puede arrastrar en cualquier parte), arrastrar, flechas grandes
   o **inclinar el celular** (`Tilt`: sensor de orientación; la posición al empezar es la neutra, botón Recalibrar). Lado (`settings.cside`) y tamaño (`settings.csize` 0-2);
   si el control va a la izquierda, la lista de tareas se corre (`Ctrl.leftGap`) y los botones de acción no suben (`ctrlR` solo a la derecha). El mapa grande se cierra solo al empezar, salir o terminar un turno (`MapView.reset`, `MapView.live`).
-- **Interfaz** (`79-interfaz.js` y el bloque «tema limpio» de `style.css`): letras Fredoka (títulos, con eje de ancho) y Nunito (texto), ambas OFL; tarjetas y botones redondeados,
+- **Interfaz** (`79-interfaz.js` y el bloque «tema limpio» de `style.css`): letras Sansita (títulos), Sansita Swashed (rótulos), Asap (texto) y Shantell Sans (la libreta), todas OFL (`tools/letras.py`); íconos propios (`tools/iconos.py`); tarjetas y botones como placas de calle,
   sin trama, sin franjas ni etiquetas de revista. Inicio, ficha y portada con poco texto. Los avisos (`#coach`) salen al frente, debajo de las metas y del minimapa,
   y duran de 2 a 3,4 s; los mensajes (`UI.toast`) de 1,5 a 2,8 s; el aviso se oculta mientras hay un mensaje o el mapa grande abierto.
 - **Piloto** (`77-piloto.js`): colores para daltonismo (Okabe-Ito, magenta en vez de rojo y etiquetas en los juegos de colores), retos con código y QR (`Reto`: `RC<postales><zona><rival>-<semilla>`
@@ -2265,9 +2265,28 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 
 ## BITÁCORA · Juega EnCicla
 
-### 25-dic-2026 · v4.1.1 (versionCode 40101) · el freno detiene la bici
-- **Arreglado · Completado:** en el 3D, con Frenar sostenido la bici seguía rodando al 2 % de su velocidad y no paraba nunca. Ahora se detiene.
-- **La prueba del derrape:** frenaba a los 2 s de reloj, y en una máquina lenta la bici apenas arrancaba. Ahora frena cuando va rápido, mide cada paso del juego y comprueba además que la bici pare. Lo que exige del derrape no cambió.
+### 25-dic-2026 · v4.2.0 (versionCode 40200) · cara propia
+| Pedido | Estado |
+|---|---|
+| Diseños que no parezcan hechos por una IA | **Completado** |
+| Tipografías nuevas | **Completado** |
+| Dibujos más originales, detallando sin rehacer todo | **Completado** |
+| Terminar lo que faltaba | **Completado** en lo que depende del código; lo del titular está en el relevo § 6 |
+| Optimizar | **Completado** en el arranque; falta medir en teléfonos |
+
+- **Letras nuevas:** los títulos con aire de aviso pintado (Sansita y Sansita Swashed), el texto en Asap y la libreta de Amparo escrita a mano (Shantell Sans). Se generan con `tools/letras.py`.
+- **299 íconos propios** en lugar de los emojis de cada teléfono: iguales en Android, iPhone y computador, también en el mapa. Se dibujan con `tools/iconos.py`.
+- **Portada nueva:** atardecer en anillos, el Coltejer, el Metro, el cable, los guayacanes, tu ciclista con su ropa y una cenefa de chiva.
+- **Botones y paneles como placas de calle,** la fiesta como guirnalda de bombillos, la campaña en hoja rayada. En pantalla acostada o ancha la portada va en dos columnas.
+- **El mapa 2D también tiene barrios:** ladrillo, plancha y zinc en la ladera; teja y muro claro en lo residencial; color en el Centro; lámina en lo industrial; tapia en la montaña.
+- **El juego entero en inglés:** la ciudad, los oficios, los minijuegos, los avisos, las metas y el simulador (unos 2.900 textos). Los demás idiomas muestran en inglés lo que no tienen propio.
+- **Arreglado:** en el 3D, con Frenar sostenido la bici seguía rodando al 2 % y no paraba nunca.
+- **Arreglado:** el aviso de la cámara salía cortado en el modo libre.
+- **Arranque más rápido:** el mapa se arma con menos trabajo y sale idéntico, casilla por casilla.
+- **Edificios del 3D más livianos:** cada vértice pasa de 53 a 41 bytes al guardar la normal y el color en enteros cortos (`enCorto`, `mundo.js`); se ve igual.
+- **Repositorios que propuso el autor** (JoltPhysics, Terrain3D, Effekseer, godot_voxel, recastnavigation, material-maker, ozz-animation, meshoptimizer, FastNoise2 y The-Forge): son para C++ o Godot y el juego es web, sin librerías. De meshoptimizer se tomó la idea de compactar los vértices, con código propio.
+- **Arreglado:** en el 3D no se leía el título del turno, y la distancia a la meta salía dos veces y a veces tapada.
+- **Las pruebas del derrape y el caballito** ya no dependen de qué tan rápida sea la máquina.
 
 ### 25-dic-2026 · v4.1.0 (versionCode 40100) · la ciudad fiel
 | Pedido | Estado |
@@ -2280,6 +2299,7 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 - **Sin costo:** ninguna llamada de dibujo de más; el cuadro mide lo mismo que en la 4.0.0. En teléfonos sencillos la textura va a la mitad.
 - **Arreglado:** en el 3D las ventanas nunca se prendían de noche; ahora siguen la hora del juego.
 - **Arreglado:** al saltar lejos sin que la cámara llegara con el jugador, «Preparando el valle…» no terminaba nunca.
+- **Documentos al día:** ficha técnica nueva (`docs/FICHA-TECNICA-ENCICLA.md`), la biblia, el README y el plan por fases.
 - **Arreglado:** las dos APK se lanzaban a la vez y una fallaba al crear la publicación.
 
 ### 25-dic-2026 · v4.0.0 (versionCode 40000) · el juego completo

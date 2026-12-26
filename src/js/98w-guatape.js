@@ -336,7 +336,7 @@ const GUAdib = {
 class ModoGuatape extends ModeSub {
   constructor(role, turno, opt) {
     super(role, turno, opt); const T = GUA.TRAMOS[clamp(turno - 1, 0, 2)]; this.clock = T.hora; this.sub = new MGGuatape(this, { tramo: turno }); this.view = this.sub.view;
-    this.goal('Llega a ' + T.meta, true, () => this.sub.llego, () => this.sub.llego ? '✓' : (Math.max(0, GUA.LARGO - this.sub.pos) / 1000).toFixed(1).replace('.', ',') + ' km');
+    this.goal(('Llega a ' + T.meta).replace(' a el ', ' al '), true, () => this.sub.llego, () => this.sub.llego ? '✓' : (Math.max(0, GUA.LARGO - this.sub.pos) / 1000).toFixed(1).replace('.', ',') + ' km');
     this.goal('Hidrátate en las 2 paradas', false, () => this.sub.paradas.length >= 2, () => this.sub.paradas.length + '/2');
     this.goal('Por la orilla: 2 pitos o menos', false, () => this.sub.llego && this.sub.pitos <= 2, () => this.sub.pitos + ' pitos');
   }

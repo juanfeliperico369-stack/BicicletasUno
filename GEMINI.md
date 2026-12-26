@@ -3,7 +3,7 @@
 > **Protocolo del autor (vale para toda IA y manda sobre lo viejo): `PROTOCOLO-AUTOR.md`.** Las skills del ecosistema están en `.claude/skills/` y `.agents/skills/`; cómo instalarlas en cada IA: `docs/SKILLS-ECOSISTEMA.md`.
 
 > **Lo vigente (25‑dic‑2026), manda sobre todo lo de abajo:** EnCicla tiene su sección propia (el autor, 15‑dic).
-> - **Empieza por `docs/RELEVO-SECCION-ENCICLA.md`**: el prompt, los repositorios, las reglas, el estado (v4.1.0) y lo que falta, en orden.
+> - **Empieza por `docs/RELEVO-SECCION-ENCICLA.md`**: el prompt, los repositorios, las reglas, el estado (v4.2.0) y lo que falta, en orden.
 > - **El juego entero, en un documento:** `docs/BIBLIA-ENCICLA.md`. Con todo el código: `node tools/biblia.mjs` → `dist/biblia/`.
 > - **La ficha técnica al día:** `docs/FICHA-TECNICA-ENCICLA.md` (la entregada a TI el 17‑dic: `docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md`).
 > - Lo de abajo y las rondas de noviembre son historia donde choquen con el relevo (su § 7). Siguen en pie el pedido del 25‑nov sobre la cámara y el arte, y las reglas de publicación.

@@ -3,7 +3,7 @@
    El juego está escrito en español y así se queda: esta capa traduce lo que se ve, sin tocar los textos de los demás archivos.
    - contenido/idiomas/interfaz.txt: la interfaz en nueve idiomas. contenido/idiomas/historia.txt: la campaña y las historias con
      amigos en inglés y portugués. contenido/idiomas/largo.txt: los textos largos, en inglés. En los demás idiomas, lo que falta se muestra en inglés; y si tampoco está, en español.
-   - Los números se guardan como #, y las frases armadas con « · » o «: » se traducen por partes.
+   - Los números se guardan como #, los huecos como {0} {1}, lo que termina en «en», «de», «a»… sirve de comienzo de frase, y las frases armadas con « · » o «: » se traducen por partes.
    - Con el español puesto no se instala nada: no cuesta rendimiento.
    Se cambia en la portada (🌐) o en Más › Lectura. Guarda en Save.data.settings.idioma.
    ===================================================================== */
@@ -13,6 +13,8 @@ const Idioma = JE.idioma = {
   cargar(id) {
     this.id = this.L[id] ? id : 'es'; this.memo.clear(); this.D = null; if (this.id === 'es') return; const D = this.D = new Map();
     for (const t of Object.values(IDIOMAS)) { const F = t.split('\n'), cab = F[0].split('|'), a = cab.indexOf(this.id), b = cab.indexOf('en'); for (const f of F.slice(1)) { const c = f.split('|'), v = c[a] || c[b]; if (v) { D.set(c[0], v); const k = c[0].toLowerCase(); if (!D.has(k)) D.set(k, v); } } }
+    this.H = []; for (const [k, v] of D) if (/\{\d\}/.test(k) && k.replace(/\{\d\}/g, '').length > 9) this.H.push([new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\d\}/g, '(.+?)') + '$'), v]);
+    this.Pre = [...D.keys()].filter(k => k.length > 6 && / (en|a|al|de|del|la|las|los|el|con|desde|hasta|por|tu|nivel)$/.test(k) && !/[{#]/.test(k)).sort((a, b) => b.length - a.length);
   },
   /* una frase suelta: exacta, sin mayúsculas, o con los números cambiados por # */
   una(s) {
@@ -25,6 +27,8 @@ const Idioma = JE.idioma = {
   parte(s) {
     const x = s.match(/^(\d+[.)] |[^\p{L}\p{N}¿¡«+]*)([\s\S]*?)(\s*)$/u), a = x[1], c = x[2], z = x[3]; if (!/\p{L}{2}/u.test(c)) return s; let v = this.una(c) || this.una(c.replace(/\s+/g, ' ')); if (v) return a + v + z;
     const y = c.match(/^([\s\S]*?)([\s.…:!›▶✓]+)$/u); if (y && (v = this.una(y[1]))) return a + v + y[2] + z;
+    for (const [re, v] of this.H) { const m = c.match(re); if (m) return a + v.replace(/\{(\d)\}/g, (_, i) => this.t(m[+i + 1])) + z; }
+    for (const k of this.Pre) if (c.startsWith(k + ' ')) return a + this.D.get(k) + ' ' + this.t(c.slice(k.length + 1)) + z;
     for (const sep of [' · ', ': ', ' (']) { const i = c.indexOf(sep); if (i > 0) { const p = this.parte(c.slice(0, i)), q = this.parte(c.slice(i + sep.length)); if (p !== c.slice(0, i) || q !== c.slice(i + sep.length)) return a + p + sep + q + z; } }
     return s;
   },
@@ -39,7 +43,7 @@ const Idioma = JE.idioma = {
     const _tx = View.text; View.text = function (t, ...r) { return _tx.call(this, Idioma.t(String(t)), ...r); };
   },
   elegir() {
-    UI.modal(`<h2>🌐 ${esc(this.t('Idioma'))}</h2><div class="idG">${Object.entries(this.L).map(([k, n]) => `<button data-id="${k}" lang="${k}" class="${k === this.id ? 'on' : ''}">${n}</button>`).join('')}</div>${this.id === 'es' ? '' : `<p class="m" style="font-size:13px;margin-top:10px">${this.id === 'en' ? 'Interface and story campaign in English. Some long city texts are still in Spanish.' : this.id === 'pt' ? 'Interface e campanha em português. Alguns textos longos da cidade continuam em inglês ou espanhol.' : 'Interface translated. The story is shown in English; some long city texts are still in Spanish.'}</p>`}<div class="col" style="margin-top:12px"><button class="btn gh" id="idX">Cerrar</button></div>`, () => {
+    UI.modal(`<h2>🌐 ${esc(this.t('Idioma'))}</h2><div class="idG">${Object.entries(this.L).map(([k, n]) => `<button data-id="${k}" lang="${k}" class="${k === this.id ? 'on' : ''}">${n}</button>`).join('')}</div>${this.id === 'es' ? '' : `<p class="m" style="font-size:13px;margin-top:10px">${this.id === 'en' ? 'Interface, story and city talk in English. Street and place names stay in Spanish.' : this.id === 'pt' ? 'Interface e campanha em português. As conversas da cidade aparecem em inglês.' : 'Interface translated. The story and the city talk are shown in English.'}</p>`}<div class="col" style="margin-top:12px"><button class="btn gh" id="idX">Cerrar</button></div>`, () => {
       $('#idX').onclick = () => UI.closeModal(); $$('[data-id]').forEach(b => b.onclick = () => { if (b.dataset.id === this.id) return UI.closeModal(); Save.data.settings.idioma = b.dataset.id; Save.save(); location.reload(); });
     });
   }
