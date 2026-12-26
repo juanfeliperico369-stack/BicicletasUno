@@ -38,14 +38,14 @@ function rumboLibre({ Z, max = 180 }) {
 function registrar() {
   const B = ENCICLA3D.bici, J = ENCICLA3D.actores.jug, r = J.modelo.raiz, R = Game.mode.ride;
   if (window.__bici) window.__bici.vivo = false;
-  const w = window.__bici = { vivo: true, y0: r.position.y, maxY: 0, maxModelo: 0, maxCab: 0, maxPitch: 0, maxDerrape: 0, maxYaw: 0, vFreno: null, giroFreno: 0, cuadrosFreno: 0, maxCad: 0, maxRinde: 0, maxRazon: 0, maxAcc: 0, maxKmh: 0, maxV: 0, aMax: 0, choco: 0, flotantes: [], cuadros: 0, hist: [] };
+  const w = window.__bici = { vivo: true, y0: r.position.y, maxY: 0, maxYCuadro: 0, maxModelo: 0, maxCab: 0, maxPitch: 0, maxDerrape: 0, maxYaw: 0, vFreno: null, giroFreno: 0, cuadrosFreno: 0, maxCad: 0, maxRinde: 0, maxRazon: 0, maxAcc: 0, maxKmh: 0, maxV: 0, aMax: 0, choco: 0, flotantes: [], cuadros: 0, hist: [] };
   const vistos = new Set();
-  /* el derrape se mide en cada paso del juego, no en cada cuadro: con cuadros largos el pico quedaba entre dos */
-  const bb = B.bici; if (!bb._medido) { bb._medido = true; const paso0 = bb.paso; bb.paso = function () { const ev = paso0.apply(this, arguments), q = window.__bici, e = arguments[1]; if (q && q.vivo) { q.maxDerrape = Math.max(q.maxDerrape, Math.abs(this.derrape)); if (e && e.golpe > 0.3 && q.vFreno == null && !this.frenando) q.choco++; } return ev; }; }
+  /* el derrape y la altura del salto se miden en cada paso del juego, no en cada cuadro: con cuadros largos el pico quedaba entre dos */
+  const bb = B.bici; if (!bb._medido) { bb._medido = true; const paso0 = bb.paso; bb.paso = function () { const ev = paso0.apply(this, arguments), q = window.__bici, e = arguments[1]; if (q && q.vivo) { q.maxY = Math.max(q.maxY, this.y); q.maxDerrape = Math.max(q.maxDerrape, Math.abs(this.derrape)); if (e && e.golpe > 0.3 && q.vFreno == null && !this.frenando) q.choco++; } return ev; }; }
   const f = () => {
     if (!w.vivo) return; requestAnimationFrame(f);
     const b = B.bici, m = B.medir(); if (!m) return; w.cuadros++;
-    w.maxY = Math.max(w.maxY, b.y); w.maxModelo = Math.max(w.maxModelo, r.position.y - w.y0);
+    w.maxY = Math.max(w.maxY, b.y); w.maxYCuadro = Math.max(w.maxYCuadro, b.y); w.maxModelo = Math.max(w.maxModelo, r.position.y - w.y0);
     w.maxCab = Math.max(w.maxCab, b.cab.arriba ? b.cab.ang : 0); w.maxPitch = Math.max(w.maxPitch, r.rotation.x);
     if (b.frenando) { w.cuadrosFreno++; if (w.vFreno == null) w.vFreno = m.v / m.maxCrudo; w.giroFreno = Math.max(w.giroFreno, Input.joy.on ? Math.abs(angDiff(R.p.a, Math.atan2(Input.joy.y - Input.joy.oy, Input.joy.x - Input.joy.ox) + (R.rot || 0))) : 0); }
     /* la cola que se va: el giro del modelo contra el rumbo del juego (giroDe de actores.js) */
@@ -120,7 +120,7 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
     const e2 = await estado(), g2 = await reg(), esc = await p.evaluate(() => ENCICLA3D.actores.jug.modelo.raiz.scale.x);
     const conejo = g2.flotantes.find(t => /Salto de conejo/.test(t));
     ok(cargo && cayo && g2.maxY >= 0.4 && e2.alto >= 0.4 && e2.saltos === e1.saltos + 1 && !!conejo, 'Saltar sostenido hasta cargar: el salto de conejo de ' + Math.round(g2.maxY * 100) + ' cm, limpio, y el juego lo celebra', { maxY: g2.maxY, alto: e2.alto, saltos: [e1.saltos, e2.saltos], flotante: conejo || g2.flotantes });
-    ok(g2.maxModelo >= 0.85 * g2.maxY * esc, 'el ciclista 3D sube con la bici (' + Math.round(g2.maxModelo * 100) + ' cm en el valle, a la escala del ciclista)', { maxModelo: g2.maxModelo, maxY: g2.maxY, escala: esc });
+    ok(g2.maxYCuadro > 0.05 && g2.maxModelo >= 0.85 * g2.maxYCuadro * esc, 'el ciclista 3D sube con la bici (' + Math.round(g2.maxModelo * 100) + ' cm en el valle, a la escala del ciclista)', { maxModelo: g2.maxModelo, maxY: g2.maxYCuadro, escala: esc });
 
     /* 4 · la arrancada a toques: un pulgar en el joystick, hacia la calle más larga, y el otro tocando Pedalear unas 4 veces por segundo */
     const P = bot.r.pedal, F = bot.r.frenar; let ru, paro;
