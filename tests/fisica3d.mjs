@@ -145,6 +145,51 @@ function contarAngostas({ Z }) {
   return { puntos: pts.length, en2D, en3D };
 }
 
+/* los puentes, paso a paso y sin dedo (Ride.update directo, siempre igual en cualquier máquina), en los que hay cargados:
+   - el mapa dibujado tiene puentes en otro sitio y con otro ancho: entrar despacio por la punta de cada uno y voltear a un lado no
+     puede dejar la bici presa entre barandas que aquí no se ven (no avanza y no la para ninguna pared ni talud);
+   - en los del valle se sube por la rampa, su baranda sujeta por los dos lados y por debajo se pasa sin subirse */
+function mirarPuentes({ Z }) {
+  const E = ENCICLA3D, M3 = E.mundo, m = M3.mundo, R = Game.mode.ride, P = R.p, C = R.map, k = PXM, dt = 0.05, dir = (a, f) => ({ x: Math.cos(a), y: Math.sin(a), m: f });
+  const s0 = Object.assign({}, P), cam = [R.cam.x, R.cam.y], pausa = Game.paused; Game.paused = true;
+  const poner = (x, y, a, alto) => { P.x = x; P.y = y; P.a = a; P.v = 2 * k; P.w = 0; P.stun = 0; P.deck = null; P.lvl = 0; R.golpe = null; R._empujon = null; R._fisY = null; R._yAnda = alto == null ? null : alto; R._yx = x; R._yy = y; R._tablero = alto != null; R.cars = []; };
+  const paso = (a, f) => { R.cars = []; P.stun = 0; R.update(dt, dir(a, f)); P.v = Math.min(P.v, 6 * k); }, val = (x, y) => [x / k, Z - y / k], libre = (x, y) => M3.armado(...val(x, y)) && !R.blocked(x, y, R.stats_().r);
+  /* 1 · los del mapa dibujado */
+  const X0 = P.x, Y0 = P.y, D = new Set(), dibujados = { probados: 0, presa: [] };
+  for (let i = -700; i <= 700; i += 25) for (let j = -700; j <= 700; j += 25) for (const d of C.decksNear(X0 + i * k, Y0 + j * k)) if (d.len > 20 * k) D.add(d);
+  for (const d of D) for (const lado of [1, -1]) {
+    const a = C.at(d.P, 2 * k); poner(a.x, a.y, a.a); if (!libre(a.x, a.y)) continue;
+    for (let i = 0; i < 80 && C.deckProj(d, P.x, P.y).s < d.r + 3 * k; i++) paso(a.a, 0.12);
+    const b = [P.x, P.y], r = a.a + lado * Math.PI / 2; let limpio = true;   // el lado, sin nada que se vea a 6 m
+    for (let q = 1; q <= 6 && limpio; q++) limpio = libre(b[0] + Math.cos(r) * q * k, b[1] + Math.sin(r) * q * k) && !m.agua(...val(b[0] + Math.cos(r) * q * k, b[1] + Math.sin(r) * q * k)) && Math.abs(M3.suelo(...val(b[0] + Math.cos(r) * q * k, b[1] + Math.sin(r) * q * k)) - M3.suelo(...val(...b))) < 0.5 * q;
+    if (!limpio || R._tablero) continue; dibujados.probados++; const c0 = E.fisica.choques + E.fisica.muros; for (let i = 0; i < 120; i++) paso(r, 0.12);
+    const sale = Math.hypot(P.x - b[0], P.y - b[1]) / k; if (sale < 4 && E.fisica.choques + E.fisica.muros === c0) dibujados.presa.push([...val(...b).map(v => +v.toFixed(1)), +sale.toFixed(2)]);
+  }
+  /* 2 · los del valle: cadenas de tramos desde una punta a ras del suelo hasta lo más alto */
+  const segs = new Set(); for (const l of m.rejPuente.values()) for (const p of l) if (M3.armado(...p.a) && M3.armado(...p.b)) segs.add(p);
+  const alto = (q, h) => h + 0.12 - m.altura(q[0], q[1]), clave = q => Math.round(q[0] * 5) + ',' + Math.round(q[1] * 5), por = new Map();
+  for (const p of segs) for (const [q, h, o, ho] of [[p.a, p.ha, p.b, p.hb], [p.b, p.hb, p.a, p.ha]]) { const c = clave(q); if (!por.has(c)) por.set(c, []); por.get(c).push({ p, q, h, o, ho }); }
+  const valle = { rampas: 0, suben: 0, noSuben: [], barandas: 0, seSale: [], debajo: 0, seSube: [] };
+  for (const l of por.values()) for (const s of l) {
+    if (valle.rampas >= 12 || l.length > 1 || alto(s.q, s.h) > 0.6) continue;
+    const via = [[...s.q, s.h]], ya = new Set(); let c = s;
+    while (c && !ya.has(c.p) && via.length < 60) { ya.add(c.p); via.push([...c.o, c.ho]); const n = (por.get(clave(c.o)) || []).filter(t => !ya.has(t.p)); c = n.length === 1 ? n[0] : null; }
+    let cima = 0; for (let i = 0; i < via.length; i++) if (alto(via[i], via[i][2]) > alto(via[cima], via[cima][2])) cima = i;
+    if (alto(via[cima], via[cima][2]) < 2.5 || s.p.r < 1.2) continue;
+    const px = via.map(q => [q[0] * k, (Z - q[1]) * k]), a0 = Math.atan2(px[1][1] - px[0][1], px[1][0] - px[0][0]); if (!libre(...px[0])) continue;
+    valle.rampas++; poner(px[0][0], px[0][1], a0, null);
+    let i = 1; for (let n = 0; n < 3000 && i <= cima; n++) { if (Math.hypot(px[i][0] - P.x, px[i][1] - P.y) < 1.5 * k) { i++; continue; } paso(Math.atan2(px[i][1] - P.y, px[i][0] - P.x), 0.15); }
+    const enPie = R.alturaValle(), llega = i > cima && R._tablero && P.lvl === 1 && Math.abs(enPie - via[cima][2] - 0.12) < 1; if (llega) valle.suben++; else valle.noSuben.push([...via[0].slice(0, 2), i, cima].map(v => +v.toFixed(1)));
+    /* en lo más alto: empujar 4 s contra cada baranda */
+    const j = Math.max(1, cima), rumbo = Math.atan2(px[j][1] - px[j - 1][1], px[j][0] - px[j - 1][0]), h = via[cima][2] + 0.12;
+    for (const lado of [1, -1]) { poner(...px[cima], rumbo, h); valle.barandas++; for (let n = 0; n < 80; n++) paso(rumbo + lado * Math.PI / 2, n % 2 ? 1 : 0.2); if (!R._tablero && h - R.alturaValle() > 2) valle.seSale.push([...val(P.x, P.y).map(v => +v.toFixed(1)), +(h - R.alturaValle()).toFixed(1)]); }
+    /* por debajo: desde la calle, bajo lo más alto, no se sube */
+    if (alto(via[cima], via[cima][2]) > 3 && libre(...px[cima]) && !m.agua(via[cima][0], via[cima][1])) { poner(...px[cima], rumbo, m.altura(...via[cima])); valle.debajo++; for (let n = 0; n < 30; n++) paso(rumbo + Math.PI / 2, 0.15); if (P.lvl) valle.seSube.push(val(P.x, P.y).map(v => +v.toFixed(1))); }
+  }
+  Object.assign(P, s0); P.deck = null; R._yAnda = R._fisY = null; R.golpe = null; R._empujon = null; [R.cam.x, R.cam.y] = cam; Game.paused = pausa;
+  return { dibujados, valle };
+}
+
 export async function probarFisica({ p, ctx, ok, espera, foto, Z_NORTE, log = console.log }) {
   const cdp = await ctx.newCDPSession(p);
   const dedo = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y, id: 1, radiusX: 6, radiusY: 6, force: 1 }] });
@@ -158,6 +203,17 @@ export async function probarFisica({ p, ctx, ok, espera, foto, Z_NORTE, log = co
   ok(s0 && s0.activa, 'en la ciudad 3D se choca con el valle (la física 3D está puesta)', s0 && { activa: s0.activa });
   const ang = await p.evaluate(contarAngostas, { Z: Z_NORTE });
   ok(ang.puntos >= 60 && ang.en3D <= ang.puntos * 0.02, 'calles angostas: el valle deja libre el eje de la calle (el choque 2D del original tapaba ' + ang.en2D + ' de ' + ang.puntos + ' puntos)', ang);
+
+  /* aquí y en un sitio con puentes de verdad en el valle; después vuelve a donde estaba */
+  const pu = await p.evaluate(mirarPuentes, { Z: Z_NORTE }), ir = q => p.evaluate(([x, y]) => { const R = Game.mode.ride, a = [R.p.x, R.p.y]; R.p.x = x; R.p.y = y; R.p.v = 0; R.cam.x = x; R.cam.y = y; return a; }, q);
+  const llego = async q => { await espera(([x, y, Z]) => ENCICLA3D.mundo.armado(x / PXM, Z - y / PXM) && !Game.paused && ENCICLA3D.fisica.activa, [...q, Z_NORTE], 60000);
+    /* y que terminen de llegar los sectores de alrededor: las calles y los puentes cargados dejan de cambiar por 2 s */
+    let antes = -1, igual = 0; for (let i = 0; i < 80 && igual < 4; i++) { const n = await p.evaluate(() => { const m = ENCICLA3D.mundo.mundo; return m.rejPuente.size * 1e5 + m.rejVia.size; }); igual = n === antes ? igual + 1 : 0; antes = n; await p.waitForTimeout(500); }
+  }, sitio = [22755, 34474], aqui = await ir(sitio); await llego(sitio);
+  const pv = await p.evaluate(mirarPuentes, { Z: Z_NORTE }); pu.dibujados.probados += pv.dibujados.probados; pu.dibujados.presa.push(...pv.dibujados.presa); pu.valle = pv.valle; await ir(aqui); await llego(aqui);
+  ok(pu.dibujados.probados >= 10 && !pu.dibujados.presa.length, 'los puentes del mapa dibujado no dejan presa la bici en el valle, ni despacio (' + pu.dibujados.probados + ' probados)', pu.dibujados);
+  ok(pu.valle.rampas >= 3 && pu.valle.suben === pu.valle.rampas, 'a los puentes del valle se sube por su rampa (' + pu.valle.suben + ' de ' + pu.valle.rampas + ')', pu.valle);
+  ok(pu.valle.barandas >= 6 && pu.valle.debajo >= 1 && !pu.valle.seSale.length && !pu.valle.seSube.length, 'su baranda sujeta por los dos lados y por debajo se pasa sin subirse', { barandas: pu.valle.barandas, seSale: pu.valle.seSale, debajo: pu.valle.debajo, seSube: pu.valle.seSube });
 
   /* manejar una ruta con el dedo: el joystick del juego, hacia un punto unos metros adelante en la ruta, como una persona:
      - mira la curva que viene (más lejos cuanto más rápido va) y suelta dedo antes: frena para tomarla;
