@@ -1,6 +1,6 @@
 # Juega EnCicla y EnCicla 3D · ficha técnica
 
-**Autor:** Juan Felipe Rico Vieira · **versión:** 4.1.0 · **corte:** 25 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
+**Autor:** Juan Felipe Rico Vieira · **versión:** 4.2.0 · **corte:** 25 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
 
 > Es una demostración independiente y no oficial. Los datos y los procedimientos deben contrastarse con la operación antes de un uso institucional. La ficha que se entregó a TI el 17 de diciembre (3.17.1) se conserva aparte, como registro.
 
@@ -11,10 +11,10 @@ Un videojuego gratuito, sin anuncios, compras ni cuentas, sobre la bicicleta pú
 | | Original | 3D |
 |---|---|---|
 | Web | [Jugar](https://juanfeliperico369-stack.github.io/BicicletasUno/) | [Jugar en 3D](https://juanfeliperico369-stack.github.io/BicicletasUno/3d/) |
-| Android (APK de prueba) | `JuegaEnCicla-v4.1.0-debug.apk` | `EnCicla3D-v4.1.0-debug.apk` |
-| Computador | `Juega-EnCicla-4.1.0-PC.zip` (Windows, Mac y Linux) | En el navegador |
+| Android (APK de prueba) | `JuegaEnCicla-v4.2.0-debug.apk` | `EnCicla3D-v4.2.0-debug.apk` |
+| Computador | `Juega-EnCicla-4.2.0-PC.zip` (Windows, Mac y Linux) | En el navegador |
 
-Las APK y el paquete están en la [publicación 4.1.0](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v4.1.0).
+Las APK y el paquete están en la [publicación 4.2.0](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v4.2.0).
 
 ## Qué trae
 - **Nueve oficios y 19 turnos**, del Usuario al Supervisor, con tres metas cada uno.
@@ -60,5 +60,5 @@ El detalle, archivo por archivo, está en `GUIA.md`; la seguridad, en `../SECURI
 3. **Las 133 estaciones** están en posiciones aproximadas por barrio: falta la lista oficial.
 4. **El simulador** usa pesos supuestos: falta calibrarlo con préstamos reales.
 5. **La firma de las APK:** hoy salen de prueba, y Android puede pedir desinstalar la anterior para actualizar.
-6. **Las traducciones** necesitan revisión de personas nativas, y los textos largos de la ciudad siguen en español.
+6. **Las traducciones** necesitan revisión de personas nativas; los textos de la ciudad están en español e inglés, y en los demás idiomas se ven en inglés.
 7. **La marca:** el uso del nombre, el logo y los datos de EnCicla necesita autorización escrita.

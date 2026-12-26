@@ -66,14 +66,14 @@ Art.resultCard = function (res, meta) {
   x.fillStyle = PAL.az; x.fillRect(0, 0, W, H); x.fillStyle = '#ffffff10'; for (let i = 0; i < W; i += 10) for (let j = 0; j < H; j += 10) x.fillRect(i, j, 2, 2);
   x.fillStyle = PAL.vd; x.fillRect(0, 0, W, 90); x.fillStyle = PAL.az; x.font = '800 30px Cuerpo, sans-serif'; x.textBaseline = 'middle'; x.fillText('JUEGA ENCICLA · RESULTADO DEL TURNO', 48, 47);
   x.textBaseline = 'alphabetic'; x.lineWidth = 6; x.strokeStyle = PAL.vd; x.font = '700 330px Titulos, Impact, sans-serif'; x.strokeText(String(r.n), 40, 430);
-  x.fillStyle = '#fff'; x.font = '700 150px Titulos, Impact, sans-serif'; x.fillText(r.name.toUpperCase(), 250, 300);
-  x.fillStyle = PAL.amb; x.font = 'italic 40px Georgia, serif'; x.fillText(meta.roleId === 'carrera' ? 'Carrera de postales' : meta.reto ? 'Reto del día' : 'Turno ' + meta.turno + ' · ' + meta.nov.name, 256, 370);
+  x.fillStyle = '#fff'; x.font = '700 150px Titulos, Impact, sans-serif'; x.fillText(r.name, 250, 300);
+  x.fillStyle = PAL.amb; x.font = '600 38px Libreta, Cuerpo, sans-serif'; x.fillText(meta.roleId === 'carrera' ? 'Carrera de postales' : meta.reto ? 'Reto del día' : 'Turno ' + meta.turno + ' · ' + meta.nov.name, 256, 370);
   x.font = '130px sans-serif'; for (let i = 0; i < 3; i++) { x.fillStyle = i < res.stars ? PAL.amb : '#ffffff30'; x.fillText('★', 60 + i * 150, 590); }
   x.fillStyle = PAL.vd1; x.font = '700 200px Titulos, Impact, sans-serif'; x.fillText(fmtInt(res.score), 560, 600); x.fillStyle = '#fff'; x.font = '800 30px Cuerpo, sans-serif'; x.fillText('PUNTOS', 566, 650);
   let y = 760; x.font = '600 40px Cuerpo, sans-serif';
   for (const g of res.goals) { x.fillStyle = g.ok ? PAL.vd : PAL.cor; x.fillRect(60, y - 42, 60, 60); x.fillStyle = PAL.az; x.font = '700 46px Titulos, sans-serif'; x.fillText(g.ok ? '✓' : '✗', 74, y + 4); x.fillStyle = '#fff'; x.font = '600 38px Cuerpo, sans-serif'; x.fillText(g.txt.length > 40 ? g.txt.slice(0, 39) + '…' : g.txt, 140, y); y += 90; }
-  const art = this.mk(200, 125, p => this.cover(p, 200, 125, 3.1)); x.imageSmoothingEnabled = false; x.drawImage(art, 60, 1010, 400, 250); x.strokeStyle = '#fff'; x.lineWidth = 6; x.strokeRect(60, 1010, 400, 250);
-  x.fillStyle = PAL.crema; x.fillRect(500, 1010, 520, 250); x.fillStyle = PAL.az; x.font = '700 64px Titulos, sans-serif'; x.fillText('¿ME SUPERAS?', 530, 1090);
+  const art = this.mk(960, 600, p => this.cover(p, 960, 600, 3.1)); x.drawImage(art, 60, 1010, 400, 250); x.strokeStyle = '#fff'; x.lineWidth = 6; x.strokeRect(60, 1010, 400, 250);
+  x.fillStyle = PAL.crema; x.fillRect(500, 1010, 520, 250); x.fillStyle = PAL.az; x.font = '700 64px Titulos, sans-serif'; x.fillText('¿Me superas?', 530, 1090);
   x.font = '600 30px Cuerpo, sans-serif'; x.fillText(Save.data.profile.name, 530, 1150); x.fillText(new Date().toLocaleDateString('es-CO'), 530, 1196); x.font = '700 26px Cuerpo, sans-serif'; x.fillText('juanfeliperico369-stack.github.io/BicicletasUno', 530, 1240);
   x.fillStyle = PAL.vd; x.fillRect(0, H - 40, W, 40);
   return c;

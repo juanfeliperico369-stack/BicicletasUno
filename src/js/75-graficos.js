@@ -16,13 +16,13 @@ function blit(c, img, sh) {
 const isRoad = v => v === TT.ROAD || v === TT.AVE || v === TT.AUTO || v === TT.BRIDGE;
 const N8 = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];
 CityMap.bridge = function () {
-  const t = this.t, W = MW, H = MH, at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? TT.MOUNT : t[y * W + x];
+  const t = this.t, W = MW, H = MH, V8 = N8.map(([dx, dy]) => dy * W + dx), at = (x, y) => (x < 0 || y < 0 || x >= W || y >= H) ? TT.MOUNT : t[y * W + x];
   const pass = (ok, maxGap, fillV, keep) => {
-    const adds = [];
+    const adds = [], es = new Uint8Array(256); for (let v = 0; v < 256; v++) es[v] = ok(v) ? 1 : 0;
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
-      if (!ok(t[y * W + x])) continue; let n = 0, bx = 0, by = 0;
-      for (const [dx, dy] of N8) if (ok(t[(y + dy) * W + x + dx])) { n++; bx = dx; by = dy; }
-      if (n !== 1) continue;                                   // solo puntas sueltas
+      const i0 = y * W + x; if (!es[t[i0]]) continue; let n = 0, bk = 0;
+      for (let k = 0; k < 8; k++) if (es[t[i0 + V8[k]]]) { bk = k; if (++n > 1) break; }
+      if (n !== 1) continue; const bx = N8[bk][0], by = N8[bk][1];                                   // solo puntas sueltas
       const d0 = N8.findIndex(d => d[0] === -bx && d[1] === -by);
       search: for (const k of [0, 1, 7]) {                      // de frente y a 45°
         const [dx, dy] = N8[(d0 + k) % 8], path = [];
@@ -34,10 +34,10 @@ CityMap.bridge = function () {
   };
   const r = pass(isRoad, 3, TT.ROAD, v => false), c = pass(v => v === TT.CICLO, 5, TT.CICLO, isRoad);
   // retazos de ciclorruta de 1 o 2 casillas sin conexión: se vuelven andén
-  let cut = 0;
+  let cut = 0; const CI = TT.CICLO;
   for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
-    if (t[y * W + x] !== TT.CICLO) continue; let n = 0, ox = 0, oy = 0;
-    for (const [dx, dy] of N8) if (t[(y + dy) * W + x + dx] === TT.CICLO) { n++; ox = x + dx; oy = y + dy; }
+    const i0 = y * W + x; if (t[i0] !== CI) continue; let n = 0, ox = 0, oy = 0;
+    for (let k = 0; k < 8; k++) if (t[i0 + V8[k]] === CI) { if (++n > 1) break; ox = x + N8[k][0]; oy = y + N8[k][1]; }
     if (n === 0) { t[y * W + x] = TT.WALK; cut++; }
     else if (n === 1) { let m = 0; for (const [dx, dy] of N8) if (t[(oy + dy) * W + ox + dx] === TT.CICLO) m++; if (m === 1) { t[y * W + x] = TT.WALK; t[oy * W + ox] = TT.WALK; cut += 2; } }
   }
@@ -94,10 +94,14 @@ CityMap.vectorize = function () {
   if (!(this.vias && VM.v >= 3)) trace(v => v === TT.CICLO, .95);   // v3: las ciclorrutas ya vienen como vectores
   // la física sigue a la línea: las casillas bajo cada tramo recto pasan a ser vía
   const soft = [TT.GRASS, TT.BRICK, TT.BLDG, TT.WALK, TT.PLAZA, TT.STEPS], code = { 1: TT.ROAD, 2: TT.AVE, 3: TT.AUTO, 4: TT.ROAD, 5: TT.CICLO };
+  const sVia = new Uint8Array(256), sCic = new Uint8Array(256); for (const v of soft) { sVia[v] = 1; sCic[v] = v === TT.BLDG || v === TT.BRICK ? 0 : 1; }
   const cov = this.cov = new Uint8Array(N);
-  for (const ch of chains) { const p = ch.p, r = ch.k === 5 ? .3 : ch.w / TS * .42, rp = !this.vias || ch.k === 5 ? r : ch.k === 1 || ch.k === 4 ? 0 : .3, v = code[ch.k]; if (!v) continue;   // con vías exactas, la física solo toma el eje (la cuadrícula ya trae la calle)
+  for (const ch of chains) { const p = ch.p, r = ch.k === 5 ? .3 : ch.w / TS * .42, rp = !this.vias || ch.k === 5 ? r : ch.k === 1 || ch.k === 4 ? 0 : .3, v = code[ch.k], cic = v === TT.CICLO, cede = cic ? sCic : sVia; if (!v) continue;   // con vías exactas, la física solo toma el eje (la cuadrícula ya trae la calle)
     for (let i = 0; i + 3 < p.length; i += 2) { const ax = p[i] / TS, ay = p[i + 1] / TS, bx = p[i + 2] / TS, by = p[i + 3] / TS, L = Math.hypot(bx - ax, by - ay), n = Math.max(1, Math.ceil(L / .25));
-      for (let s = 0; s <= n; s++) { const x = ax + (bx - ax) * s / n, y = ay + (by - ay) * s / n; for (let yy = Math.floor(y - r); yy <= Math.floor(y + r); yy++) for (let xx = Math.floor(x - r); xx <= Math.floor(x + r); xx++) { if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const q = yy * W + xx, cur = t[q]; if (v !== TT.CICLO) cov[q] = 1; if (xx < Math.floor(x - rp) || xx > Math.floor(x + rp) || yy < Math.floor(y - rp) || yy > Math.floor(y + rp)) continue; if (soft.includes(cur) && (v !== TT.CICLO || cur !== TT.BLDG && cur !== TT.BRICK)) t[q] = v; } } } }
+      for (let s = 0; s <= n; s++) {
+        const x = ax + (bx - ax) * s / n, y = ay + (by - ay) * s / n, y0 = Math.max(0, Math.floor(y - r)), y1 = Math.min(H - 1, Math.floor(y + r)), x0 = Math.max(0, Math.floor(x - r)), x1 = Math.min(W - 1, Math.floor(x + r)), px0 = Math.floor(x - rp), px1 = Math.floor(x + rp), py0 = Math.floor(y - rp), py1 = Math.floor(y + rp);
+        for (let yy = y0; yy <= y1; yy++) for (let xx = x0, q = yy * W + x0; xx <= x1; xx++, q++) { if (!cic) cov[q] = 1; if (xx < px0 || xx > px1 || yy < py0 || yy > py1) continue; if (cede[t[q]]) t[q] = v; }
+      } } }
   // índice espacial por celdas de 32 casillas
   const G = this.chainGrid = new Map(), C = 32 * TS;
   chains.forEach((ch, idx) => { ch.id = idx; const p = ch.p; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); y0 = Math.min(y0, p[i + 1]); y1 = Math.max(y1, p[i + 1]); }

@@ -1,5 +1,28 @@
 # BITÁCORA · Juega EnCicla
 
+## 25-dic-2026 · v4.2.0 (versionCode 40200) · cara propia
+| Pedido | Estado |
+|---|---|
+| Diseños que no parezcan hechos por una IA | **Completado** |
+| Tipografías nuevas | **Completado** |
+| Dibujos más originales, detallando sin rehacer todo | **Completado** |
+| Terminar lo que faltaba | **Completado** en lo que depende del código; lo del titular está en el relevo § 6 |
+| Optimizar | **Completado** en el arranque; falta medir en teléfonos |
+
+- **Letras nuevas:** los títulos con aire de aviso pintado (Sansita y Sansita Swashed), el texto en Asap y la libreta de Amparo escrita a mano (Shantell Sans). Se generan con `tools/letras.py`.
+- **299 íconos propios** en lugar de los emojis de cada teléfono: iguales en Android, iPhone y computador, también en el mapa. Se dibujan con `tools/iconos.py`.
+- **Portada nueva:** atardecer en anillos, el Coltejer, el Metro, el cable, los guayacanes, tu ciclista con su ropa y una cenefa de chiva.
+- **Botones y paneles como placas de calle,** la fiesta como guirnalda de bombillos, la campaña en hoja rayada. En pantalla acostada o ancha la portada va en dos columnas.
+- **El mapa 2D también tiene barrios:** ladrillo, plancha y zinc en la ladera; teja y muro claro en lo residencial; color en el Centro; lámina en lo industrial; tapia en la montaña.
+- **El juego entero en inglés:** la ciudad, los oficios, los minijuegos, los avisos, las metas y el simulador (unos 2.900 textos). Los demás idiomas muestran en inglés lo que no tienen propio.
+- **Arreglado:** en el 3D, con Frenar sostenido la bici seguía rodando al 2 % y no paraba nunca.
+- **Arreglado:** el aviso de la cámara salía cortado en el modo libre.
+- **Arranque más rápido:** el mapa se arma con menos trabajo y sale idéntico, casilla por casilla.
+- **Edificios del 3D más livianos:** cada vértice pasa de 53 a 41 bytes al guardar la normal y el color en enteros cortos (`enCorto`, `mundo.js`); se ve igual.
+- **Repositorios que propuso el autor** (JoltPhysics, Terrain3D, Effekseer, godot_voxel, recastnavigation, material-maker, ozz-animation, meshoptimizer, FastNoise2 y The-Forge): son para C++ o Godot y el juego es web, sin librerías. De meshoptimizer se tomó la idea de compactar los vértices, con código propio.
+- **Arreglado:** en el 3D no se leía el título del turno, y la distancia a la meta salía dos veces y a veces tapada.
+- **Las pruebas del derrape y el caballito** ya no dependen de qué tan rápida sea la máquina.
+
 ## 25-dic-2026 · v4.1.0 (versionCode 40100) · la ciudad fiel
 | Pedido | Estado |
 |---|---|

@@ -63,7 +63,7 @@ const CONTEXTURAS = ['Delgada', 'Media', 'Gruesa'], ESTATURAS = ['Baja', 'Media'
 UI.avatar = function (first) {
   const P = Save.data.profile, S = Save.data, req = (key, i) => (COSMETIC_REQ[key] || {})[i], price = (key, i) => (SHOP[key] || {})[i];
   const locked = (key, i) => { const r = req(key, i), p = price(key, i); return (r && !S.logros.includes(r[0])) || (p && !S.owned.includes(key + i)); };
-  const sw = (arr, key, em) => `<div class="swatches">${arr.map((c, i) => { const r = req(key, i), p = price(key, i), lk = locked(key, i); return `<button data-k="${key}" data-i="${i}" class="${(P[key] | 0) === i ? 'on' : ''} ${lk ? (p ? 'buy' : 'lock') : ''} ${em ? 'em' : ''}" style="background:${em ? '#143a6b' : c}" aria-label="${esc((r || p || [0, key + ' ' + (i + 1)])[1])}">${em ? c : ''}${lk ? (p ? '<small>🍃' + p[0] + '</small>' : '🔒') : r ? '★' : ''}</button>`; }).join('')}</div>`;
+  const sw = (arr, key, em) => `<div class="swatches">${arr.map((c, i) => { const r = req(key, i), p = price(key, i), lk = locked(key, i); return `<button data-k="${key}" data-i="${i}" class="${(P[key] | 0) === i ? 'on' : ''} ${lk ? (p ? 'buy' : 'lock') : ''} ${em ? 'em' : ''}" style="background:${em ? '#143a6b' : c}" aria-label="${esc((r || p || [0, (PARTE_ES[key] || 'Opción') + ' ' + (i + 1)])[1])}">${em ? c : ''}${lk ? (p ? '<small>🍃' + p[0] + '</small>' : '🔒') : r ? '★' : ''}</button>`; }).join('')}</div>`;
   const txt = (arr, key) => `<div class="seg wrap">${arr.map((t, i) => `<button data-k="${key}" data-i="${i}" class="${(P[key] | 0) === i ? 'on' : ''}">${esc(t)}</button>`).join('')}</div>`;
   const tab = this._avTab || (first ? 'tu' : 'cuerpo'), tall = P.tall == null ? 1 : P.tall;
   const body = {

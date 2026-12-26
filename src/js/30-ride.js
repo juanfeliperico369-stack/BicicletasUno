@@ -435,10 +435,10 @@ class Ride {
         const k = Math.min(dx > 0 ? (Rr - cx) / dx : dx < 0 ? (L - cx) / dx : 1e9, dy > 0 ? (B - cy) / dy : dy < 0 ? (Tt - cy) / dy : 1e9);
         const ax = cx + dx * k, ay = cy + dy * k;
         c.save(); c.globalAlpha = .82; c.translate(ax, ay); c.rotate(a); c.scale(.85, .85); c.fillStyle = T.col || PAL.amb; c.strokeStyle = '#0a2342'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(14, 0); c.lineTo(-7, -9); c.lineTo(-2.5, 0); c.lineTo(-7, 9); c.closePath(); c.stroke(); c.fill(); c.restore();
-        V.text(d >= 1000 ? (d / 1000).toFixed(1) + ' km' : Math.round(d / 10) * 10 + ' m', ax - Math.cos(a) * 21, ay - Math.sin(a) * 21 + 4, { size: 11, align: 'center', color: '#fff', stroke: '#0a2342', sw: 3 });
+        if (this.big || this.gps.length <= 3) V.text(d >= 1000 ? (d / 1000).toFixed(1) + ' km' : Math.round(d / 10) * 10 + ' m', ax - Math.cos(a) * 21, ay - Math.sin(a) * 21 + 4, { size: 11, align: 'center', color: '#fff', stroke: '#0a2342', sw: 3 });
       }
     }
-    // próximo giro: un aviso pequeño y translúcido, abajo al centro (solo si hay un giro cerca)
+    // próximo giro (la flecha de arriba solo lleva la distancia cuando este aviso no está): un aviso pequeño y translúcido, abajo al centro (solo si hay un giro cerca)
     // y si no hay giro cerca, la meta y cuánto falta, con la flecha de seguir derecho: la guía siempre a la vista
     if (T && !this.big && this.gps.length > 3) { const g = this.giro(); c.save(); c.globalAlpha = .82;
       if (g) this.chipGiro(c, V.w / 2, V.h - 122, g.k, g.m + ' m');

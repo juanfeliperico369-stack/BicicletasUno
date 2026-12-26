@@ -1,6 +1,6 @@
 # La biblia de EnCicla
 
-> **Versión 4.1.0 · 25‑dic‑2026.** Juega EnCicla y EnCicla 3D en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
+> **Versión 4.2.0 · 25‑dic‑2026.** Juega EnCicla y EnCicla 3D en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
 > **Todo junto, con el código:** `node tools/biblia.mjs` arma un MD y un HTML únicos en `dist/biblia/`.
 > Quien lleva el proyecto empieza por `docs/RELEVO-SECCION-ENCICLA.md`. Si algo de aquí choca con un pedido del autor, manda el pedido.
 
@@ -22,8 +22,8 @@
 
 | | Web | APK de prueba |
 |---|---|---|
-| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.1.0/JuegaEnCicla-v4.1.0-debug.apk |
-| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.1.0/EnCicla3D-v4.1.0-debug.apk |
+| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.2.0/JuegaEnCicla-v4.2.0-debug.apk |
+| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v4.2.0/EnCicla3D-v4.2.0-debug.apk |
 
 ---
 
@@ -156,7 +156,7 @@ Las del § 3 de `docs/RELEVO-SECCION-ENCICLA.md`. En corto: nada directo a `main
 
 ## 8. Los derechos
 - El autor es Juan Felipe Rico Vieira. El historial de git es la prueba de autoría y no se reescribe.
-- `AVISO-LEGAL.md`: demo no oficial; EnCicla y el Metro son marcas de sus dueños; los datos de mapa son de OpenStreetMap (ODbL) y las fuentes tipográficas tienen su licencia (GUST y OFL).
+- `AVISO-LEGAL.md`: demo no oficial; EnCicla y el Metro son marcas de sus dueños; los datos de mapa son de OpenStreetMap (ODbL) y las letras (Sansita, Sansita Swashed, Asap y Shantell Sans) son de licencia abierta OFL; los íconos y la portada son dibujos propios.
 - El inventario de obras, el registro ante la DNDA, las patentes posibles y cómo reclamar los derechos: `motorcity/docs/propiedad-intelectual/`. EnCicla es una de las obras del inventario.
 - Antes de ceder algo a EnCicla, un acuerdo escrito que diga qué se licencia, a quién, por cuánto tiempo y quién queda a cargo.
 

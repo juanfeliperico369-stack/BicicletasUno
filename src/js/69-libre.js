@@ -267,7 +267,7 @@ function applyFest() {
   const f = Cal.fiesta(), body = document.body; [...body.classList].filter(c => c.startsWith('fest-')).forEach(c => body.classList.remove(c));
   const old = $('#festBand'); if (old) old.remove(); if (!f) return;
   body.classList.add('fest-' + f.id); document.documentElement.style.setProperty('--fest1', f.cols[0]); document.documentElement.style.setProperty('--fest2', f.cols[1]);
-  const band = document.createElement('div'); band.id = 'festBand'; band.className = 'festband'; band.textContent = f.icon + ' Edición especial: ' + f.name + ' · hasta el ' + f.hasta.getDate() + ' de ' + MESES[f.hasta.getMonth()];
+  const band = document.createElement('div'); band.id = 'festBand'; band.className = 'festband'; band.textContent = f.icon + ' ' + f.name + ', hasta el ' + f.hasta.getDate() + ' de ' + MESES[f.hasta.getMonth()];
   const cb = $('#sCover .cbody'); if (cb) cb.insertBefore(band, cb.querySelector('canvas'));
 }
 const _init69 = UI.init; UI.init = function () { _init69.call(this); applyFest(); };

@@ -582,11 +582,18 @@ function marcarDueño(A, id, v0) { if (A === NADA || !id) return; const v1 = A.p
    locales o tienda (solo su planta baja) y los que no son de pisos (la cubierta, el tanque, el invernadero) */
 const desde = (v, v0) => (Number.isFinite(v) && v > v0 ? v : v0);
 const detalleDe = (o, ligero) => { const soloLocales = ligero && !!(o.locales || o.tienda || o.destino === 'centro_comercial'); return { soloLocales, conD: !ligero || soloLocales || o.destino === 'cubierta' || o.destino === 'tanque' || o.destino === 'invernadero' }; };
+/* tres números por vértice en enteros cortos: la normal en 4 bytes y el color en 8, en vez de 12 cada uno. El cuarto queda en 0 porque
+   la tarjeta de video lee de a 4 bytes. Un color por encima de 1 no cabe: ese búfer se queda con decimales */
+function enCorto(L, Tipo, tope) {
+  const n = L.length / 3, r = new Tipo(n * 4), min = Tipo === Int8Array ? -1 : 0;
+  for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { const v = L[i * 3 + k]; if (v > 1.0001 || v < min - 0.0001) return new THREE.Float32BufferAttribute(L, 3); r[i * 4 + k] = Math.round(Math.max(min, Math.min(1, v)) * tope); }
+  return new THREE.InterleavedBufferAttribute(new THREE.InterleavedBuffer(r, 4), 3, 0, true);
+}
 /* la geometría de un búfer de arquitectura (comun/modelos/arquitectura.js): posición, normal, color, uv, aLiso y aTapa */
 function geometriaArq(A) {
   const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(A.pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(A.nor, 3));
-  geo.setAttribute('color', new THREE.Float32BufferAttribute(A.col, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(A.uv, 2));
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(A.pos, 3)); geo.setAttribute('normal', enCorto(A.nor, Int8Array, 127));
+  geo.setAttribute('color', enCorto(A.col, Uint16Array, 65535)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(A.uv, 2));
   geo.setAttribute('aLiso', new THREE.Float32BufferAttribute(A.liso, 2));
   if (A.dueños && A.dueños.length) {
     const t = new Uint8Array(A.pos.length / 3), d = new Map();
@@ -1652,7 +1659,7 @@ export class MundoOrbe {
       const m = g.children.find(c => c.name === 'edificios');
       if (m) {
         const viejo = m.geometry, n = viejo.attributes.position.count, ini = Math.min(n, g.userData.inicioExtras ?? n), inicio = B.pos.length / 3;
-        const copiar = (nombre, k, A) => { const a = viejo.attributes[nombre].array; for (let i = ini * k; i < n * k; i++) A.push(a[i]); };
+        const copiar = (nombre, k, A) => { const a = viejo.attributes[nombre]; for (let i = ini; i < n; i++) for (let j = 0; j < k; j++) A.push(a.getComponent(i, j)); };
         copiar('position', 3, B.pos); copiar('normal', 3, B.nor); copiar('color', 3, B.col); copiar('uv', 2, B.uv); copiar('aLiso', 2, B.liso);
         /* los dueños de lo copiado (los modelos de los hitos), corridos a su nuevo lugar */
         for (const [dueño, rs] of viejo.userData.dueños || []) for (const [v0, v1] of rs) if (v0 >= ini) (B.dueños || (B.dueños = [])).push([v0 - ini + inicio, v1 - ini + inicio, dueño]);
