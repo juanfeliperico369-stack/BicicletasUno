@@ -11,8 +11,10 @@
 
 /* lo que corre en la página: arma el grafo de las calles cargadas y busca la ruta (lo de la prueba, nunca lo del juego) */
 function planear({ Z, objetivo, maxD }) {
+  /* cada punto se mira a la altura de su propia calle: blocked() usa la del jugador y, arrancando en lo alto, la ruta atravesaba los
+     edificios más bajos que él */
   const E = ENCICLA3D, M3 = E.mundo, m = M3.mundo, R = Game.mode.ride, k = PXM, S = R.stats_(), rm = E.fisica.radio(R.p.veh);
-  const X0 = R.p.x / k, Z0 = Z - R.p.y / k, ocupa = (x, z) => !M3.armado(x, z) || R.blocked(x * k, (Z - z) * k, S.r);
+  const X0 = R.p.x / k, Z0 = Z - R.p.y / k, ocupa = (x, z) => { if (!M3.armado(x, z)) return true; const y = [R._fisYx, R._fisYy, R._fisY]; R._fisYx = R.p.x; R._fisYy = R.p.y; R._fisY = M3.suelo(x, z); const o = R.blocked(x * k, (Z - z) * k, S.r); [R._fisYx, R._fisYy, R._fisY] = y; return o; };
   const libre = (a, b) => {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(L / 0.7); let px = a[0], pz = a[1];
     for (let i = 1; i <= n; i++) {
@@ -92,7 +94,7 @@ function planear({ Z, objetivo, maxD }) {
    (una rejilla de 1 m, sin pasar por paredes ni taludes), estirado. Devuelve los puntos y el índice de la ruta donde se vuelve a ella */
 function volverALaRuta({ Z, ruta, desde }) {
   const E = ENCICLA3D, M3 = E.mundo, R = Game.mode.ride, k = PXM, S = R.stats_(), X0 = R.p.x / k, Z0 = Z - R.p.y / k, H = 1;
-  const ocupa = (x, z) => !M3.armado(x, z) || R.blocked(x * k, (Z - z) * k, S.r);
+  const ocupa = (x, z) => { if (!M3.armado(x, z)) return true; const y = [R._fisYx, R._fisYy, R._fisY]; R._fisYx = R.p.x; R._fisYy = R.p.y; R._fisY = M3.suelo(x, z); const o = R.blocked(x * k, (Z - z) * k, S.r); [R._fisYx, R._fisYy, R._fisY] = y; return o; };
   const segs = []; for (let i = Math.max(1, desde); i < ruta.length; i++) { const a = ruta[i - 1], b = ruta[i]; if (Math.min(Math.hypot(a[0] - X0, a[1] - Z0), Math.hypot(b[0] - X0, b[1] - Z0)) < 160) segs.push([a, b, i]); }
   const enRuta = (x, z) => { for (const [a, b, i] of segs) { const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz; let t = l2 ? ((x - a[0]) * dx + (z - a[1]) * dz) / l2 : 0; t = Math.max(0, Math.min(1, t)); if (Math.hypot(a[0] + dx * t - x, a[1] + dz * t - z) <= 2) return i; } return -1; };
   const padre = new Map([['0,0', null]]), cola = [[0, 0]]; let ci = 0, fin = null;

@@ -19,7 +19,7 @@
 /* lo que corre en la página: el rumbo (de 24) con más calle libre y derecha desde donde estás, como planear() de fisica3d.mjs */
 function rumboLibre({ Z, max = 180 }) {
   const E = ENCICLA3D, M3 = E.mundo, R = Game.mode.ride, k = PXM, S = R.stats_();
-  const X0 = R.p.x / k, Z0 = Z - R.p.y / k, ocupa = (x, z) => !M3.armado(x, z) || R.blocked(x * k, (Z - z) * k, S.r);
+  const X0 = R.p.x / k, Z0 = Z - R.p.y / k, ocupa = (x, z) => { if (!M3.armado(x, z)) return true; const y = [R._fisYx, R._fisYy, R._fisY]; R._fisYx = R.p.x; R._fisYy = R.p.y; R._fisY = M3.suelo(x, z); const o = R.blocked(x * k, (Z - z) * k, S.r); [R._fisYx, R._fisYy, R._fisY] = y; return o; };
   let mejor = { L: 0, dx: 0, dz: 1 };
   for (let i = 0; i < 24; i++) {
     const a = i / 24 * 2 * Math.PI, dx = Math.sin(a), dz = Math.cos(a);   // a: desde el norte hacia el este (x al este, z al norte)
