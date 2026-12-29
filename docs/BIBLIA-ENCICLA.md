@@ -4,6 +4,8 @@
 > **Todo junto, con el código:** `node tools/biblia.mjs` arma un MD y un HTML únicos en `dist/biblia/`.
 > Quien lleva el proyecto empieza por aquí: las reglas en el § 6 y lo que falta en el § 9. Si algo de aquí choca con un pedido del autor, manda el pedido.
 
+> **Entregas de cierre de las sesiones de apoyo**, para que la IA central verifique: `docs/entregas/`.
+
 ---
 
 ## 0. En una página

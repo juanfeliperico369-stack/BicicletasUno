@@ -4,8 +4,9 @@
 | Pedido | Estado |
 |---|---|
 | Los recursos de renderizado en el mapa 3D, sin perder la propuesta de arte | **Completado** (falta verlo en teléfonos de verdad) |
-| Aplicar la auditoría externa de la 5.0.1 (PR 53) | **Completado** en lo que depende del código |
+| Aplicar la auditoría externa de la 5.0.1 (PR 53) | **En proceso**: 19 de 23 con arreglo completo; faltan E‑012, E‑013, E‑016 y E‑022 (`docs/entregas/ENTREGA-VERSION-DEFINITIVA-5.1.0-2026-12-29.md`, § 4) |
 | Dejar la versión definitiva y entregarla | **Completado** |
+| Entrega de cierre para la IA central | **Completado**: `docs/entregas/` |
 
 **La luz del valle** (`luz.js`, `cielo.js`, `particulas.js`, `acabado.js`). Todo se calcula al arrancar o en cada cuadro: no se agregó ninguna imagen de terceros.
 | Recurso pedido | Dónde quedó |
