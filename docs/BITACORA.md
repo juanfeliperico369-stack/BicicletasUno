@@ -37,6 +37,7 @@
 - **Idiomas:** más de 50 textos nuevos en los diez.
 - **Repositorio:** se fueron 5.900 archivos repetidos del motor 3D (`src/3d/rc`), que nadie usaba.
 - **Pruebas nuevas:** `tests/auditoria.mjs` y `tests/sin-internet.mjs`, en cada PR.
+- **La prueba de física** mide el tiempo para llegar con el reloj del juego: en el servidor sin tarjeta gráfica se quedaba a mitad de camino sin haberse atascado, y frenó la primera publicación.
 - **No depende del código:** autorización de la marca, lista oficial de estaciones, revisión de traducciones por nativos y prueba en teléfonos.
 
 ## 26-dic-2026 · v5.0.1 (versionCode 50001) · fallas de los controles y de los puentes
