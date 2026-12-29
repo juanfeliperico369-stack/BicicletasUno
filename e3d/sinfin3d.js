@@ -254,7 +254,7 @@ export function instalarSinFin({ E3D, M3, act, carga, estado }) {
       c.fov = V.h > V.w ? 64 : 50; c.position.set(o.x, o.h, -o.z); c.up.set(0, 1, 0); c.lookAt(a.x, a.h, -a.z); c.updateProjectionMatrix();
     } else cam.poner(c, co, Math.min(dt, 0.05), V.w / Math.max(1, V.h));
     c.updateMatrixWorld();
-    const min = (this.p && this.p.clock) || 540, cie = Art.sky ? Art.sky(min) : null; M3.luz(cie && cie[0], cie && cie[1], Art.night ? Art.night(min) : 0);
+    const min = (this.p && this.p.clock) || 540, cie = Art.sky ? Art.sky(min) : null; M3.luz(cie && cie[0], cie && cie[1], Art.night ? Art.night(min) : 0, min);
     const fog = M3.escena.fog; fog.near = 140; fog.far = 430;
     M3.dibujar([q.x, q.h, q.z], [q.x, q.h, -q.z]); M3.mostrar(true); E3D.cuadros++;
     E3D.carrera = { tipo: 'Carrera 3D', sinFin: !!this._sinFin, ruta: co.ruta.n, largo: Math.round(co.ruta.L), tramo: S.nombre || null, d: Math.round(P.s), carril: P.lane, vivo: P.alive,

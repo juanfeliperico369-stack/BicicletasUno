@@ -151,7 +151,7 @@ export function instalarCarrera({ E3D, M3, act, carga, estado }) {
       const lx = mira.x + mira.hz * lat * 0.6, lz = mira.z - mira.hx * lat * 0.6;
       M3.tam(V.w, V.h); c.fov = V.h > V.w ? 64 : 50; c.aspect = V.w / V.h; c.near = 0.25; c.far = 1400; c.updateProjectionMatrix();
       c.position.set(camPos[0] + golpe, camPos[1], -camPos[2]); c.up.set(0, 1, 0); c.lookAt(lx, suelo(lx, lz) + (primera ? 1.2 : 1.0), -lz); c.updateMatrixWorld();
-      const min = L.reloj(this) || 540, cie = Art.sky ? Art.sky(min) : null; M3.luz(cie && cie[0], cie && cie[1], Art.night ? Art.night(min) : 0);
+      const min = L.reloj(this) || 540, cie = Art.sky ? Art.sky(min) : null; M3.luz(cie && cie[0], cie && cie[1], Art.night ? Art.night(min) : 0, min);
       const f = M3.escena.fog; f.near = 140; f.far = 430;
       M3.dibujar([px, yJ, pz], [px, yJ + alto, -pz]); M3.mostrar(true); E3D.cuadros++;
       E3D.carrera = { tipo: 'Carrera de la ciclorruta', ruta: ruta.puntos, largo: Math.round(ruta.largo), tramo: ruta.nombre || null, d: Math.round(D) };

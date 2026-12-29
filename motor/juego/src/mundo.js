@@ -16,6 +16,7 @@ import { CIUDAD } from '../../comun/modelos/ciudad.js';
 import { HITOS } from '../../comun/modelos/hitos.js';
 import { texturaSuelo } from './texturas.js';
 import { texturaCiudad } from './fachadas.js';
+import { LUZ } from './luz.js';
 import { armarEdificio } from '../../comun/modelos/arquitectura.js';
 import { indexarSectores } from './indice-sectores.js';
 import { decodificar, normalizarIndice } from '../../comun/sector-formato.js';   // el valle en formato 2 (2‑dic)
@@ -101,13 +102,14 @@ export const CORTE = { uCam: { value: new THREE.Vector3() }, uJug: { value: new 
 /* cuánto es de noche (0 de día, 1 de noche): enciende las vitrinas y los apliques de las plantas bajas (ambiente.js) */
 export const NOCHE = { uNoche: { value: 0 } };
 /* las superficies de la ciudad (fachadas.js), compartidas por todos los edificios */
-const SUPERFICIES = { uCiudad: { value: null } };
+const SUPERFICIES = { uCiudad: { value: null }, uCiudadR: { value: null } };
 const sencillo = (() => { try { return new URLSearchParams(location.search).get('calidad') === 'baja' || (navigator.deviceMemory || 4) < 4; } catch { return false; } })();
 /* el agua que se mueve (pedido del autor del 30‑nov: «no hay físicas del agua»): la normal ondula con tres trenes de olas en
    coordenadas del mundo y el sol brilla sobre ellas (Phong); el color respira un poco. Sin vértices de más: el plano del mar sirve */
 export const AGUA = { uTiempo: { value: 0 } };
 function materialAgua(opciones) {
-  const m = new THREE.MeshPhongMaterial({ shininess: 80, specular: new THREE.Color('#bfe3ff'), ...opciones });
+  /* con los reflejos del plano, el agua es opaca: lo que se ve en ella es el cielo y la orilla, no el fondo */
+  const m = new THREE.MeshPhongMaterial({ shininess: 80, specular: new THREE.Color('#bfe3ff'), ...opciones, ...(LUZ.nivel ? { transparent: false, opacity: 1 } : {}) });
   m.onBeforeCompile = sh => {
     sh.uniforms.uTiempo = AGUA.uTiempo;
     sh.vertexShader = 'varying vec3 vAguaMundo;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n\tvAguaMundo = (modelMatrix * vec4(transformed, 1.0)).xyz;');
@@ -119,9 +121,23 @@ function materialAgua(opciones) {
 	  g += vec2(0.2, -0.98) * cos(dot(p, vec2(0.2, -0.98)) * 1.6 + t * 2.6) * 0.07;
 	  normal = normalize(normal + (viewMatrix * vec4(g.x, 0.0, g.y, 0.0)).xyz); }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
-	diffuseColor.rgb *= 0.9 + 0.14 * sin(vAguaMundo.x * 0.045 + uTiempo * 0.5) * sin(vAguaMundo.z * 0.038 - uTiempo * 0.4);`);
+	diffuseColor.rgb *= 0.9 + 0.14 * sin(vAguaMundo.x * 0.045 + uTiempo * 0.5) * sin(vAguaMundo.z * 0.038 - uTiempo * 0.4);
+#ifdef RC_LUZ
+	/* las cáusticas: el sol se dobla en cada ola y dibuja en el fondo una telaraña de luz. Son dos redes que se cruzan: brilla donde coinciden */
+	{ vec2 q = vAguaMundo.xz / 7.5; float t = uTiempo * 0.035, k = min(texture2D(rcRuido, q + vec2(t, t * 0.6)).g, texture2D(rcRuido, q * 1.13 - vec2(t * 0.7, t) + 0.37).g);
+	  diffuseColor.rgb *= vec3(0.62, 0.74, 0.78); diffuseColor.rgb += vec3(0.75, 1.0, 0.85) * k * k * 0.4 * rcSol.w * (1.0 - rcAire.w); }
+#endif`)
+      .replace('#include <opaque_fragment>', `
+#ifdef RC_LUZ
+	{ vec3 v = rcAlMundo(normalize(vViewPosition)), n = rcAlMundo(normal), r = reflect(-v, n); r.y = abs(r.y) + 0.02; float f = 0.03 + 0.97 * pow(1.0 - saturate(dot(v, n)), 5.0);
+	  outgoingLight += textureLod(rcCielo, rcPano(normalize(r)), 1.5).rgb * (0.12 + 0.88 * f) * (1.0 - 0.55 * rcPost.x); }
+#endif
+	#include <opaque_fragment>
+#if defined(OPAQUE) && defined(RC_LUZ)
+	gl_FragColor.a = 1.0 - 0.9 * rcPost.x;
+#endif`);
   };
-  m.customProgramCacheKey = () => 'agua-olas' + (opciones.vertexColors ? '-vc' : '');
+  m.customProgramCacheKey = () => 'agua-olas-luz' + (opciones.vertexColors ? '-vc' : '');
   return m;
 }
 const GLSL_CORTE = `uniform vec3 uCam; uniform vec3 uJug; uniform float uRad; uniform float uActivo; uniform float uFantasma; varying vec3 vMundo;
@@ -139,7 +155,7 @@ function conCorte(mat, fantasma, liso = false, descarte = true) {
        las vitrinas y los apliques brillan de noche (atributo aLiso de comun/modelos/arquitectura.js) */
     if (liso) {
       sh.vertexShader = 'attribute vec2 aLiso;\nattribute float aTapa;\nvarying vec2 vLiso;\nvarying float vTapa;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n\tvLiso = aLiso; vTapa = aTapa;');
-      sh.fragmentShader = 'varying vec2 vLiso;\nvarying float vTapa;\nuniform float uNoche;\nuniform sampler2DArray uCiudad;\n' + sh.fragmentShader
+      sh.fragmentShader = 'varying vec2 vLiso;\nvarying float vTapa;\nuniform float uNoche;\nuniform sampler2DArray uCiudad;\nuniform sampler2DArray uCiudadR;\n' + sh.fragmentShader
         /* la capa va en vLiso.x (0 o menos); el alfa dice qué toma el color del edificio (0), qué tiene color propio (0,5) y qué
            ventana se prende de noche (1). El vidrio refleja el cielo cuando se mira de lado */
         .replace('#include <map_fragment>', `float rcLiso = step(0.5, vLiso.x), rcLuz = 0.0;
@@ -148,9 +164,19 @@ function conCorte(mat, fantasma, liso = false, descarte = true) {
 	  vec3 c = mix(diffuseColor.rgb * t.rgb, t.rgb, propio);
 	  float vid = propio * (1.0 - smoothstep(0.2, 0.5, t.g)), fr = 1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition)));
 	  c = mix(c, vec3(0.5, 0.66, 0.78), vid * (0.18 + 0.5 * fr * fr * fr) * (1.0 - uNoche * 0.85));
-	  diffuseColor.rgb = mix(c, diffuseColor.rgb, rcLiso); }`)
-        .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance = vec3(1.0, 0.66, 0.3) * rcLuz * uNoche * 0.85;
-	totalEmissiveRadiance += vLiso.y * uNoche * vec3( 0.86, 0.6, 0.34 );`);
+	  diffuseColor.rgb = mix(c, diffuseColor.rgb, rcLiso);
+#ifdef RC_LUZ
+	  /* el mapa de normales, de rugosidad y de oclusión de la misma fachada (fachadas.js): el alféizar, la reja y la junta tienen bulto, y
+	     el vidrio refleja el cielo. La base de la textura se saca de cómo cambia en la pantalla, así sirve para muros y tejados */
+	  float cerca = (1.0 - rcLiso) * (1.0 - smoothstep(150.0, 330.0, length(vViewPosition)));
+	  if (cerca > 0.02) { vec4 s = texture(uCiudadR, vec3(vMapUv, max(0.0, floor(0.5 - vLiso.x))));
+	    vec3 qx = dFdx(vViewPosition), qy = dFdy(vViewPosition), N = normalize(vNormal), a = cross(qy, N), b = cross(N, qx); vec2 ux = dFdx(vMapUv), uy = dFdy(vMapUv);
+	    vec3 T = a * ux.x + b * uy.x, B = a * ux.y + b * uy.y; float k = inversesqrt(max(max(dot(T, T), dot(B, B)), 1e-12)); vec2 i = (s.xy - 0.5) * 1.5 * cerca;
+	    rcMicro = - rcAlMundo((T * i.x + B * i.y) * k); rcRug = mix(0.88, s.z, cerca); rcOcl = mix(1.0, s.w, cerca); rcF0 = mix(0.035, 0.2, vid * cerca); }
+#endif
+	}`)
+        .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance = vec3(1.0, 0.66, 0.3) * rcLuz * uNoche * ${fantasma ? '0.1' : '0.85'};   // en la silueta del que tapa, las ventanas no quedan flotando
+	totalEmissiveRadiance += vLiso.y * uNoche * vec3( 0.86, 0.6, 0.34 )${fantasma ? ' * 0.1' : ''};`);
     }
     sh.vertexShader = 'varying vec3 vMundo;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n#ifdef USE_INSTANCING\n\tvMundo = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n#else\n\tvMundo = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#endif');
     if (!sh.vertexShader.includes('vMundo = (')) sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n#ifdef USE_INSTANCING\n\tvMundo = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n#else\n\tvMundo = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#endif');
@@ -163,7 +189,7 @@ function conCorte(mat, fantasma, liso = false, descarte = true) {
     if (fantasma || descarte) sh.fragmentShader = GLSL_CORTE + '\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\n\tif (' + (fantasma ? '!' : '') + oculto + ') discard;');
     if (fantasma) sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', '#include <opaque_fragment>\n\tgl_FragColor.a = ' + (liso ? 'vTapa > 0.75 ? uFantasma * smoothstep(2.5, 9.0, distance(vMundo, uCam)) : 0.28' : '0.28') + ';');
   };
-  mat.customProgramCacheKey = () => clavePrevia + (fantasma ? 'corte-fantasma' : descarte ? 'corte' : 'lejos') + (mat.map ? '-mapa' : '') + (liso ? '-liso-tapa' : '');
+  mat.customProgramCacheKey = () => clavePrevia + (fantasma ? 'corte-fantasma' : descarte ? 'corte' : 'lejos') + (mat.map ? '-mapa' : '') + (liso ? '-liso-tapa-r' : '');
   return mat;
 }
 
@@ -194,9 +220,14 @@ function materialVia(tex, fija = 0) {
 	  } else if (k > 3.5) {
 	    f = mix(0.92, 1.07, hashVia(floor(p * 10.0))) * mix(0.93, 1.06, g1);
 	  }
-	  diffuseColor.rgb *= mix(1.0, f, det); }`);
+	  diffuseColor.rgb *= mix(1.0, f, det);
+#ifdef RC_LUZ
+	  float capa = k > 1.5 && k < 2.5 ? 1.0 : k > 2.5 ? 3.0 : 0.0, esc = capa > 0.5 && capa < 1.5 ? 1.6 : capa > 2.5 ? 2.0 : 3.0, dr = 1.0 - smoothstep(45.0, 170.0, length(vViewPosition));
+	  if (dr > 0.02) { vec4 s = texture(rcRelieve, vec3(p / esc, capa)); rcMicro = vec3(s.x - 0.5, 0.0, s.y - 0.5) * (capa < 0.5 ? 0.55 : 1.5) * dr; rcRug = mix(0.84, s.z, dr); rcOcl = mix(1.0, s.w, dr); diffuseColor.rgb *= mix(1.0, 0.8 + 0.2 * s.w, dr); }
+#endif
+	}`);
   };
-  m.customProgramCacheKey = () => 'via-superficie' + fija;
+  m.customProgramCacheKey = () => 'via-superficie-r' + fija;
   return m;
 }
 /* el suelo con detalle (pedido del autor del 29‑nov: «terrenos más creíbles; texturas con mejor detalle de yerbas y flores»):
@@ -222,9 +253,12 @@ function materialSuelo(tex) {
 	/* la espuma de la orilla (pedido del autor del 30‑nov): la arena mojada junto al mar, a franjas que suben y bajan con las olas */
 	float orilla = 1.0 - smoothstep(0.05, 0.55, abs(vSueloM.y + 0.05));
 	float bandas = 0.5 + 0.5 * sin(vSueloM.y * 18.0 - uTiempoAgua * 2.2 + d2.r * 6.0);
-	diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.98, 1.0), orilla * (0.3 + 0.45 * bandas));`);
+	diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.97, 0.98, 1.0), orilla * (0.3 + 0.45 * bandas));
+#ifdef RC_LUZ
+	{ float dr = 1.0 - smoothstep(45.0, 190.0, length(vViewPosition)); if (dr > 0.02) { vec4 s = texture(rcRelieve, vec3(vSueloM.xz / 2.4, 2.0)); rcMicro = vec3(s.x - 0.5, 0.0, s.y - 0.5) * (1.1 + 1.1 * verde) * dr; rcRug = mix(0.92, s.z, dr); rcOcl = mix(1.0, s.w, dr); diffuseColor.rgb *= mix(1.0, 0.72 + 0.28 * s.w, dr * verde); } }
+#endif`);
   };
-  m.customProgramCacheKey = () => 'suelo-detalle';
+  m.customProgramCacheKey = () => 'suelo-detalle-r';
   return m;
 }
 
@@ -628,7 +662,7 @@ export class MundoOrbe {
     this._protegidos = new Map();   // los sectores que asegurar() está bajando y armando: no se sueltan aunque el jugador siga lejos
     /* las superficies de la ciudad (fachadas.js): una textura por capas que comparten todos los edificios. `una` solo le dice a Three.js
        que el material lleva textura; en los teléfonos sencillos va a la mitad del tamaño */
-    SUPERFICIES.uCiudad.value = texturaCiudad(sencillo ? 256 : 512);
+    SUPERFICIES.uCiudad.value = texturaCiudad(sencillo ? 256 : 512); SUPERFICIES.uCiudadR.value = SUPERFICIES.uCiudad.value.userData.relieve || null;
     const una = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); una.needsUpdate = true;
     /* el material de las fachadas: con la textura de las ventanas y su luz (de noche), y con o sin el descarte del corte */
     const fachadaCon = (side, descarte) => conCorte(new THREE.MeshLambertMaterial({ vertexColors: true, side, ...(side === THREE.FrontSide ? { shadowSide: THREE.DoubleSide } : {}), map: una }), false, true, descarte);
@@ -1767,7 +1801,7 @@ export class MundoOrbe {
       } }
       for (let j = 0; j < r.nz - 1; j++) for (let i = 0; i < r.nx - 1; i++) { const a = j * r.nx + i, b = a + 1, c = a + r.nx, d = c + 1; idx.push(a, b, c, b, d, c); }
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.setIndex(idx); geo.computeVertexNormals(); geo.computeBoundingSphere();
-      const m = new THREE.Mesh(geo, this.mat.terreno); m.name = 'relieve'; m.receiveShadow = true; g.add(m);
+      const m = new THREE.Mesh(geo, this.mat.terreno); m.name = 'relieve'; m.renderOrder = 2; m.receiveShadow = true; g.add(m);
     }
     if (performance.now() - tPaso > 6) { this._sectorConstruyendo = null; yield; tPaso = performance.now(); this._sectorConstruyendo = id; }
     /* 2. el agua: el río (con su nivel y su ancho), los canales y las lagunas */
@@ -1864,7 +1898,7 @@ export class MundoOrbe {
       claseHasta(out, 3);
       for (const k of Object.keys(out)) if (Array.isArray(lineas[k])) for (let i = 0; i < lineas[k].length; i++) out[k].push(lineas[k][i]);
       claseHasta(out, 0);
-      if (out.pos.length) { const m = new THREE.Mesh(geometriaDe(out), this.mat.via); m.name = 'vias'; m.receiveShadow = true; g.add(m); }
+      if (out.pos.length) { const m = new THREE.Mesh(geometriaDe(out), this.mat.via); m.name = 'vias'; m.renderOrder = 1; m.receiveShadow = true; g.add(m); }
       this._puentes(g, decks, s, R);
     }
     if (performance.now() - tPaso > 6) { this._sectorConstruyendo = null; yield; tPaso = performance.now(); this._sectorConstruyendo = id; }

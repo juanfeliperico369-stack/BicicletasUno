@@ -167,8 +167,10 @@ vec3 hRotar( vec3 q, vec3 r ) {
 export function conHuesos(material, uT) {
   const antes = material.onBeforeCompile;
   material.onBeforeCompile = (sh, r) => {
-    antes.call(material, sh, r);
+    antes.call(material, sh, r); let piel = '';
     sh.uniforms.uHuesos = uT;
+    /* la piel deja pasar algo de luz (rcHoja, en luz.js): el borde de la sombra en la cara y los brazos es suave y tibio */
+    if (sh.fragmentShader.includes('rcHoja')) { sh.fragmentShader = 'varying float vPiel;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n\trcHoja = vPiel * 0.6; rcBorde = 1.8;'); sh.vertexShader = 'varying float vPiel;\n' + sh.vertexShader; piel = 'vPiel = hpv.y > 1.5 && hpv.y < 2.5 ? 1.0 : 0.0;'; }
     sh.vertexShader = `attribute vec3 hpv;
 attribute vec4 aPose;
 attribute vec3 aPiel;
@@ -191,7 +193,8 @@ ${ANGULOS}
 #endif
 	if ( hpv.y > 1.5 && hpv.y < 2.5 ) vColor.xyz = aPiel;
 	else if ( hpv.y > 2.5 && hpv.y < 3.5 ) vColor.xyz = aRopa;
-	else if ( hpv.y > 3.5 ) vColor.xyz = aPelo;`)
+	else if ( hpv.y > 3.5 ) vColor.xyz = aPelo;
+	${piel}`)
       .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>
 	int hC = int( aPose.x + 0.5 ), hB = int( hpv.x + 0.5 ), hN = 0;
 	vec3 hR[ 4 ]; vec3 hP[ 4 ];
@@ -210,7 +213,7 @@ ${ANGULOS}
 	}`);
   };
   const clave = material.customProgramCacheKey;
-  material.customProgramCacheKey = () => clave.call(material) + '-huesos-b5-hpv';
+  material.customProgramCacheKey = () => clave.call(material) + '-huesos-b6-piel';
   return material;
 }
 
