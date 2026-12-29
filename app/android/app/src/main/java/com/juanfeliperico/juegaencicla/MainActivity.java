@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebView;
+import androidx.activity.OnBackPressedCallback;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -37,6 +38,17 @@ public class MainActivity extends BridgeActivity {
             return WindowInsetsCompat.CONSUMED;
         });
         hideSystemBars();
+
+        /* atrás: el juego decide (cierra una ventana, pausa o vuelve un paso, src/js/99zz8e-cuidados.js); desde la portada, la
+           app pasa al fondo sin perder nada */
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                WebView w = getBridge() != null ? getBridge().getWebView() : null;
+                if (w == null) { moveTaskToBack(true); return; }
+                w.evaluateJavascript("(window.JE&&JE.atras)?!!JE.atras():false", v -> { if (!"true".equals(v)) moveTaskToBack(true); });
+            }
+        });
     }
 
     /* 3.9.1 · al salir de la app el juego se entera: el WebView pasa a «oculto» (la página se pausa sola) y el guardián del

@@ -25,6 +25,7 @@ const Net = JE.net = {
     ch.onmessage = e => { let m; try { m = JSON.parse(e.data, sinProto); } catch (er) { return; } if (!m || typeof m !== 'object') return; this.recv(peer, m); };
   },
   recv(peer, m) {
+    if (!m || typeof m !== 'object' || typeof m.t !== 'string' || !/^[a-zA-Z0-9_-]{1,16}$/.test(m.t)) return;   // solo mensajes del juego: ni se leen ni se reenvían otros
     if (this.role === 'host') { m.from = peer.id; for (const q of this.peers) if (q !== peer && q.open) this.rawSend(q, m); }
     if (this.onmsg) this.onmsg(m);
   },

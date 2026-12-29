@@ -2,7 +2,7 @@
    MODOS DE JUEGO (escalafón EnCicla) + novedades + mejoras
    ===================================================================== */
 const ROLES = [
-  { id: 'usuario', name: 'Usuario', tier: 'Ciudadanía', icon: 'usuario', vista: 'Cenital · mundo libre', unlock: 0, desc: 'Toma una bici y recorre el valle por las ciclorrutas. Devuélvela antes de 60 minutos.', how: ['Arrastra el dedo para pedalear (o usa las flechas).', 'Sigue las flechas verdes y la flecha amarilla.', 'Recoge hojas verdes y postales de la ciudad.'] },
+  { id: 'usuario', name: 'Usuario', tier: 'Ciudadanía', icon: 'usuario', vista: 'Cenital · mundo libre', unlock: 0, desc: 'Toma una bici y recorre el valle por las ciclorrutas. Devuélvela antes de 60 minutos (30 si es eléctrica).', how: ['Arrastra el dedo para pedalear (o usa las flechas).', 'Sigue las flechas verdes y la flecha amarilla.', 'Recoge hojas verdes y postales de la ciudad.'] },
   { id: 'anfitrion', name: 'Anfitrión', tier: 'Operación de estación', icon: 'anfitrion', vista: 'Panorámica · arcade', unlock: 1, desc: 'Atiende la ventanilla: presta, recibe, revisa tarjetas y organiza las bicis.', how: ['Toca al usuario de la fila.', 'Revisa la tarjeta y elige una bici con luz verde.', 'Las bicis dañadas van al TALLER (caja roja).'] },
   { id: 'mecanico', name: 'Mecánico', tier: 'Taller', icon: 'mecanico', vista: 'Lateral · puzzle de rapidez', unlock: 3, desc: 'Repara bicis contra el reloj: cada falla tiene su herramienta.', how: ['Mira la falla que parpadea en la bici.', 'Toca la herramienta del MISMO COLOR.', 'Con la bomba, toca ¡YA! en la zona verde.'] },
   { id: 'bodega', name: 'Bodega', tier: 'Taller', icon: 'bodega', vista: 'Lateral · organización rápida', unlock: 5, desc: 'Clasifica los repuestos y carga las bicis nuevas al camión.', how: ['Espera que la pieza llegue al ESCÁNER.', 'Toca la caja de su mismo color.', 'Llena el camión con 10 bicis nuevas.'] },
@@ -128,7 +128,7 @@ class MapMode extends Mode {
     if (this.sub || !this.ride || this.ride.stats.dist > 6 || this.ride.big || (this.t || 0) > 6) return null;   // se cierra sola con el primer movimiento
     const R = this.ride, g = R.gps[1] || R.gps[0] || R.target; if (!g) return null;
     const dx = g.x - R.p.x, dy = g.y - R.p.y, l = Math.hypot(dx, dy) || 1;
-    return { x: V.w / 2 - dx / l * 30, y: V.h * .62 - dy / l * 30, dx: dx / l * 80, dy: dy / l * 80, drag: true, txt: 'Arrastra' };
+    return { x: V.w / 2 - dx / l * 30, y: V.h * .62 - dy / l * 30, dx: dx / l * 80, dy: dy / l * 80, drag: true, txt: JE.tactil ? 'Arrastra' : 'Flechas o W A S D' };
   }
   render(V) { this.ride.render(V, this.clock); }
   renderTop(V) { this.ride.renderTop(V); }
@@ -181,20 +181,21 @@ class ModeUsuario extends MapMode {
     const starts = (this.free ? JE.map.stations : JE.map.stations.filter(s => s.zone === (T === 1 ? 'centro' : R.pick(['norte', 'centro', 'sur'])))).filter(stOk);
     this.st0 = R.pick(starts); this.setupRide({ sim: this.sim, start: { x: this.st0.x, y: this.st0.y } });
     this.legs = this.free ? 0 : T; this.leg = 0; this.lateLegs = 0; this.okLegs = 0; this.leavesGot = 0; this.newPost = 0; this.loan0 = this.clock; this.phase = 'go';
-    this.makeLeaves(); if (!this.free) this.nextLeg(this.st0); else this.freeSetup();
+    this.takeBike(this.st0); this.makeLeaves(); if (!this.free) this.nextLeg(this.st0); else this.freeSetup();
     if (this.free) { this.goal('Paseo libre: explora y colecciona postales', true, () => true); }
     else {
-      this.goal(T === 1 ? 'Devuelve la bici a tiempo (≤ 60 min)' : 'Haz ' + T + ' viajes y devuelve a tiempo', true, () => this.okLegs >= T, () => this.okLegs + '/' + T);
+      this.goal(T === 1 ? 'Devuelve la bici a tiempo (≤ ' + this.plazo() + ' min)' : 'Haz ' + T + ' viajes y devuelve a tiempo', true, () => this.okLegs >= T, () => this.okLegs + '/' + T);
       const cic = [0, 50, 55, 60][T]; this.goal('Rueda ≥ ' + cic + '% por ciclorruta', false, () => this.cicPct() >= cic, () => this.cicPct() + '%');
       if (T === 1) this.goal('Recoge 5 hojas verdes', false, () => this.leavesGot >= 5, () => this.leavesGot + '/5');
       else if (T === 2) this.goal('Respeta los semáforos (0 en rojo)', false, () => this.ride.stats.reds === 0, () => this.ride.stats.reds + ' en rojo');
       else this.goal('8 hojas y máximo 2 choques', false, () => this.leavesGot >= 8 && this.ride.stats.crashes <= 2, () => this.leavesGot + ' hojas');
     }
-    this.coach = 'Arrastra el dedo para pedalear y sigue las flechas verdes.';
-    this.takeBike(this.st0);
+    this.coach = JE.tactil ? 'Arrastra el dedo para pedalear y sigue las flechas verdes.' : 'Pedalea con las flechas o con W A S D y sigue las flechas verdes.';
   }
   takeBike(s) { const st = this.sim.st[s.i]; if (st.bikes > 0) st.bikes--; else this.sim.depot--; this.sim.held++; const eOk = !!s.e && this.clock < E_HASTA; this.ride.ebike = eOk; if (s.e && JE.ui && !this.eTold) { this.eTold = 1; JE.ui.toast(eOk ? '⚡ Corredor eléctrico: tu bici tiene asistencia en las subidas (servicio hasta las 7 p. m.).' : '⚡ El servicio eléctrico terminó a las 7 p. m.: sales en bici normal.'); } }
   cicPct() { return Math.round(100 * this.ride.stats.ciclo / Math.max(1, this.ride.stats.dist)); }
+  /* el plazo del préstamo: una hora, y media hora en la eléctrica (preguntas frecuentes de encicla.metropol.gov.co) */
+  plazo() { return this.ride && this.ride.ebike ? 30 : 60; }
   loanMin() { return Math.floor(this.clock - this.loan0); }
   makeLeaves() {
     // hojas verdes sobre las ciclorrutas reales cercanas (hasta ~4 km)
@@ -204,7 +205,7 @@ class ModeUsuario extends MapMode {
   }
   onLeaf() { this.leavesGot++; this.score += 5; Save.data.stats.leaves++; }
   nextLeg(from) {
-    const R = this.rng, T = this.turno, minD = [0, 35, 40, 40][T] * SC, maxD = [0, 80, 85, 80][T] * SC;
+    const R = this.rng, T = this.turno, c = this.ride.ebike ? .6 : 1, minD = [0, 35, 40, 40][T] * SC * c, maxD = [0, 80, 85, 80][T] * SC * c;   // con la eléctrica, viajes más cortos: su plazo es la mitad
     const cands = PUBLIC_LM().filter(l => { const d = Math.hypot(l.x + l.w / 2 - from.x / TS, l.y + l.h / 2 - from.y / TS); return d >= minD && d <= maxD; });
     const L = R.pick(cands.length ? cands : PUBLIC_LM()); this.lm = L;
     const near = JE.map.stations.filter(s => s !== from && stOk(s)).map(s => ({ s, d: Math.hypot(s.x / TS - (L.x + L.w / 2), s.y / TS - (L.y + L.h / 2)) })).sort((a, b) => a.d - b.d).slice(0, 3);
@@ -222,9 +223,9 @@ class ModeUsuario extends MapMode {
   }
   collect(L) { const nw = !Save.data.postales.includes(L.id); this.ride.stamp = { t: 1.8, title: nw ? '¡NUEVA POSTAL!' : '¡POSTAL!', sub: L.name }; if (nw) { Save.data.postales.push(L.id); this.newPost++; this.score += 15; } }
   dock() {
-    if (this.phase !== 'return') return; const lm = this.loanMin(), late = lm > 60;
+    if (this.phase !== 'return') return; const lm = this.loanMin(), pz = this.plazo(), late = lm > pz;
     if (late) { this.lateLegs++; this.score -= 20; Snd.sfx('lose'); this.toast('Devolviste tarde (' + lm + ' min): sanción'); }
-    else { this.okLegs++; this.score += 30 + Math.max(0, 60 - lm); Snd.sfx('win'); this.ride.float('¡A tiempo!', PAL.vd1); }
+    else { this.okLegs++; this.score += 30 + Math.max(0, pz - lm); Snd.sfx('win'); this.ride.float('¡A tiempo!', PAL.vd1); }
     Save.data.stats.trips++; const st = this.sim.st[this.ret.i]; this.sim.held--; if (st.bikes < st.cap) st.bikes++; else this.sim.depot++;
     this.leg++;
     if (this.leg >= this.legs) { this.phase = 'done'; this.endT = 1.2; }
@@ -241,15 +242,16 @@ class ModeUsuario extends MapMode {
   tick(dt) {
     if (this.endT != null) { this.endT -= dt; if (this.endT <= 0) this.end(); return; }
     if (!this.free && this.loanMin() > 100) { this.toast('Pasaron más de 100 minutos: el préstamo se cerró con sanción'); this.end(); }
-    if (this.loanMin() > 45 && !this.warned && !this.free) { this.warned = true; this.toast('¡Ojo! Llevas 45 minutos: busca la estación.'); }
-    if (this.phase === 'go') this.warned = this.loanMin() > 45 ? this.warned : false;
+    const av = this.plazo() * .75 | 0; if (this.loanMin() > av && !this.warned && !this.free) { this.warned = true; this.toast('¡Ojo! Llevas ' + av + ' minutos: busca la estación.'); }
+    if (this.phase === 'go') this.warned = this.loanMin() > av ? this.warned : false;
   }
-  info() { const lm = this.loanMin(), ch = [{ t: 'Préstamo ' + lm + ' min', c: lm > 60 ? 'bad' : lm > 45 ? 'warn' : '' }]; if (this.ride.ebike) ch.push({ t: '⚡ Eléctrica' }); return { clock: fmtClock(this.clock), score: Math.round(this.score), chips: ch }; }
+  info() { const lm = this.loanMin(), ch = [{ t: 'Préstamo ' + lm + ' min', c: lm > this.plazo() ? 'bad' : lm > this.plazo() * .75 ? 'warn' : '' }]; if (this.ride.ebike) ch.push({ t: '⚡ Eléctrica' }); return { clock: fmtClock(this.clock), score: Math.round(this.score), chips: ch }; }
   actions() {
     const a = super.actions();
-    if (this.free && !this.ownBike && this.nearStation()) a.push({ id: 'dock', icon: 'estacion', label: 'Devolver', fn: () => { Save.data.stats.trips++; this.toast('Bici devuelta en ' + this.nearStation().name); this.end(); } });
+    if (this.free && !this.ownBike && this.nearStation()) a.push({ id: 'dock', icon: 'estacion', label: 'Devolver', fn: () => this.devolver() });
     return a;
   }
+  devolver() { Save.data.stats.trips++; this.toast('Bici devuelta en ' + this.nearStation().name); this.end(); }
   bot() { this.botDrive(); }
 }
 

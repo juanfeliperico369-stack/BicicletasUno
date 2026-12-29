@@ -21,7 +21,7 @@ import { instalarBici } from './bici3d.js';
 import { CalleViva } from '../motor/juego/src/calle-viva.js';
 import { Personas } from '../motor/juego/src/personas.js';
 
-const BERRIO = [14563, 26007];   // Parque Berrío en el valle: se empieza a cargar mientras se está en la portada
+const BERRIO = [14563, 26007];   // Parque Berrío en el valle: si aún no se sabe de dónde sale el jugador
 const calidad = (() => {
   const q = new URLSearchParams(location.search).get('calidad') || (Save.data && Save.data.settings.cal3d); if (q === 'baja' || q === 'media' || q === 'alta') return q;
   return Math.min(innerWidth, innerHeight) < 600 || (navigator.hardwareConcurrency || 8) <= 4 ? 'media' : 'alta';
@@ -41,7 +41,9 @@ function instalar() {
   /* (9‑dic, noche; el autor: «la estación sigue en la cancha») las estaciones de EnCicla mandan sobre las canchas del valle: cada
      una con su largo (los puestos y el tótem) y 1,5 m de holgura por lado; la cancha que las pisa se corre o se achica */
   const estaciones = async () => { for (let i = 0; i < 200 && !(window.JE && JE.map && JE.map.stations && JE.map.stations.length); i++) await new Promise(r => setTimeout(r, 50)); return ((window.JE && JE.map && JE.map.stations) || []).map(st => { const L = Math.max(4, (st.cap || 10) * 0.62 + 1.4) + 2.4; return { c: aValle(st.x, st.y), frente: st.v ? [0, 1] : [1, 0], largo: L + 3, ancho: 2.6 + 3 }; }); };
-  const abrir = () => M3.abrir(...BERRIO, p => carga.avance(p), estaciones).then(() => {
+  /* el valle se abre donde va a salir quien juega */
+  const salida = () => { try { const h = typeof homeStation === 'function' && JE.map && JE.map.stations && homeStation(); return h ? aValle(h.x, h.y) : BERRIO; } catch { return BERRIO; } };
+  const abrir = () => M3.abrir(...salida(), p => carga.avance(p), estaciones).then(() => {
     E3D.listo = M3.listo; E3D.error = M3.error && String(M3.error.message || M3.error);
     /* la calle viva de Run Scooter: los quioscos, las ventas y las carretas, la gente que trota, patina y monta en bici
        por las ciclorrutas, y los perros. Solo se ve: la interfaz de EnCicla no cambia (sin pregones ni avisos) */
@@ -150,7 +152,7 @@ function instalar() {
       cam.poner({ foco: focoActual, pxm: V.s * (typeof PXM !== 'undefined' ? PXM : 1.6) * cam.cerca, rot: V.giro ? V.rot || 0 : 0, til: this.til || 0, zoom: V.zf || 1, ancho: V.w, alto: V.h });
       M3.niebla(cam.D);
       const min = this.min || (this.mode && this.mode.clock) || 600, cie = Art.sky ? Art.sky(min) : null;
-      M3.luz(cie && cie[0], cie && cie[1], Art.night ? Art.night(min) : 0);
+      M3.luz(cie && cie[0], cie && cie[1], Art.night ? Art.night(min) : 0, min, this.mode.mods && this.mode.mods.rain ? 1 : 0);
       if (E3D.calle) { const [jx, jzv] = aValle(this.p.x, this.p.y); E3D.calle.paso(Game.paused ? 0 : dt, { x: jx, z: jzv, velocidad: Math.max(0, this.p.v || 0) / (typeof PXM !== 'undefined' ? PXM : 1.6), enSuelo: true }, { hora: (min / 60) % 24, lluvia: this.mode.mods && this.mode.mods.rain ? 1 : 0 }, { hablar: false }); }
       if (E3D.personas) { const [jx, jzv] = aValle(this.p.x, this.p.y); E3D.personas.paso(Game.paused ? 0 : dt, { x: jx, z: jzv, velocidad: 0 }, { hora: (min / 60) % 24, lluvia: this.mode.mods && this.mode.mods.rain ? 1 : 0 }); }
       M3.dibujar([fx, focoActual[1], fzv], jug); M3.mostrar(true); E3D.cuadros++;

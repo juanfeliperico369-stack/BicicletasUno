@@ -3,7 +3,7 @@
    Requisitos: dist/web con el mapa 3D (node tools/build.js) y dist/web/icons/icon-512.png (node tools/assets.js).
    Uso: node tools/store.js
    Salida:
-     dist/store/phone-1..6.png    capturas de teléfono 1080x1920 (360x640 CSS a 3x) para la ficha de Play
+     dist/store/phone-1..7.png    capturas de teléfono 1080x1920 (360x640 CSS a 3x) para la ficha de Play
      dist/store/feature.png       gráfico de funciones 1024x500
      dist/store/icon-512.png      ícono 512x512 (copia de dist/web/icons/icon-512.png)
      landing/capturas/*.png       las mismas capturas a 540x960 (1.5x) para landing/pagina.html
@@ -32,20 +32,25 @@ async function saltarIntro(p) {
     await pausa(p, 250);
   }
 }
-const libre = (p, h) => p.evaluate(h => { if (JE.game.mode) JE.game.stop(); Save.data.settings.hints = false; Object.assign(Save.data.settings.seen = Save.data.settings.seen || {}, { cam: 1, profile: 1 }); UI.go('sHome'); JE.game.start('usuario', 2, { seed: 7, nov: NOVEDADES[0], start: h }); }, h);
+const libre = (p, h) => p.evaluate(h => { if (JE.game.mode) JE.game.stop(); Save.data.settings.hints = false; Object.assign(Save.data.settings.seen = Save.data.settings.seen || {}, { cam: 1, profile: 1, viaje1: 1 }); UI.go('sHome'); JE.game.start('usuario', 2, { seed: 7, nov: NOVEDADES[0], start: h }); }, h);
+/* el valle en 3D a una hora, junto a una estación y con la cámara inclinada (cuánto: 0 desde arriba, 1 casi detrás) */
+async function enElValle(p, hora, estacion, inclinada, lluvia) {
+  await libre(p, 540); await p.evaluate(([e, t, l]) => {
+    JE.game.stop(); JE.game.start('usuario', 1, { free: true, bici: 'encicla', nov: NOVEDADES[0] }); const M = Game.mode, st = JE.map.stations.find(q => q.name.includes(e)), p = M.ride.p; Object.assign(p, { x: st.x, y: st.y + 10, a: 0.9 }); M.ride.cam.x = p.x; M.ride.cam.y = p.y; M.mods.rain = l ? 1 : 0; M.loan0 = M.clock - 12; Save.data.stats.plays = 9; Mapa.poner('3d');
+    clearInterval(window._cam); window._cam = setInterval(() => { const k = JE.cam.cfg(); k.t = t; k.z = 1; k.r = 0; if (Game.mode && Game.mode.ride) Game.mode.ride.til = t; }, 20);
+  }, [estacion, inclinada, lluvia]);
+  await p.waitForFunction(() => window.ENCICLA3D && ENCICLA3D.estado.capa === 'ciudad' && !Game.paused, null, { timeout: 90000 }); await p.evaluate(h => { ENCICLA3D.mundo.acabado._medir = () => {}; Game.mode.clock = h; Game.mode.loan0 = h - 12; }, hora); await pausa(p, 6000);
+}
 /* las capturas muestran el juego, no los avisos de la primera vez */
 const LIMPIA = '#coach,#toast,.toast,#goalsMini{display:none!important}';
 const ESCENAS = [
   { id: 'portada', run: async p => { await saltarIntro(p); await pausa(p, 900); } },
   {   // el valle en 3D, un poco de cerca; las demás, con el mapa dibujado
     id: 'recorrido', run: async p => {
-      await libre(p); await p.evaluate(() => {   // por la ciclorruta del Velódromo
-        const M = Game.mode, st = JE.map.stations.find(q => q.id === 'floresta'); Object.assign(M.ride.p, { x: st.x + 10, y: st.y + 30, a: 0.25 }); M.ride.cam.x = st.x; M.ride.cam.y = st.y; Mapa.poner('3d'); JE.camaraUnica.obj = 0.95;
-      });
-      await p.waitForFunction(() => window.ENCICLA3D && ENCICLA3D.estado.capa === 'ciudad' && !Game.paused, null, { timeout: 90000 }); await pausa(p, 5000);
+      await enElValle(p, 1035, 'Laureles', 0.8);   // la tarde en Laureles
     }
   },
-  { id: 'historia', run: async p => { await p.evaluate(() => { JE.game.stop(); Mapa.poner('2d'); UI.go('sHome'); Campana.d().o = null; Campana.abrir(); }); await pausa(p, 1500); } },
+  { id: 'historia', run: async p => { await p.evaluate(() => { clearInterval(window._cam); Object.assign(JE.cam.cfg(), { t: 0, z: 1 }); JE.game.stop(); Mapa.poner('2d'); UI.go('sHome'); Campana.d().o = null; Campana.abrir(); }); await pausa(p, 1500); } },
   { id: 'red', run: async p => { await p.evaluate(() => { UI.closeModal(); UI.go('sHome'); PlanRed.abrir('red'); }); await pausa(p, 1500); await p.evaluate(() => UI.closeModal()); await pausa(p, 1200); } },
   {
     id: 'anfitrion', run: async p => {
@@ -56,7 +61,8 @@ const ESCENAS = [
       await p.evaluate(() => JE.game.mode.sub && JE.game.mode.sub.serve()); await pausa(p, 400);
     }
   },
-  { id: 'carrera', run: async p => { await iniciar(p, 'carrera', 2); await pausa(p, 6500); } }
+  { id: 'carrera', run: async p => { await iniciar(p, 'carrera', 2); await pausa(p, 6500); } },
+  { id: 'noche', run: async p => { await enElValle(p, 1190, 'Laureles', 0.8, true); } }
 ];
 
 
@@ -64,7 +70,7 @@ async function abrirJuego(browser, dsf) {
   const ctx = await browser.newContext({ viewport: { width: 360, height: 640 }, deviceScaleFactor: dsf, isMobile: true, hasTouch: true, locale: 'es-CO', serviceWorkers: 'block' });
   await ctx.clock.install({ time: new Date('2026-10-06T10:00:00-05:00') });   // un día sin fiestas: la portada no cambia con la temporada
   const p = await ctx.newPage();
-  await p.goto(sitio + '?mapa=2d');
+  await p.goto(sitio + '?mapa=2d&calidad=alta&viaje=no');
   await p.waitForFunction(() => window.JE && JE.ready, null, { timeout: 30000 });
   await p.addStyleTag({ content: LIMPIA });
   await p.evaluate(() => Promise.all([document.fonts.load('100px Titulos'), document.fonts.load('20px Cuerpo')]).then(() => document.fonts.ready));

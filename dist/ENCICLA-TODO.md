@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v5.0.1 · compilado el 2026-12-26.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v5.1.0 · compilado el 2026-12-29.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v5.0.1)
+## 2.3 Estado actual (v5.1.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-26 | Claude Code | documento creado (v5.0.1) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-29 | Claude Code | documento creado (v5.1.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2265,11 +2265,51 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 
 ## BITÁCORA · Juega EnCicla
 
-### 26-dic-2026 · v5.0.1 (versionCode 50001) · dos fallas de los controles
+### 29-dic-2026 · v5.1.0 (versionCode 50100) · la luz del valle y la auditoría
+| Pedido | Estado |
+|---|---|
+| Los recursos de renderizado en el mapa 3D, sin perder la propuesta de arte | **Completado** (falta verlo en teléfonos de verdad) |
+| Aplicar la auditoría externa de la 5.0.1 (PR 53) | **Completado** en lo que depende del código |
+| Dejar la versión definitiva y entregarla | **Completado** |
+
+**La luz del valle** (`luz.js`, `cielo.js`, `particulas.js`, `acabado.js`). Todo se calcula al arrancar o en cada cuadro: no se agregó ninguna imagen de terceros.
+| Recurso pedido | Dónde quedó |
+|---|---|
+| Ruido procedural | Una textura que se repite sin costura: nubes, manchas, agua, polvo |
+| Mapas de normales, rugosidad y oclusión · texturas PBR | Trece fachadas, asfalto, baldosa, pasto y pintura, con brillo GGX. El material de fondo sigue siendo Lambert, para que corra en celulares |
+| Oclusión ambiental | La de cada material y la de pantalla (rincones y pie de los edificios) |
+| Cielo y paisajes HDRI | Panorámica de alto rango calculada (no es una foto): cerros, nubes, sol, luna y estrellas; el vidrio y el agua la reflejan |
+| Sombras suaves y direccionales | El borde se abre con la distancia |
+| Reflejos planar | Río y charcos, en espacio de pantalla |
+| Dispersión subsuperficial · borde fresnel | Piel y hojas · silueta a contraluz |
+| Partículas | Pétalos de guayacán, polvo, luciérnagas, gotas y salpicaduras |
+| Luz volumétrica, niebla y ciclo de día y noche | Rayos entre edificios, halos de los postes, sol y luna según el reloj |
+| Motion blur | La cámara; el ciclista queda nítido |
+| Etalonaje · ACES · resplandor | Color por hora, curva de cine y brillo de ventanas y faroles |
+| Dispersión atmosférica · nubes volumétricas · cáusticas | A lo lejos · en la panorámica, con su sombra en el piso · en el río |
+| Geometría procedural | La ciudad, los árboles, las bicis y la gente ya se arman por código; la bóveda del cielo y las partículas se suman |
+
+- **Falla vieja arreglada:** la ciudad nunca había proyectado sombra. La cámara del sol se quedaba en 10 m y la curvatura del mundo hundía los edificios en el mapa de sombras.
+- **Rendimiento:** el suelo se dibuja después de los edificios que lo tapan, y el resplandor se suma a un cuarto de tamaño. El nivel bajo cuesta lo mismo que en la 5.0.1. El medio cuesta alrededor de 1,6 veces (medido en computador, sin tarjeta gráfica), porque ahora sí hay sombras. Si el cuadro típico pasa de 36 ms, el juego suelta solo los pasos de la luz.
+
+**La auditoría:**
+- **Partidas:** una dañada se aparta y se avisa, en vez de borrarse; la importada se revisa campo por campo.
+- **Primer viaje** en dos minutos con Santi, y «Prestar», «Devolver» y «Mi bici» en el modo libre, sin volver al menú (`99zz8f-prestar.js`).
+- **Reglas oficiales:** los festivos no hay servicio; el plazo es de 60 minutos y de 30 en la eléctrica.
+- **El reto del día** es igual para todos. El simulador de la red ofrece aplazar cuando no alcanza la plata.
+- **El botón atrás** pausa en vez de cerrar la app. Se retiró el aviso de donaciones. Rótulos y ayudas según sea dedo o teclado.
+- **Web:** cada publicación comprueba los íconos y que la página abra y se juegue sin internet.
+- **Idiomas:** más de 50 textos nuevos en los diez.
+- **Repositorio:** se fueron 5.900 archivos repetidos del motor 3D (`src/3d/rc`), que nadie usaba.
+- **Pruebas nuevas:** `tests/auditoria.mjs` y `tests/sin-internet.mjs`, en cada PR.
+- **No depende del código:** autorización de la marca, lista oficial de estaciones, revisión de traducciones por nativos y prueba en teléfonos.
+
+### 26-dic-2026 · v5.0.1 (versionCode 50001) · fallas de los controles y de los puentes
 - **[Completado] El joystick se quedaba muerto:** si otro dedo tocaba el mapa con el pulgar puesto (por ejemplo, un poco por fuera de Pedalear), el juego lo tomaba como el gesto de zoom y no devolvía el joystick hasta levantar el pulgar. Ahora, si ese dedo solo tocó, el joystick vuelve (`88-camara.js`, `devolver`).
 - **[Completado] Los botones de la bici desaparecían con un tirón** de más de 0,4 s y soltaban lo oprimido. Ahora se cuentan cuadros, no tiempo (`src/3d/bici3d.js`, `quietos`).
-- **Cómo aparecieron:** la prueba del derrape fallaba a veces en GitHub. Un registro de los dedos mostró que los toques a Pedalear caían en el mapa. Las dos fallas tienen ya su comprobación.
-- **Pruebas:** en las carreras, si el que esquiva se choca en una máquina lenta, se vuelve a empezar (máximo tres veces): perder es del juego. Los documentos dicen ya 12 oficios, 22 turnos y Android 6.
+- **[Completado] La bici quedaba presa en la calle, sin nada a la vista (mapa 3D):** el juego seguía usando los puentes del mapa dibujado, que están en otro sitio y con otro ancho. Al pasar despacio por la punta de uno, una baranda invisible la jalaba de vuelta. Por lo mismo, a algunos puentes del valle no se podía subir. Ahora en el 3D cuentan solo los puentes que se ven: se sube por la rampa, sujetan sus barandas y por debajo se pasa (`src/3d/fisica3d.js`, `tableroEn` y `baranda`).
+- **Cómo aparecieron las dos primeras:** la prueba del derrape fallaba a veces en GitHub. Un registro de los dedos mostró que los toques a Pedalear caían en el mapa. La de los puentes salió de la prueba de manejo, que se atascaba a veces en el mismo punto. Las tres tienen ya su comprobación, que falla con el código anterior.
+- **Pruebas:** el planificador de rutas miraba todo a la altura del arranque y trazaba caminos a través de edificios más bajos; ya mira cada punto a la altura de su calle. El salto se mide en cada paso de la física. En las carreras, si el que esquiva se choca en una máquina lenta, se vuelve a empezar (máximo tres veces): perder es del juego. Los documentos dicen ya 12 oficios, 22 turnos y Android 6.
 
 ### 26-dic-2026 · v5.0.0 (versionCode 50000) · un solo juego
 | Pedido | Estado |

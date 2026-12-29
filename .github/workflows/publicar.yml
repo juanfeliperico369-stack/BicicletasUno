@@ -25,7 +25,9 @@ jobs:
           npm install --no-save --no-package-lock playwright
           npx playwright install --with-deps chromium
       - name: Compilar HTML independiente y web PWA
-        run: node tools/build.js
+        run: |
+          node tools/build.js
+          node tools/assets.js
       - name: Geometría y chunks progresivos
         run: |
           node tests/prueba-gpt6-ciclorrutas.mjs
@@ -47,6 +49,9 @@ jobs:
           grep -q 'name="valle3d"' dist/web/index.html
           grep -q 'mapa=3d' dist/web/3d/index.html
           test -s dist/web/3d/sw.js
+          for f in apple-touch-icon.png compartir.png icons/icon-192.png icons/icon-512.png icons/icon-maskable-192.png icons/icon-maskable-512.png icons/favicon-32.png; do test -s "dist/web/$f"; done
+      - name: La web publicada abre sin internet
+        run: node tests/sin-internet.mjs
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: encicla-web-validado

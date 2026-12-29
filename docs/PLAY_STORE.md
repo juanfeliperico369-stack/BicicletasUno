@@ -1,7 +1,7 @@
 # Publicar Juega EnCicla en Google Play
 
 > Guía práctica para la ficha de Play, los formularios de la Consola y la firma del AAB.
-> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 26 de diciembre de 2026 (versión 5.0.1).
+> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 29 de diciembre de 2026 (versión 5.1.0).
 > Es una sola app con los tres mapas. La de `com.juanfeliperico.juegaencicla3d` se retiró en la 5.0.0 y no se sube.
 > Las reglas de Play cambian seguido: si la Consola dice algo distinto a esta guía, manda la Consola.
 
@@ -13,7 +13,7 @@
 | Secretos `ENCICLA_FIRMA_CLAVE` y `ENCICLA_FIRMA_PASS` | GitHub → Settings → Secrets → Actions | el flujo de Android publica un `.aab` |
 | Versión subida | `src/js/00-core.js` + `app/android/app/build.gradle` | `versionName` = versión del juego y `versionCode` mayor que el anterior |
 | AAB firmado | la publicación `v<versión>` de GitHub | está `JuegaEnCicla-v….aab` |
-| Imágenes de la ficha | `dist/store/` (`node tools/store.js`) | ícono, gráfico de funciones y 6 capturas |
+| Imágenes de la ficha | `dist/store/` (`node tools/store.js`) | ícono, gráfico de funciones y 7 capturas |
 | Política de privacidad publicada | `https://juanfeliperico369-stack.github.io/BicicletasUno/privacidad.html` | abre en el navegador (ver nota del service worker en la sección 9) |
 | Formularios de «Contenido de la app» | Play Console → Política → Contenido de la app | todo en verde |
 | Prueba interna | Play Console → Pruebas → Prueba interna | los testers instalan desde Play |
@@ -99,11 +99,11 @@ Se regeneran con `node tools/build.js && node tools/assets.js && node tools/stor
 |---|---|---|
 | Ícono de la app | 512×512 PNG 32 bits, ≤1 MB | `dist/store/icon-512.png` |
 | Gráfico de funciones | 1024×500 PNG/JPG 24 bits, sin transparencia | `dist/store/feature.png` |
-| Capturas de teléfono | 2 a 8; PNG/JPG 24 bits; 320–3840 px; proporción máx. 2:1. Para recomendaciones, ≥4 capturas de ≥1080 px | `dist/store/phone-1.png` … `phone-6.png` (1080×1920) |
+| Capturas de teléfono | 2 a 8; PNG/JPG 24 bits; 320–3840 px; proporción máx. 2:1. Para recomendaciones, ≥4 capturas de ≥1080 px | `dist/store/phone-1.png` … `phone-7.png` (1080×1920) |
 | Capturas de tablet 7" y 10" | opcionales (necesarias para destacar en tablets) | no generadas aún |
 | Video promocional | opcional, enlace de YouTube | — |
 
-Orden de las capturas: 1 portada · 2 recorrido · 3 historia · 4 Planea la red · 5 Anfitrión · 6 Carrera.
+Orden de las capturas: 1 portada · 2 recorrido · 3 historia · 4 Planea la red · 5 Anfitrión · 6 Carrera · 7 la noche en 3D.
 Las mismas capturas, más livianas (540×960), quedan en `landing/capturas/` para la página web.
 
 ## 3. Clasificación de contenido (cuestionario IARC)
@@ -253,7 +253,7 @@ jarsigner -verify app/android/app/build/outputs/bundle/release/app-release.aab  
 2. Completa **Contenido de la app** (secciones 3 a 5) y la **ficha de Play Store** (secciones 1 y 2).
 3. **Pruebas → Prueba interna → Testers**: crea una lista de correos (hasta 100) y copia el enlace de participación.
 4. **Prueba interna → Crear versión**. La primera vez, acepta la **Firma de apps de Play** (llave generada por Google).
-5. Sube `JuegaEnCicla-v5.0.1.aab`. Nombre de la versión: `5.0.1 (50001)`. Notas de la versión en `es-419`, por ejemplo:
+5. Sube `JuegaEnCicla-v5.1.0.aab`. Nombre de la versión: `5.1.0 (50100)`. Notas de la versión en `es-419`, por ejemplo:
    `<es-419>Primera versión de prueba: campaña, 12 oficios, mundo libre en 3D, dibujado o pixel, y Planea la red.</es-419>`
 6. **Guardar → Revisar versión → Iniciar lanzamiento en Prueba interna.** Los testers abren el enlace, aceptan y la instalan desde Play
    (suele estar disponible en minutos).

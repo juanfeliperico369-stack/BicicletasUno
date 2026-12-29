@@ -4,6 +4,7 @@
    Color: multiplica al del edificio. Alfa: 0 es muro (toma el color del edificio); 0,5 es lo que tiene color propio (el vidrio, el
    aluminio, el concreto a la vista); 1 es una ventana que se prende de noche. El número de cada capa es CAPA (arquitectura.js). */
 import { THREE } from './motor.js';
+import { LUZ, relieveDe, arregloRelieve } from './luz.js';
 import { CAPA } from '../../comun/modelos/arquitectura.js';
 
 const NC = Object.keys(CAPA).length;
@@ -140,13 +141,21 @@ export function texturaCiudad(N = 512) {
       for (const y of [0, 3.1, 6.2, 9.3]) caja(0, y, 12.8, 0.06, 'rgba(0,0,0,0.28)', null);
     }
   };
+  /* el relieve de cada capa sale de lo mismo que se pintó: lo claro sobresale, la junta y la sombra se hunden, el vidrio va adentro y liso */
+  const R = LUZ.nivel ? (LUZ.nivel > 1 ? N / 2 : N / 4) : 0, dr = R && new Uint8Array(R * R * 4 * NC), chico = R && (() => { const c = document.createElement('canvas'); c.width = c.height = R; return c.getContext('2d', { willReadFrequently: true }); })();
+  const relieve = capa => {
+    const alt = new Float32Array(R * R), rug = new Float32Array(R * R); chico.drawImage(x.canvas, 0, 0, R, R); const c = chico.getImageData(0, 0, R, R).data; chico.drawImage(m.canvas, 0, 0, R, R); const a = chico.getImageData(0, 0, R, R).data;
+    for (let f = 0; f < R; f++) for (let k = 0; k < R; k++) { const o = ((R - 1 - f) * R + k) * 4, i = f * R + k, l = (c[o] + c[o + 1] + c[o + 2]) / 765, p = a[o] / 255, vid = p > 0.3 && c[o + 1] < 200 && c[o + 2] > c[o] + 6; alt[i] = vid ? 0.1 : 0.25 + l * 0.75; rug[i] = vid ? 0.16 : p > 0.3 ? 0.5 : 0.9; }
+    relieveDe(alt, rug, R, 0.8, dr, capa * R * R * 4);
+  };
   for (const [nombre, capa] of Object.entries(CAPA)) {
-    pinta[nombre]();
+    pinta[nombre](); if (R) relieve(capa);
     const c = x.getImageData(0, 0, N, N).data, a = m.getImageData(0, 0, N, N).data;
     for (let f = 0; f < N; f++) for (let k = 0; k < N; k++) { const o = (f * N + k) * 4, d = (capa * N * N + (N - 1 - f) * N + k) * 4; datos[d] = c[o]; datos[d + 1] = c[o + 1]; datos[d + 2] = c[o + 2]; datos[d + 3] = a[o]; }
   }
   const t = new THREE.DataArrayTexture(datos, N, N, NC);
   t.format = THREE.RGBAFormat; t.type = THREE.UnsignedByteType; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 4; t.needsUpdate = true;
+  if (R) t.userData.relieve = arregloRelieve(dr, R, NC);
   return t;
 }

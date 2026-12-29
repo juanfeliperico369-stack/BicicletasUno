@@ -53,7 +53,7 @@ UI.intro = function (done) {
 };
 UI.apoya = function () {
   this.modal(`<h2>Apoya la bici pública</h2><p class="m">EnCicla es gratis gracias a todos los que la usan bien y a quienes la mantienen funcionando cada día. Úsala, cuídala y compártela.</p>
-  <div class="paper" style="margin:10px 0"><div class="t">Donaciones</div><p style="margin:6px 0 0">Próximamente, desde la página oficial del juego, podrás apoyar a EnCicla.</p></div>
+  <p class="m">Este juego también es gratis: sin anuncios, sin compras y sin pedir aportes.</p>
   <div class="col"><button class="btn pri" id="apWeb">Sitio oficial de EnCicla ↗</button><button class="btn" id="apShare">Compartir el juego</button><button class="btn gh" id="mClose">Cerrar</button></div><p class="m" style="font-size:12px">El sitio oficial necesita internet. Este juego es una demo no oficial.</p>`, () => {
     $('#apWeb').onclick = () => { const u = 'https://encicla.metropol.gov.co/'; if (window.Capacitor) location.href = u; else window.open(u, '_blank', 'noopener'); };
     $('#apShare').onclick = () => this.share('🚲 Juega EnCicla: el videojuego arcade de la bici pública del Valle de Aburrá.');

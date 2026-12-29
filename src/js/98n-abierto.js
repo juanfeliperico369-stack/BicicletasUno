@@ -16,7 +16,7 @@
     Snd.init(); Snd.resume && Snd.resume(); Snd.sfx('tap');
     const now = Cal.now(), f = Cal.fiesta(now), all = NOVEDADES.concat(typeof NOV_EXTRA !== 'undefined' ? NOV_EXTRA : []), id = Cal.cicloviaNow(now) ? 'ciclovia' : f && f.nov;
     const nov = (id && all.find(n => n.id === id)) || NOVEDADES[0], susp = JE.cuenta && JE.cuenta.suspHasta && JE.cuenta.suspHasta(), bici = Cal.open(now) && !susp ? 'encicla' : 'propia';
-    Game.start('usuario', 1, { free: true, seed: Date.now() >>> 0, nov, bici });
+    Game.start('usuario', 1, { free: true, seed: Date.now() >>> 0, nov, bici, primero: true });
   };
   const montar = () => {
     const play = document.getElementById('bPlay'); if (!play || !play.onclick || play.onclick === libreYa) return;

@@ -50,8 +50,10 @@ const Cal = JE.cal = {
   dayType(d) { return this.festivo(d) ? 'festivo' : d.getDay() === 0 ? 'domingo' : d.getDay() === 6 ? 'sabado' : 'semana'; },
   /* horario oficial de EnCicla (encicla.metropol.gov.co, consultado el 17-11-2026) */
   /* open: primer préstamo · lend: desde esa hora ya no se presta (la última es un minuto antes) · close: hasta esa hora se reciben bicis */
-  service(d) { const t = this.dayType(d), s = t === 'semana' ? { open: 330, lend: 1260, close: 1320 } : t === 'sabado' ? { open: 390, lend: 1140, close: 1200 } : { open: 480, lend: 900, close: 960 }; return s; },
-  /* domingos y festivos: los anfitriones descansan, solo prestan y reciben las estaciones automáticas */
+  /* en festivos no hay servicio (preguntas frecuentes de encicla.metropol.gov.co, consultadas el 26-12-2026): se sale en la bici propia */
+  HABIL: { open: 330, lend: 1260, close: 1320 },
+  service(d) { const t = this.dayType(d); if (t === 'festivo') return { open: 0, lend: 0, close: 0, cerrado: true }; const s = t === 'semana' ? { open: 330, lend: 1260, close: 1320 } : t === 'sabado' ? { open: 390, lend: 1140, close: 1200 } : { open: 480, lend: 900, close: 960 }; return s; },
+  /* domingos: los anfitriones descansan, solo prestan y reciben las estaciones automáticas */
   metro(d) { const t = this.dayType(d); return t === 'domingo' || t === 'festivo' ? { abre: 300, cierra: 1320 } : { abre: 270, cierra: 1380 }; },   // horario del Metro de Medellín
   soloAuto(d) { const t = this.dayType(d || this.now()); return t === 'domingo' || t === 'festivo'; },
   open(d) { const s = this.service(d), m = this.min(d); return m >= s.open && m < s.lend; },
@@ -69,7 +71,7 @@ const Cal = JE.cal = {
   /* resumen para la portada y el escalafón */
   resumen(d) {
     d = d || this.now(); const s = this.service(d), f = this.fiesta(d), fe = this.festivo(d), t = this.dayType(d);
-    let txt = '📅 ' + this.label(d) + (fe ? ' · festivo: ' + fe : '') + ' · EnCicla presta de ' + this.hora(s.open) + ' a ' + this.hora(s.lend - 1) + ' y recibe hasta las ' + this.hora(s.close) + (this.soloAuto(d) ? ', solo en estaciones automáticas' : '');
+    let txt = '📅 ' + this.label(d) + (fe ? ' · festivo: ' + fe : '') + (s.cerrado ? ' · hoy EnCicla no presta: sales en tu bici' : ' · EnCicla presta de ' + this.hora(s.open) + ' a ' + this.hora(s.lend - 1) + ' y recibe hasta las ' + this.hora(s.close) + (this.soloAuto(d) ? ', solo en estaciones automáticas' : ''));
     if (this.ciclovia(d)) txt += ' · 🚴 Ciclovía de 7 a. m. a 1 p. m.';
     return { txt, f, t };
   }
