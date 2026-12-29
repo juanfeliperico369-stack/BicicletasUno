@@ -122,7 +122,8 @@ try {
   console.log('2) La portada de siempre, con el Escalafón');
   /* la física y la bici se manejan como quien ya jugó: sin el primer viaje (que empieza a pie; lo cubre tests/auditoria.mjs) y saliendo de
      su municipio, donde hay rejas de colegio cerca */
-  if (!SOLO_MAPA && !SOLO_CARRERAS) await p.addInitScript(() => { try { if (!localStorage.getItem('juegaencicla.v1')) localStorage.setItem('juegaencicla.v1', JSON.stringify({ v: 1, settings: { seen: { profile: 1, viaje1: 1 } } })); } catch { } });
+  /* la física se prueba con el detalle bajo: choca con lo mismo, y sin tarjeta gráfica (el servidor) los recorridos alcanzan a llegar en su tiempo */
+  if (!SOLO_MAPA && !SOLO_CARRERAS) await p.addInitScript(cal3d => { try { if (!localStorage.getItem('juegaencicla.v1')) localStorage.setItem('juegaencicla.v1', JSON.stringify({ v: 1, settings: { cal3d, seen: { profile: 1, viaje1: 1 } } })); } catch { } }, SOLO_FISICA ? 'baja' : '');
   await p.goto(URL0 + '3d/'); ok(await espera(() => window.JE && JE.ready, null, 90000), 'la dirección de antes (/3d/) abre el juego con el 3D escogido (' + seg() + ')', p.url().replace(URL0, '/'));
   const portada = await p.evaluate(() => ({ titulo: document.title, h1: [...document.querySelectorAll('#sCover h1')].map(h => h.textContent).join(' '), visible: !!document.getElementById('sCover').offsetParent, mapas: [...document.querySelectorAll('#mapaPortada [data-mapa]')].map(b => b.textContent + (b.classList.contains('on') ? '*' : '')).join(' ') }));
   ok(portada.visible && portada.titulo === 'Juega EnCicla' && portada.mapas === '3D* Dibujado Pixel', 'la portada deja escoger el mapa: 3D, dibujado o pixel', portada);
