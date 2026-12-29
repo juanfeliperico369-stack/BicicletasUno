@@ -85,7 +85,8 @@ const CACHE = '${CACHE}';
 /* el mapa 3D (tools/build-3d.mjs): se guarda cuando el jugador lo escoge; sus sectores, donde juega */
 const V3D = null;
 const FILES = ['./', './index.html', './manifest.webmanifest', './apple-touch-icon.png', './compartir.png', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-192.png', './icons/icon-maskable-512.png', './icons/favicon-32.png'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
+self.addEventListener('install', e => { /* el juego es lo que no puede faltar; un ícono que no llegue no impide jugar sin internet */
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.slice(0, 2)).then(() => Promise.all(FILES.slice(2).map(f => c.add(f).catch(() => null))))).then(() => self.skipWaiting())); });
 const vieja = k => (k.startsWith('juega-encicla-') && k !== CACHE) || k.startsWith('encicla-3d-') || (V3D && k.startsWith('valle3d-') && k !== V3D.capa && k !== V3D.datos);
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(vieja).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 const cajon = u => !V3D ? CACHE : /\\/e3d\\/|\\/motor\\/.*\\.js$/.test(u) ? V3D.capa : /\\/motor\\//.test(u) ? V3D.datos : CACHE;

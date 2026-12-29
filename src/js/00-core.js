@@ -31,6 +31,8 @@ function fmtClock(min) {
 const fmtInt = n => Math.round(n).toLocaleString('es-CO');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 function todaySeed() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+/* ¿se juega con los dedos? (las ayudas dicen «arrastra» o «flechas» según el aparato) */
+JE.tactil = (() => { try { return matchMedia('(any-pointer: coarse)').matches || navigator.maxTouchPoints > 0; } catch (e) { return true; } })();
 function vib(ms) { try { if (JE.save.data.settings.vib && navigator.vibrate) navigator.vibrate(ms); } catch (e) { } }
 
 /* ---------- captura de errores (los usa el bot) ---------- */
@@ -52,17 +54,28 @@ const Save = JE.save = {
   },
   merge(d, s) {
     for (const k in s) { if (k === '__proto__' || k === 'constructor' || k === 'prototype' || !Object.prototype.hasOwnProperty.call(s, k)) continue;
-      if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k]) && d[k] && typeof d[k] === 'object' && !Array.isArray(d[k])) this.merge(d[k], s[k]);
-      else d[k] = s[k];
+      const v = s[k], b = d[k], ob = x => !!x && typeof x === 'object' && !Array.isArray(x);
+      if (ob(v) && ob(b)) this.merge(b, v);
+      else if (b == null || (typeof v === typeof b && v !== null && Array.isArray(v) === Array.isArray(b))) d[k] = v;
+      else if (typeof b === 'boolean' && typeof v === 'number') d[k] = !!v;
+      else if (typeof b === 'number' && (typeof v === 'string' || typeof v === 'boolean') && v !== '' && isFinite(+v)) d[k] = +v;
+      /* de otro tipo (un guardado dañado): se queda el valor de siempre, para que el juego abra */
     }
     return d;
   },
   load() {
     let raw = null;
     try { raw = localStorage.getItem(SAVE_KEY); } catch (e) { raw = this.mem; }
-    try { this.data = raw ? this.merge(this.def(), JSON.parse(raw, sinProto)) : this.def(); } catch (e) { this.data = this.def(); }
-    return this.data;
+    try { this.data = raw ? this.merge(this.def(), JSON.parse(raw, sinProto)) : this.def(); } catch (e) { this.apartar(raw); this.data = this.def(); }
+    return this.sanar(this.data);
   },
+  /* las claves de cada módulo (98v-claves.js) que vengan de otro tipo se quitan: su módulo las vuelve a crear */
+  sanar(D) { if (this.CLAVES) for (const k in this.CLAVES) if (k in D) { const t = this.tipoDe(D[k]); if (t !== this.CLAVES[k][0] && !(t === 'nulo' && k === 'trama')) { const b = this.def()[k]; if (b === undefined) delete D[k]; else D[k] = b; } }
+    const est = v => clamp(Math.round(+v) || 0, 0, 3); D.history = D.history.filter(h => h && typeof h === 'object' && typeof h.m === 'string').slice(0, 300); for (const h of D.history) { h.st = est(h.st); h.s = +h.s || 0; }
+    for (const k of Object.keys(D.stars)) if (Array.isArray(D.stars[k])) D.stars[k] = D.stars[k].slice(0, 3).map(est); else delete D.stars[k]; for (const k of Object.keys(D.best)) if (!isFinite(D.best[k])) delete D.best[k]; return D;
+  },
+  /* un guardado que no se puede leer no se pisa: queda aparte, y el jugador se entera (99zz8e-cuidados.js) */
+  apartar(raw) { this.roto = true; try { if (raw) localStorage.setItem(SAVE_KEY + '.roto', raw); } catch (e) { } },
   save() {
     const s = JSON.stringify(this.data);
     try { localStorage.setItem(SAVE_KEY, s); } catch (e) { this.mem = s; }
@@ -70,9 +83,16 @@ const Save = JE.save = {
   valid(o) { return o && typeof o === 'object' && o.v === 1 && Array.isArray(o.history) && o.profile && typeof o.xp === 'number'; },
   exportText() { return JSON.stringify({ app: 'Juega EnCicla', version: JE.version, exported: new Date().toISOString(), save: this.data }, null, 1); },
   importText(txt) {
-    const o = JSON.parse(txt, sinProto); const s = o && o.save ? o.save : o;
-    if (!this.valid(s)) throw new Error('Archivo no válido');
-    this.data = this.merge(this.def(), s); this.save(); return true;
+    if (String(txt).length > 4e6) throw new Error('Es demasiado grande para ser una partida');
+    let o; try { o = JSON.parse(txt, sinProto); } catch (e) { throw new Error('No es una partida de Juega EnCicla'); } const s = this.limpio(o && o.save ? o.save : o);
+    if (!this.valid(s)) throw new Error('No es una partida de Juega EnCicla');
+    this.data = this.sanar(this.merge(this.def(), s)); this.save(); return true;
+  },
+  /* lo que llega en un archivo puede venir de cualquiera: ningún texto entra con signos que la página pueda leer como código */
+  limpio(v, n = 0) {
+    if (typeof v === 'string') return v.slice(0, 4000).replace(/[<>`]/g, '').replace(/"/g, '”').replace(/'/g, '’').replace(/&(?=#|\w+;)/g, 'y');
+    if (!v || typeof v !== 'object') return v; if (n > 12) return null; if (Array.isArray(v)) return v.slice(0, 5000).map(x => this.limpio(x, n + 1));
+    const r = {}; for (const k of Object.keys(v)) if (k.length < 80 && !/[<>"'`&]/.test(k)) r[k] = this.limpio(v[k], n + 1); return r;
   },
   reset() { this.data = this.def(); this.save(); },
   addHistory(h) { this.data.history.unshift(h); if (this.data.history.length > 300) this.data.history.length = 300; }

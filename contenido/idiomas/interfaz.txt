@@ -86,7 +86,7 @@ Crear una carrera|Create a race|Criar uma corrida|Créer une course|Rennen erste
 Mis pistas|My tracks|Minhas pistas|Mes circuits|Meine Strecken|I miei percorsi|自分のコース|我的赛道|Мои трассы|내 트랙
 Pistas del valle|Valley tracks|Pistas do vale|Circuits de la vallée|Strecken im Tal|Percorsi della valle|谷のコース|山谷赛道|Трассы долины|계곡 트랙
 ¿Te mandaron un código?|Got a code?|Recebeu um código?|Tu as reçu un code ?|Code bekommen?|Hai ricevuto un codice?|コードをもらった？|收到代码了吗？|Есть код?|코드를 받았나요?
-Deshacer|Undo|Desfazer|Annuler|Zurück|Annulla|元に戻す|撤销|Отменить|실행 취소
+Deshacer|Undo|Desfazer|Annuler|Rückgängig|Annulla|元に戻す|撤销|Отменить|실행 취소
 Reglas|Rules|Regras|Règles|Regeln|Regole|ルール|规则|Правила|규칙
 Las reglas|The rules|As regras|Les règles|Die Regeln|Le regole|ルール|规则|Правила|규칙
 Probar|Test|Testar|Essayer|Testen|Prova|試走|试玩|Проверить|테스트
@@ -200,7 +200,7 @@ Compartir mi resultado|Share my result|Compartilhar resultado|Partager mon résu
 ¡Turno perfecto! Eres un orgullo paisa.|Perfect! The whole valley is proud of you.|Perfeito! O vale tem orgulho de você.|Parfait ! Toute la vallée est fière de toi.|Perfekt! Das ganze Tal ist stolz auf dich.|Perfetto! Tutta la valle è fiera di te.|完璧！谷のみんなの誇りです。|完美！整个山谷都为你骄傲。|Идеально! Вся долина гордится тобой.|완벽해요! 온 계곡의 자랑이에요.
 ¡Casi! La meta obligatoria no se cumplió. Inténtalo otra vez.|So close! The main goal wasn't met. Try again.|Quase! A meta principal não foi cumprida. Tente de novo.|Presque ! L'objectif principal n'est pas atteint. Réessaie.|Fast! Das Hauptziel wurde verfehlt. Versuch es nochmal.|Quasi! L'obiettivo principale non è stato raggiunto. Riprova.|惜しい！必須目標が未達成。もう一度！|差一点！主要目标未完成，再试一次。|Почти! Главная цель не достигнута. Попробуй ещё раз.|아깝다! 필수 목표를 달성하지 못했어요. 다시 해봐요.
 MAPA|MAP|MAPA|CARTE|KARTE|MAPPA|地図|地图|КАРТА|지도
-Toca|Tap|Toque|Touche|Tippen|Tocca|タップ|点按|Нажми|누르기
+Toca|Tap|Toque|Touche|Tippe|Tocca|タップ|点按|Нажми|누르기
 Arrastra|Drag|Arraste|Glisse|Ziehen|Trascina|ドラッグ|拖动|Тяни|끌기
 Subida|Climb|Subida|Montée|Anstieg|Salita|上り|上坡|Подъём|오르막
 Bajada|Descent|Descida|Descente|Abfahrt|Discesa|下り|下坡|Спуск|내리막

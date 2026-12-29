@@ -26,6 +26,7 @@ const Idioma = JE.idioma = {
   },
   parte(s) {
     const x = s.match(/^(\d+[.)] |[^\p{L}\p{N}¿¡«+]*)([\s\S]*?)(\s*)$/u), a = x[1], c = x[2], z = x[3]; if (!/\p{L}{2}/u.test(c)) return s; let v = this.una(c) || this.una(c.replace(/\s+/g, ' ')); if (v) return a + v + z;
+    const q = c.match(/^«([\s\S]+)»([\s.]*)$/u); if (q) { const w = this.parte(q[1]); if (w !== q[1]) return a + '«' + w + '»' + q[2] + z; }
     const y = c.match(/^([\s\S]*?)([\s.…:!›▶✓]+)$/u); if (y && (v = this.una(y[1]))) return a + v + y[2] + z;
     for (const [re, v] of this.H) { const m = c.match(re); if (m) return a + v.replace(/\{(\d)\}/g, (_, i) => this.t(m[+i + 1])) + z; }
     for (const k of this.Pre) if (c.startsWith(k + ' ')) return a + this.D.get(k) + ' ' + this.t(c.slice(k.length + 1)) + z;

@@ -54,7 +54,7 @@ const Campana = JE.campana = {
   /* lo que se juega al cerrar el capítulo */
   jugar(i) {
     const c = this.g().caps[i], [k, x, t] = c.jugar; this._cap = i; if (k === 'ir') return this.ruta(x, (this.g().caps[i - 1] || c).lugar, c.t, c.hora);
-    if (k === 'planear' || k === 'propon') { const listo = i; UI.go('sHome'); UI.toast(k === 'planear' ? 'Construye una estación donde haga falta. Al salir, la historia sigue.' : 'Marca la esquina que te hace falta. Al salir, la historia sigue.'); PlanRed.abrir(k === 'planear' ? 'red' : 'propon'); this._plan = listo; return; }
+    if (k === 'planear' || k === 'propon') { const listo = i; UI.go('sHome'); UI.toast(k === 'planear' ? 'Construye una estación donde haga falta. Al salir, la historia sigue.' : 'Marca la esquina que te hace falta. Al salir, la historia sigue.'); PlanRed.abrir(k === 'planear' ? 'red' : 'propon'); this._plan = listo; this._plan0 = this.obra(); return; }
     Game.start(x, t || 1, { seed: 4000 + i * 77, nov: NOVEDADES[0] });
   },
   ruta(a, de, n, hora) { const ll = id => { const L = LM[id], o = JE.map.nearestOpen(Math.floor(L.x + L.w / 2), Math.floor(L.y + L.h) + 3, false); return [VM.latN - o.y / VM.ky, VM.lon0 + o.x / VM.kx]; }, A = ll(de), B = ll(a); Snd.init(); Snd.resume(); Game.start('pista', 1, { seed: (Date.now() ^ 0x71ab) >>> 0, nov: NOVEDADES[0], comp: { pista: { n, p: [A, B], v: 1, veh: 'bike', r: 0, h: hora || 600, c: 'normal' } } }); },
@@ -77,14 +77,16 @@ const Campana = JE.campana = {
     if (i == null) { d.innerHTML = '<div class="pag">✍️ Una esquina más en la libreta</div><div class="row" style="gap:8px"><button class="btn pri" id="crS">Otra esquina</button><button class="btn gh" id="crV">La libreta</button></div>'; b.prepend(d); $('#crS').onclick = () => Campana.esquina(); $('#crV').onclick = () => Campana.seguir(-1); return r; }
     if (res.pass) Campana.hecho(i); d.innerHTML = `<div class="pag">📖 ${esc(Campana.g().caps[i].t)}</div>${res.pass ? '' : '<p>No salió como querías, y no pasa nada: la historia puede seguir.</p>'}<div class="row" style="gap:8px"><button class="btn pri" id="crS">Seguir la historia</button>${res.pass ? '' : '<button class="btn gh" id="crR">↻ Intentar otra vez</button>'}</div>`; b.prepend(d); $('#crS').onclick = () => { Campana.hecho(i); Campana.seguir(i); }; const q = $('#crR'); if (q) q.onclick = () => Campana.jugar(i); return r;
   };
-  const _ce = PlanRed.cerrar; PlanRed.cerrar = function () { const r = _ce.apply(this, arguments), i = Campana._plan; if (i != null) { Campana._plan = null; Campana.hecho(i); Campana.seguir(i); } return r; };
+  const _ce = PlanRed.cerrar; PlanRed.cerrar = function () { const r = _ce.apply(this, arguments), i = Campana._plan; if (i != null) { Campana._plan = null; if (Campana.obra() === Campana._plan0) { UI.toast('La historia te espera en este capítulo'); Campana.abrir(); } else { Campana.hecho(i); Campana.seguir(i); } } return r; };
+  /* lo construido y lo propuesto hasta ahora: el capítulo se cumple si algo cambió */
+  Campana.obra = () => { const P = PlanRed.d(), Q = PlanRed.mias(); return [P.est.length, P.cr.length, P.mes, P.cam, P.eq, Q && Q.L ? Q.L.map(p => p.m + '' + p.la).join() : ''].join('|'); };
 
   /* ---------- la entrada: cada cosa en su sitio ---------- */
   const MENU = [
     ['campana', '📖', 'Campaña', () => { const C = Campana.d(); return C.o ? 'Capítulo ' + Math.min(12, C.n + 1) + ' de 12' : 'La libreta de Amparo'; }, () => Campana.abrir()],
     ['viaje', '🏅', 'El gran viaje', () => Math.min(100, Viaje.d().n) + ' de 100 niveles', () => Viaje.abrir()],
-    ['red', '🏗️', 'Planea la red', () => 'Construye y administra', () => PlanRed.abrir('red')],
-    ['propon', '📍', 'Propón tu estación', () => '¿Dónde te hace falta?', () => PlanRed.abrir('propon')],
+    ['red', '🏗️', 'Planea la red', () => 'Construye y administra', () => { UI.closeModal(); PlanRed.abrir('red'); }],
+    ['propon', '📍', 'Propón tu estación', () => '¿Dónde te hace falta?', () => { UI.closeModal(); PlanRed.abrir('propon'); }],
     ['pistas', '🏁', 'Tus carreras', () => 'Créalas y compártelas', () => Pistas.menu()],
     ['amigos', '👥', 'Con amigos', () => 'Historias en equipo', () => Pistas.historias()]
   ];
