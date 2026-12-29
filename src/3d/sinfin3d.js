@@ -1,4 +1,4 @@
-/* EnCicla 3D · Run EnCicla 3D es el sin fin de Run Scooter («El de EnCicla no es como el
+/* El mapa 3D · Run EnCicla 3D es el sin fin de Run Scooter («El de EnCicla no es como el
    de Run Scooter, y debe serlo»).
    La Carrera 3D de EnCicla (MGRunner3D, 91-runner.js) juega en el valle con la lógica entera de Run Scooter: la del Escalafón
    («Run EnCicla 3D»), la del 🏁 del modo libre y la de la trama. Es el módulo común de Run City (comun/sin-fin), el mismo de su
@@ -215,6 +215,8 @@ export function instalarSinFin({ E3D, M3, act, carga, estado }) {
   };
 
   P0.render = function (V) {
+    /* el mapa se decide al arrancar: una carrera empezada termina en el suyo, porque la ruta y los obstáculos son otros */
+    if (this._sf === undefined && !E3D.elegido()) { soltar(); this._sf = null; }
     if (this._sf === null) return de.render.call(this, V);
     if (M3.error) { soltar(); if (this._sf) terminar(this, 'el valle'); else this._sf = null; return de.render.call(this, V); }
     M3.montar(V.cv); estado.capa = 'carrera'; activo = this;
@@ -252,7 +254,7 @@ export function instalarSinFin({ E3D, M3, act, carga, estado }) {
       c.fov = V.h > V.w ? 64 : 50; c.position.set(o.x, o.h, -o.z); c.up.set(0, 1, 0); c.lookAt(a.x, a.h, -a.z); c.updateProjectionMatrix();
     } else cam.poner(c, co, Math.min(dt, 0.05), V.w / Math.max(1, V.h));
     c.updateMatrixWorld();
-    const min = (this.p && this.p.clock) || 540, cie = Art.sky ? Art.sky(min) : null; M3.luz(cie && cie[0], cie && cie[1], Art.night ? Art.night(min) : 0);
+    const min = (this.p && this.p.clock) || 540, cie = Art.sky ? Art.sky(min) : null; M3.luz(cie && cie[0], cie && cie[1], Art.night ? Art.night(min) : 0, min);
     const fog = M3.escena.fog; fog.near = 140; fog.far = 430;
     M3.dibujar([q.x, q.h, q.z], [q.x, q.h, -q.z]); M3.mostrar(true); E3D.cuadros++;
     E3D.carrera = { tipo: 'Carrera 3D', sinFin: !!this._sinFin, ruta: co.ruta.n, largo: Math.round(co.ruta.L), tramo: S.nombre || null, d: Math.round(P.s), carril: P.lane, vivo: P.alive,

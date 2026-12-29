@@ -24,7 +24,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ ') + m)
   ok(mp.n >= 100 && !mp.s.length && !mp.t.length && !mp.l.length, mp.n + ' estaciones en ' + mp.muni + ' municipios y ' + mp.lm + ' lugares alcanzables ' + [mp.s, mp.t, mp.l].flat().join(','));
   console.log('1c) Minijuegos nuevos y Easter eggs (bot)');
   const mgs = await p.evaluate(() => { JE.headless = true; const out = []; const par = () => ({ rng: new RNG(7), has: () => false, mods: { demand: 1 }, patMul: 1, paceRate: 1 });
-    for (const [n, mk] of [['Circuito', P => new MGLoop(P, { n: 5 })], ['Láser', P => new MGLaser(P, { n: 5, turns: 3 })], ['Semaforero', P => new MGTraffix(P, { dur: 28, target: 10 })], ['Desvíos', P => new MGRutas(P, { dur: 40 })], ['Maquinista', P => new MGRutas(P, { theme: 'metro', dur: 40 })], ['Laberinto', P => new MGLaberinto(P, { n: 9 })]]) {
+    for (const [n, mk] of [['Circuito', P => new MGLoop(P, { n: 5 })], ['Láser', P => new MGLaser(P, { n: 5, turns: 3 })], ['Semaforero', P => new MGSemaforos(P, { dur: 28, target: 10 })], ['Desvíos', P => new MGRutas(P, { dur: 40 })], ['Maquinista', P => new MGRutas(P, { theme: 'metro', dur: 40 })], ['Laberinto', P => new MGLaberinto(P, { n: 9 })]]) {
       const m = mk(par()); let t = 0, a = 0; while (!m.done && t < 150) { if ((a += 1 / 30) > .3) { a = 0; m.bot(0); } m.update(1 / 30); t += 1 / 30; } out.push({ n, done: m.done, t: Math.round(t), score: m.score, err: m.errors, extra: m.crashes != null ? 'choques ' + m.crashes : m.acc ? 'precisión ' + Math.round(m.acc() * 100) + '%' : '' }); }
     JE.headless = false; return out; });
   for (const g of mgs) console.log('     ' + g.n.padEnd(11) + (g.done ? ' terminado' : ' NO TERMINÓ') + ' en ' + g.t + ' s · pts ' + g.score + ' · errores ' + g.err + (g.extra ? ' · ' + g.extra : ''));
@@ -179,7 +179,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ ') + m)
   });
   ok(JSON.stringify(cal.fest) === JSON.stringify(cal.want) && cal.easter === '2026-04-05', 'festivos de Colombia 2026 (Ley Emiliani y Semana Santa) ' + (JSON.stringify(cal.fest) === JSON.stringify(cal.want) ? '' : cal.fest.filter(x => !cal.want.includes(x)) + ' / ' + cal.want.filter(x => !cal.fest.includes(x))));
   ok(cal.fiestas.join() === 'navidad,navidad,velitas,halloween,flores,amor,patria,', 'fiestas automáticas por fecha: ' + cal.fiestas.join());
-  ok(cal.sv.join() === '330,480,960,true,false,1320,true,false,1200,true,false,true,true,false', 'horario de EnCicla: entre semana hasta las 8:59 p. m. (recibe hasta las 10), sábado hasta las 6:59 p. m. (recibe hasta las 8), domingo y festivo de 8 a 4, último préstamo 2:59 p. m., solo automáticas ' + cal.sv.join());
+  ok(cal.sv.join() === '330,480,0,true,false,1320,true,false,1200,true,false,true,true,false', 'horario de EnCicla: entre semana hasta las 8:59 p. m. (recibe hasta las 10), sábado hasta las 6:59 p. m. (recibe hasta las 8), domingo de 8 a 4, festivo sin servicio, último préstamo 2:59 p. m., solo automáticas ' + cal.sv.join());
   ok(cal.m1.includes('uni') && cal.m2.includes('trabajo') && cal.m2.includes('viernes') && cal.m3.includes('carrera'), 'misiones según tu vida y el día: ' + [cal.m1, cal.m2, cal.m3].map(x => x.join('+')).join(' | '));
   ok(cal.sub === 'MGRutina' && cal.rutina, 'llegar a la universidad: animación de clase y el reloj avanza');
   ok(cal.drained && cal.rest && cal.foto, 'energía, banca y foto para el álbum');
@@ -472,6 +472,7 @@ let fails = 0; const ok = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ ') + m)
   await require('./revolucion-encicla').v8(p, ok);   /* ronda 3.6 (Gemini · Antigravity): 12 modos con bot hasta el final, 15 encargos y 88 frases */
   await require('./revolucion-encicla').v9(p, ok);   /* ronda 3.6 GPT-6: chunks progresivos, respaldo de capas y telemetría */
   await require('./revolucion-encicla').v10(p, ok);   /* ronda 3.8: rendimiento con el mismo resultado, Más y Escalafón en secciones, placas y capas */
+  await require('./juego-completo')(p, ok);
   await require('./revolucion-encicla').v11(p, ok);   /* la agenda del valle y las tiendas de barrio */
   ok(!errs.length, 'sin errores de consola al final ' + errs.slice(0, 3).join(' | '));
   /* v2.1 · registro de claves del guardado (TAREAS-IA 10): después de jugar todo, cada clave de Save.data está registrada con su tipo */

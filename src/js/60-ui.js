@@ -3,6 +3,7 @@
    ===================================================================== */
 JE.URL = 'https://juanfeliperico369-stack.github.io/BicicletasUno/';
 const STARS_UNLOCK_INFO = 'Gana estrellas en los turnos para ascender en el escalafón.';
+const PARTE_ES = { skin: 'Piel', shirt: 'Camiseta', helmet: 'Casco', bike: 'Bici', bell: 'Timbre', hair: 'Peinado', hairCol: 'Color de pelo', pants: 'Pantalón', shoes: 'Zapatos' };   // para quien oye la pantalla
 const TIPS = [
   'Las hojas verdes sirven para comprar colores de bici y timbres en «Mi ciclista y tienda».',
   'Cada turno aprobado abre un capítulo de la historia: léelos todos en Más > La historia.',
@@ -100,7 +101,7 @@ const UI = JE.ui = {
   /* Carnet EnCicla: cargo actual y récord por oficio */
   carnet() {
     const S = Save.data, top = ROLES.filter(r => (S.stars[r.id] || [0])[0] > 0).pop() || ROLES[0], km = (S.stats.km || 0).toFixed(1);
-    const rec = ROLES.map(r => { const b = Math.max(0, ...[1, 2, 3].map(t => S.best[r.id + t] || 0)), st = this.stars(r.id).reduce((a, b) => a + b, 0); return `<tr class="${b ? '' : 'off'}"><td><img class="px" width="16" height="16" src="${Art.iconURL(r.icon)}" alt=""> ${esc(r.name)}</td><td>${b ? fmtInt(b) : '—'}</td><td style="color:var(--amb)">${'★'.repeat(st)}<i>${'★'.repeat(3 * nShifts(r.id) - st)}</i></td></tr>`; }).join('');
+    const rec = ROLES.map(r => { const b = Math.max(0, ...[1, 2, 3].map(t => S.best[r.id + t] || 0)), st = this.stars(r.id).reduce((a, b) => a + b, 0); return `<tr class="${b ? '' : 'off'}"><td><img class="px" width="16" height="16" src="${Art.iconURL(r.icon)}" alt=""> ${esc(r.name)}</td><td>${b ? fmtInt(b) : '—'}</td><td style="color:var(--amb)">${'★'.repeat(st)}<i>${'★'.repeat(Math.max(0, 3 * nShifts(r.id) - st))}</i></td></tr>`; }).join('');
     return `<div class="carnet"><div class="ch"><canvas id="cnAv" width="80" height="50"></canvas><div><div class="pag">Carnet EnCicla · nivel ${this.level()}</div><div class="cn">${esc(S.profile.name)}</div><div class="cr">${esc(top.name)}</div> <span class="chip">🏆 ${esc(RANGOS[rangoDe(S.xp)][0])}</span><div class="pag">${km} km · ${fmtInt(S.stats.bells || 0)} timbrazos · ${S.logros.length}/${LOGROS.length} logros</div></div></div><table class="rec"><tr><th>Oficio</th><th>Récord</th><th>Estrellas</th></tr>${rec}</table></div>`;
   },
   renderParts() {
@@ -115,7 +116,7 @@ const UI = JE.ui = {
     const el = $('#tab-parts'); el.innerHTML = h;
     const rb = $('[data-act=ranking]', el); if (rb) rb.onclick = () => this.ranking();
     const cv = $('#cnAv', el); if (cv) { const x = cv.getContext('2d'); x.imageSmoothingEnabled = false; x.fillStyle = '#143a6b'; x.fillRect(0, 0, 80, 50); x.fillStyle = '#5e9a1e'; x.fillRect(0, 40, 80, 10); Art.cover(x, 80, 50, 0); }
-    $('#bExp').onclick = () => this.exportSave(); $('#bImp').onclick = () => $('#fileIn').click();
+    $('#bExp').onclick = () => this.exportSave(); $('#bImp').onclick = () => this.importar();
     $('#bDel').onclick = () => this.confirm('¿Borrar todas tus partidas y progreso?', () => { Save.reset(); this.renderHome(); this.toast('Progreso borrado'); });
   },
   renderMas() {
@@ -143,7 +144,7 @@ const UI = JE.ui = {
   brief(roleId, turno, o = {}) {
     const r = ROLE[roleId], seed = o.seed != null ? o.seed : ((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
     const rng = new RNG(seed ^ 0x5bd1e995), nov = o.nov || (turno === 1 && !o.free && !o.reto ? NOVEDADES[0] : Season.pick(rng)), sea = Season.now(), wet = !!sea.wet && !o.reto && roleId !== 'carrera' && !(turno === 1 && !o.free);
-    this.mute = true; JE.briefing = true; let tmp; try { tmp = new MODE_CLASS[roleId](r, turno, { seed, nov, perks: o.free ? [] : Save.data.perks, free: o.free, zona: o.zona }); } finally { this.mute = false; JE.briefing = false; }   // solo para leer las metas: sin avisos
+    this.mute = true; JE.briefing = true; let tmp; try { tmp = new MODE_CLASS[roleId](r, turno, { seed, nov, perks: o.free || o.reto ? [] : Save.data.perks, free: o.free, zona: o.zona }); } finally { this.mute = false; JE.briefing = false; }   // solo para leer las metas: sin avisos
     const goals = tmp.goals.map(g => `<li class="${g.main ? 'main' : ''}"><b>${g.main ? '★' : '☆'}</b><span>${esc(g.txt)}${g.main ? ' <small style="color:var(--vd1)">(obligatoria)</small>' : ''}</span></li>`).join('');
     let h = `<div class="row" style="justify-content:space-between"><span class="pag">${roleId === 'carrera' ? 'CARRERA · NIVEL ' + turno : r.juego ? 'NIVEL ' + turno + ' · ' + esc(shiftName(roleId, turno)).toUpperCase() : o.reto ? 'RETO DEL DÍA' : o.free ? 'PRÁCTICA LIBRE' : esc(shiftName(roleId, turno)).toUpperCase()}</span><button class="btn sm gh" id="bBack">✕ Volver</button></div>`;
     h += `<div class="boxh">${esc(r.name)}</div>`;
@@ -153,7 +154,7 @@ const UI = JE.ui = {
     h += `<div class="howto">${r.how.map((t, i) => `<div><b>${i + 1}</b><span>${esc(t)}</span></div>`).join('')}</div>`;
     if (!o.free || roleId !== 'usuario') h += `<div class="pag" style="margin-top:12px">Metas ${roleId === 'carrera' ? 'de la carrera' : r.juego ? 'del juego' : 'del turno'}</div><ul class="goals">${goals}</ul>`;
     h += `<div class="nov"><b>Hoy: ${esc(nov.name)}</b> · ${esc(nov.desc)}</div>`;
-    if (!o.free && Save.data.perks.length) h += `<div class="perks">${Save.data.perks.map(p => `<span class="chip">${esc(PERKS[p].name)}</span>`).join('')}</div>`;
+    if (!o.free && !o.reto && Save.data.perks.length) h += `<div class="perks">${Save.data.perks.map(p => `<span class="chip">${esc(PERKS[p].name)}</span>`).join('')}</div>`;
     h += `<div class="row" style="margin-top:16px"><button class="btn pri" id="bGo" style="flex:1">▶ ${r.juego ? 'Jugar' : 'Empezar ' + (o.free ? 'práctica' : 'turno')}</button></div>`;
     $('#briefBody').innerHTML = h; this.go('sBrief');
     $('#bBack').onclick = () => this.go(o.reto ? 'sCover' : 'sHome');
@@ -175,7 +176,7 @@ const UI = JE.ui = {
     if (prog.unlocks.length) h += `<div class="paper" style="margin:10px 0"><div class="t">¡Ascenso!</div><p style="margin:6px 0 0">Desbloqueaste: ${prog.unlocks.map(esc).join(', ')}</p></div>`;
     if (prog.logros && prog.logros.length) h += `<div class="logros" style="margin:10px 0">${prog.logros.map(l => `<div class="logro ok nuevo"><img class="px" src="${Art.iconURL(l.icon, 2)}" alt=""><b>🏅 ${esc(l.name)}</b><small>${esc(l.desc)}</small></div>`).join('')}</div>`;
     if (prog.logros && prog.logros.length) { const gifts = []; for (const k in COSMETIC_REQ) for (const i in COSMETIC_REQ[k]) if (prog.logros.some(l => l.id === COSMETIC_REQ[k][i][0])) gifts.push(COSMETIC_REQ[k][i][1]); if (gifts.length) h += `<p class="m" style="margin:4px 0 10px">🎁 Nueva ropa para tu ciclista: <b>${gifts.map(esc).join(', ')}</b> (en Mi ciclista).</p>`; }
-    if (prog.lost) h += `<p class="m">Perdiste tus mejoras activas (roguelite). ¡A empezar de nuevo!</p>`;
+    if (prog.lost) h += `<p class="m">Perdiste tus mejoras activas (así es el turno sorpresa). ¡A empezar de nuevo!</p>`;
     if (prog.perkOpts) h += `<div class="pag" style="margin-top:12px">Elige una mejora para tus próximos turnos</div><div class="perkcards">${prog.perkOpts.map(p => `<button class="perkcard" data-perk="${p}"><img class="px" src="${Art.iconURL(PERKS[p].icon, 2)}" alt=""><b>${esc(PERKS[p].name)}</b><span class="m">${esc(PERKS[p].desc)}</span></button>`).join('')}</div>`;
     const nextOk = !meta.free && !meta.reto && !isMulti(meta.roleId) && meta.turno < nShifts(meta.roleId) && this.turnoOk(r, meta.turno + 1);
     h += `<div class="col" style="display:flex;flex-direction:column;gap:12px;margin-top:14px">`;
@@ -197,8 +198,14 @@ const UI = JE.ui = {
   code(meta) { return ROLE[meta.roleId].n + '-' + meta.turno + '-' + (meta.seed >>> 0).toString(36).toUpperCase(); },
   parseCode(c) { const m = String(c).trim().toUpperCase().match(/^(\d{1,2})-(\d)-([0-9A-Z]+)$/); if (!m) return null; const r = ROLES[+m[1] - 1], t = +m[2]; if (!r || t < 1 || t > nShifts(r.id)) return null; return { roleId: r.id, turno: t, seed: parseInt(m[3], 36) >>> 0 }; },
   reto() {
-    const seed = todaySeed(), av = ROLES.filter(r => this.unlocked(r)), r = av[seed % av.length], t = Math.min(nShifts(r.id), this.turnoOk(r, 2) ? 2 : 1);
-    const rng = new RNG(seed); this.brief(r.id, t, { reto: true, seed, nov: rng.pick(NOVEDADES) });
+    /* el mismo para todos: el oficio, el turno y la novedad salen solo de la fecha, y se juega sin las mejoras propias */
+    const seed = todaySeed(), av = ROLES.filter(r => r.n <= 12 && !r.juego && r.id !== 'carrera' && !isMulti(r.id)), g = new RNG(seed ^ 0x2f6e), r = av[g.i(0, av.length - 1)], t = g.i(1, Math.min(2, nShifts(r.id)));
+    this.brief(r.id, t, { reto: true, seed, nov: this.retoNov(seed) });
+  },
+  /* la novedad de un reto: si la semilla es una fecha (el reto del día), la ciclovía solo sale el día que la hay */
+  retoNov(seed) {
+    const s = String(seed), d = /^20\d\d(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])$/.test(s) ? new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6)) : null;
+    return new RNG(seed).pick(d && !Cal.ciclovia(d) ? NOVEDADES.filter(n => n.id !== 'ciclovia') : NOVEDADES);
   },
   multi() {
     const net = Net.supported();
@@ -207,21 +214,21 @@ const UI = JE.ui = {
     ${net ? '<div class="row"><button class="btn pri" id="nHost">Crear sala</button><button class="btn" id="nJoin">Unirme</button></div><div id="nBox" style="margin-top:10px"></div>' : '<p class="m">Este navegador no permite salas (WebRTC).</p>'}
     <div class="squig"></div><p class="m"><b>Reto con código</b> (sin internet): todos juegan las mismas condiciones y comparan puntos.</p>
     <input class="txtin" id="codeIn" placeholder="Ej: 2-1-K3F9QZ" maxlength="16" autocomplete="off"><div class="col"><button class="btn" id="bCode">Jugar ese código</button><button class="btn gh" id="mClose">Cerrar</button></div>`, () => {
-      $('#bCode').onclick = () => { const p = this.parseCode($('#codeIn').value); if (!p) return this.toast('Código no válido'); if (!this.unlocked(ROLE[p.roleId])) return this.toast('Aún no tienes ese oficio'); this.closeModal(); this.brief(p.roleId, p.turno, { reto: true, seed: p.seed, nov: new RNG(p.seed).pick(NOVEDADES) }); };
+      $('#bCode').onclick = () => { const p = this.parseCode($('#codeIn').value); if (!p) return this.toast('Código no válido'); this.closeModal(); this.brief(p.roleId, p.turno, { reto: true, seed: p.seed, nov: this.retoNov(p.seed) }); };
       if (!net) return;
       const box = $('#nBox'); this.netRoster = null; this.netPlayers = {};
       Net.onstatus = s => { const st = $('#nStat'); if (st) st.textContent = { open: '¡Conectados!', failed: 'No se pudo conectar. Intenten en la misma red Wi-Fi.', disconnected: 'Conexión perdida', closed: 'Conexión cerrada', waiting: 'Esperando…' }[s] || s; if (Net.role === 'host') this.renderLobby(); };
       Net.onmsg = m => this.netLobbyMsg(m);
       $('#nHost').onclick = () => { Net.reset(); Net.role = 'host'; this.netPlayers = {}; this.renderLobby(); };
       $('#nJoin').onclick = () => {
-        box.innerHTML = '<p class="pag">Escanea el QR de la sala o pega su código</p>' + (QR.canScan() ? '<div class="col"><button class="btn amb" id="nScan">📷 Escanear QR</button></div>' : '') + '<textarea class="txtin" rows="3" id="nOff" style="font-size:11px;margin-top:8px" placeholder="JE1o…"></textarea><div class="col"><button class="btn pri" id="nAnsB">Generar respuesta</button></div>';
+        box.innerHTML = '<p class="pag">Escanea el QR de la sala o pega su código</p>' + (QR.canScan() ? '<div class="col"><button class="btn amb" id="nScan">📷 Escanear QR</button></div>' : '') + '<textarea class="txtin" rows="3" id="nOff" style="font-size:12px;margin-top:8px" placeholder="JE1o…"></textarea><div class="col"><button class="btn pri" id="nAnsB">Generar respuesta</button></div>';
         const gen = async txt => { try { box.innerHTML = '<p class="m">Generando respuesta…</p>'; const code = await Net.join(txt); box.innerHTML = this.codeUI('Muestra este QR (o envía la respuesta) a quien creó la sala', code, '<p class="m" id="nStat">Esperando que conecte…</p><div id="nRoster"></div>'); this.bindCode(code); } catch (e) { box.innerHTML = '<p class="m">' + esc(e.message) + '</p>'; } };
         $('#nAnsB').onclick = () => gen($('#nOff').value);
         const sc = $('#nScan'); if (sc) sc.onclick = () => QR.startScan(t => gen(t), e => this.toast(e));
       };
     });
   },
-  codeUI(title, code, next) { return `<p class="pag">${title}</p><div class="qrbox" id="nQR"></div><textarea class="txtin" rows="2" readonly id="nCode" style="font-size:10px">${esc(code)}</textarea><div class="row" style="margin:8px 0"><button class="btn sm" id="nCopy">Copiar</button><button class="btn sm" id="nShare">Compartir</button></div>${next}`; },
+  codeUI(title, code, next) { return `<p class="pag">${title}</p><div class="qrbox" id="nQR"></div><textarea class="txtin" rows="2" readonly id="nCode" style="font-size:12px">${esc(code)}</textarea><div class="row" style="margin:8px 0"><button class="btn sm" id="nCopy">Copiar</button><button class="btn sm" id="nShare">Compartir</button></div>${next}`; },
   bindCode(code) {
     try { const q = $('#nQR'); if (q) q.appendChild(QR.canvas(code, 3, 3)); } catch (e) { }
     $('#nCopy').onclick = () => { const t = $('#nCode'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(() => this.toast('Código copiado ✓')).catch(() => { document.execCommand('copy'); this.toast('Código copiado ✓'); }); };
@@ -237,7 +244,7 @@ const UI = JE.ui = {
       <div id="nInv"></div><div class="col">${canInv ? '<button class="btn" id="nInvite">+ Invitar jugador</button>' : ''}<button class="btn pri" id="nStart" ${ready ? '' : 'disabled'}>🏁 Carrera de postales</button><button class="btn amb" id="nCoop" ${ready ? '' : 'disabled'}>🤝 Turno en equipo</button></div><p class="m" style="font-size:13px">En equipo: tú diriges desde Monitoreo y tus amigos manejan los camiones.</p><p class="m" id="nStat"></p>`;
     const inv = $('#nInvite'); if (inv) inv.onclick = async () => {
       this._lobbyBusy = true; $('#nInv').innerHTML = '<p class="m">Preparando invitación…</p>';
-      try { const code = await Net.host(); $('#nInv').innerHTML = this.codeUI('Invitación ' + Net.peers.length + ': que tu amigo escanee este QR', code, '<p class="pag">Luego escanea o pega su respuesta</p>' + (QR.canScan() ? '<div class="col"><button class="btn amb" id="nScanA">📷 Escanear respuesta</button></div>' : '') + '<textarea class="txtin" rows="2" id="nAns" style="font-size:10px" placeholder="JE1a…"></textarea><div class="col"><button class="btn pri" id="nGo">Conectar</button></div>'); this.bindCode(code);
+      try { const code = await Net.host(); $('#nInv').innerHTML = this.codeUI('Invitación ' + Net.peers.length + ': que tu amigo escanee este QR', code, '<p class="pag">Luego escanea o pega su respuesta</p>' + (QR.canScan() ? '<div class="col"><button class="btn amb" id="nScanA">📷 Escanear respuesta</button></div>' : '') + '<textarea class="txtin" rows="2" id="nAns" style="font-size:12px" placeholder="JE1a…"></textarea><div class="col"><button class="btn pri" id="nGo">Conectar</button></div>'); this.bindCode(code);
         const acc = async t => { try { await Net.accept(t); this._lobbyBusy = false; this.toast('Conectando…'); setTimeout(() => this.renderLobby(), 300); } catch (e) { this.toast(e.message); } };
         $('#nGo').onclick = () => acc($('#nAns').value); const sa = $('#nScanA'); if (sa) sa.onclick = () => QR.startScan(t => acc(t), e => this.toast(e));
       } catch (e) { this._lobbyBusy = false; $('#nInv').innerHTML = '<p class="m">No se pudo crear la invitación: ' + esc(e.message) + '</p>'; }
@@ -275,7 +282,7 @@ const UI = JE.ui = {
     <div><b>2</b><span><b>Ciclorrutas verdes:</b> son más rápidas y seguras. Evita los carros: ¡usa el timbre!</span></div>
     <div><b>3</b><span><b>Minimapa:</b> tócalo para ver la vista general del valle.</span></div>
     <div><b>4</b><span><b>Turnos:</b> cada oficio tiene entre 1 y 3 turnos; cada turno tiene 3 metas. La primera es obligatoria. Gana estrellas para ascender.</span></div>
-    <div><b>5</b><span><b>Mejoras:</b> al aprobar eliges una; si fallas un turno, las pierdes (roguelite).</span></div>
+    <div><b>5</b><span><b>Mejoras:</b> al aprobar eliges una; si fallas un turno, las pierdes.</span></div>
     <div><b>6</b><span><b>Ritmo tranquilo</b> en Más: más tiempo para niños y abuelos.</span></div></div><div class="col"><button class="btn pri" id="mClose">¡Listo!</button></div>`);
   },
   credits() {
@@ -286,7 +293,7 @@ const UI = JE.ui = {
     const P = Save.data.profile;
     const S = Save.data, req = (key, i) => (COSMETIC_REQ[key] || {})[i], price = (key, i) => (SHOP[key] || {})[i];
     const locked = (key, i) => { if (JE.debugUnlock) return false; const r = req(key, i), p = price(key, i); return (r && !S.logros.includes(r[0])) || (p && !S.owned.includes(key + i)); };   /* ronda 3.0: «todo liberado» abre también la tienda */
-    const sw = (arr, key) => `<div class="swatches">${arr.map((c, i) => { const r = req(key, i), p = price(key, i), lk = locked(key, i), em = key === 'bell'; return `<button data-k="${key}" data-i="${i}" class="${(P[key] | 0) === i ? 'on' : ''} ${lk ? (p ? 'buy' : 'lock') : ''} ${em ? 'em' : ''}" style="background:${em ? '#143a6b' : c}" aria-label="${esc((r || p || [0, key + ' ' + (i + 1)])[1])}">${em ? c : ''}${lk ? (p ? '<small>🍃' + p[0] + '</small>' : '🔒') : r ? '★' : ''}</button>`; }).join('')}</div>`;
+    const sw = (arr, key) => `<div class="swatches">${arr.map((c, i) => { const r = req(key, i), p = price(key, i), lk = locked(key, i), em = key === 'bell'; return `<button data-k="${key}" data-i="${i}" class="${(P[key] | 0) === i ? 'on' : ''} ${lk ? (p ? 'buy' : 'lock') : ''} ${em ? 'em' : ''}" style="background:${em ? '#143a6b' : c}" aria-label="${esc((r || p || [0, (PARTE_ES[key] || 'Opción') + ' ' + (i + 1)])[1])}">${em ? c : ''}${lk ? (p ? '<small>🍃' + p[0] + '</small>' : '🔒') : r ? '★' : ''}</button>`; }).join('')}</div>`;
     this.modal(`<h2>Mi ciclista</h2><canvas id="avPrev" width="80" height="50"></canvas><p class="pag">Nombre</p><input class="txtin" id="avName" maxlength="16" value="${esc(P.name)}">
       <p class="pag">Piel</p>${sw(SKINS, 'skin')}<p class="pag">Camiseta</p>${sw(SHIRTS, 'shirt')}<p class="pag">Casco</p>${sw(HELMETS, 'helmet')}
       <div class="paper" style="margin:14px 0 4px"><div class="t">Tienda · <span id="avHojas"></span></div><p style="margin:4px 0 0;font-size:13px">Las hojas verdes se ganan pedaleando como Usuario y con las estrellas de cada turno. Lo que tiene precio se compra con dos toques.</p></div>
@@ -316,7 +323,7 @@ const UI = JE.ui = {
     const txt = Save.exportText(), d = new Date(), name = 'juega-encicla-partidas-' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.json';
     const blob = new Blob([txt], { type: 'application/json' });
     if (window.Capacitor) { // en la app Android: copiar el respaldo (las descargas blob no existen en el WebView)
-      this.modal(`<h2>Exportar partidas</h2><p class="m">Copia este texto y guárdalo (notas, correo o WhatsApp). Para recuperarlo usa Importar con un archivo .json.</p><textarea class="txtin" id="expTxt" rows="7" readonly style="font-size:11px">${esc(txt)}</textarea><div class="col"><button class="btn pri" id="bCopy">Copiar</button><button class="btn gh" id="mClose">Cerrar</button></div>`, () => {
+      this.modal(`<h2>Exportar partidas</h2><p class="m">Copia este texto y guárdalo (notas, correo o WhatsApp). Para recuperarlo, toca Importar y pégalo ahí.</p><textarea class="txtin" id="expTxt" rows="7" readonly style="font-size:12px">${esc(txt)}</textarea><div class="col"><button class="btn pri" id="bCopy">Copiar</button><button class="btn gh" id="mClose">Cerrar</button></div>`, () => {
         $('#bCopy').onclick = () => { const t = $('#expTxt'); t.select(); (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => this.toast('Copiado ✓')).catch(() => { document.execCommand('copy'); this.toast('Copiado ✓'); }); };
       }); return;
     }
@@ -327,6 +334,13 @@ const UI = JE.ui = {
     this.download(blob, name);
   },
   download(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); this.toast('Partidas exportadas: ' + name); },
+  /* importar: pegando el texto (lo que da Exportar en la app) o con el archivo */
+  importar() {
+    this.modal(`<h2>Importar partidas</h2><p class="m">Pega el texto que copiaste al exportar, o elige el archivo. Reemplaza la partida de este aparato.</p><textarea class="txtin" id="impTxt" rows="6" placeholder="Pega aquí el texto" style="font-size:12px"></textarea><div class="col"><button class="btn pri" id="impOk">Importar el texto</button><button class="btn" id="impF">Elegir un archivo</button><button class="btn gh" id="mClose">Cerrar</button></div>`, () => {
+      $('#impF').onclick = () => { this.closeModal(); $('#fileIn').click(); };
+      $('#impOk').onclick = () => { const t = $('#impTxt').value.trim(); if (!t) return this.toast('Pega primero el texto de la partida'); try { Save.importText(t); this.closeModal(); this.toast('Partidas importadas ✓'); this.renderHome(); } catch (err) { this.toast('No se pudo importar: ' + err.message); } };
+    });
+  },
   importFile(e) {
     const f = e.target.files && e.target.files[0]; if (!f) return; const rd = new FileReader();
     rd.onload = () => { try { Save.importText(rd.result); this.toast('Partidas importadas ✓'); this.renderHome(); } catch (err) { this.toast('No se pudo importar: ' + err.message); } e.target.value = ''; };
@@ -357,7 +371,7 @@ const Game = JE.game = {
   mode: null, meta: null, paused: false, raf: 0, last: 0, _vk: '', hudKey: '', actKey: '', goalT: 0,
   start(roleId, turno, o) {
     const role = ROLE[roleId];
-    this.mode = new MODE_CLASS[roleId](role, turno, { seed: o.seed, nov: o.nov, perks: o.free || isMulti(roleId) || role.juego ? [] : Save.data.perks.slice(), free: o.free, reto: o.reto, net: o.net, oppName: o.oppName, oppShirt: o.oppShirt, players: o.players, wet: o.wet, driver: o.driver, zona: o.zona, bici: o.bici, comp: o.comp, n: o.n });
+    this.mode = new MODE_CLASS[roleId](role, turno, { seed: o.seed, nov: o.nov, perks: o.free || o.reto || isMulti(roleId) || role.juego ? [] : Save.data.perks.slice(), free: o.free, reto: o.reto, net: o.net, oppName: o.oppName, oppShirt: o.oppShirt, players: o.players, wet: o.wet, driver: o.driver, zona: o.zona, bici: o.bici, fecha: o.fecha, comp: o.comp, n: o.n });
     this.meta = { roleId, turno, free: !!o.free, reto: !!o.reto, net: !!o.net, seed: o.seed, nov: o.nov, dur: 0 };
     this.hintsOn = Save.data.settings.hints !== false && (roleId === 'carrera' ? !Save.data.history.some(h => h.m === 'carrera') : !(UI.stars(roleId)[0] > 0));
     UI.go('sGame'); $('#toast').classList.remove('on'); View.resize(); this._vk = ''; this.applyView();
@@ -447,7 +461,7 @@ const Game = JE.game = {
   },
   pause() {
     if (!this.mode) return; const net = !!this.meta.net; this.paused = !net; if (!net) Snd.music(false); const map = !!this.mode.ride;   // en red el juego no se detiene
-    UI.modal(`<h2>${net ? 'Menú' : 'Pausa'}</h2><p class="m">${esc(ROLE[this.mode.id].name)} · ${net ? 'en red: el juego sigue corriendo' : (this.meta.free ? 'práctica' : 'turno ' + this.meta.turno) + ' · ' + esc(this.mode.nov.name)}</p>${(this.mode.sub || this.mode).coach ? `<p class="m" style="font-size:14px">💡 ${esc((this.mode.sub || this.mode).coach)}</p>` : ''}<div class="col"><button class="btn pri" id="pGo">▶ Continuar</button>${map ? '<button class="btn" id="pMap">Vista general</button>' : ''}${net ? '' : '<button class="btn" id="pRe">↻ Reiniciar</button>'}<button class="btn" id="pSnd">Sonido: ${Save.data.settings.sfx ? 'sí' : 'no'}</button><button class="btn gh" id="pEnd">${this.meta.free ? 'Terminar práctica' : 'Salir del turno'}</button></div>`, () => {
+    UI.modal(`<h2>${net ? 'Menú' : 'Pausa'}</h2><p class="m">${esc(ROLE[this.mode.id].name)} · ${net ? 'en red: el juego sigue corriendo' : (this.meta.free ? this.mode.id === 'usuario' ? 'modo libre' : 'práctica' : 'turno ' + this.meta.turno) + ' · ' + esc(this.mode.nov.name)}</p>${(this.mode.sub || this.mode).coach ? `<p class="m" style="font-size:14px">💡 ${esc((this.mode.sub || this.mode).coach)}</p>` : ''}<div class="col pz"><button class="btn pri" id="pGo">▶ Continuar</button>${map ? '<button class="btn" id="pMap">Vista general</button>' : ''}${net ? '' : '<button class="btn" id="pRe">↻ Reiniciar</button>'}<button class="btn" id="pSnd">Sonido: ${Save.data.settings.sfx ? 'sí' : 'no'}</button><button class="btn gh" id="pEnd">${this.meta.free ? this.mode.id === 'usuario' ? 'Terminar el paseo' : 'Terminar práctica' : 'Salir del turno'}</button></div>`, () => {
       $('#pGo').onclick = () => this.resume();
       if (map) $('#pMap').onclick = () => { this.mode.ride.big = true; this.resume(); };
       if (!net) $('#pRe').onclick = () => { UI.closeModal(); const m = this.meta; this.stop(); Game.start(m.roleId, m.turno, { free: m.free, reto: m.reto, seed: m.reto ? m.seed : ((Date.now() ^ 0x9e3779b9) >>> 0), nov: m.nov }); };

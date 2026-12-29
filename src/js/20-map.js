@@ -66,7 +66,7 @@ const CityMap = JE.map = {
   },
   /* ---------- carga ---------- */
   async load() {
-    const bin = atob(VALLE_BIN), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+    const u8 = deB64(VALLE_BIN);
     const nT = MW * MH, nE = VM.eW * VM.eH, nM = VM.mW * VM.mH, nB = VM.barrios ? nM * 2 : 0, nH = VM.hg ? nM : 0, nL = VM.lt ? nM : 0, size = nT + nE * 2 + nM * 2 + nB + nH + nL;
     let raw = null;
     if (window.DecompressionStream) { try { raw = new Uint8Array(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); } catch (e) { raw = null; } }
@@ -79,14 +79,14 @@ const CityMap = JE.map = {
     const o2 = nT + nE * 2 + nM * 2 + nB; if (nH) this.hg = raw.slice(o2, o2 + nH); if (nL) this.lt = raw.slice(o2 + nH, o2 + nH + nL);   // pisos del edificio más alto y área mediana de los lotes (×4 m²) por celda de 8 casillas
     // vías como vectores (cada calle con su forma y su nombre)
     if (typeof VIAS_BIN === 'string' && VIAS_BIN && VM.viasB) {
-      const vb = atob(VIAS_BIN), v8 = new Uint8Array(vb.length); for (let i = 0; i < vb.length; i++) v8[i] = vb.charCodeAt(i); let vr = null;
+      const v8 = deB64(VIAS_BIN); let vr = null;
       if (window.DecompressionStream) { try { vr = new Uint8Array(await new Response(new Blob([v8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); } catch (e) { vr = null; } }
       if (!vr || vr.length < VM.viasB) vr = inflateRaw(v8, VM.viasB);
       this.vias = this.parseVias(vr);
     }
     // sitios reales: universidades, colegios, alcaldías, hospitales, iglesias… con sus edificios reales (22-sitios.js)
     if (typeof SITIOS_BIN === 'string' && SITIOS_BIN && typeof SITIOS_META === 'object' && SITIOS_META) {
-      const sb = atob(SITIOS_BIN), s8 = new Uint8Array(sb.length); for (let i = 0; i < sb.length; i++) s8[i] = sb.charCodeAt(i); let sr = null;
+      const s8 = deB64(SITIOS_BIN); let sr = null;
       if (window.DecompressionStream) { try { sr = new Uint8Array(await new Response(new Blob([s8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()); } catch (e) { sr = null; } }
       if (!sr || sr.length < SITIOS_META.raw) sr = inflateRaw(s8, SITIOS_META.raw);
       try { this.sit = this.parseSitios(sr); } catch (e) { this.sit = null; console.warn('sitios', e); }
@@ -128,11 +128,12 @@ const CityMap = JE.map = {
   },
   /* manchones de agua de 1 a 4 casillas en plena ciudad (restos de polígonos chicos): pasan a lo que los rodea; los de parques y monte quedan (son lagos) */
   limpiaManchones() {
-    const t = this.t, W = MW, H = MH, vis = new Uint8Array(W * H), D4 = [1, -1, W, -W]; let n = 0;
-    for (let i = W; i < W * (H - 1); i++) {
-      if (t[i] !== TT.WATER || vis[i]) continue; const comp = [i]; vis[i] = 1;
-      for (let q = 0; q < comp.length && comp.length <= 4; q++) for (const d of D4) { const j = comp[q] + d; if (!vis[j] && t[j] === TT.WATER) { vis[j] = 1; comp.push(j); } }
-      if (comp.length > 4 || comp.some(k => this.rioSet && this.rioSet.has(k))) continue;   // el cauce del río no se toca
+    const t = this.t, W = MW, H = MH, vis = new Uint8Array(W * H), D4 = [1, -1, W, -W], AG = TT.WATER, buf = new Int32Array(9), fin = W * (H - 1); let n = 0;
+    for (let i = W; i < fin; i++) {
+      if (t[i] !== AG || vis[i]) continue; let m = 1; buf[0] = i; vis[i] = 1;
+      for (let q = 0; q < m && m <= 4; q++) for (let e = 0; e < 4; e++) { const j = buf[q] + D4[e]; if (!vis[j] && t[j] === AG) { vis[j] = 1; buf[m++] = j; } }
+      if (m > 4) continue; const comp = Array.from(buf.subarray(0, m));
+      if ( comp.some(k => this.rioSet && this.rioSet.has(k))) continue;   // el cauce del río no se toca
       const cnt = new Map(); let verde = false;
       for (const k of comp) for (const d of [1, -1, W, -W, W + 1, W - 1, -W + 1, -W - 1]) { const v = t[k + d]; if (v === TT.WATER) continue; if (v === TT.GRASS || v === TT.MOUNT || v === TT.PLAZA || v === TT.LAND || v === TT.CANAL || v === TT.BRIDGE) verde = true; cnt.set(v, (cnt.get(v) || 0) + 1); }
       if (verde || !cnt.size || this.lid.has(comp[0])) continue;
@@ -221,8 +222,12 @@ const CityMap = JE.map = {
     const CT = this._ct || (this._ct = (() => {
       const m = new Uint8Array(MW * MH), d = LM.depot, cx0 = Math.round(d.x + d.w / 2), cy0 = Math.round(d.y + d.h / 2); let seed = -1;
       for (let r = 0; r < 160 && seed < 0; r++) for (let dy = -r; dy <= r && seed < 0; dy++) for (let dx = -r; dx <= r; dx++) if ((Math.abs(dx) === r || Math.abs(dy) === r) && (this.get(cx0 + dx, cy0 + dy) === TT.AVE || this.get(cx0 + dx, cy0 + dy) === TT.AUTO)) { seed = (cy0 + dy) * MW + cx0 + dx; break; }   // la avenida o autopista más cercana a Casa EnCicla
-      if (seed < 0) return null; const q = [seed]; m[seed] = 1;
-      for (let i = 0; i < q.length; i++) { const k = q[i], x = k % MW, y = (k / MW) | 0; for (let e = 0; e < 4; e++) { const nx = x + (e === 0 ? 1 : e === 1 ? -1 : 0), ny = y + (e === 2 ? 1 : e === 3 ? -1 : 0); if (nx < 0 || ny < 0 || nx >= MW || ny >= MH) continue; const n = ny * MW + nx; if (m[n] || !TRUCK_OK[this.t[n]]) continue; m[n] = 1; q.push(n); } }
+      if (seed < 0) return null; const t = this.t, W = MW, F = W * (MH - 1); let q = new Int32Array(1 << 16), fin = 1; q[0] = seed; m[seed] = 1;
+      for (let i = 0; i < fin; i++) {
+        const k = q[i], x = k % W; if (fin + 4 > q.length) { const g = new Int32Array(q.length * 2); g.set(q); q = g; }
+        if (x < W - 1 && !m[k + 1] && TRUCK_OK[t[k + 1]]) { m[k + 1] = 1; q[fin++] = k + 1; } if (x > 0 && !m[k - 1] && TRUCK_OK[t[k - 1]]) { m[k - 1] = 1; q[fin++] = k - 1; }
+        if (k < F && !m[k + W] && TRUCK_OK[t[k + W]]) { m[k + W] = 1; q[fin++] = k + W; } if (k >= W && !m[k - W] && TRUCK_OK[t[k - W]]) { m[k - W] = 1; q[fin++] = k - W; }
+      }
       return m; })());
     const camion = (sx, sy) => !CT || CT[sy * MW + sx] === 1;
     const conecta = (sx, sy) => { const k0 = sy * MW + sx; if (CN[k0]) return CN[k0] === 1; const seen = [k0], set = new Set(seen); let ok = false;
@@ -313,13 +318,13 @@ const CityMap = JE.map = {
     }
   },
   buildMini() {
-    const K = this.miniK, w = Math.ceil(MW / K), h = Math.ceil(MH / K), rank = [1, 0, 2, 3, 6, 7, 5, 8, 4, 3, 2, 6, 9, 2, 8, 7, 4];   // qué gana al reducir 2x2
+    const t = this.t, K = this.miniK, w = Math.ceil(MW / K), h = Math.ceil(MH / K), rank = [1, 0, 2, 3, 6, 7, 5, 8, 4, 3, 2, 6, 9, 2, 8, 7, 4];   // qué gana al reducir 2x2
     const cols = MINI_COL.map(c => parseInt(c.slice(1), 16));
     this.mini = Art.mk(w, h, c => {
       const img = c.createImageData(w, h), d = img.data;
       for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-        let v = this.get(x * K, y * K), r = rank[v];
-        for (let j = 0; j < K; j++) for (let i = 0; i < K; i++) { const u = this.get(x * K + i, y * K + j); if (rank[u] > r) { r = rank[u]; v = u; } }
+        let v = t[y * K * MW + x * K], r = rank[v];
+        for (let j = 0; j < K; j++) for (let i = 0; i < K; i++) { const u = x * K + i >= MW || y * K + j >= MH ? TT.MOUNT : t[(y * K + j) * MW + x * K + i]; if (rank[u] > r) { r = rank[u]; v = u; } }
         const col = cols[v], e = this.elevT(x * K, y * K), sh = clamp(1 + (this.elevT(x * K - 4, y * K - 4) - e) * .006, .7, 1.25), o = (y * w + x) * 4;
         d[o] = clamp((col >> 16) * sh, 0, 255); d[o + 1] = clamp((col >> 8 & 255) * sh, 0, 255); d[o + 2] = clamp((col & 255) * sh, 0, 255); d[o + 3] = 255;
       }

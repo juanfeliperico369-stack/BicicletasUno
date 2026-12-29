@@ -51,7 +51,7 @@
   V.actual = () => 'cenital'; V.esPersp = () => false; V.esMaqueta = () => false;
   V.siguiente = () => Unica.siguiente(); V.togglePop = () => { Unica.siguiente(); }; V.pintarPop = () => { }; V.cerrarPop = () => { };
   /* el 🎥 dice lo que hace ahora */
-  const barra0 = Cam.barra; Cam.barra = function () { const r = barra0.apply(this, arguments), b = document.querySelector('#camBar [data-cam="ang"]'); if (b) { const t = 'Cámara cenital ' + ZOOMS[Unica.actual()][2] + ': toca para acercar o alejar'; if (b.title !== t) { b.title = t; b.setAttribute('aria-label', t); } } return r; };
+  const barra0 = Cam.barra; Cam.barra = function () { const r = barra0.apply(this, arguments), b = document.querySelector('#camBar [data-cam="ang"]'); if (b) { const t = 'Cámara ' + ZOOMS[Unica.actual()][2] + ': toca para acercar o alejar'; if (b.title !== t) { b.title = t; b.setAttribute('aria-label', t); } } return r; };
   const start0 = Game.start; Game.start = function () { aCenital(); return start0.apply(this, arguments); };
   const tick0 = Cam.tick;
   Cam.tick = function (R, dt) {

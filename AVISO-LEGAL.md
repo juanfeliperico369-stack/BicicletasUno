@@ -11,5 +11,8 @@
 - **Las marcas ajenas:** EnCicla, Metro de Medellín, Metrocable, Metroplús, Cívica y Cultura Metro son marcas y signos de sus titulares. Este proyecto **no está afiliado** a ellos ni cuenta con su respaldo, y no reclama ningún derecho sobre esas marcas.
 - **Los datos y componentes de terceros:**
   - los mapas usan datos de © colaboradores de OpenStreetMap (ODbL), vía Overture Maps Foundation, y el relieve SRTM (dominio público);
+  - el mapa 3D usa **three.js** (licencia MIT, © 2010-2024 three.js authors); su aviso de licencia se conserva dentro del archivo;
+  - parte del arte, los textos y el código se hizo con herramientas de inteligencia artificial, dirigidas y revisadas por el autor;
+  - las letras Sansita, Sansita Swashed, Asap (Omnibus-Type) y Shantell Sans (Shantell Martin y Arrow Type) son de licencia abierta SIL OFL 1.1; los créditos y la licencia están en `src/assets/LETRAS-OFL.txt`. Los íconos (`tools/iconos.py`) y la portada son dibujos propios;
   - las skills y plugins de terceros (`.claude/`, `.agents/`) conservan sus licencias y sus autores.
 - **Contacto para licencias:** a través de la cuenta de GitHub del autor.

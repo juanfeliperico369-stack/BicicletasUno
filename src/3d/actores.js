@@ -1,4 +1,4 @@
-/* EnCicla 3D · lo que se mueve en el mapa, en 3D. Cada cuadro se lee del juego (Ride: sus listas, en px del mapa de EnCicla) y
+/* El mapa 3D · lo que se mueve en el mapa, en 3D. Cada cuadro se lee del juego (Ride: sus listas, en px del mapa de EnCicla) y
    se pone en el valle con los modelos de Run City. El juego no cambia: aquí solo se mira y se dibuja.
    - Tú: el cuerpo articulado de Run City (comun/modelos/personaje.js) con tu ropa de EnCicla (Art.me: piel, camisa, pantalón,
      casco y pelo) en tu vehículo de EnCicla: la bici verde, la eléctrica, el patinete, el monopatín, la tabla, los patines, a pie
@@ -230,7 +230,7 @@ export class Actores {
   /* la altura del suelo en un punto del mapa de EnCicla (en la calle; o en el puente si va arriba) */
   /* lo que cae en un sector aún sin armar (lejos) toma la altura del jugador: así nada queda 1 400 m bajo el valle */
   y(x, zv, arriba = false) { const h = this.m3.suelo(x, zv, arriba); return Number.isFinite(h) ? h : this.jugY != null ? this.jugY : 0; }
-  _err(k, e) { if (this.errores.has(k)) return; this.errores.add(k); try { (JE.errors || []).push('EnCicla 3D · ' + k + ': ' + e.message); } catch { } console.warn('EnCicla 3D · ' + k, e); }
+  _err(k, e) { if (this.errores.has(k)) return; this.errores.add(k); try { (JE.errors || []).push('mapa 3D · ' + k + ': ' + e.message); } catch { } console.warn('Mapa 3D · ' + k, e); }
 
   /* ---------- tú ---------- */
   /* el color del cuadro de tu vehículo, como en EnCicla (99o): la bici del préstamo es verde y la tuya del color que elegiste */
@@ -349,6 +349,8 @@ export class Actores {
       const q = T.trail[T.trail.length - 14], side = q.a + Math.PI / 2, off = 7 * (typeof WK !== 'undefined' ? WK : 1);
       this._otro('tutor', { x: q.x - Math.cos(side) * off, y: q.y - Math.sin(side) * off, a: q.a }, dt, { camisa: T.role !== 'usuario' ? '#0e2d55' : (T.C && T.C[5]) || '#ffc93c', casco: '#ffffff', pintura: '#7ab800' });
     }
+    const G = typeof Guia !== 'undefined' && R.mode === (typeof Game !== 'undefined' && Game.mode) && !R.mode.sub ? Guia.pos : null;   /* la guía de las estaciones, que rueda adelante */
+    if (G && cerca(G.x, G.y, alc)) this._otro('guia', G, dt, { camisa: '#0e2d55', piel: '#c68a5c', casco: '#ffffff', pintura: '#7ab800' });
     for (const n of R.npcB || []) { if (!cerca(n.x, n.y, alc)) continue; const [x, zv] = aValle(n.x, n.y); this.ciclistas.poner(x, this.y(x, zv), -zv, giroDe(n.a != null ? n.a : Math.atan2(n.vy || 0, n.vx || 1)), K.bike * this.escalaGente, n.shirt || n.col || '#ff8fc7'); }
     const red = typeof Net !== 'undefined' && Net.peers ? Net.peers : null;
     if (red) for (const [id, o] of Object.entries(red)) { if (!o || o.x == null || !cerca(o.x, o.y, alc)) continue; this._otro('red' + id, o, dt, { camisa: o.shirt || '#56c7ff', casco: '#ffffff', pintura: '#7ab800' }); }

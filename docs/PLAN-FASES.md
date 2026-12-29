@@ -1,14 +1,14 @@
-# Juega EnCicla y EnCicla 3D · el plan por fases (20‑dic‑2026)
+# Juega EnCicla · el plan por fases (20‑dic‑2026)
 
 > Lo dejó el Claude central (el motor) por pedido del autor: **esta sección se encarga de su juego**. Es una base para que la sección la ajuste con lo que sabe de su juego. Es flexible: las ideas nuevas y los fallos entran en la fase que toque.
 
 | Fase | Qué | Estado |
 |---|---|---|
-| **0 · Estabilizar** | Un documento vigente por tema y el resto marcado como historia; un registro corto (cada pedido en una línea con su estado); skills integradas; el prompt de relevo al día; la línea del trabajo en `Todo/docs/REGISTRO.md` | No completado |
-| **1 · Completar la versión 3D** | Lo que falte para que la versión 3D quede completa y profesional, sobre el mundo del valle de Run City | Lo define la sección |
-| **2 · Profundidad y diversión** | Que el juego sea divertido, atractivo, intuitivo y profundo: progresión, misiones y retos | No completado |
-| **3 · Pulido y arte** | Diseño gráfico original, 30 fps en un Android de gama media y accesibilidad | No completado |
-| **4 · Cierre y publicación** | Prueba completa, APK con firma estable, web, documentos y enlaces | No completado |
+| **0 · Estabilizar** | Un documento vigente por tema y el resto marcado como historia; un registro corto (cada pedido en una línea con su estado); skills integradas; el prompt de relevo al día; la línea del trabajo en `Todo/docs/REGISTRO.md` | En proceso: falta la línea en `Todo` |
+| **1 · Completar la versión 3D** | Lo que falte para que la versión 3D quede completa y profesional, sobre el mundo del valle de Run City | Completado: nativo desde la 3.18.0 y con la ciudad fiel en la 4.1.0 |
+| **2 · Profundidad y diversión** | Que el juego sea divertido, atractivo, intuitivo y profundo: progresión, misiones y retos | Completado en la 4.0.0; falta que el autor lo juegue |
+| **3 · Pulido y arte** | Diseño gráfico original, 30 fps en un Android de gama media y accesibilidad | En proceso: la cara propia (letras, íconos, portada, placas) quedó en la 4.2.0; falta medir en teléfonos |
+| **4 · Cierre y publicación** | Prueba completa, APK con firma estable, web, documentos y enlaces | En proceso: falta la firma estable |
 
 **Del motor:** si necesitan algo de Motor City, se pide por el buzón de `motorcity` (`coord/buzon/`).
 

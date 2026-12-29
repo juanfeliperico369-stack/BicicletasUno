@@ -1,27 +1,24 @@
 #!/usr/bin/env node
-/* Construye EnCicla 3D: el mismo Juega EnCicla, entero (la portada, el Escalafón, los oficios, los modos, los minijuegos,
-   los textos, los sonidos y el guardado juegaencicla.v1), con el mapa jugable en el mundo 3D del valle. Lo que se mueve en el
-   mapa (el ciclista, los carros, la gente, las estaciones con sus bicis, los semáforos, los trenes, las metas) es 3D; nada del
-   2D queda encima ni pintado en el suelo.
-     dist/3d/index.html     el juego (la página web de siempre, con «EnCicla 3D» de título) y su capa 3D (e3d/)
-     dist/3d/e3d/           la capa 3D de EnCicla (src/3d/*.js)
-     dist/3d/motor/         el motor 3D propio (src/3d/motor): three.js, el mundo del valle, el acabado, los modelos y los
-                            datos del valle (mundo/valle/ciudad). Su origen está en src/3d/motor/ORIGEN.json
-     dist/3d/sw.js, manifest.webmanifest, icons/   la página instalable, con el ícono de EnCicla
-   Uso: node tools/build-3d.mjs   (antes: node tools/build.js). No necesita ningún otro repositorio. */
+/* Pone el mapa 3D en la página del juego (dist/web). Es un solo juego: el 3D es una de las opciones del mapa
+   (src/js/99zz9a-mapa.js) y sus archivos se piden solo cuando el jugador la escoge.
+     dist/web/index.html   la misma página, con <meta name="valle3d"> (dónde está la capa 3D) y la lista de sus módulos
+     dist/web/e3d/         la capa 3D (src/3d/*.js)
+     dist/web/motor/       el motor 3D propio (src/3d/motor): three.js, el mundo del valle, el acabado, los modelos y los
+                           datos del valle (mundo/valle/ciudad). Su origen está en src/3d/motor/ORIGEN.json
+     dist/web/sw.js        el mismo service worker, que además guarda el 3D cuando se escoge y cada sector donde se juega
+     dist/web/3d/          la dirección de cuando el 3D era otra página: lleva al juego con el mapa 3D escogido
+   Lo llama tools/build.js al final; también se puede correr solo: node tools/build-3d.mjs */
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
-import { execFileSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), SRC3 = path.join(ROOT, 'src', '3d');
-const DIST = path.join(ROOT, 'dist'), WEB = path.join(DIST, 'web'), OUT = path.join(DIST, '3d');
-const URL_3D = 'https://juanfeliperico369-stack.github.io/BicicletasUno/3d/';
+const DIST = path.join(ROOT, 'dist'), OUT = path.join(DIST, 'web');
 const RC = path.join(SRC3, 'motor'), CFG = JSON.parse(fs.readFileSync(path.join(RC, 'ORIGEN.json'), 'utf8'));
 const falla = m => { console.error('✗ ' + m); process.exit(1); };
 
-/* 1 · el juego original, construido */
-if (!fs.existsSync(path.join(WEB, 'index.html')) || process.argv.includes('--construir')) execFileSync(process.execPath, [path.join(ROOT, 'tools', 'build.js')], { stdio: 'inherit' });
-const original = fs.readFileSync(path.join(WEB, 'index.html'), 'utf8');
-const version = (JSON.parse(fs.readFileSync(path.join(DIST, 'build.json'), 'utf8')).version) || '0.0.0';
+/* 1 · la página del juego, recién construida por tools/build.js */
+if (!fs.existsSync(path.join(OUT, 'index.html'))) falla('falta dist/web: corre node tools/build.js');
+const version = JSON.parse(fs.readFileSync(path.join(DIST, 'build.json'), 'utf8')).version || '0.0.0';
 
 /* 2 · el motor 3D propio */
 if (!fs.existsSync(path.join(RC, 'juego', 'src', 'mundo.js'))) falla('falta el motor 3D en src/3d/motor');
@@ -38,73 +35,45 @@ while (cola.length) {
   while ((m = reImp.exec(s))) { const u = m[1] || m[2] || m[3]; if (u.startsWith('.')) cola.push(path.relative(RC, path.resolve(path.dirname(abs), u))); }
 }
 
-/* 4 · la salida, de cero */
-fs.rmSync(OUT, { recursive: true, force: true }); fs.mkdirSync(path.join(OUT, 'e3d'), { recursive: true });
+/* 4 · los archivos, de cero (enlazados si se puede, sin duplicar espacio) */
+for (const d of ['e3d', 'motor', '3d']) fs.rmSync(path.join(OUT, d), { recursive: true, force: true });
 let bytes = 0, archivos = 0;
 const poner = (de, a) => { fs.mkdirSync(path.dirname(a), { recursive: true }); try { fs.linkSync(de, a); } catch { fs.copyFileSync(de, a); } bytes += fs.statSync(a).size; archivos++; };
-for (const f of propios) poner(path.join(SRC3, f), path.join(OUT, 'e3d', f));
-for (const r of [...rcVistos].sort()) poner(path.join(RC, r), path.join(OUT, 'motor', r));
+const SOBRAN = /\/(red-gps|resumen|semaforos|silueta)\.json$/;   // datos del valle que EnCicla no usa: tiene su propio GPS y sus semáforos
+const datos = [];   // [ruta en motor/, archivo de origen]
+const juntar = r => { const de = path.join(RC, r); if (!fs.existsSync(de)) falla('el motor 3D no tiene ' + r); if (fs.statSync(de).isDirectory()) { for (const n of fs.readdirSync(de).sort()) juntar(r + '/' + n); } else if (r.endsWith('.json') && !SOBRAN.test(r)) datos.push([r, de]); };
+for (const d of CFG.datos) juntar(d);
+const modulos = [...propios.map(f => ['e3d/' + f, path.join(SRC3, f)]), ...[...rcVistos].sort().map(r => ['motor/' + r, path.join(RC, r)])];
+for (const [r, de] of modulos) poner(de, path.join(OUT, r));
 const modBytes = bytes;
-const copiarDir = (de, a) => { for (const e of fs.readdirSync(de, { withFileTypes: true })) { if (e.isDirectory()) copiarDir(path.join(de, e.name), path.join(a, e.name)); else poner(path.join(de, e.name), path.join(a, e.name)); } };
-for (const d of CFG.datos) { const de = path.join(RC, d); if (!fs.existsSync(de)) falla('el motor 3D no tiene ' + d); if (fs.statSync(de).isDirectory()) copiarDir(de, path.join(OUT, 'motor', d)); else poner(de, path.join(OUT, 'motor', d)); }
+for (const [r, de] of datos) poner(de, path.join(OUT, 'motor', r));
+if (fs.existsSync(path.join(RC, 'AVISO-LEGAL.md'))) poner(path.join(RC, 'AVISO-LEGAL.md'), path.join(OUT, 'motor', 'AVISO-LEGAL.md'));
 
-/* 5 · la página: la misma de Juega EnCicla, con su título y su capa 3D. Nada más cambia */
-let html = original;
-const cambiar = (de, a, que) => { if (!html.includes(de)) falla('la página de EnCicla ya no tiene ' + que + ': revisa tools/build-3d.mjs'); html = html.split(de).join(a); };
-cambiar('<title>Juega EnCicla</title>', '<title>EnCicla 3D</title>', 'su <title>');
-cambiar('<meta name="application-name" content="Juega EnCicla">', '<meta name="application-name" content="EnCicla 3D">', 'application-name');
-cambiar('<meta name="apple-mobile-web-app-title" content="EnCicla">', '<meta name="apple-mobile-web-app-title" content="EnCicla 3D">', 'apple-mobile-web-app-title');
-cambiar('<h1 class="mega g b2">EnCicla</h1>', '<h1 class="mega g b2">EnCicla <span class="e3d-marca">3D</span></h1>', 'el título de la portada');
-cambiar('<meta property="og:title" content="Juega EnCicla">', '<meta property="og:title" content="EnCicla 3D">', 'og:title');
-html = html.replace(/<link rel="canonical" href="[^"]*">/, `<link rel="canonical" href="${URL_3D}">`).replace(/<meta property="og:url" content="[^"]*">/, `<meta property="og:url" content="${URL_3D}">`);
-/* la capa 3D: un módulo después de los scripts del juego (sus objetos ya existen cuando corre); el lienzo 3D va debajo del
-   lienzo del juego, que queda para la interfaz. Mientras el valle no está listo, la portada y los menús siguen como siempre */
-const fin = html.lastIndexOf('</body>'); if (fin < 0) falla('la página no tiene </body>');
-html = html.slice(0, fin) + `<script type="module" src="e3d/encicla3d.js" onerror="document.documentElement.setAttribute('data-e3d','no')"></script>\n` + html.slice(fin);
-/* (14‑dic; el autor: «al entrar en EnCicla, inicialmente aparece el 2D, y luego carga el 3D») la puerta. La capa 3D es un módulo con
-   decenas de importaciones que el navegador pedía solo al terminar de leer la página (10 MB): en un celular ▶ Jugar ya abría la
-   ciudad 2D y el 3D llegaba después. Ahora (1) los módulos se piden desde el <head>, en paralelo con la página (modulepreload), y
-   (2) mientras la capa no se instala, una capa transparente no deja tocar nada y un aviso dice que se prepara el valle. La capa marca
-   <html data-e3d> al instalarse (o al no poder: sin WebGL, o si el módulo no llega); si nunca la marca, la puerta se abre sola a los
-   30 s y el juego sigue como siempre. Sin scripts nuevos: es solo CSS */
+/* 5 · la página: dónde está la capa y qué módulos pedir en paralelo cuando se escoja. Nada se descarga antes */
+const pagina = path.join(OUT, 'index.html'); let html = fs.readFileSync(pagina, 'utf8').replace(/<!--V3D-->[\s\S]*?<!--\/V3D-->\n?/, '');
 const cab = html.indexOf('</head>'); if (cab < 0) falla('la página no tiene </head>');
-const precarga = [...propios.map(f => 'e3d/' + f), ...[...rcVistos].sort().map(r => 'motor/' + r)].map(u => `<link rel="modulepreload" href="${u}">`).join('\n');
-const puerta = '<style id="e3dPuerta">'
-  + 'html:not([data-e3d]) body::after{content:"";position:fixed;inset:0;z-index:2147483000;background:transparent;animation:e3dAbre 0s linear 30s forwards}'
-  + 'html:not([data-e3d]) body::before{content:"Preparando el valle 3D…";position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2147483001;padding:10px 18px;border-radius:999px;background:#0e2d55;border:2px solid #7ab800;color:#fff;font:600 14px/1.2 Cuerpo,system-ui,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px #0006;animation:e3dLate 1.1s ease-in-out infinite alternate,e3dAbre 0s linear 30s forwards}'
-  + '@keyframes e3dAbre{to{visibility:hidden}}@keyframes e3dLate{from{opacity:1}to{opacity:.62}}'
-  + '@media (prefers-reduced-motion:reduce){html:not([data-e3d]) body::before{animation:e3dAbre 0s linear 30s forwards}}'
-  + '</style>';
-html = html.slice(0, cab) + precarga + '\n' + puerta + '\n' + html.slice(cab);
-fs.writeFileSync(path.join(OUT, 'index.html'), html); bytes += html.length; archivos++;
+html = html.slice(0, cab) + `<!--V3D--><meta name="valle3d" content="e3d/encicla3d.js"><script type="application/json" id="valle3dModulos">${JSON.stringify(modulos.map(m => m[0]))}</script><!--/V3D-->\n` + html.slice(cab);
+fs.writeFileSync(pagina, html);
 
-/* 6 · instalable: el manifiesto con el ícono de EnCicla (el de su APK) y un service worker propio de /3d/ */
-const RES = path.join(ROOT, 'app', 'android', 'app', 'src', 'main', 'res');
-fs.mkdirSync(path.join(OUT, 'icons'), { recursive: true });
-poner(path.join(RES, 'mipmap-xxxhdpi', 'ic_launcher.png'), path.join(OUT, 'icons', 'icon-192.png'));
-poner(path.join(RES, 'mipmap-xxxhdpi', 'ic_launcher_foreground.png'), path.join(OUT, 'icons', 'icon-maskable-432.png'));
-fs.writeFileSync(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({
-  name: 'EnCicla 3D', short_name: 'EnCicla 3D', description: 'Juega EnCicla con el mapa jugable en el mundo 3D del Valle de Aburrá.',
-  lang: 'es-CO', id: './', start_url: './', scope: './', display: 'standalone', orientation: 'any', background_color: '#0a2342', theme_color: '#0a2342', categories: ['games', 'education'],
-  icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: 'icons/icon-maskable-432.png', sizes: '432x432', type: 'image/png', purpose: 'maskable' }]
-}, null, 1));
-html = html.replace(/<link rel="manifest" href="[^"]*">/, '<link rel="manifest" href="manifest.webmanifest">').replace(/<link rel="icon" type="image\/png" sizes="32x32" href="[^"]*">/, '<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">').replace(/<link rel="apple-touch-icon" href="[^"]*">/, '<link rel="apple-touch-icon" href="icons/icon-192.png">');
-fs.writeFileSync(path.join(OUT, 'index.html'), html);
-const huella = crypto.createHash('sha1').update(html).update(propios.map(f => fs.readFileSync(path.join(SRC3, f))).join('\n')).update([...rcVistos].sort().map(r => fs.readFileSync(path.join(RC, r))).join('\n')).digest('hex').slice(0, 8);
-const CACHE = `encicla-3d-v${version}-${huella}`;
-const casco = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-maskable-432.png', ...propios.map(f => './e3d/' + f), ...[...rcVistos].sort().map(r => './motor/' + r), ...CFG.datos.filter(d => d.endsWith('.json')).map(d => './motor/' + d), './motor/mundo/valle/ciudad/indice.json'];
-fs.writeFileSync(path.join(OUT, 'sw.js'), `/* Service worker de EnCicla 3D (/3d/): guarda el juego y su capa 3D al instalar, y cada sector del valle la primera vez
-   que se pide (así se vuelve a jugar sin internet donde ya se jugó). Los guardados son los de siempre (juegaencicla.v1). */
-const CACHE = '${CACHE}';
-const FILES = ${JSON.stringify(casco)};
-self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('encicla-3d-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener('fetch', e => {
-  const r = e.request; if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
-  if (r.mode === 'navigate') { e.respondWith(caches.match('./index.html').then(c => c || fetch(r)).catch(() => caches.match('./index.html'))); return; }
-  e.respondWith(caches.match(r, { ignoreSearch: true }).then(c => c || fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(CACHE).then(ca => ca.put(r, cp)); } return res; })));
-});
+/* 6 · sin internet: los módulos y los datos comunes se guardan al escoger el 3D; cada sector, la primera vez que se juega en él. Van
+   en dos cajones aparte del juego: una versión nueva que no cambie el valle no obliga a bajarlo otra vez */
+const huella = L => { const h = crypto.createHash('sha1'); for (const [r, de] of L) h.update(r).update(fs.readFileSync(de)); return h.digest('hex').slice(0, 8); };
+const V3D = { capa: 'valle3d-capa-' + huella(modulos), datos: 'valle3d-datos-' + huella(datos), casco: [...modulos.map(m => './' + m[0]), ...datos.map(d => d[0]).filter(r => !/\/ciudad\/[A-Z]\d+_\d+\.json$/.test(r)).map(r => './motor/' + r)] };
+const sw = path.join(OUT, 'sw.js'), sw0 = fs.readFileSync(sw, 'utf8'), sw1 = sw0.replace(/^const V3D = .*;$/m, () => 'const V3D = ' + JSON.stringify(V3D) + ';');
+if (sw1 === sw0) falla('sw.js ya no tiene su línea de V3D: revisa tools/build.js'); fs.writeFileSync(sw, sw1);
+
+/* 7 · /3d/ era la página de la edición aparte. Los enlaces, los accesos directos y la app web ya instalada siguen sirviendo: llevan al
+   juego con el 3D escogido, y su service worker viejo se retira solo */
+fs.mkdirSync(path.join(OUT, '3d'), { recursive: true });
+fs.writeFileSync(path.join(OUT, '3d', 'index.html'), `<!DOCTYPE html>
+<html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Juega EnCicla</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="../"><link rel="manifest" href="../manifest.webmanifest"><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a2342;color:#fff;font:600 17px system-ui,sans-serif}a{color:#9bd341}</style>
+<script>(function(){var q=new URLSearchParams(location.search);q.set('mapa','3d');location.replace('../?'+q+location.hash)})()</script></head>
+<body><p>El mapa 3D ahora está dentro del juego. <a href="../?mapa=3d">Abrir Juega EnCicla</a></p></body></html>
 `);
-fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
-fs.writeFileSync(path.join(OUT, 'build-3d.json'), JSON.stringify({ version, edicion: 'EnCicla 3D', cache: CACHE, motor: { origen: CFG.origen }, capa3d: propios, modulosMotor: rcVistos.size, archivos, bytes }, null, 1));
-console.log(`OK EnCicla 3D v${version} · capa 3D ${propios.length} módulos · motor propio ${rcVistos.size} módulos (${(modBytes / 1024).toFixed(0)} KB) · ${archivos} archivos, ${(bytes / 1048576).toFixed(1)} MB → dist/3d/`);
+fs.writeFileSync(path.join(OUT, '3d', 'sw.js'), `/* El 3D ya es parte de Juega EnCicla: este service worker solo retira al de la página anterior */
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('encicla-3d-')).map(k => caches.delete(k)))).then(() => self.registration.unregister()).then(() => self.clients.matchAll({ type: 'window' })).then(cs => Promise.all(cs.map(c => c.navigate(c.url).catch(() => null))))); });
+`);
+fs.writeFileSync(path.join(OUT, 'e3d', 'valle3d.json'), JSON.stringify({ version, capa: V3D.capa, datos: V3D.datos, motor: { origen: CFG.origen }, modulos: modulos.length, sectores: datos.length, bytes }, null, 1));
+console.log(`OK mapa 3D v${version} · ${modulos.length} módulos (${(modBytes / 1024).toFixed(0)} KB) y ${datos.length} archivos del valle · ${(bytes / 1048576).toFixed(1)} MB → dist/web`);

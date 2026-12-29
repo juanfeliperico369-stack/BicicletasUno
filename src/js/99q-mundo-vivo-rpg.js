@@ -4,8 +4,8 @@
    1) Registra SOLO la clave 'rpg' (objeto) en Save.registrar y escribe directo en JE.diario (99h)
       para cero colisiones de claves del guardado y una única crónica del Valle.
    2) Hub «🗺️ Valle Vivo» en Más y Pausa con 22+ actividades jugables desde Modo Libre con regreso exacto:
-      - Copa del Valle (Super Arcade Racing), Domicilio Sostenible, Monitoreo 911, El Planeador,
-        Metro 2D Lateral (Tiny Rails), Bajada Las Palmas, Turno Roguelite, 5 modos Infinity,
+      - Copa del Valle, Domicilio Sostenible, Monitoreo 911, El Planeador,
+        Metro 2D Lateral, Bajada Las Palmas, Turno Roguelite, 5 juegos para pensar,
         oficios EnCicla, Ruta a Guatapé, Freerun Comuna 13 y Runner en Ciclorruta.
    3) Reputación por 6 comunas (Visitante → Vecino → Embajador → Leyenda) + 4 habilidades RPG +
       6 arcos encadenados de 3 encargos con mentores canónicos de CAST (Luz, Santi, Don Jairo,
@@ -132,13 +132,13 @@
       const stName = nearSt ? nearSt.name : 'Estación EnCicla';
       return [
         /* Carreras, Rutas y Acción */
-        { id: 'copa', cat: 'Carreras, Rutas y Acción', ic: '🏆', n: 'Copa del Valle (Arcade)', desc: 'Circuitos callejeros estilo Super Arcade Racing con rivales y rebufo.', sk: 'tecnica',
+        { id: 'copa', cat: 'Carreras, Rutas y Acción', ic: '🏆', n: 'Copa del Valle (Arcade)', desc: 'Circuitos callejeros con rivales y rebufo.', sk: 'tecnica',
           modo: ['copa', 1] },
-        { id: 'domicilio', cat: 'Carreras, Rutas y Acción', ic: '🍔', n: 'Domicilio Sostenible', desc: 'Entregas contrarreloj en bici estilo Crazy Taxi / Parcel Corps.', sk: 'resistencia',
+        { id: 'domicilio', cat: 'Carreras, Rutas y Acción', ic: '🍔', n: 'Domicilio Sostenible', desc: 'Entregas contrarreloj en bici.', sk: 'resistencia',
           modo: ['domicilio', 1] },
-        { id: 'palmas', cat: 'Carreras, Rutas y Acción', ic: '🌅', n: 'Bajada por Las Palmas', desc: 'Descenso lateral al atardecer estilo Alto\'s Odyssey + Ley 1811.', sk: 'tecnica',
+        { id: 'palmas', cat: 'Carreras, Rutas y Acción', ic: '🌅', n: 'Bajada por Las Palmas', desc: 'Descenso lateral al atardecer, con la Ley 1811 en cada curva.', sk: 'tecnica',
           run: () => JE.MGPalmas ? new JE.MGPalmas(M, { metaM: 1200 }) : null },
-        { id: 'metro2d', cat: 'Carreras, Rutas y Acción', ic: '🚇', n: 'Metro 2D Lateral', desc: 'Viaje lateral por la Línea A de Medellín estilo Tiny Rails.', sk: 'civismo',
+        { id: 'metro2d', cat: 'Carreras, Rutas y Acción', ic: '🚇', n: 'Metro 2D Lateral', desc: 'Viaje lateral por la Línea A de Medellín.', sk: 'civismo',
           run: () => JE.MGMetro2D ? new JE.MGMetro2D(M, { ini: 7, tramos: 5 }) : null },
         { id: 'cancha', cat: 'Carreras, Rutas y Acción', ic: '⚽', n: 'La Tanda del Barrio', desc: 'Cinco cobros por lado contra el equipo del barrio, con efecto y atajadas.', sk: 'tecnica',
           run: () => JE.MGCancha ? new JE.MGCancha(M, { nivel: Canchas.nivel(), clock0: M.clock }) : null },
@@ -149,19 +149,19 @@
         { id: 'run3d', cat: 'Carreras, Rutas y Acción', ic: '🏁', n: 'Runner en Ciclorruta 3D', desc: 'Ciclorruta real con giros, anchos variables y trucos.', sk: 'tecnica',
           custom: () => M.iniciarRunner3D && M.iniciarRunner3D() },
         /* Estrategia, Tránsito y Puzles */
-        { id: 'monitoreo911', cat: 'Estrategia, Tránsito y Puzles', ic: '📡', n: 'Monitoreo 911 del Valle', desc: 'Despacha camiones, técnicos y agentes en vivo (911 Operator).', sk: 'mecanica',
+        { id: 'monitoreo911', cat: 'Estrategia, Tránsito y Puzles', ic: '📡', n: 'Monitoreo 911 del Valle', desc: 'Despacha camiones, técnicos y agentes en vivo.', sk: 'mecanica',
           run: () => JE.MGMonitoreo911 ? new JE.MGMonitoreo911(M, { dur: 40, meta: 5 }) : null },
-        { id: 'planeador', cat: 'Estrategia, Tránsito y Puzles', ic: '🏙️', n: 'El Planeador del Valle', desc: 'Construye estaciones, ciclorrutas y guayacanes (Cities/Townscaper).', sk: 'mecanica',
+        { id: 'planeador', cat: 'Estrategia, Tránsito y Puzles', ic: '🏙️', n: 'El Planeador del Valle', desc: 'Construye estaciones, ciclorrutas y guayacanes.', sk: 'mecanica',
           run: () => JE.MGPlaneador ? new JE.MGPlaneador(M, { presupuesto: 120, metaCob: 70 }) : null },
-        { id: 'roguelite', cat: 'Estrategia, Tránsito y Puzles', ic: '🎲', n: 'Turno Roguelite (5 rondas)', desc: 'Una sola vida y 3 mejoras al azar entre rondas (Soul Knight).', sk: 'mecanica',
+        { id: 'roguelite', cat: 'Estrategia, Tránsito y Puzles', ic: '🎲', n: 'Turno Roguelite (5 rondas)', desc: 'Una sola vida y 3 mejoras al azar entre rondas.', sk: 'mecanica',
           run: () => JE.MGRoguelite ? new JE.MGRoguelite(M, { rondas: 3 }) : null },
-        { id: 'traffix', cat: 'Estrategia, Tránsito y Puzles', ic: '🚦', n: 'Semaforero (Traffix)', desc: 'Controla cruces de buses, Metroplús y ciclistas sin choques.', sk: 'civismo',
-          run: () => new MGTraffix(M, { dur: 35, target: 10 }) },
-        { id: 'despacho', cat: 'Estrategia, Tránsito y Puzles', ic: '🚚', n: 'Despacho (Package Inc.)', desc: 'Dirige camiones y bicis por desvíos a su estación destino.', sk: 'mecanica',
+        { id: 'traffix', cat: 'Estrategia, Tránsito y Puzles', ic: '🚦', n: 'Semaforero', desc: 'Controla cruces de buses, Metroplús y ciclistas sin choques.', sk: 'civismo',
+          run: () => new MGSemaforos(M, { dur: 35, target: 10 }) },
+        { id: 'despacho', cat: 'Estrategia, Tránsito y Puzles', ic: '🚚', n: 'Despacho', desc: 'Dirige camiones y bicis por desvíos a su estación destino.', sk: 'mecanica',
           run: () => new MGRutas(M, { dur: 40 }) },
-        { id: 'maquinista', cat: 'Estrategia, Tránsito y Puzles', ic: '🛤️', n: 'Maquinista Línea A (Railways)', desc: 'Cambia agujas y guía los trenes a su estación por color.', sk: 'mecanica',
+        { id: 'maquinista', cat: 'Estrategia, Tránsito y Puzles', ic: '🛤️', n: 'Maquinista Línea A', desc: 'Cambia agujas y guía los trenes a su estación por color.', sk: 'mecanica',
           run: () => new MGRutas(M, { theme: 'metro', dur: 40 }) },
-        { id: 'circuito', cat: 'Estrategia, Tránsito y Puzles', ic: '🔌', n: 'Circuito LED (Infinity Loop)', desc: 'Conecta el cableado de los anclajes sin puntas abiertas.', sk: 'mecanica',
+        { id: 'circuito', cat: 'Estrategia, Tránsito y Puzles', ic: '🔌', n: 'Circuito LED', desc: 'Conecta el cableado de los anclajes sin puntas abiertas.', sk: 'mecanica',
           run: () => new MGLoop(M, { n: 5 }) },
         { id: 'laser', cat: 'Estrategia, Tránsito y Puzles', ic: '🔦', n: 'Tótem Óptico (Laser)', desc: 'Alinea espejos para energizar el tótem lector.', sk: 'mecanica',
           run: () => new MGLaser(M, { n: 5, turns: 3 }) },

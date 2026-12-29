@@ -3,7 +3,7 @@
    Habla en pausas cortas (el juego se detiene mientras lo lees) y en el mapa pedalea a tu lado.
    ===================================================================== */
 const TUT_EXTRA = {
-  usuario: 'En bici también se para en rojo. Si un peatón se atraviesa, toca el timbre. El préstamo dura máximo 60 minutos.',
+  usuario: 'En bici también se para en rojo. Si un peatón se atraviesa, toca el timbre. El préstamo dura máximo 60 minutos (30 en la eléctrica).',
   anfitrion: 'En la ventanilla: toca al usuario, revisa su tarjeta y entrégale una bici con luz verde. Las dañadas van a la caja roja del taller.',
   mecanico: 'Mira la falla que parpadea y usa la herramienta de su mismo color. Con la bomba, toca en la zona verde.',
   bodega: 'Revisa cada caja contra el pedido. El taller necesita el pedido exacto: ni una pieza de más ni de menos.',
@@ -23,7 +23,7 @@ const Tutor = JE.tutor = {
     const add = (id, txt, when) => this.q.push({ id, txt, when });
     add('hola', '¡Hola, ' + Save.data.profile.name + '! Soy ' + C[0] + ', ' + C[1] + '. ' + r.desc, () => this.t > .6);
     if (map) {
-      add('mover', 'Arrastra el dedo en cualquier parte para moverte (o usa las flechas). Yo voy a tu lado.', () => this.t > 1);
+      add('mover', JE.tactil ? 'Arrastra el dedo en cualquier parte para moverte (o usa las flechas). Yo voy a tu lado.' : 'Muévete con las flechas o con W A S D. Yo voy a tu lado.', () => this.t > 1);
       add('ruta', 'Las flechas verdes te llevan a la siguiente tarea. Cada número del mapa es una tarea.', () => M.ride.stats.dist > 30 * WK || this.t > 14);
     }
     add('extra', TUT_EXTRA[roleId] || r.how[1], () => this.t > (map ? 8 : 3));

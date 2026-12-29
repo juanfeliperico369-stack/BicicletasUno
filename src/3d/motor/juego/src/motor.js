@@ -31,6 +31,9 @@ export const RC_CURVA = new THREE.Vector2(0, 0);
 RC_CURVA.clone = function () { return this; };
 {
   const original = 'mvPosition = modelViewMatrix * mvPosition;';
+  /* los mapas de sombra van sin curvar. DEPTH_PACKING solo existe en el sombreador de fragmentos, así que preguntar por él en el de vértices no
+     servía: la curva, medida desde el sol, hundía los edificios más de 20 m en el mapa y la ciudad no proyectaba sombra */
+  for (const k of ['depth', 'distanceRGBA']) THREE.ShaderLib[k].vertexShader = '#define RC_PLANO\n' + THREE.ShaderLib[k].vertexShader;
   if (MUNDO_CURVO > 0 && THREE.ShaderChunk.project_vertex.includes(original)) {
     THREE.ShaderChunk.morphtarget_pars_vertex = 'uniform vec2 rcCurva;\n#define RC_CURVA_U\n' + THREE.ShaderChunk.morphtarget_pars_vertex;
     for (const k in THREE.ShaderLib) if (THREE.ShaderLib[k].uniforms) THREE.ShaderLib[k].uniforms.rcCurva = { value: RC_CURVA };

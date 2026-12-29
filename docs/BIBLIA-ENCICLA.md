@@ -1,8 +1,8 @@
 # La biblia de EnCicla
 
-> **Versión 3.20.0 · 22‑dic‑2026.** Juega EnCicla y EnCicla 3D en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
+> **Versión 5.1.0 · 29‑dic‑2026.** Juega EnCicla en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
 > **Todo junto, con el código:** `node tools/biblia.mjs` arma un MD y un HTML únicos en `dist/biblia/`.
-> Quien lleva el proyecto empieza por `docs/RELEVO-SECCION-ENCICLA.md`. Si algo de aquí choca con un pedido del autor, manda el pedido.
+> Quien lleva el proyecto empieza por aquí: las reglas en el § 6 y lo que falta en el § 9. Si algo de aquí choca con un pedido del autor, manda el pedido.
 
 ---
 
@@ -10,20 +10,20 @@
 
 **Juega EnCicla** es un videojuego arcade sobre el sistema de bicicletas públicas del Valle de Aburrá. El jugador recorre el camino de quienes lo hacen funcionar, del **Usuario** al **Supervisor**: presta y devuelve bicicletas, abre y cierra estaciones, repara, balancea con el camión y vigila desde la sala de control, en un mapa jugable del valle hecho con datos abiertos. Hay modo libre, carreras, minijuegos, historia, álbum y multijugador sin servidor.
 
-**EnCicla 3D** es el mismo juego, entero: la portada, el escalafón, los oficios, los textos, la música y el guardado. Lo único que cambia es el mapa jugable, que es el valle en 3D.
+**Es un solo juego con tres mapas para escoger: 3D, dibujado y pixel.** Desde la 5.0.0 no hay ediciones aparte: una página, una app, un guardado. El mapa se cambia en la portada, en la pausa (sin salir de la partida) o en Más › Mapa y cámara.
 
 | | |
 |---|---|
 | **Autor y dueño** | Juan Felipe Rico Vieira: la idea, la dirección y las decisiones. Las IA trabajan por encargo suyo |
 | **Público** | Todo público, español de Colombia. Pensado sobre todo para jóvenes y usuarios del sistema, y accesible para mayores |
-| **Plataformas** | Web (GitHub Pages, también sin internet como un solo HTML) y Android 7 en adelante |
+| **Plataformas** | Web (GitHub Pages, también sin internet como un solo HTML) y Android 6 en adelante |
 | **Guardado** | `juegaencicla.v1` en el aparato, con exportar e importar. Sin cuenta y sin recoger datos |
-| **Estado** | Demo no oficial, presentada a EnCicla el 16‑dic‑2026. Las dos ediciones están a votación para elegir la definitiva |
+| **Estado** | Demo no oficial, presentada a EnCicla el 16‑dic‑2026. La 5.0.0 une las dos ediciones en la definitiva |
 
-| | Web | APK de prueba |
-|---|---|---|
-| Juega EnCicla | https://juanfeliperico369-stack.github.io/BicicletasUno/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.20.0/JuegaEnCicla-v3.20.0-debug.apk |
-| EnCicla 3D | https://juanfeliperico369-stack.github.io/BicicletasUno/3d/ | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/download/v3.20.0/EnCicla3D-v3.20.0-debug.apk |
+| | |
+|---|---|
+| Web | https://juanfeliperico369-stack.github.io/BicicletasUno/ (la dirección de antes, `/3d/`, lleva ahí mismo con el 3D escogido) |
+| Android y computador | https://github.com/juanfeliperico369-stack/BicicletasUno/releases/latest |
 
 ---
 
@@ -42,7 +42,17 @@ Los propósitos, como los presentó el 16‑dic:
 
 ## 2. Cómo se juega
 
-**El escalafón:** nueve oficios y 19 turnos. Cada turno tiene tres metas, la primera obligatoria, y las estrellas abren lo siguiente (máximo 57).
+**Lo que trae la 4.0,** cada cosa en su sitio desde el botón «📖 Campaña, niveles y más»:
+- **Mundo libre** (▶ Jugar): sin tutorial obligatorio. Ahora también se come, se bebe y se hace ejercicio en los parques, y eso cambia la energía y el estado físico.
+- **Guía de estaciones:** Santi rueda contigo, te lleva a las estaciones que no conoces (de todo el valle o de un municipio) y te cuenta cómo funciona cada una y qué hay cerca.
+- **Campaña, «La libreta de Amparo»:** 12 capítulos en viñetas, cinemáticas, decisiones, tres orígenes y tres finales (`HISTORIA-LA-LIBRETA-DE-AMPARO.md`).
+- **El gran viaje:** 100 niveles en cinco temporadas y 100 premios distintos. Se empieza con lo básico y todo se gana jugando.
+- **Planea la red y Propón tu estación:** simulador y consulta (`SIMULADOR-DE-RED.md`).
+- **Tus carreras:** editor de pistas sobre las calles reales, con código para compartir.
+- **Con amigos:** cuatro historias en equipo con votación, además de las carreras.
+- **Idiomas:** la interfaz en diez; la campaña en español, inglés y portugués.
+
+**El escalafón:** doce oficios y 22 turnos. Cada turno tiene tres metas, la primera obligatoria, y las estrellas abren lo siguiente (máximo 66).
 
 | # | Oficio | Turnos | Se abre con |
 |---|---|---|---|
@@ -51,17 +61,21 @@ Los propósitos, como los presentó el 16‑dic:
 | 3 | Mecánico | Reparación y ensamble | 3 ★ |
 | 4 | Bodega | Recibir, verificar, organizar, cargar y llevar al taller | 5 ★ |
 | 5 | Apoyo | Apertura de zona con relevos; relevos y cierre de zona | 7 ★ |
-| 6 | Técnico | Tótems, luces, celulares y power banks | 10 ★ |
-| 7 | Balance | Apertura con tulas, camión especial de 40 y cierre | 12 ★ |
-| 8 | Monitoreo | Sala de control y atención al cliente | 16 ★ |
-| 9 | Supervisor | Apertura, intermedio y cierre | 20 ★ |
+| 6 | Pausas Activas | Llevar pausas activas a los equipos | 8 ★ |
+| 7 | Limpieza | La brigada mensual | 9 ★ |
+| 8 | Técnico | Tótems, luces, celulares y power banks | 10 ★ |
+| 9 | Rescate | El turno de rescate | 11 ★ |
+| 10 | Balance | Apertura con tulas, camión especial de 40 y cierre | 12 ★ |
+| 11 | Monitoreo | Sala de control y atención al cliente | 16 ★ |
+| 12 | Supervisor | Apertura, intermedio y cierre | 20 ★ |
 
 - **Los turnos** van por fases con la hora del día comprimida: tareas en el mapa con hora límite y minijuegos a pantalla completa.
 - **Las mejoras:** al aprobar un turno se elige una de tres (máximo tres); al fallar se pierden. La **novedad del día** cambia el turno: tráfico, lluvia, ciclovía, partido, Flores, Alumbrados.
 - **Los minijuegos** salen de la operación real: la ventanilla del anfitrión con el sillín a la estatura, el diagnóstico del mecánico, el ensamble, la bodega en cuatro pasos, las tulas, el conteo, las llamadas, los tótems y las luces, la descarga del camión con equilibrio, entre otros.
-- **El modo libre:** el valle abierto, con préstamo de verdad (renovar cada hora, sanciones), misiones del día, energía, fotos, postales de 45 lugares, placas de lo poco conocido, la brigada de limpieza, el paseo guiado, Metro, tranvía y cables, y el calendario real (festivos, ciclovía, festividades).
+- **El primer viaje:** quien empieza sale a pie en Laureles con Santi, presta una bici, rueda hasta la estación vecina y la devuelve. Dura dos minutos y no obliga: se puede ir por otro lado (`99zz8f-prestar.js`).
+- **El modo libre:** el valle abierto, con préstamo de verdad (prestar y devolver en cualquier estación abierta, renovar cada hora, sanciones; los festivos no hay servicio y se sale en bici propia), misiones del día, energía, fotos, postales de 45 lugares, placas de lo poco conocido, la brigada de limpieza, el paseo guiado, Metro, tranvía y cables, y el calendario real (festivos, ciclovía, festividades).
 - **Las carreras:** la Carrera de postales (contra el bot o en red), la de la ciclorruta y **Run EnCicla**, el sin fin.
-- **La historia:** un capítulo por turno (19), con su elenco, retratos, logros y la tarjeta para compartir.
+- **La historia:** un capítulo por turno, con su elenco, retratos, logros y la tarjeta para compartir.
 - **El personaje:** creador de avatar, vehículos (bici, eléctrica, patinete, monopatín, patines, a pie), música por estilos.
 - **El multijugador:** salas de hasta cuatro con WebRTC y códigos QR, sin servidor. En la misma Wi‑Fi funciona sin internet; entre redes usa STUN y puede necesitar TURN (no configurado). Bluetooth solo en la app Android. Hay turno en equipo (Monitoreo con camiones invitados) y mundo libre en red.
 - **Los controles:** en el celular, arrastrar, joystick o flechas, con tamaño y lado elegibles e inclinación del teléfono; en PC, flechas o WASD. Ritmo tranquilo, normal o arcade; tutor opcional; modo para daltonismo.
@@ -75,7 +89,8 @@ Los propósitos, como los presentó el 16‑dic:
 - **El transporte:** Metro A y B en viaducto, tranvía de Ayacucho, Metrocables y Metroplús con sus andenes reales (de El Metro), tráfico, semáforos, motos, buses y ciclistas.
 - **Las estaciones de EnCicla:** 133, **en posiciones aproximadas por barrio**. Con la lista oficial solo cambian sus coordenadas (`src/js/19-lugares.js`).
 - **La pendiente cuenta:** la bici pierde velocidad en subida, la eléctrica no, y en las bajadas fuertes hay que soltar.
-- **En EnCicla 3D:** el valle 3D (fachadas, rejas, puentes, ciclorrutas encima de la calle, luz que sigue el reloj del juego) con las estaciones de EnCicla y sus bicis de la simulación, y la física que choca con lo que se ve. La cámara arranca cenital y se ajusta hasta casi tercera persona. La firma de EnCicla en el acabado: tinta azul de noche, sombras azules y luces de ámbar.
+- **Los barrios en 3D:** cada uno con su carácter (ladrillo en Laureles, torres en El Poblado, colores en San Javier y Moravia, casonas en los parques de los municipios), con trece superficies de Medellín y las ventanas prendidas de noche.
+- **En el mapa 3D:** el valle con volumen (fachadas, rejas, puentes, ciclorrutas encima de la calle, luz que sigue el reloj del juego) con las estaciones de EnCicla y sus bicis de la simulación, y la física que choca con lo que se ve. La cámara arranca cenital y se ajusta hasta casi tercera persona. La firma de EnCicla en el acabado: tinta azul de noche, sombras azules y luces de ámbar.
 
 ---
 
@@ -83,11 +98,11 @@ Los propósitos, como los presentó el 16‑dic:
 
 | Capa | Tecnología |
 |---|---|
-| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 103 archivos en `src/js` (≈19.300 líneas) que se unen en un solo `<script>` |
+| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 114 archivos en `src/js` (≈20.700 líneas) que se unen en un solo `<script>` |
 | Datos | `src/data` (`valle.bin`, `vias.bin` y sus JSON), `contenido/guion` (los textos) |
-| Edición 3D | `src/3d` (8 módulos propios) sobre el motor 3D del repositorio (`src/3d/motor`) con three.js y WebGL |
+| El mapa 3D | `src/3d` (8 módulos propios) sobre el motor 3D del repositorio (`src/3d/motor`) con three.js y WebGL |
 | Mapas | Python (`motor-valle/geo`), solo para preparar los datos |
-| Android | Capacitor, Java y Gradle (`app/`). `com.juanfeliperico.juegaencicla` y `com.juanfeliperico.juegaencicla3d` |
+| Android | Capacitor, Java y Gradle (`app/`). Una sola app: `com.juanfeliperico.juegaencicla` |
 | Pruebas | Node y Playwright con Chromium |
 
 **Lo principal de `src/js`** (la lista entera, archivo por archivo, está en `docs/GUIA.md` § 2):
@@ -101,23 +116,28 @@ Los propósitos, como los presentó el 16‑dic:
 - `69-libre.js`, `82-prestamo.js`: el modo libre y el préstamo;
 - `70-net.js`, `72-qr.js`, `76-red-libre.js`, `77-piloto.js`: la red, los QR, el mundo en red y Bluetooth;
 - `99zz3-agenda.js`, `99zz3-tiendas.js` y `99zz4-canchas.js`: la agenda, las ventas y las canchas del valle;
+- `99zz9a-mapa.js`: el mapa a escoger (3D, dibujado o pixel): lo que se guarda, el cambio en plena partida, la descarga del 3D y la espera;
 - `88-camara.js`: la cámara; `90-bot.js`: el bot que juega las pruebas; `99-boot.js`: el arranque.
 
 **`src/3d`:**
 - `bici3d.js`: la bici de mundo abierto (toques, saltos, caballito, derrape y caídas);
-- `encicla3d.js`: la entrada; el juego no cambia, solo el mapa;
+- `encicla3d.js`: la entrada. Envuelve el dibujo y la física del juego y deja pasar al original cuando el mapa escogido no es el 3D (`E3D.elegido()`);
 - `mundo3d.js`: el valle en un lienzo WebGL debajo del de la interfaz;
 - `actores.js`: tú, el tráfico, la gente, las estaciones y los chevrones de la guía;
 - `camara.js`, `fisica3d.js`, `carrera3d.js` y `sinfin3d.js`: la cámara, la física, la carrera de la ciclorruta y Run EnCicla;
+- `motor/juego/src/luz.js`, `cielo.js`, `particulas.js` y `acabado.js`: la luz del valle. `luz.js` amplía una sola vez el sombreado que comparten todos los materiales (relieve fino, rugosidad, oclusión, piel y hojas, borde a contraluz, piso mojado, sombra suave); `cielo.js` pinta la panorámica con nubes; `acabado.js` hace la oclusión, los rayos, el resplandor, los reflejos, el movimiento y el color, y encima la tinta;
 - `motor/`: el motor 3D propio (three.js, el valle, los modelos y sus datos); `motor/ORIGEN.json` dice de qué commit de Run City nació.
 
 **Comandos:**
 
 ```bash
-node tools/build.js                 # la original: dist/juega-encicla.html y dist/web/
+node tools/build.js                 # todo: dist/web/ (con sus tres mapas) y dist/juega-encicla.html
 node tests/run.js --n=100           # pruebas: sintaxis, 100 partidas con el bot, interfaz y rendimiento con CPU 4×
-node tools/build-3d.mjs             # el 3D (con el motor propio de src/3d/motor; no necesita otro repositorio)
-node tests/encicla3d.mjs            # la batería del 3D (--capturas para mirarlas)
+node tools/app.mjs                  # el juego dentro de la app de Android (app/www)
+node tools/paquete-pc.mjs           # el paquete para computador (necesita esbuild)
+node tests/encicla3d.mjs            # el mapa 3D y el cambio de mapa (--solo-mapa, --solo-fisica, --solo-bici, --solo-carreras)
+node tests/auditoria.mjs            # lo que arregló la auditoría y la luz del 3D (--solo-juego, --solo-luz)
+node tests/sin-internet.mjs         # la web abre y se juega sin conexión
 node tools/comentarios-tragados.mjs # ningún comentario que se trague código
 node tools/biblia.mjs               # esta biblia con todo, en dist/biblia/
 ```
@@ -126,41 +146,57 @@ En el navegador: `?unlock=1` abre todos los oficios; `window.JE` expone el mapa,
 ---
 
 ## 5. Cómo se publica
-- **La web:** `publicar.yml`, en cada push a `main`: construye las dos ediciones, corre las pruebas y, solo si pasan, publica en `gh-pages` (la original en la raíz y el 3D en `/3d/`). Conserva `/metro/`, `/descargas/` y `CNAME`, y lo comprueba por huella.
-- **Los APK:** `android.yml` y `android-3d.yml`, con una etiqueta `v<versión>` o a mano. Salen *debug* hasta que esté la llave propia.
-- **Los entregables sueltos:** `dist/juega-encicla.html` (la original en un archivo) y el HTML 3D autónomo, con el valle comprimido por archivo, que funciona sin red.
+- **La web:** `publicar.yml`, en cada push a `main`: construye el juego, corre las pruebas (las del 3D, en cuatro máquinas a la vez) y, solo si pasan, publica en `gh-pages`. `/3d/` queda como una página que lleva al juego con el 3D escogido. Conserva `/metro/`, `/descargas/` y `CNAME`, y lo comprueba por huella.
+- **La app y el paquete de computador:** `android.yml`, con una etiqueta `v<versión>` o a mano. Salen *debug* hasta que esté la llave propia.
+- **El archivo suelto:** `dist/juega-encicla.html`, el juego en un solo HTML sin internet, con los mapas dibujado y pixel. El 3D pesa unos 160 MB y no cabe ahí: va en la web, en la app y en el paquete de computador, que se abre con doble clic.
 - **Google Play:** la ficha, la clasificación y la seguridad de datos están en `docs/PLAY_STORE.md`.
 
 ---
 
 ## 6. Las reglas
-Las del § 3 de `docs/RELEVO-SECCION-ENCICLA.md`. En corto: nada directo a `main`, ni push forzado; nada en rojo; no romper `juegaencicla.v1`; las dos ediciones son el mismo juego; una sola cámara y nada pintado en el suelo; español de Colombia y todo público, sin nombres de IA en el juego; código limpio; sin llaves ni datos personales.
+- **Nadie sube directo a `main`:** rama, PR y pruebas en verde. Nunca se fuerza un push ni se reescribe la historia.
+- **No se publica en rojo**, y al publicar se conservan `/metro/`, `/descargas/` y `CNAME`.
+- **El guardado no se rompe:** `juegaencicla.v1`. Lo nuevo va con valores por omisión.
+- **Es un solo juego (el autor, 26‑dic).** No se vuelven a separar ediciones: el tipo de mapa es una opción. Las reglas, los textos, la interfaz y el guardado son los mismos en los tres mapas, y lo nuevo se hace para todos.
+- **El 3D nunca es obligatorio:** se descarga solo al escogerlo, y si no hay WebGL o no llega, se sigue en el mapa dibujado.
+- **Una sola cámara y nada pintado en el suelo:** la guía del camino son chevrones en el aire.
+- **Lo que ve el jugador:** español de Colombia y todo público, sin nombres de IA ni notas de trabajo.
+- **Un solo HTML, sin internet ni librerías,** para el juego. El mapa 3D va al lado, con three.js y sus sectores incluidos en el proyecto.
+- **Seguridad:** ni llaves, ni contraseñas, ni datos personales, ni conversaciones de negocio en el repositorio, que es público.
+- **Cada entrega:** versión en `src/js/00-core.js` y `app/android/app/build.gradle`, pruebas en verde y entrada en `docs/BITACORA.md`.
 
 ---
 
 ## 7. La seguridad
-`SECURITY.md`: no hay llaves en el repositorio, GitHub escanea secretos y no hay flujos peligrosos. Falta la firma estable de los APK, fijar `softprops/action-gh-release` a su commit, y los ajustes que solo puede hacer el titular.
+`SECURITY.md`: no hay llaves en el repositorio, GitHub escanea secretos y no hay flujos peligrosos. Falta la firma estable de los APK y los ajustes que solo puede hacer el titular.
 
 ---
 
 ## 8. Los derechos
 - El autor es Juan Felipe Rico Vieira. El historial de git es la prueba de autoría y no se reescribe.
-- `AVISO-LEGAL.md`: demo no oficial; EnCicla y el Metro son marcas de sus dueños; los datos de mapa son de OpenStreetMap (ODbL) y las fuentes tipográficas tienen su licencia (GUST y OFL).
+- `AVISO-LEGAL.md`: demo no oficial; EnCicla y el Metro son marcas de sus dueños; los datos de mapa son de OpenStreetMap (ODbL) y las letras (Sansita, Sansita Swashed, Asap y Shantell Sans) son de licencia abierta OFL; los íconos y la portada son dibujos propios.
 - El inventario de obras, el registro ante la DNDA, las patentes posibles y cómo reclamar los derechos: `motorcity/docs/propiedad-intelectual/`. EnCicla es una de las obras del inventario.
 - Antes de ceder algo a EnCicla, un acuerdo escrito que diga qué se licencia, a quién, por cuánto tiempo y quién queda a cargo.
 
 ---
 
 ## 9. Lo que falta
-La lista en orden está en `docs/RELEVO-SECCION-ENCICLA.md` § 5: la firma de los APK, el mundo 3D nativo del repositorio, subir el commit de Run City, las pruebas en teléfonos y en red, los datos oficiales de las estaciones y las propuestas del autor para EnCicla como actividades jugables.
+1. **[En proceso] La firma estable de las APK.** El flujo `android.yml` ya firma con los secretos `ENCICLA_FIRMA_CLAVE` (la llave `.jks` en base64, alias `encicla`) y `ENCICLA_FIRMA_PASS`. Falta que el titular los guarde en GitHub. La primera APK firmada dice su huella y se copia a `app/firma.json`; desde ahí, una APK con otra firma no se publica.
+2. **[No completado] Teléfonos reales:** carga inicial, fluidez y multijugador entre dos o más; entre redes distintas, decidir si hace falta un servidor TURN.
+3. **[Espera datos oficiales] Las 133 estaciones** están por barrio (`src/js/19-lugares.js`, `ESTACIONES`); con la lista oficial solo cambian latitud y longitud. También los horarios y supuestos de `docs/GUIA.md` § 4.
+4. **[En proceso] Idiomas:** la interfaz está en diez, la campaña en tres y los textos de la ciudad en español e inglés. Falta la revisión de una persona nativa.
+5. **[No completado] La consulta ciudadana:** quién recibe los códigos y cómo se publica (`docs/SIMULADOR-DE-RED.md`).
+6. **[En proceso] Google Play:** listos el paquete AAB firmado, Android 16 (API 36), la ficha, las imágenes y la política (`docs/PLAY_STORE.md`). Falta la cuenta de desarrollador, el permiso de la marca y la prueba cerrada.
 
 ---
 
 ## 10. Dónde está lo demás
 | Para | Lee |
 |---|---|
-| Continuar el proyecto | `docs/RELEVO-SECCION-ENCICLA.md` |
-| La ficha técnica entregada a TI | `docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md` |
+| Continuar el proyecto | Los § 6 y 9 de este documento |
+| La historia de la campaña | `docs/HISTORIA-LA-LIBRETA-DE-AMPARO.md` |
+| La ficha técnica al día | `docs/FICHA-TECNICA-ENCICLA.md` |
+| La ficha técnica entregada a TI el 17‑dic | `docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md` |
 | El código archivo por archivo y los detalles de cada oficio | `docs/GUIA.md` |
 | Todo lo que se ha hecho, versión por versión | `docs/BITACORA.md` |
 | Google Play | `docs/PLAY_STORE.md` |

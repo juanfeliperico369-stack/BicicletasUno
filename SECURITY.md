@@ -1,16 +1,16 @@
-# Seguridad · Juega EnCicla y EnCicla 3D
+# Seguridad · Juega EnCicla
 
 > Revisado el 15‑dic‑2026 por el Claude central, a pedido del autor («crea una buena seguridad y no lo dejes con fugas»). El
 > repositorio lo lleva ahora la sección de EnCicla: esto es solo la revisión y lo que queda por hacer.
 
 ## Lo propio de este repositorio
-- **Las firmas de los APK** (`android.yml` y `android-3d.yml`) cambian de una versión a otra: la v3.14.0 y la v3.15.0 tienen
+- **Las firmas de los APK** (`android.yml`) cambian de una versión a otra: la v3.14.0 y la v3.15.0 tienen
   firmas distintas y Android no deja instalar la nueva encima. No es una fuga (no hay llave guardada que robar), pero hay que
   arreglarlo antes de Google Play. **El arreglo recomendado,** como el de Run City (`Run-City/.github/workflows/apk-publicar.yml`):
   - una llave propia de EnCicla, creada una vez;
   - guardada en *Secrets* o cifrada en la caché con una frase secreta (`ENCICLA_FIRMA_CLAVE`);
   - una comprobación que no publica un APK con otra firma.
-- `softprops/action-gh-release@v2` es una acción de terceros fijada a una etiqueta: conviene fijarla a su commit.
+- **Las acciones de terceros** ya van fijadas a su commit (20‑dic‑2026).
 - **La publicación protegida** ya está bien hecha: si una prueba falla, no publica; `/metro/`, `/descargas/` y `CNAME` se
   comprueban por huella.
 

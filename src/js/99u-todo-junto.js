@@ -63,7 +63,7 @@
   const SECC = [
     { id: 'manejo', t: '🎮 Manejo, ritmo y controles', abre: true, sel: ['#mCtrl', '[data-asist]', '[data-pace]', '[data-vel]', '[data-sw="hints"]', '[data-sw="vib"]'] },
     { id: 'viaje', t: '🗺️ Tu viaje, la historia y los amigos', abre: true, sel: ['[data-p77="cine"]'], bot: ['intro', 'diario', 'historia', 'personajes', 'avatar', 'ranking', 'multi', 'apoya', 'howto', 'cred'] },
-    { id: 'vista', t: '🎥 Cámaras, vista y gráficos', sel: ['[data-v3m]', '[data-camang]', '[data-zoom]', '[data-gfx]', '[data-vista]'] },
+    { id: 'vista', t: '🗺️ Mapa y cámara', sel: ['[data-mapa]', '[data-cal3]', '[data-camang]', '[data-zoom]'] },
     { id: 'sonido', t: '🔊 Sonido y música', sel: ['[data-sw="sfx"]', '[data-sw="music"]', '[data-mstyle]'] },
     { id: 'lectura', t: '♿ Lectura y accesibilidad', sel: ['[data-tamopt]', '[data-sw="contraste"]', '[data-p77="cb"]'] },
     { id: 'pruebas', t: '🧪 Todo abierto, medir y probar', sel: ['[data-todo]', '[data-medir]', '[data-prueba]'], bot: ['bot'] }

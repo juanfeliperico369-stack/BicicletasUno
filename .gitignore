@@ -1,9 +1,6 @@
 node_modules/
 tests/out/
 dist/web/
-# EnCicla 3D (node tools/build-3d.mjs): el juego con su capa 3D y el valle abierto de src/3d/rc
-dist/3d/
-dist/app-3d/
 dist/capacitor/
 android/app/build/
 android/build/
@@ -43,3 +40,7 @@ skills-lock.json
 .skill-lock.json
 .hallmark/
 dist/biblia/
+# paquete para computador (node tools/paquete-pc.mjs)
+dist/pc/
+# estrategia y cifras del titular: no van al repositorio público
+docs/privado/

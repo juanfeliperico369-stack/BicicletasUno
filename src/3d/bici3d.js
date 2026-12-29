@@ -1,4 +1,4 @@
-/* EnCicla 3D · la bici de mundo abierto: la arrancada a toques, el salto de conejo, el caballito, el derrape y las caídas suaves.
+/* El mapa 3D · la bici de mundo abierto: la arrancada a toques, el salto de conejo, el caballito, el derrape y las caídas suaves.
    La lógica es la de Run City (comun/bici/pedaleo.js, con su prueba juego/pruebas/bici-pedaleo.mjs): la potencia de verdad en el
    aire de Medellín, la cadencia a toques, el aliento, el salto de conejo, el caballito, el derrape, el rebufo y las caídas suaves.
    Aquí va encima de la lógica del original, solo en la ciudad 3D, en la bici y para quien juega. No toca al bot ni a las pruebas
@@ -39,7 +39,7 @@ export function instalarBici({ E3D, M3 }) {
   const R0 = Ride.prototype, upd0 = R0.update, st0 = R0.stats_, crash0 = R0.crash;
   const bici = new Bici();
   const B = E3D.bici = {
-    activa: false, R: null, golpe: null, ultimo: 0, ultTruco: -9, pistas: new Set(), caidas: 0, saltos: 0, caballitos: 0, derrapes: 0,
+    activa: false, R: null, golpe: null, quietos: 9, ultTruco: -9, pistas: new Set(), caidas: 0, saltos: 0, caballitos: 0, derrapes: 0,
     bici,
     /* para las pruebas: lo mismo que los botones */
     toque: () => bici.toque(), pedalear: on => bici.pedalear(on), saltar: on => bici.saltar(on), frenar: on => bici.frenar(on),
@@ -99,7 +99,7 @@ export function instalarBici({ E3D, M3 }) {
   R0.update = function (dt, dir) {
     if (!activa(this)) { if (B.R === this) { B.activa = false; bici.reiniciar(); } return upd0.call(this, dt, dir); }
     if (B.R !== this) { B.R = this; bici.reiniciar(); B.golpe = this.golpe; }
-    B.activa = true; B.ultimo = performance.now(); bici.caidas = caidasOn();
+    B.activa = true; B.quietos = 0; bici.caidas = caidasOn();
     const P = this.p, S = S0(this), vc = bici.vCrucero, d = dir || QUIETO;
     /* el golpe del paso anterior (fisica3d.js deja R.golpe), con la rapidez de antes de golpear */
     let golpe = 0, vg = P.v; const g = this.golpe;
@@ -111,6 +111,7 @@ export function instalarBici({ E3D, M3 }) {
     /* lo que la palanca le pide al original */
     let d2 = d;
     if (bici.cayendo) { P.stun = Math.max(P.stun || 0, bici.caida); d2 = QUIETO; }
+    else if (bici.freno && P.v < 0.05 * S.max) { P.v = 0; d2 = QUIETO; }   // casi parada: el freno la detiene del todo
     else if (bici.freno) d2 = d.m > 0 ? { x: d.x, y: d.y, m: 0.02 } : { x: Math.cos(P.a), y: Math.sin(P.a), m: 0.02 };
     else if (bici.sigue) d2 = d.m > 0 ? { x: d.x, y: d.y, m: 1 } : { x: Math.cos(P.a), y: Math.sin(P.a), m: 1 };
     return upd0.call(this, dt, d2);
@@ -224,7 +225,9 @@ export function instalarBici({ E3D, M3 }) {
   /* ---------- los botones y el teclado ---------- */
   const caja = botones();
   const tecla = { espacio: 0, salto: false };
-  const enJuego = () => B.activa && !Game.paused && performance.now() - B.ultimo < 400 && !document.querySelector('#modal:not([hidden]) .box, #modal.on');
+  /* «quietos»: cuadros seguidos sin mover la bici (un minijuego, otra vista). Se cuentan cuadros y no tiempo: con un tirón de medio
+     segundo los botones se escondían y soltaban lo oprimido */
+  const enJuego = () => B.activa && !Game.paused && B.quietos < 4 && !document.querySelector('#modal:not([hidden]) .box, #modal.on');
   addEventListener('keydown', e => {
     if (!enJuego() || e.ctrlKey || e.metaKey || e.altKey) return;
     const c = e.code;
@@ -253,7 +256,7 @@ export function instalarBici({ E3D, M3 }) {
   const draw0 = Game.draw;
   let visto = null, alientoVisto = -1, cadVista = -1;
   Game.draw = function () {
-    const r = draw0.apply(this, arguments);
+    const r = draw0.apply(this, arguments); B.quietos++;
     try {
       const ver = !!(enJuego() && E3D.activo && E3D.estado && E3D.estado.capa === 'ciudad');
       if (ver !== visto) { visto = ver; document.body.classList.toggle('b3d-on', ver); caja.setAttribute('aria-hidden', ver ? 'false' : 'true'); if (!ver) caja.soltarTodo(); }
@@ -275,7 +278,7 @@ export function instalarBici({ E3D, M3 }) {
     st.textContent = '#b3dBici{position:absolute;bottom:calc(var(--sab,0px) + 26px);display:none;grid-template-columns:auto auto;grid-template-rows:auto auto;gap:10px;z-index:21;touch-action:none;-webkit-user-select:none;user-select:none}'
       + '#b3dBici[data-lado=izq]{left:calc(14px + var(--sal,0px))}#b3dBici[data-lado=der]{right:calc(14px + var(--sar,0px));bottom:calc(var(--sab,0px) + 240px)}'
       + 'body.b3d-on #b3dBici{display:grid}'
-      + '.b3d-b{all:unset;box-sizing:border-box;display:grid;place-items:center;border-radius:50%;color:#fff;font:800 11px/1.05 var(--fd,system-ui),system-ui,sans-serif;text-transform:uppercase;letter-spacing:.02em;text-align:center;background:#0a2342b0;border:2.5px solid #ffffffb0;box-shadow:0 3px 10px #0a234255;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;touch-action:none;transition:transform .06s,background-color .12s}'
+      + '.b3d-b{all:unset;box-sizing:border-box;display:grid;place-items:center;border-radius:50%;color:#fff;font:700 12px/1.05 var(--fb,system-ui),system-ui,sans-serif;text-align:center;background:#0a2342b0;border:2.5px solid #ffffffb0;box-shadow:0 3px 10px #0a234255;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;touch-action:none;transition:transform .06s,background-color .12s}'
       + '.b3d-b svg{width:26px;height:26px;margin-bottom:2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}'
       + '.b3d-b.on{transform:scale(.93);background:#0e2d55f2}.b3d-b:focus-visible{outline:3px solid #ffc93c;outline-offset:2px}'
       + '.b3d-b[data-b=saltar]{width:60px;height:60px;grid-column:1;grid-row:1;justify-self:end}'
@@ -324,11 +327,11 @@ export function instalarBici({ E3D, M3 }) {
         const S = Save.data.settings, cerrar = document.getElementById('mClose'), fila = cerrar && cerrar.closest('.col');
         if (!fila || document.getElementById('b3dCaidas')) return r;
         const box = document.createElement('div'); box.id = 'b3dCaidas';
-        box.innerHTML = '<p class="pag">🚲 Caídas en la bici (EnCicla 3D)</p><div class="seg wrap">' + [[1, 'Sí'], [0, 'No']].map(([v, n]) => '<button data-b3d="' + v + '" class="' + ((S.caidas3d === false ? 0 : 1) === v ? 'on' : '') + '">' + n + '</button>').join('') + '</div>'
+        box.innerHTML = '<p class="pag">🚲 Caídas en la bici (mapa 3D)</p><div class="seg wrap">' + [[1, 'Sí'], [0, 'No']].map(([v, n]) => '<button data-b3d="' + v + '" class="' + ((S.caidas3d === false ? 0 : 1) === v ? 'on' : '') + '">' + n + '</button>').join('') + '</div>'
           + '<p class="m" style="font-size:12.5px;margin-top:6px">En la ciudad 3D, con la bici: <b>Pedalear</b> sostenido pasea y tocado seguido arranca (las flechas o J, tocadas otra vez); <b>Saltar</b> sostenido salta más alto y, rodando, levanta la rueda (Espacio sostenido: tocado sigue siendo el timbre); <b>Frenar</b> con la palanca de lado derrapa (B).</p>';
         fila.before(box);
         box.querySelectorAll('[data-b3d]').forEach(b => b.onclick = () => { S.caidas3d = b.dataset.b3d === '1'; bici.caidas = S.caidas3d; Save.save(); Snd.sfx('tap'); this.controles(inGame); });
-      } catch (e) { console.warn('EnCicla 3D, la bici en Controles:', e); }
+      } catch (e) { console.warn('Mapa 3D, la bici en Controles:', e); }
       return r;
     };
   }

@@ -251,23 +251,63 @@ const Art = JE.art = {
   iconURL(name, scale = 3) { const k = 'url' + name + scale; let u = this.cache.get(k); if (u) return u; const ic = this.icon(name); const c = this.mk(16 * scale, 16 * scale, x => { x.imageSmoothingEnabled = false; x.drawImage(ic, 0, 0, 16 * scale, 16 * scale); }); u = c.toDataURL(); this.cache.set(k, u); return u; },
 
   /* ---- escena de portada (animada) ---- */
+  /* la portada, en unidades de 400 × 250: tinta y colores planos, como un aviso pintado. El atardecer va en anillos detrás de las
+     lomas, el Centro con el Coltejer, el Metro por el viaducto, el cable subiendo, los guayacanes y, abajo, la cenefa de las chivas.
+     El fondo no cambia: se dibuja una vez y se guarda; encima solo se mueven el tren, las cabinas, la vía y quien pedalea */
+  coverFondo(w, h) {
+    return this._cvF && this._cvF.width === w && this._cvF.height === h ? this._cvF : this._cvF = this.mk(w, h, c => {
+      const T = '#081327', f = (p, col, g = 2) => { c.beginPath(); p(); c.fillStyle = col; c.fill(); if (g) { c.lineWidth = g; c.strokeStyle = T; c.stroke(); } }, R = (x, y, a, b, col, g) => f(() => c.rect(x, y, a, b), col, g), O = (x, y, r, col, g) => f(() => c.arc(x, y, r, 0, TAU), col, g);
+      c.scale(w / 400, h / 250); c.lineJoin = c.lineCap = 'round';
+      c.fillStyle = '#0a2342'; c.fillRect(0, 0, 400, 250);
+      for (const [r, col] of [[172, '#15386a'], [142, '#34487f'], [114, '#7a4f86'], [88, '#c95f6e'], [64, '#f08a4b'], [42, '#ffc93c']]) O(262, 122, r, col, 0);
+      O(262, 122, 23, '#fff3c4', 0);
+      for (const [x, y, r] of [[34, 22, 1.5], [78, 44, 1], [120, 16, 1.2], [58, 74, 1], [24, 58, 1.1], [372, 18, 1.2], [160, 34, .9], [98, 88, .9]]) O(x, y, r, '#fff3c4', 0);
+      /* las lomas: la de atrás, y la de adelante con sus barrios prendidos */
+      const loma = (P, col) => f(() => { c.moveTo(-5, 260); c.lineTo(-5, P[0][1]); for (let i = 0; i < P.length - 1; i++) { const [a, b] = P[i], [d, e] = P[i + 1]; c.quadraticCurveTo(a, b, (a + d) / 2, (b + e) / 2); } c.lineTo(405, P[P.length - 1][1]); c.lineTo(405, 260); }, col, 2.4);
+      loma([[0, 104], [40, 92], [84, 66], [118, 84], [158, 112], [206, 118], [250, 128], [300, 112], [338, 78], [368, 92], [400, 84]], '#2c4a78');
+      loma([[0, 112], [36, 118], [80, 104], [126, 132], [176, 146], [230, 150], [292, 140], [334, 116], [372, 122], [400, 106]], '#1f5a4a');
+      for (let i = 0; i < 95; i++) { const iz = i % 2, u = h2(i, 1, 4), x = iz ? u * 128 : 296 + u * 104, y0 = iz ? 114 + Math.max(0, x - 80) * .5 + Math.abs(x - 80) * .06 : 150 - (x - 296) * .33, y = y0 + 6 + h2(i, 2, 4) * 40; if (y > 164) continue; R(x, y, 5, 4, ['#c86b4a', '#d9a066', '#b8543a', '#8c4a3a'][i % 4], .8); if (h2(i, 3, 4) > .4) R(x + 1.4, y + 1.2, 1.6, 1.6, '#ffe08a', 0); }
+      /* el cable: la torre y los hilos hacia la loma */
+      c.strokeStyle = T; c.lineWidth = 1.3; c.beginPath(); c.moveTo(136, 160); c.lineTo(72, 112); c.lineTo(-4, 92); c.stroke(); R(70, 112, 4, 22, '#c9d1db', 1.2);
+      /* el Centro, con el Coltejer y su aguja */
+      const ed = (x, y, a, col, luz) => { R(x, y, a, 176 - y, col, 1.8); for (let j = y + 5; j < 170; j += 7) for (let i = x + 4; i < x + a - 4; i += 6) if (h2(i, j, 3) > .42) R(i, j, 3, 3.6, luz, 0); };
+      ed(150, 132, 20, '#c86b4a', '#ffe08a'); ed(168, 116, 17, '#e8d9bd', '#8a5a3b'); ed(220, 124, 22, '#6d8fa8', '#fff3c4'); ed(240, 108, 16, '#d9a066', '#7a3b22'); ed(255, 134, 26, '#b8543a', '#ffe08a'); ed(280, 122, 15, '#e8d9bd', '#8a5a3b'); ed(294, 146, 24, '#4f6f95', '#ffe08a'); ed(132, 148, 20, '#8a9bb5', '#fff3c4');
+      f(() => { c.moveTo(186, 178); c.lineTo(186, 92); c.lineTo(194, 80); c.lineTo(202, 56); c.lineTo(210, 80); c.lineTo(218, 92); c.lineTo(218, 178); }, '#efe6cf', 2.2); f(() => { c.moveTo(199, 92); c.lineTo(202, 72); c.lineTo(205, 92); }, '#f08a4b', 1.4);
+      for (let y = 98; y < 170; y += 6) R(190, y, 24, 2.6, y % 4 ? '#3a4a66' : '#56657f', 0);
+      /* el viaducto, con sus columnas */
+      for (let x = 14; x < 400; x += 52) f(() => { c.moveTo(x, 190); c.lineTo(x + 2, 172); c.lineTo(x - 5, 166); c.lineTo(x + 15, 166); c.lineTo(x + 8, 172); c.lineTo(x + 10, 190); }, '#aeb6bf', 1.6);
+      R(-4, 160, 410, 7, '#dfe5ec', 1.8); R(-4, 163.4, 410, 1.6, '#9bd341', 0);
+      /* los guayacanes y las matas de la orilla */
+      f(() => { c.moveTo(-5, 192); for (let x = 0; x <= 405; x += 15) c.quadraticCurveTo(x - 7.5, 176 + h2(x, 1, 7) * 6, x, 186); c.lineTo(405, 200); c.lineTo(-5, 200); }, '#2f7a45', 1.8);
+      for (const [x, k] of [[44, 1], [352, 1.16]]) { f(() => { c.moveTo(x - 3 * k, 194); c.quadraticCurveTo(x - k, 176, x - 9 * k, 158); c.lineTo(x - 5 * k, 156); c.lineTo(x + k, 170); c.lineTo(x + 9 * k, 154); c.lineTo(x + 12 * k, 157); c.quadraticCurveTo(x + 3 * k, 178, x + 5 * k, 194); }, '#6e4a2a', 1.8); const B = [[-14, 148, 13], [12, 146, 14], [-2, 134, 15], [22, 156, 9], [-24, 157, 9]]; for (const [a, b, r] of B) O(x + a * k, 194 - (194 - b) * k, r * k, '#ffc93c', 2); for (const [a, b, r] of B) O(x + a * k, 194 - (194 - b) * k, (r - 1.4) * k, '#ffc93c', 0); for (let i = 0; i < 16; i++) O(x + (h2(i, 1, 9) - .5) * 46 * k, 194 - (62 - h2(i, 2, 9) * 30) * k, 2 * k, i % 3 ? '#f0a52c' : '#fff3c4', 0); }
+      /* la ciclorruta y la calle */
+      R(-4, 191, 410, 6, '#c9c2ae', 1.8); R(-4, 197, 410, 19, '#5e9a1e', 1.8); R(-4, 216, 410, 16, '#34415c', 1.8);
+      /* la cenefa: rombos, soles y arcos, como en la carrocería de una chiva */
+      R(-4, 226, 410, 26, '#c0392b', 2.4); for (let x = 0; x <= 400; x += 40) { for (const s of [-1, 1]) f(() => { c.moveTo(x + 20 + s * 20, 229); c.quadraticCurveTo(x + 20 + s * 4, 239, x + 20 + s * 20, 249); }, '#1c5c9c', 1.2); const q = (r, col, g) => f(() => { c.moveTo(x, 239 - r); c.lineTo(x + r * 1.35, 239); c.lineTo(x, 239 + r); c.lineTo(x - r * 1.35, 239); c.closePath(); }, col, g); q(10, '#ffc93c', 1.4); q(6.4, '#1e8449', 0); q(3, '#fff3c4', 0); for (let i = 0; i < 6; i++) O(x + 20 + Math.cos(i * TAU / 6) * 4.6, 239 + Math.sin(i * TAU / 6) * 4.6, 2.5, '#fff3c4', 0); O(x + 20, 239, 2.8, '#ffc93c', 0); }
+      R(-4, 225, 410, 2.2, '#ffc93c', 0);
+    });
+  },
   cover(x, w, h, t) {
-    const hor = Math.floor(h * .72), min = 1125; // atardecer paisa
-    x.drawImage(this.panorama(w, h, min, hor), 0, 0);
-    // tren del metro pasando
-    const tx = ((t * 18) % (w + 60)) - 60; for (let i = 0; i < 3; i++) { prect(x, tx + i * 17, hor - 12, 16, 4, '#e6e9ee'); prect(x, tx + i * 17, hor - 11, 16, 1, '#1d2c44'); prect(x, tx + i * 17, hor - 9, 16, 1, PAL.vd); }
-    // calle y ciclorruta
-    prect(x, 0, hor, w, h - hor, '#3b4250'); prect(x, 0, hor, w, 3, '#b7b3a6'); prect(x, 0, hor + 3, w, 7, '#5e9a1e'); prect(x, 0, hor + 3, w, 1, PAL.vd);
-    for (let i = (-(t * 40) % 10 + 10) % 10 - 10; i < w; i += 10) prect(x, i, hor + 6, 5, 1, '#e8f5d0');
-    for (let i = (-(t * 64) % 16 + 16) % 16 - 16; i < w; i += 16) prect(x, i, hor + 15, 8, 1, '#c9ccd1');
-    // ciclista
-    const cxp = Math.round(w * .5), cy = hor + 9, ph = t * 4 * Math.PI;   // 3.9.1: todo el ciclo (rayas y piernas) dura medio segundo justo, para la portada viva (98z)
-    const P = Save.data ? Save.data.profile : { skin: 1, shirt: 0, helmet: 0 };
-    this.bikeSide(x, cxp, cy, { r: 5, face: 1, col: Save.data ? bikeCol() : PAL.vd });
-    const sk = SKINS[P.skin] || SKINS[1], sh = SHIRTS[P.shirt] || PAL.vd, he = HELMETS[P.helmet] || '#fff';
-    const lx = Math.round(Math.sin(ph) * 2);
-    prect(x, cxp - 1 + lx, cy - 9, 2, 5, PAL.az2); prect(x, cxp - 1 - lx, cy - 9, 2, 5, '#1d2c44');
-    prect(x, cxp - 2, cy - 17, 5, 8, sh); pline(x, cxp + 2, cy - 15, cxp + 5, cy - 12, sk);
-    prect(x, cxp - 1, cy - 22, 5, 5, sk); prect(x, cxp - 2, cy - 24, 7, 3, he); prect(x, cxp + 3, cy - 20, 1, 1, '#141414');
+    x.drawImage(this.coverFondo(w, h), 0, 0); const c = x, T = '#081327', k = w / 400; c.save(); c.scale(k, h / 250); c.lineJoin = c.lineCap = 'round';
+    const R = (a, b, d, e, col, g) => { c.beginPath(); c.rect(a, b, d, e); c.fillStyle = col; c.fill(); if (g) { c.lineWidth = g; c.strokeStyle = T; c.stroke(); } }, O = (a, b, r, col, g) => { c.beginPath(); c.arc(a, b, r, 0, TAU); if (col) { c.fillStyle = col; c.fill(); } if (g) { c.lineWidth = g; c.strokeStyle = T; c.stroke(); } };
+    const L = (P, col, g) => { for (const [co, an] of [[T, g + 3.6], [col, g]]) { c.strokeStyle = co; c.lineWidth = an; c.beginPath(); P.forEach(([a, b], i) => i ? c.lineTo(a, b) : c.moveTo(a, b)); c.stroke(); } };
+    /* las cabinas del cable y el tren del metro */
+    for (let i = 0; i < 3; i++) { const u = (.12 + i / 3 + t * .012) % 1, d = u < .5, a = d ? 136 - 128 * u : 72 - 152 * (u - .5), b = d ? 160 - 96 * u : 112 - 40 * (u - .5); if (a > -8) { R(a - .6, b, 1.2, 5, T); R(a - 5, b + 4.5, 10, 8, '#9bd341', 1.4); R(a - 3, b + 6.4, 6, 3, '#dff4ff'); } }
+    const tx = ((t * 36) % 560) - 150; if (tx > -148) for (let i = 0; i < 3; i++) { const a = tx + i * 48; R(a, 146, 46, 14, '#f4f8fb', 1.8); R(a + 1, 155, 44, 2.6, '#5e9a1e'); for (let j = 0; j < 4; j++) R(a + 4 + j * 10.4, 148.6, 7, 4.6, '#26344f'); }
+    /* la vía corre: rayas y bolardos completan su vuelta en medio segundo (la tira de 98z-portada-viva.js) */
+    c.fillStyle = '#e8f5d0'; for (let i = -(t * 80 % 20) - 20; i < 400; i += 20) c.fillRect(i, 205.4, 11, 2);
+    for (let i = -(t * 160 % 40) - 40; i < 440; i += 40) { R(i, 209, 5, 9, '#ffc93c', 1.4); R(i + .7, 211.6, 3.6, 2, '#26344f'); }
+    /* quien pedalea eres tú: tu piel, tu camiseta, tu casco y tu bici, con la canasta de EnCicla */
+    const P = Save.data ? Save.data.profile : { skin: 1, shirt: 0, helmet: 0 }, piel = SKINS[P.skin] || SKINS[1], ropa = SHIRTS[P.shirt] || PAL.vd, casco = HELMETS[P.helmet] || '#fff', bici = Save.data ? bikeCol() : PAL.vd;
+    c.translate(134, 210 + Math.sin(t * 4 * Math.PI) * .5); c.scale(1.18, 1.18); const g = t * 4 * Math.PI, S = [-9, -37], pie = f => [Math.cos(g + f) * 6 - 2, Math.sin(g + f) * 6 - 14], rod = p => { const dx = p[0] - S[0], dy = p[1] - S[1], D = Math.hypot(dx, dy), q = Math.sqrt(Math.max(4, 190 - D * D / 4)); return [S[0] + dx / 2 + dy / D * q, S[1] + dy / 2 - dx / D * q]; };
+    c.fillStyle = '#0813274d'; c.beginPath(); c.ellipse(0, 1.5, 40, 2.6, 0, 0, TAU); c.fill();
+    for (const wx of [-23, 23]) { O(wx, -14, 14, '#dfe5ec', 2); O(wx, -14, 10.4, '#1b2c4a'); c.strokeStyle = '#aeb6bf'; c.lineWidth = .9; for (let i = 0; i < 6; i++) { const a = g + i * TAU / 6; c.beginPath(); c.moveTo(wx, -14); c.lineTo(wx + Math.cos(a) * 10.4, -14 + Math.sin(a) * 10.4); c.stroke(); } O(wx, -14, 2, '#dfe5ec'); }
+    const p2 = pie(Math.PI); L([S, rod(p2), p2], '#22304f', 5); L([p2, [p2[0] + 5, p2[1]]], '#ffffff', 2.6);
+    L([[-23, -14], [-2, -14], [16, -32], [-11, -31], [-2, -14]], bici, 3.2); L([[-23, -14], [-11, -31], [-12, -36]], bici, 2.8); L([[23, -14], [15, -41], [20, -43]], bici, 2.8); L([[-17, -37.6], [-6, -37.6]], '#26304a', 2.6);
+    c.beginPath(); c.moveTo(19, -46); c.lineTo(38, -46); c.lineTo(35.5, -33); c.lineTo(21.5, -33); c.closePath(); c.fillStyle = '#f4f8fb'; c.fill(); c.lineWidth = 2; c.strokeStyle = T; c.stroke(); c.lineWidth = .9; c.beginPath(); for (const a of [24, 28.5, 33]) { c.moveTo(a, -45); c.lineTo(a, -34); } c.moveTo(20.6, -39.6); c.lineTo(36.6, -39.6); c.stroke();
+    const p1 = pie(0); L([S, rod(p1), p1], '#2f4373', 5); L([p1, [p1[0] + 5, p1[1]]], '#ffffff', 2.6); O(-2, -14, 2.6, '#ffc93c', 1.2);
+    L([[-8, -39], [-1, -56]], ropa, 11.5); c.strokeStyle = '#ffffff'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(-9, -46.5); c.lineTo(1.4, -42.4); c.stroke(); L([[0, -55], [8, -47], [18, -43.5]], piel, 3.8); L([[0, -55.6], [4.6, -51]], ropa, 5.4);
+    O(5, -67, 7.8, piel, 2); c.fillStyle = casco; c.strokeStyle = T; c.lineWidth = 2; c.beginPath(); c.moveTo(-4.6, -67); c.quadraticCurveTo(-5.4, -78.6, 5, -78.4); c.quadraticCurveTo(14, -78, 14.6, -69.6); c.quadraticCurveTo(5, -71.4, -4.6, -67); c.closePath(); c.fill(); c.stroke(); c.lineWidth = 1.2; c.beginPath(); c.moveTo(1, -77); c.lineTo(.6, -72.4); c.moveTo(6, -77.6); c.lineTo(6.4, -72.6); c.stroke();
+    O(9.4, -66, 1.1, T); c.lineWidth = 1.3; c.beginPath(); c.arc(8.6, -64.4, 3, .3, 1.5); c.stroke(); c.restore();
   }
 };

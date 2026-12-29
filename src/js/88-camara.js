@@ -57,10 +57,10 @@ const Cam = JE.cam = {
     const cv = $('#cv'); if (!cv || this.bound) return; this.bound = 1;
     const pos = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
     cv.addEventListener('pointerdown', e => {
-      const R = this.ride(); if (!R || Game.paused) return; const p = pos(e); if (e.isPrimary) { this.ptr.clear(); this.g = null; this.pan = null; }   // primer dedo: empieza un gesto nuevo
+      const R = this.ride(); if (!R || Game.paused) return; const p = pos(e); if (e.isPrimary) { this.ptr.clear(); this.g = null; this.pan = null; this.joy0 = null; }   // primer dedo: empieza un gesto nuevo
       if (e.pointerType === 'mouse' && e.button > 0) { this.orb = { id: e.pointerId, x: p.x, y: p.y }; try { cv.setPointerCapture(e.pointerId); } catch (er) { } return; }   // botón derecho o del medio: girar e inclinar
       this.ptr.set(e.pointerId, p);
-      if (this.ptr.size === 2) { if (Ctrl.clear) Ctrl.clear(); else Input.joy.on = false; this.pan = null; this.g = this.gesto0(); }
+      if (this.ptr.size === 2) { this.joy0 = Input.joy.on ? { ...Input.joy } : null; if (Ctrl.clear) Ctrl.clear(); else Input.joy.on = false; this.pan = null; this.g = this.gesto0(); }
       else if (this.ptr.size === 1 && R.libre && R.libre.on) { this.pan = { id: e.pointerId, x: p.x, y: p.y }; try { cv.setPointerCapture(e.pointerId); } catch (er) { } }
     });
     cv.addEventListener('pointermove', e => {
@@ -70,7 +70,7 @@ const Cam = JE.cam = {
       if (this.g && this.ptr.size >= 2) return this.gesto();
       const P = this.pan; if (P && e.pointerId === P.id && R.libre && R.libre.on) { const d = R.girarDir({ x: p.x - P.x, y: p.y - P.y, m: 1 }), s = View.s || 2; R.cam.x -= d.x / s; R.cam.y -= d.y / s; this.limita(R); P.x = p.x; P.y = p.y; }
     });
-    const up = e => { if (this.orb && e.pointerId === this.orb.id) { this.orb = null; Save.save(); } if (!this.ptr.delete(e.pointerId)) return; if (this.g) { this.g = null; Save.save(); } if (this.pan && this.pan.id === e.pointerId) this.pan = null; };
+    const up = e => { if (this.orb && e.pointerId === this.orb.id) { this.orb = null; Save.save(); } if (!this.ptr.delete(e.pointerId)) return; if (this.g) { this.devolver(); this.g = null; Save.save(); } if (this.pan && this.pan.id === e.pointerId) this.pan = null; };
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('wheel', e => { if (!this.ride()) return; e.preventDefault(); this.zoom(Math.exp(-clamp(e.deltaY, -120, 120) / 600)); this.guardaT(); }, { passive: false });
     window.addEventListener('keydown', e => {
@@ -83,6 +83,8 @@ const Cam = JE.cam = {
       this.guardaT();
     });
   },
+  /* el segundo dedo solo tocó (ni zoom, ni giro, ni inclinación): el pulgar que sigue puesto recupera el joystick */
+  devolver() { const j = this.joy0, q = j && this.ptr.get(j.id); this.joy0 = null; if (q && !this.g.lock && this.ride() && !Game.paused) Input.joy = { ...j, x: q.x, y: q.y }; },
   guardaT() { clearTimeout(this._sv); this._sv = setTimeout(() => Save.save(), 600); },
   gesto0() { const [a, b] = [...this.ptr.values()], C = this.cfg(); return { d0: Math.hypot(b.x - a.x, b.y - a.y) || 1, a0: Math.atan2(b.y - a.y, b.x - a.x), m0: (a.y + b.y) / 2, z0: C.z || 1, r0: C.r || 0, t0: C.t || 0, lock: null, zl: Save.data.settings.zoom | 0 }; },
   /* dos dedos: separar o juntar = zoom; girar = girar la cámara; subir o bajar juntos = inclinar */
@@ -138,7 +140,7 @@ Cam.lugar = function () {
 const _start88 = Game.start;
 Game.start = function () {
   const r = _start88.apply(this, arguments); Cam.bind(); View.rotOn = false; View.rot = 0; View.zf = Cam.d3() ? Cam.cfg().z || 1 : 1; View.apply();
-  const S = Save.data.settings; if (!JE.headless && Cam.d3() && !(S.seen && S.seen.cam) && this.mode && this.mode.ride) setTimeout(() => { const G = this.mode; if (!JE.ui || !G || !G.ride || G.sub || View.kind !== 'map' || S.seen && S.seen.cam || JE.mundo3d && JE.mundo3d.modo) return; (S.seen || (S.seen = {})).cam = 1; Save.save(); JE.ui.toast('🎥 Nuevo: pellizca para acercar o alejar, gira con dos dedos y súbelos para inclinar la cámara. 📷 mira la ciudad a voluntad.'); }, 2500);   /* 3.2: solo en la ciudad, nunca encima de un minijuego */
+  const S = Save.data.settings; if (!JE.headless && Cam.d3() && !(S.seen && S.seen.cam) && this.mode && this.mode.ride) setTimeout(() => { const G = this.mode; if (!JE.ui || !G || !G.ride || G.sub || View.kind !== 'map' || S.seen && S.seen.cam || JE.mundo3d && JE.mundo3d.modo || JE.viaje1 && JE.viaje1.M) return; (S.seen || (S.seen = {})).cam = 1; Save.save(); JE.ui.toast(!JE.tactil ? '🎥 Con la rueda del ratón te acercas o te alejas, y con el botón derecho giras e inclinas la cámara.' : '🎥 Nuevo: pellizca para acercar o alejar, gira con dos dedos y súbelos para inclinar la cámara. 📷 mira la ciudad a voluntad.'); }, 2500);   /* 3.2: solo en la ciudad, nunca encima de un minijuego */
   return r;
 };
 const _stop88 = Game.stop;

@@ -6,9 +6,9 @@
    2) Permite probar directamente los 16 capítulos de «Un día del valle» conservando la marca .lock
       de progreso (para tests/run.js) y respetando el interruptor 🔓 Todo liberado de 99a.
    3) Cortesía visual de 0,85 s al arrancar Anfitrión/Apoyo (evita emboscada en cuadro 1),
-      cierre de modales con Escape, guardia de coverLoop y botón «↻ Reintentar ya» (<1 s, Super Arcade Racing).
-   4) Registra directamente los 5 modos estilo Infinity Games (Traffix, Package Inc., Railways/Metro,
-      Infinity Loop y Laberinto de Moravia) + 🎲 Turno Roguelite (5 rondas con 3 mejoras al azar, estilo Soul Knight).
+      cierre de modales con Escape, guardia de coverLoop y botón «↻ Reintentar ya» (<1 s).
+   4) Registra directamente los 5 juegos para pensar (Semaforero, Despacho, Maquinista,
+      Circuito LED y Laberinto de Moravia) + 🎲 Turno Roguelite (5 rondas con 3 mejoras al azar).
    ===================================================================== */
 (function () {
   /* ---------- 1) Todo liberado en Historia (Un día del valle) + accesibilidad de portada/modales ---------- */
@@ -56,7 +56,7 @@
       requestAnimationFrame(f);
     };
 
-    /* Botón «↻ Reintentar ya» (<1 s, inspiración Super Arcade Racing) en pantalla de resultado */
+    /* Botón «↻ Reintentar ya» (<1 s) en pantalla de resultado */
     const _res99n = UI.result;
     UI.result = function (res, meta, prog) {
       const r = _res99n.apply(this, arguments);
@@ -182,21 +182,21 @@
 
   /* ---------- 4) Los 5 modos estilo Infinity Games + Turno Roguelite ---------- */
   if (JE.modos && typeof ModeSub !== 'undefined') {
-    if (typeof MGTraffix !== 'undefined') {
-      class ModoTraffix extends ModeSub {
+    if (typeof MGSemaforos !== 'undefined') {
+      class ModoSemaforos extends ModeSub {
         constructor(role, turno, opt) {
           super(role, turno, opt);
           const cfg = [[32, 8], [40, 14], [48, 20]][turno - 1] || [32, 8];
           this.clock = [8 * 60, 13 * 60, 18 * 60][turno - 1] || 480;
-          this.sub = new MGTraffix(this, { dur: cfg[0], target: cfg[1] });
+          this.sub = new MGSemaforos(this, { dur: cfg[0], target: cfg[1] });
           this.view = this.sub.view;
           this.goal('Da paso seguro a ' + cfg[1] + ' vehículos', true, () => (this.sub.passed | 0) >= cfg[1], () => (this.sub.passed | 0) + '/' + cfg[1]);
           this.goal('Cero choques en el cruce', false, () => (this.sub.crashes | 0) === 0, () => (this.sub.crashes | 0) + ' choques');
         }
       }
-      JE.modos.registrar({ id: 'traffix', name: 'Semaforero del Valle', cls: ModoTraffix, emoji: '🚦', icon: 'monitoreo',
+      JE.modos.registrar({ id: 'traffix', name: 'Semaforero del Valle', cls: ModoSemaforos, emoji: '🚦', icon: 'monitoreo',
         niveles: ['Cruce Centro', 'Av. El Poblado', 'Hora Pico 80'],
-        desc: 'Controla los semáforos de Medellín (estilo Traffix): da vía a buses, Metroplús, carros y ciclistas sin choques.',
+        desc: 'Controla los semáforos de Medellín: da vía a buses, Metroplús, carros y ciclistas sin choques.',
         how: ['Toca un semáforo para cambiar entre verde y rojo.', 'Deja pasar pelotones ordenados sin cruzar vías al tiempo.', 'Evita que se acumulen filas largas o choques.'] });
     }
     if (typeof MGRutas !== 'undefined') {
@@ -213,7 +213,7 @@
       }
       JE.modos.registrar({ id: 'despacho', name: 'Despacho del Valle', cls: ModoDespacho, emoji: '🚚', icon: 'balance',
         niveles: ['Red Centro', 'Corredor Sur', 'Valle Completo'],
-        desc: 'Dirige camiones y bicis por los desvíos del mapa hasta su estación de color (estilo Package Inc.).',
+        desc: 'Dirige camiones y bicis por los desvíos del mapa hasta su estación de color.',
         how: ['Toca los nodos de desvío para cambiar hacia dónde dobla la ruta.', 'Cada vehículo debe llegar a la estación de su mismo color.', 'Encadena aciertos para multiplicar el puntaje.'] });
 
       class ModoMaquinista extends ModeSub {
@@ -229,7 +229,7 @@
       }
       JE.modos.registrar({ id: 'maquinista', name: 'Maquinista Línea A', cls: ModoMaquinista, emoji: '🚇', icon: 'supervisor',
         niveles: ['Niquía – Caribe', 'San Antonio – Poblado', 'Hora Pico Integrada'],
-        desc: 'Cambia las agujas ferroviarias de Medellín para guiar cada tren del Metro a su destino (estilo Railways).',
+        desc: 'Cambia las agujas ferroviarias de Medellín para guiar cada tren del Metro a su destino.',
         how: ['Toca los cambiavías para abrir la ruta correcta de cada tren.', 'Sincroniza las llegadas por color de estación.', 'Mantén la línea fluida en hora pico.'] });
     }
     if (typeof MGLoop !== 'undefined') {
@@ -247,7 +247,7 @@
       }
       JE.modos.registrar({ id: 'circuito', name: 'Circuito LED EnCicla', cls: ModoCircuito, emoji: '🔌', icon: 'tecnico',
         niveles: ['Estación 4×4', 'Tótem 5×5', 'Subestación 6×6'],
-        desc: 'Gira las piezas del tablero para cerrar el circuito eléctrico de los tótems (estilo Infinity Loop).',
+        desc: 'Gira las piezas del tablero para cerrar el circuito eléctrico de los tótems.',
         how: ['Toca una baldosa para rotarla 90°.', 'Une todos los cables sin dejar puntas abiertas.', 'Relajante y sin límite de tiempo punitivo.'] });
     }
     if (typeof MGLaberinto !== 'undefined') {
@@ -269,7 +269,7 @@
         how: ['Desliza o toca hacia la casilla vecina para avanzar.', 'Recoge las flores para ganar bonos.', 'Llega al punto verde de salida sin estrés.'] });
     }
 
-    /* ---------- 5) Turno Roguelite (5 rondas encadenadas, 1 vida, 3 mejoras al azar — Soul Knight) ---------- */
+    /* ---------- 5) Turno Roguelite (5 rondas encadenadas, 1 vida, 3 mejoras al azar) ---------- */
     const PERKS_RL = [
       { id: 'tiempo', ic: '⏱️', n: 'Reloj Serena', desc: '+10 s extra en cada ronda siguiente' },
       { id: 'escudo', ic: '🛡️', n: 'Escudo Cívico', desc: 'Tolera 1 error sin perder la racha' },
@@ -297,7 +297,7 @@
         if (typeof MGLaser !== 'undefined') pool.push(() => ['🔦 Tótem Óptico', new MGLaser(this.p, { n: 5, turns: 3 })]);
         if (typeof MGLoop !== 'undefined') pool.push(() => ['🔌 Circuito LED', new MGLoop(this.p, { n: 4 })]);
         if (typeof MGLaberinto !== 'undefined') pool.push(() => ['🌼 Jardín Moravia', new MGLaberinto(this.p, { n: 7 })]);
-        if (typeof MGTraffix !== 'undefined') pool.push(() => ['🚦 Semaforero', new MGTraffix(this.p, { dur: 18 + this.extraT, target: 4 + this.ronda })]);
+        if (typeof MGSemaforos !== 'undefined') pool.push(() => ['🚦 Semaforero', new MGSemaforos(this.p, { dur: 18 + this.extraT, target: 4 + this.ronda })]);
         if (typeof MGRutas !== 'undefined') pool.push(() => ['🚚 Despacho Express', new MGRutas(this.p, { dur: 20 + this.extraT })]);
         const pick = pool[(this.ronda - 1) % pool.length];
         const [tit, mg] = pick();
@@ -404,7 +404,7 @@
     }
     JE.modos.registrar({ id: 'roguelite', name: 'Turno Roguelite', cls: ModoRoguelite, emoji: '🎲', icon: 'estrella',
       niveles: ['Racha 3 Rondas', 'Desafío 5 Rondas', 'Maratón 7 Rondas'],
-      desc: 'Encadena retos de EnCicla con una sola vida y elige 1 de 3 mejoras al azar entre cada ronda (estilo Soul Knight).',
+      desc: 'Encadena retos de EnCicla con una sola vida y elige 1 de 3 mejoras al azar entre cada ronda.',
       how: ['Supera cada reto corto sin perder tu única vida.', 'Al terminar cada ronda elige 1 de 3 mejoras.', 'Si llevas Escudo Cívico resistes un tropiezo.'] });
   }
 })();

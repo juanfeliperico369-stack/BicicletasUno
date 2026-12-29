@@ -12,9 +12,23 @@ const TRABAJOS = [['centro', 'el Centro', 6.2490, -75.5680], ['poblado', 'El Pob
 const EDADES = ['Niño o niña', 'Joven', 'Adulto', 'Adulto mayor'];
 const placeP = (lat, lon) => { const p = geoP(lat, lon), o = JE.map.nearestOpen(Math.floor(p.x / TS), Math.floor(p.y / TS), false); return { x: o.x * TS + TS / 2, y: o.y * TS + TS / 2 }; };
 function homeStation() {
+  /* quien apenas llega sale de Laureles: calles con árboles, ciclorruta y la estación de la UPB a cinco cuadras; al decir dónde
+     vive (Mi ciclista), sale de su municipio */
+  if (!Save.data.settings.seen.profile) { const s = JE.map.stations.find(s => s.name === 'Primer Parque de Laureles' && stOk(s)); if (s) return s; }
   const P = Save.data.profile, muni = (VM.munis || [])[P.casaM | 0] || 'Medellín', L = JE.map.stations.filter(s => s.muni === muni && stOk(s));
   return L.length ? L[(h2(P.name.length, 3, 11) * L.length) | 0] : JE.map.stations.filter(stOk)[0];
 }
+
+/* la calle o ciclorruta más cercana a un punto, y hacia dónde va: la partida empieza rodando por una vía, no en un potrero */
+const enCalle = (x, y, r = 14) => {
+  const M = JE.map, V = t => t === TT.CICLO || t === TT.ROAD || t === TT.AVE, cx = Math.floor(x / TS), cy = Math.floor(y / TS), D = [[1, 0], [0, 1], [1, 1], [1, -1]]; let b = null, bd = 1e9;
+  for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) {
+    if (!V(M.get(cx + i, cy + j))) continue; let L = 0, u = D[0];
+    for (const d of D) { let n = 1; for (const s of [1, -1]) for (let k = 1; k < 14 && V(M.get(cx + i + d[0] * k * s, cy + j + d[1] * k * s)); k++) n++; if (n > L) { L = n; u = d; } }
+    if (L < 9) continue; const q = Math.hypot(i, j) - (M.get(cx + i, cy + j) === TT.CICLO ? 3 : 0); if (q < bd) { bd = q; b = { x: (cx + i) * TS + TS / 2, y: (cy + j) * TS + TS / 2, a: Math.atan2(u[1], u[0]) }; }
+  }
+  return b;
+};
 
 /* ---------- persona con contextura y estatura; uniforme EnCicla para los trabajadores ---------- */
 Art.person = function (c, x, y, p, ph = 0, face = -1) {
@@ -130,20 +144,20 @@ class MGRutina extends MG {
 class ModeUsuarioR extends ModeUsuario {
   constructor(role, T, opt) {
     super(role, T, opt);
-    const now = Cal.now(), sv = Cal.service(now), m = Cal.min(now);
+    const now = (opt && opt.fecha) || Cal.now(), hoy = Cal.service(now), sv = hoy.cerrado ? Cal.HABIL : hoy, m = Cal.min(now);
     if (!this.free) { this.clock = clamp(m, sv.open + 10, sv.lend - 30); this.loan0 = this.clock; return; }   // préstamo a la hora real (dentro del horario)
     this.libreInit(now);
   }
   libreInit(now) {
     const R = this.ride, home = this.home = homeStation(); this.fecha = now; this.clock = Cal.min(now); this.rate = .9; this.energy = 100; this.greets = 0; this.cvDist = 0; this.misiones = [];
-    R.p.x = home.x; R.p.y = home.y + 10 * WK; R.cam.x = R.p.x; R.cam.y = R.p.y; if (R.blocked(R.p.x, R.p.y, 2.5)) { const n = JE.map.nearestOpen(Math.floor(R.p.x / TS), Math.floor(R.p.y / TS), false); R.p.x = n.x * TS + TS / 2; R.p.y = n.y * TS + TS / 2; }
+    const v0 = enCalle(home.x, home.y); R.p.x = v0 ? v0.x : home.x; R.p.y = v0 ? v0.y : home.y + 10 * WK; if (v0) R.p.a = v0.a; R.cam.x = R.p.x; R.cam.y = R.p.y; if (R.blocked(R.p.x, R.p.y, 2.5)) { const n = JE.map.nearestOpen(Math.floor(R.p.x / TS), Math.floor(R.p.y / TS), false); R.p.x = n.x * TS + TS / 2; R.p.y = n.y * TS + TS / 2; }
     const open = Cal.open(now); this.ownBike = this.opt.bici === 'propia' || !open; JE.ownBike = this.ownBike;
     if (Cal.cicloviaNow(now)) { this.mods.ciclovia = true; this.mods.traffic = .5; R.traffic = .5; }
     const day = (Save.data.dia && Save.data.dia.k === Cal.key(now)) ? Save.data.dia : (Save.data.dia = { k: Cal.key(now), done: [] });
     for (const ms of genMisiones(now)) if (!day.done.includes(ms.id)) this.addMision(ms);
     this.goals = []; this.misiones.forEach((ms, i) => this.goal(ms.txt, i === 0, () => ms.done, () => ms.prog ? ms.prog() : ms.done ? 'hecha' : ms.due ? 'antes de ' + Cal.hora(ms.due) : '¡vamos!'));
     if (!this.goals.length) this.goal('Ya hiciste las misiones de hoy: explora y colecciona postales', true, () => true);
-    this.retarget(); if (JE.ui) JE.ui.toast((open ? '' : '🌙 EnCicla presta de ' + Cal.hora(Cal.service(now).open) + ' a ' + Cal.hora(Cal.service(now).lend - 1) + ': sales en tu bici. ') + (this.misiones.length ? '📋 Tienes ' + this.misiones.length + ' misiones para hoy' : ''));
+    this.retarget(); if (JE.ui) JE.ui.toast((open ? '' : Cal.service(now).cerrado ? '📅 Hoy es festivo y EnCicla no presta: sales en tu bici. ' : '🌙 EnCicla presta de ' + Cal.hora(Cal.service(now).open) + ' a ' + Cal.hora(Cal.service(now).lend - 1) + ': sales en tu bici. ') + (this.misiones.length ? '📋 Tienes ' + this.misiones.length + ' misiones para hoy' : ''));
   }
   addMision(ms) {
     const R = this.ride, M = JE.map; ms.marks = []; this.misiones.push(ms);
@@ -267,7 +281,7 @@ function applyFest() {
   const f = Cal.fiesta(), body = document.body; [...body.classList].filter(c => c.startsWith('fest-')).forEach(c => body.classList.remove(c));
   const old = $('#festBand'); if (old) old.remove(); if (!f) return;
   body.classList.add('fest-' + f.id); document.documentElement.style.setProperty('--fest1', f.cols[0]); document.documentElement.style.setProperty('--fest2', f.cols[1]);
-  const band = document.createElement('div'); band.id = 'festBand'; band.className = 'festband'; band.textContent = f.icon + ' Edición especial: ' + f.name + ' · hasta el ' + f.hasta.getDate() + ' de ' + MESES[f.hasta.getMonth()];
+  const band = document.createElement('div'); band.id = 'festBand'; band.className = 'festband'; band.textContent = f.icon + ' ' + f.name + ', hasta el ' + f.hasta.getDate() + ' de ' + MESES[f.hasta.getMonth()];
   const cb = $('#sCover .cbody'); if (cb) cb.insertBefore(band, cb.querySelector('canvas'));
 }
 const _init69 = UI.init; UI.init = function () { _init69.call(this); applyFest(); };

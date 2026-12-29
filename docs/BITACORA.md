@@ -1,5 +1,138 @@
 # BITÁCORA · Juega EnCicla
 
+## 29-dic-2026 · v5.1.0 (versionCode 50100) · la luz del valle y la auditoría
+| Pedido | Estado |
+|---|---|
+| Los recursos de renderizado en el mapa 3D, sin perder la propuesta de arte | **Completado** (falta verlo en teléfonos de verdad) |
+| Aplicar la auditoría externa de la 5.0.1 (PR 53) | **Completado** en lo que depende del código |
+| Dejar la versión definitiva y entregarla | **Completado** |
+
+**La luz del valle** (`luz.js`, `cielo.js`, `particulas.js`, `acabado.js`). Todo se calcula al arrancar o en cada cuadro: no se agregó ninguna imagen de terceros.
+| Recurso pedido | Dónde quedó |
+|---|---|
+| Ruido procedural | Una textura que se repite sin costura: nubes, manchas, agua, polvo |
+| Mapas de normales, rugosidad y oclusión · texturas PBR | Trece fachadas, asfalto, baldosa, pasto y pintura, con brillo GGX. El material de fondo sigue siendo Lambert, para que corra en celulares |
+| Oclusión ambiental | La de cada material y la de pantalla (rincones y pie de los edificios) |
+| Cielo y paisajes HDRI | Panorámica de alto rango calculada (no es una foto): cerros, nubes, sol, luna y estrellas; el vidrio y el agua la reflejan |
+| Sombras suaves y direccionales | El borde se abre con la distancia |
+| Reflejos planar | Río y charcos, en espacio de pantalla |
+| Dispersión subsuperficial · borde fresnel | Piel y hojas · silueta a contraluz |
+| Partículas | Pétalos de guayacán, polvo, luciérnagas, gotas y salpicaduras |
+| Luz volumétrica, niebla y ciclo de día y noche | Rayos entre edificios, halos de los postes, sol y luna según el reloj |
+| Motion blur | La cámara; el ciclista queda nítido |
+| Etalonaje · ACES · resplandor | Color por hora, curva de cine y brillo de ventanas y faroles |
+| Dispersión atmosférica · nubes volumétricas · cáusticas | A lo lejos · en la panorámica, con su sombra en el piso · en el río |
+| Geometría procedural | La ciudad, los árboles, las bicis y la gente ya se arman por código; la bóveda del cielo y las partículas se suman |
+
+- **Falla vieja arreglada:** la ciudad nunca había proyectado sombra. La cámara del sol se quedaba en 10 m y la curvatura del mundo hundía los edificios en el mapa de sombras.
+- **Rendimiento:** el suelo se dibuja después de los edificios que lo tapan, y el resplandor se suma a un cuarto de tamaño. El nivel bajo cuesta lo mismo que en la 5.0.1. El medio cuesta alrededor de 1,6 veces (medido en computador, sin tarjeta gráfica), porque ahora sí hay sombras. Si el cuadro típico pasa de 36 ms, el juego suelta solo los pasos de la luz.
+
+**La auditoría:**
+- **Partidas:** una dañada se aparta y se avisa, en vez de borrarse; la importada se revisa campo por campo.
+- **Primer viaje** en dos minutos con Santi, y «Prestar», «Devolver» y «Mi bici» en el modo libre, sin volver al menú (`99zz8f-prestar.js`).
+- **Reglas oficiales:** los festivos no hay servicio; el plazo es de 60 minutos y de 30 en la eléctrica.
+- **El reto del día** es igual para todos. El simulador de la red ofrece aplazar cuando no alcanza la plata.
+- **El botón atrás** pausa en vez de cerrar la app. Se retiró el aviso de donaciones. Rótulos y ayudas según sea dedo o teclado.
+- **Web:** cada publicación comprueba los íconos y que la página abra y se juegue sin internet.
+- **Idiomas:** más de 50 textos nuevos en los diez.
+- **Repositorio:** se fueron 5.900 archivos repetidos del motor 3D (`src/3d/rc`), que nadie usaba.
+- **Pruebas nuevas:** `tests/auditoria.mjs` y `tests/sin-internet.mjs`, en cada PR.
+- **La prueba de física** mide el tiempo para llegar con el reloj del juego: en el servidor sin tarjeta gráfica se quedaba a mitad de camino sin haberse atascado, y frenó la primera publicación.
+- **No depende del código:** autorización de la marca, lista oficial de estaciones, revisión de traducciones por nativos y prueba en teléfonos.
+
+## 26-dic-2026 · v5.0.1 (versionCode 50001) · fallas de los controles y de los puentes
+- **[Completado] El joystick se quedaba muerto:** si otro dedo tocaba el mapa con el pulgar puesto (por ejemplo, un poco por fuera de Pedalear), el juego lo tomaba como el gesto de zoom y no devolvía el joystick hasta levantar el pulgar. Ahora, si ese dedo solo tocó, el joystick vuelve (`88-camara.js`, `devolver`).
+- **[Completado] Los botones de la bici desaparecían con un tirón** de más de 0,4 s y soltaban lo oprimido. Ahora se cuentan cuadros, no tiempo (`src/3d/bici3d.js`, `quietos`).
+- **[Completado] La bici quedaba presa en la calle, sin nada a la vista (mapa 3D):** el juego seguía usando los puentes del mapa dibujado, que están en otro sitio y con otro ancho. Al pasar despacio por la punta de uno, una baranda invisible la jalaba de vuelta. Por lo mismo, a algunos puentes del valle no se podía subir. Ahora en el 3D cuentan solo los puentes que se ven: se sube por la rampa, sujetan sus barandas y por debajo se pasa (`src/3d/fisica3d.js`, `tableroEn` y `baranda`).
+- **Cómo aparecieron las dos primeras:** la prueba del derrape fallaba a veces en GitHub. Un registro de los dedos mostró que los toques a Pedalear caían en el mapa. La de los puentes salió de la prueba de manejo, que se atascaba a veces en el mismo punto. Las tres tienen ya su comprobación, que falla con el código anterior.
+- **Pruebas:** el planificador de rutas miraba todo a la altura del arranque y trazaba caminos a través de edificios más bajos; ya mira cada punto a la altura de su calle. El salto se mide en cada paso de la física. En las carreras, si el que esquiva se choca en una máquina lenta, se vuelve a empezar (máximo tres veces): perder es del juego. Los documentos dicen ya 12 oficios, 22 turnos y Android 6.
+
+## 26-dic-2026 · v5.0.0 (versionCode 50000) · un solo juego
+| Pedido | Estado |
+|---|---|
+| Evitar dos versiones: la definitiva, que une la original y la 3D | **Completado** |
+| Que el tipo de mapa sea opcional | **Completado**: 3D, dibujado o pixel |
+| Todo nativo, único y completo | **Completado** en web, Android y computador; falta probarlo en teléfonos |
+
+- **El mapa a escoger** (`src/js/99zz9a-mapa.js`): en la portada, en la pausa y en Más. Se cambia en plena partida y sigue el mismo turno, puntaje y sitio; si la calle del otro mapa no coincide, sales a la más cercana. Sin escoger, el juego usa el 3D si el equipo puede con él. Hay un ajuste de detalle del 3D.
+- **El 3D es parte del juego:** `src/3d` pregunta si le toca el cuadro y, si no, deja pasar al original. No se descarga hasta escogerlo; si no llega, se sigue en el dibujado y se puede volver a intentar.
+- **Una página:** `/3d/` lleva al juego con el 3D escogido y retira su service worker viejo. El nuevo guarda el 3D aparte: una versión que no cambie el valle no obliga a bajarlo otra vez.
+- **Una app:** `com.juanfeliperico.juegaencicla`, con los tres mapas. Se retiraron `android-3d.yml` y `tools/app-3d.mjs`. Quien tenga la app EnCicla 3D pasa su partida con Exportar e Importar.
+- **Computador:** el ZIP trae el 3D y se abre con doble clic, sin servidor.
+- **Limpieza en Más:** se fueron las seis cámaras y la vista panorámica, que ya no hacían nada desde la cámara única.
+- **[Completado 26‑dic] Publicada:** web, APK y paquete de computador (publicación `v5.0.0`).
+- **Publicación:** la 4.2.1 falló a la primera porque la prueba de física no alcanzó en un servidor lento, y salió al relanzarla. Las pruebas del 3D corren ahora en cuatro máquinas a la vez, y la app reintenta si Maven rechaza la descarga.
+
+## 26-dic-2026 · v4.2.1 (versionCode 40201) · lista para Google Play
+- **Pedido:** revisar las ramas viejas, terminar lo que tuvieran pendiente y dejar todo listo · **Completado** en lo que depende del código.
+- **Android 16:** compila y apunta a la API 36, que Google Play exige desde el 31‑ago‑2026. Con los secretos de firma, los dos flujos publican también el paquete AAB, firmado y comprobado.
+- **Tienda:** ficha nueva en `docs/PLAY_STORE.md`, con la de EnCicla 3D. `tools/store.js` toma seis capturas sin avisos y un gráfico que ya no nombra al Área Metropolitana.
+- **Página:** la descarga apunta a la última publicación (ofrecía la 3.11.1), están los 12 oficios y sale el aviso de donaciones. La política de privacidad explica el permiso de Bluetooth.
+- **Ramas:** lo de `ccr-6f184fb6-vtpkye` y `claude/great-meitner-ari2r3` ya estaba en `main`. Los tres pedidos anotados en `claude/dazzling-heisenberg-k1rjyd` (historias con amigos, editor de carreras con salida libre, comida y estado físico) se hicieron en la 4.0.0.
+- **Pruebas:** las dos apps compiladas y firmadas; `tests/run.js` y la batería del 3D.
+
+## 26-dic-2026 · sin versión nueva · los documentos privados, fuera del repositorio
+- **Pedido:** quitar del repositorio público los documentos de trabajo privados del autor · **Completado**. Las reglas y lo que falta quedaron en `docs/BIBLIA-ENCICLA.md` (§ 6 y § 9), que es ahora el punto de entrada.
+- El juego no cambia.
+
+## 25-dic-2026 · v4.2.0 (versionCode 40200) · cara propia
+| Pedido | Estado |
+|---|---|
+| Diseños que no parezcan hechos por una IA | **Completado** |
+| Tipografías nuevas | **Completado** |
+| Dibujos más originales, detallando sin rehacer todo | **Completado** |
+| Terminar lo que faltaba | **Completado** en lo que depende del código; lo del titular está en la biblia § 9 |
+| Optimizar | **Completado** en el arranque; falta medir en teléfonos |
+
+- **Letras nuevas:** los títulos con aire de aviso pintado (Sansita y Sansita Swashed), el texto en Asap y la libreta de Amparo escrita a mano (Shantell Sans). Se generan con `tools/letras.py`.
+- **299 íconos propios** en lugar de los emojis de cada teléfono: iguales en Android, iPhone y computador, también en el mapa. Se dibujan con `tools/iconos.py`.
+- **Portada nueva:** atardecer en anillos, el Coltejer, el Metro, el cable, los guayacanes, tu ciclista con su ropa y una cenefa de chiva.
+- **Botones y paneles como placas de calle,** la fiesta como guirnalda de bombillos, la campaña en hoja rayada. En pantalla acostada o ancha la portada va en dos columnas.
+- **El mapa 2D también tiene barrios:** ladrillo, plancha y zinc en la ladera; teja y muro claro en lo residencial; color en el Centro; lámina en lo industrial; tapia en la montaña.
+- **El juego entero en inglés:** la ciudad, los oficios, los minijuegos, los avisos, las metas y el simulador (unos 2.900 textos). Los demás idiomas muestran en inglés lo que no tienen propio.
+- **Arreglado:** en el 3D, con Frenar sostenido la bici seguía rodando al 2 % y no paraba nunca.
+- **Arreglado:** el aviso de la cámara salía cortado en el modo libre.
+- **Arranque más rápido:** el mapa se arma con menos trabajo y sale idéntico, casilla por casilla.
+- **Edificios del 3D más livianos:** cada vértice pasa de 53 a 41 bytes al guardar la normal y el color en enteros cortos (`enCorto`, `mundo.js`); se ve igual.
+- **Repositorios que propuso el autor** (JoltPhysics, Terrain3D, Effekseer, godot_voxel, recastnavigation, material-maker, ozz-animation, meshoptimizer, FastNoise2 y The-Forge): son para C++ o Godot y el juego es web, sin librerías. De meshoptimizer se tomó la idea de compactar los vértices, con código propio.
+- **Arreglado:** en el 3D no se leía el título del turno, y la distancia a la meta salía dos veces y a veces tapada.
+- **Las pruebas del derrape y el caballito** ya no dependen de qué tan rápida sea la máquina.
+
+## 25-dic-2026 · v4.1.0 (versionCode 40100) · la ciudad fiel
+| Pedido | Estado |
+|---|---|
+| Modernizar los diseños de la ciudad y hacerlos más fieles a la realidad | **Completado** en EnCicla 3D |
+
+- **Cada barrio, con su carácter.** Los datos marcan los 691 barrios con la misma zona y casi todos salían grises, como el Centro. Ahora el Centro es solo el Centro; Laureles, Belén y Envigado son de ladrillo con antejardín; El Poblado, de torres; los parques de los municipios, de casonas y teja; San Javier y Moravia, de colores; las veredas, de casa quinta; y lo demás, el barrio de ladrillo.
+- **Trece superficies nuevas** en lugar de una sola ventana repetida: el ladrillo con sus hiladas, la ladera con sus columnas de concreto a la vista, los balcones de la torre, el muro cortina de las oficinas, los postigos republicanos, los parasoles, los aires del comercio del Centro, y arriba la teja, la plancha y el zinc. El vidrio refleja el cielo y las ventanas se prenden por separado de noche.
+- **Pisos y ventanas completos:** ninguna ventana queda cortada en la esquina ni en el techo.
+- **Sin costo:** ninguna llamada de dibujo de más; el cuadro mide lo mismo que en la 4.0.0. En teléfonos sencillos la textura va a la mitad.
+- **Arreglado:** en el 3D las ventanas nunca se prendían de noche; ahora siguen la hora del juego.
+- **Arreglado:** al saltar lejos sin que la cámara llegara con el jugador, «Preparando el valle…» no terminaba nunca.
+- **Documentos al día:** ficha técnica nueva (`docs/FICHA-TECNICA-ENCICLA.md`), la biblia, el README y el plan por fases.
+- **Arreglado:** las dos APK se lanzaban a la vez y una fallaba al crear la publicación.
+
+## 25-dic-2026 · v4.0.0 (versionCode 40000) · el juego completo
+| Pedido | Estado |
+|---|---|
+| Simulador de red que ayude a saber dónde quiere la gente una estación | **Completado** (`99zz4`, `docs/SIMULADOR-DE-RED.md`) |
+| Comer, beber y ejercitarse, con efecto en el físico | **Completado** (`99zz5`) |
+| 100 niveles, temporadas, premios y empezar de cero | **Completado** (`99zz6`) |
+| Editor para crear carreras y compartirlas | **Completado** (`99zz7`) |
+| Historias para jugar con amigos | **Completado** (`99zz7`, `amigos.json`) |
+| Campaña interactiva con decisiones y origen del personaje | **Completado** (`99zz8`, `campana.json`) |
+| Cinemáticas en partes de la historia | **Completado** (`99zz8c`: 9 escenas, 22 tomas) |
+| Estética de novela gráfica | **Completado** en lo nuevo; las pantallas antiguas conservan la suya |
+| Una guía que acompañe y muestre las estaciones | **Completado** (`99zz8d-guia.js`, con cuerpo en 3D) |
+| Unir lo de la otra IA (3.19.0 y 3.20.0) | **Completado**; las ventas cuentan para el agua y el físico |
+| Idiomas | **En proceso**: interfaz en diez, campaña en español, inglés y portugués |
+| Paquete para Windows, Mac y Linux | **Completado** (`tools/paquete-pc.mjs`, en cada release) |
+| Quitar nombres de juegos ajenos de los textos | **Completado** |
+| Lanzamiento, comunidad e historia para leer | **Completado** (`docs/`) |
+
+- **Cambia:** quien empieza una partida nueva arranca con lo básico. A quien ya tenía partida se le respeta lo abierto, y «Todo liberado» sigue en Más.
+- **Sin compras ni anuncios:** EnCicla es pública y gratuita.
+
 ## 22-dic-2026 · v3.20.0 (versionCode 32000) · la bici de mundo abierto, las ventas y las canchas
 - **La bici de mundo abierto en 3D · Completado.** `src/3d/bici3d.js` sobre `src/3d/motor/comun/bici/pedaleo.js`: pedalear a toques, salto de conejo, caballito, derrape y caídas suaves que se pueden apagar. Su prueba: `tests/bici3d.mjs`.
 - **Las ventas · Completado.** 42, inventadas, en los parques y lugares: jugos, guarapo y arepas con su carta. Se suman a la bebida de las estaciones; con una venta al lado manda la venta.
@@ -31,17 +164,16 @@
 ## 19-dic-2026 · sin versión nueva · la sección de EnCicla, centrada
 
 **Qué cambió** (pedido del autor: «centrar el proyecto como estoy haciendo con todos»):
-- `docs/RELEVO-SECCION-ENCICLA.md`: el punto de entrada de la sección, con el prompt, los repositorios, las reglas, el estado de la v3.17.1, lo que falta en orden, lo que solo puede hacer el titular y qué documentos quedan como historia.
+- El punto de entrada de la sección, con las reglas, el estado y lo que falta en orden (desde el 26‑dic, en `docs/BIBLIA-ENCICLA.md`).
 - `docs/BIBLIA-ENCICLA.md`: las dos ediciones en un documento. `tools/biblia.mjs` la arma con los documentos vigentes, el inventario de archivos y el código en `dist/biblia/` (MD y HTML; no se sube).
 - `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`, `TAREAS-IA.md` y `README.md` apuntan primero al relevo y a la biblia.
-- La entrada del 17‑dic nombra la presentación, la propuesta y el acuerdo y costos: esos borradores no quedaron en `main`; los reemplazó la ficha técnica única y siguen en sus ramas (el relevo, § 4).
 - **No cambia el juego:** ni el código, ni el guardado, ni el commit fijo de Run City.
 
 **Qué se probó:** `node tools/biblia.mjs`, `node tools/comentarios-tragados.mjs`, `node tools/build.js` y `node tests/run.js`.
 
 ## 17-dic-2026 · evaluación para TI tras la presentación del 16 de diciembre
 
-- Documentos de revisión técnica, propuesta pública y escenarios económicos en `docs/archivo/PRESENTACION-TI-2026-12-17.md`, `docs/archivo/PROPUESTA-ENCICLA-2026-12-17.md` y `docs/ACUERDO-Y-COSTOS-2026-12-17.md`. Los términos del traslado de cargo y del uso del juego siguen pendientes de acuerdo escrito.
+- Documentos de revisión técnica y propuesta pública en `docs/archivo/PRESENTACION-TI-2026-12-17.md` y `docs/archivo/PROPUESTA-ENCICLA-2026-12-17.md`.
 - La portada del repositorio distingue la edición original de la edición 3D. El texto del menú multijugador describe la dependencia de STUN para conexiones entre redes y la posible necesidad de TURN.
 - Comentarios de compilación y flujo Android expresados por su función, sin modificar atribuciones en el historial ni los alias de compatibilidad. La procedencia del trabajo asistido queda descrita en el expediente para TI.
 - Verificación local: `node tools/build.js` y `node tests/run.js --n=100`, con todas las pruebas en verde, incluidas tres instancias WebRTC simuladas en Chromium. La distribución Android y los datos operativos requieren validación de TI en dispositivos y con fuentes oficiales.
