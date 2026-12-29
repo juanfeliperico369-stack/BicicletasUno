@@ -106,10 +106,12 @@ export class Mundo3D {
     if (this.lluvia > 0.01) { const g = c => { const l = c.r * 0.3 + c.g * 0.55 + c.b * 0.15; c.lerp(GRIS.setRGB(l * 0.8, l * 0.86, l * 0.92), this.lluvia * 0.7); }; g(L.arriba); g(L.horizonte); }
     const f = astro(min, n, V, L.solC), d = 1 - n, sol = f * (1 - 0.72 * this.lluvia); L.sol.set(V.x, V.y, V.z, n > 0.62 ? sol * 0.35 : sol);
     this.escena.fog.color.copy(L.horizonte); this.sol.color.copy(L.solC);
-    this.sol.intensity = n > 0.62 ? 0.55 * sol : 0.1 + 3.1 * sol; this.hemi.intensity = 0.42 + 0.9 * d + 0.25 * this.lluvia * d;
+    this.sol.shadow.intensity = (n > 0.62 ? 0.72 : 1) * (1 - 0.65 * this.lluvia);   // con el cielo cerrado o a la luz de la luna, la sombra es tenue
+    this.sol.intensity = n > 0.62 ? 0.55 * sol : 0.1 + 3.1 * sol; this.hemi.intensity = 0.42 + 1.16 * d + 0.25 * this.lluvia * d;
+    this.hemi.intensity += 0.45 * d * Math.pow(1 - Math.min(1, V.y / 0.85), 1.2);   // con el sol bajo casi toda la calle queda a la sombra: el cielo ayuda
     this.hemi.color.copy(L.arriba).lerp(BLANCO, 0.62); NOCHE.uNoche.value = n;
     const bajo = d * Math.pow(1 - Math.min(1, V.y / 0.85), 1.2) * (1 - this.lluvia), u = this.acabado.mat && this.acabado.mat.uniforms;
-    if (u && u.uEtS) { u.uEtS.value.set(1 - 0.03 * bajo - 0.1 * n, 1 - 0.03 * bajo - 0.02 * n, 1 + 0.1 * bajo + 0.16 * n); u.uEtL.value.set(1 + 0.06 * bajo, 1 - 0.01 * bajo, 1 - 0.12 * bajo - 0.02 * n); u.uExp.value = 1 + 0.12 * n; }
+    if (u && u.uEtS) { u.uEtS.value.set(1 - 0.03 * bajo - 0.1 * n, 1 - 0.03 * bajo - 0.02 * n, 1 + 0.1 * bajo + 0.16 * n); u.uEtL.value.set(1 + 0.06 * bajo, 1 - 0.01 * bajo, 1 - 0.12 * bajo - 0.02 * n); u.uExp.value = 0.68 + 0.46 * n + 0.22 * bajo; }
     this.cielo3.paso(performance.now(), (Math.round(min / 3)) + '|' + Math.round(this.lluvia * 8));
   }
   /* la bruma empieza más allá de lo que se ve alrededor del foco (D: la distancia de la cámara): lo cercano queda nítido */

@@ -62,7 +62,7 @@ export function arregloRelieve(d, N, capas) {
 function texturaRelieve(N) {
   const T = valor(1913), d = new Uint8Array(N * N * 4 * 4), alt = new Float32Array(N * N), rug = new Float32Array(N * N);
   const capas = [
-    (u, v) => { const [p] = celdas(T, u, v, 40), g = montes(T, u, v, 5, 3); return [0.55 * (1 - Math.min(1, p * 1.5)) + 0.3 * g, 0.9 - 0.16 * g]; },
+    (u, v) => { const [p] = celdas(T, u, v, 40), g = montes(T, u, v, 5, 3); return [0.55 * (1 - Math.min(1, p * 1.5)) + 0.3 * g, 0.92 - 0.06 * g]; },
     (u, v) => { const a = (u * 4) % 1, b = (v * 4) % 1, j = Math.min(a, 1 - a, b, 1 - b), s = ruidoTeja(T, Math.floor(u * 4), Math.floor(v * 4), 4); return [Math.min(1, j / 0.06) * (0.75 + 0.2 * s) + 0.12 * montes(T, u, v, 24, 2), 0.74 + 0.12 * s]; },
     (u, v) => { const h = montes(T, u, v * 0.5 + Math.sin(u * 6.283) * 0.02, 28, 2); return [0.35 * montes(T, u, v, 5, 3) + 0.65 * h, 0.95 - 0.1 * h]; },
     (u, v) => { const g = montes(T, u, v, 40, 2); return [0.4 * g, 0.62 + 0.14 * g]; }];

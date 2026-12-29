@@ -70,7 +70,7 @@ void main() {
     /* la luz: cuatro lecturas alrededor, y solo cuentan las que están a la misma distancia (así no se sale de los bordes) */
     vec4 lz = vec4(0.0); float pe = 1e-4; for (int i = 0; i < 4; i++) { vec2 q = vUv + (vec2(i == 1 || i == 3 ? 1.0 : -1.0, i > 1 ? 1.0 : -1.0)) * uTexL; vec4 a = texture2D(tLuz, q); float w = 1.0 / (0.02 + abs(a.a - d0) / d0) ; lz += a * w; pe += w; } lz /= pe;
     float dia = 1.0 - uAire.w; c *= mix(1.0, lz.r, 0.9 - 0.25 * smoothstep(0.35, 1.0, dot(c, vec3(0.333))));
-    c += c * vec3(1.0, 0.7, 0.36) * lz.g * 4.0 + vec3(1.0, 0.72, 0.4) * lz.g * 0.02;
+    c += (c + 0.012) * vec3(1.0, 0.66, 0.3) * lz.g * 9.0;
     /* el aire: a lo lejos se llena de luz, más del lado del sol (el azul se dispersa y el polvo brilla) */
     vec3 dir = normalize(W - uCW[3].xyz); float m = max(dot(dir, uSol.xyz), 0.0), dcF = min(lin(texture2D(tDepth, vec2(0.5)).r), 400.0), leja = max(d0 - dcF, 0.0) * (1.0 - cielo);
     float disp = 1.0 - exp(-leja * 0.00042); c = mix(c, uHor * (0.75 + 0.25 * dia) + uSolC * uSol.w * pow(m, 6.0) * 0.4 * dia, disp * 0.75);
@@ -93,7 +93,7 @@ void main() {
      construido, no en el cielo */
   float lp = dot(s, vec3(0.299, 0.587, 0.114)), fq = fract(lp * uPoster.x);
   float lq = (floor(lp * uPoster.x) + smoothstep(0.3, 0.7, fq)) / max(uPoster.x, 1.0);
-  s = mix(s, s * (lq / max(lp, 0.02)), uPoster.y * step(0.5, uPoster.x) * (1.0 - step(0.985 * uFar, d0)));
+  s = mix(s, s * (lq / max(lp, 0.02)), uPoster.y * step(0.5, uPoster.x) * smoothstep(0.08, 0.3, lp) * (1.0 - step(0.985 * uFar, d0)));
   s += uLuz * smoothstep(0.45, 0.95, l) + uSombra * (1.0 - smoothstep(0.05, 0.45, l));
   /* las sombras toman el color de sombra del juego y las luces, el de su luz, sin cambiar cuánta luz tienen (el pintor no pinta la
      sombra gris); y el juego se imprime en su papel con su tinta: el blanco va a uPapel y el negro a uNegro */
@@ -137,7 +137,7 @@ void main(){
     ao = clamp(1.0 - oc * 2.6 / float(N_AO), 0.0, 1.0); ao = mix(ao, 1.0, smoothstep(300.0, 520.0, d)); }
   /* los postes: su luz sobre la superficie y su halo (lo cerca que pasa el rayo de la cámara) */
   float lamp = 0.0, halo = 0.0; vec3 dir = (W - cam) / max(length(W - cam), 0.001), NW = normalize((uCW * vec4(N, 0.0)).xyz); float largo = length(W - cam);
-  for (int i = 0; i < N_LAMP; i++) { if (i >= uNL) break; vec4 q = uLamp[i]; vec3 v = q.xyz - W; float e = dot(v, v); lamp += q.w * max(0.15, dot(NW, v) / sqrt(e + 0.01)) / (1.0 + e * 0.055) * smoothstep(420.0, 60.0, e);
+  for (int i = 0; i < N_LAMP; i++) { if (i >= uNL) break; vec4 q = uLamp[i]; vec3 v = q.xyz - W; float e = dot(v, v); lamp += q.w * max(0.15, dot(NW, v) / sqrt(e + 0.01)) / (1.0 + e * 0.035) * smoothstep(520.0, 60.0, e);
     vec3 c = q.xyz - cam; float t = dot(c, dir); float h = dot(c, c) - t * t; if (t > 0.0 && t < largo + 0.6) halo += q.w / (1.0 + max(h, 0.0) * 2.2); }
   /* los rayos del sol: la parte baja del camino de la cámara (hasta 60 m sobre el piso), a pasos, mirando si ese aire está al sol */
   float rayo = 0.0;
@@ -175,7 +175,9 @@ export const FIRMAS = {
 
 export class Acabado {
   constructor(render, { calidad = 'media', activo = true, firma = 'run-city', fx = 0 } = {}) {
-    this.r = render; this.activo = !!(activo && calidad !== 'baja' && render.capabilities.isWebGL2); this.tinta = 1;
+    this.r = render; this.activo = !!(activo && calidad !== 'baja' && render.capabilities.isWebGL2); this.tinta = 1; this.fx = 0;
+    /* lo que llena quien dibuja: el piso del foco, el jugador (y a cuántos metros de él no hay desenfoque), los postes prendidos y el sol */
+    this.piso = 0; this.jug = new THREE.Vector4(0, 0, 0, 2.4); this.lamparas = []; this.sol = null;
     if (!this.activo) return;
     const flotante = render.extensions.has('EXT_color_buffer_half_float') || render.extensions.has('EXT_color_buffer_float');
     const dt = new THREE.DepthTexture(2, 2); dt.type = THREE.UnsignedIntType;
@@ -190,7 +192,7 @@ export class Acabado {
     });
     const lienzo = mat => { const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat), e = new THREE.Scene(); q.frustumCulled = false; e.add(q); return e; };
     Object.assign(this.mat.uniforms, { uExp: { value: 1 }, uEtS: { value: new THREE.Vector3(1, 1, 1) }, uEtL: { value: new THREE.Vector3(1, 1, 1) } });
-    this.fx = flotante && fx > 0 ? fx : 0; this.mov = 0.55; this.piso = 0; this.jug = new THREE.Vector4(0, 0, 0, 2.4); this.lamparas = []; this.sol = null;
+    this.fx = flotante && fx > 0 ? fx : 0; this.mov = 0.55;
     if (this.fx) this._ponerLuz(lienzo);
     this.escena = lienzo(this.mat); this.cam = new THREE.Camera();
     this.ponerFirma(firma);
@@ -297,7 +299,7 @@ export class Acabado {
     const v = this._v; v.push(dt); let suma = 0; for (const x of v) suma += x;
     if (suma < 2000 || v.length < 12) return;
     v.sort((x, y) => x - y); const mediana = v[v.length >> 1]; v.length = 0;
-    if (mediana <= 45) return;
+    if (mediana <= (this.fx ? 36 : 45)) return;
     /* lo primero que suelta son los pasos de la luz (sin recompilar nada: es un interruptor); la tinta y el color se quedan */
     if (this.fx) { this.fx = 0; this.mat.uniforms.uFx.value = 0; this.rtL.dispose(); this.rtB.dispose(); this.paso = 'sin pasos de luz'; return; }
     if (this.rt.samples > 0) { this.rt.samples = 0; this.rt.dispose(); this.paso = 'sin antialias'; }

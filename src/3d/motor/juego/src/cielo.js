@@ -4,7 +4,7 @@
      brilla: sus reducciones (mipmaps) son el cielo cada vez más borroso, para lo rugoso.
    - La bóveda que se ve de fondo usa la misma panorámica para las nubes y calcula aparte lo que tiene que verse nítido.
    Los dos colores del cielo de cada hora son los de EnCicla (Art.sky): el cielo cambia de física, no de paleta. */
-import { THREE } from './motor.js';
+import { THREE, MUNDO_CURVO } from './motor.js';
 import { LUZ, GLSL_PANO } from './luz.js';
 
 const COMUN = `
@@ -15,22 +15,22 @@ float h2(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float n1(float x){ float i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f); return mix(h1(i), h1(i + 1.0), f); }
 /* el aire: el azul se espesa hacia el horizonte (Rayleigh) y el polvo brilla alrededor del sol (Mie) */
 vec3 aire(vec3 d){
-  float y = max(d.y, 0.0), op = 1.0 / (y * 7.0 + 0.28), k = 1.0 - exp(-op * 0.85); vec3 c = mix(uArriba * 0.92, uHor, clamp(k * 1.05 - 0.06, 0.0, 1.0));
+  float y = max(d.y, 0.0), op = 1.0 / (y * 11.0 + 0.3), k = 1.0 - exp(-op * 0.85); vec3 c = mix(uArriba * 0.92, uHor, clamp(k * 1.05 - 0.06, 0.0, 1.0));
   float m = max(dot(d, uSol.xyz), 0.0), g = 0.76, mie = (1.0 - g * g) / pow(1.0 + g * g - 2.0 * g * m, 1.5), bajo = 1.0 - smoothstep(0.05, 0.5, uSol.y);
   c += uSolC * uSol.w * (mie * 0.035 * (0.6 + bajo) + pow(m, 5.0) * 0.18 * bajo * (1.0 - smoothstep(0.0, 0.5, y)));
   c += uArriba * 0.16 * m * m * uSol.w;
   return c;
 }
 /* los cerros: el valle corre de sur a norte, así que oriente y occidente se levantan más. Tres capas, cada una más clara por el aire */
-float cumbre(float a, float k){ float lado = pow(abs(cos(a)), 0.7); return (0.035 + 0.135 * lado) * (1.0 - 0.27 * k) + (n1(a * (5.0 + 3.0 * k) + k * 31.0) - 0.45) * 0.055 + (n1(a * (19.0 + 7.0 * k) + k * 11.0) - 0.5) * 0.018 + (n1(a * 71.0 + k * 5.0) - 0.5) * 0.005; }
+float cumbre(float a, float k){ float lado = pow(abs(cos(a)), 0.7); return (0.02 + 0.075 * lado) * (1.0 - 0.27 * k) + (n1(a * (5.0 + 3.0 * k) + k * 31.0) - 0.45) * 0.036 + (n1(a * (19.0 + 7.0 * k) + k * 11.0) - 0.5) * 0.012 + (n1(a * 71.0 + k * 5.0) - 0.5) * 0.005; }
 vec3 cerros(vec3 d, vec3 c, float bordes){
   float a = atan(d.z, d.x), y = d.y; vec3 som = mix(vec3(0.045, 0.1, 0.09), vec3(0.012, 0.02, 0.045), uAire.w);
   for (int i = 0; i < 3; i++) { float k = float(i), h = cumbre(a, k) , m = 1.0 - smoothstep(h - bordes, h + bordes, y); if (m < 0.004) continue;
     /* la luz del sol en los filos: cada estribación mira a un lado */
     float fil = n1(a * 46.0 + y * 30.0 + k * 9.0), sol = 0.35 + 0.65 * smoothstep(0.35, 0.75, fil) * uSol.w;
-    vec3 t = som * (0.8 + 1.9 * sol) * mix(vec3(1.0), uSolC, 0.35 * uSol.w); t = mix(t, uHor * (0.92 - 0.35 * uAire.w * 0.0), (0.68 - 0.2 * k) * (1.0 - 0.35 * smoothstep(0.0, h, y)));
+    vec3 t = som * (0.8 + 1.9 * sol) * mix(vec3(1.0), uSolC, 0.35 * uSol.w); t = mix(t, uHor * (0.92 - 0.35 * uAire.w * 0.0), (0.56 - 0.17 * k) * (1.0 - 0.35 * smoothstep(0.0, h, y)));
     /* las luces de las comunas en la ladera */
-    if (uAire.w > 0.02 && k > 0.5) { vec2 q = vec2(a * 260.0, y * 420.0), ce = floor(q); float b = h2(ce + k * 17.0); t += vec3(1.0, 0.72, 0.38) * step(0.8, b) * (1.0 - smoothstep(0.1, 0.42, length(fract(q) - 0.5))) * (1.0 - smoothstep(h * 0.45, h * 0.95, y)) * uAire.w * 1.3 * (0.6 + 0.4 * sin(uAire.x * 2.0 + b * 90.0)); }
+    if (uAire.w > 0.02 && k > 0.5) { vec2 q = vec2(a * 260.0, y * 640.0), ce = floor(q); float b = h2(ce + k * 17.0); t += vec3(1.0, 0.72, 0.38) * step(0.8, b) * (1.0 - smoothstep(0.1, 0.42, length(fract(q) - 0.5))) * (1.0 - smoothstep(h * 0.45, h * 0.95, y)) * uAire.w * 1.3 * (0.6 + 0.4 * sin(uAire.x * 2.0 + b * 90.0)); }
     c = mix(c, t, m); }
   return c;
 }
@@ -51,7 +51,7 @@ const VERT = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(posit
 /* la panorámica: a la inversa de rcPano */
 const PANO = `varying vec2 vUv;
 void main(){ float a = (vUv.x - 0.5) * 6.2831853, s = vUv.y * 2.0 - 1.0, y = clamp(sign(s) * s * s, -1.0, 1.0), r = sqrt(max(1.0 - y * y, 0.0)); vec3 d = vec3(cos(a) * r, y, sin(a) * r), c = aire(d);
-  if (d.y > 0.0) { vec4 n = nubes(d, h2(gl_FragCoord.xy)); c = c * (1.0 - n.a) + n.rgb; c += uSolC * uSol.w * smoothstep(0.9986, 0.9996, dot(d, uSol.xyz)) * 26.0 * (1.0 - n.a); c = cerros(d, c, 0.01); gl_FragColor = vec4(c, n.a); }
+  if (d.y > 0.0) { vec4 n = nubes(d, h2(gl_FragCoord.xy)); c = c * (1.0 - n.a) + n.rgb; c += uSolC * uSol.w * smoothstep(0.9986, 0.9996, dot(d, uSol.xyz)) * 9.0 * (1.0 - n.a); c = cerros(d, c, 0.01); gl_FragColor = vec4(c, n.a); }
   else gl_FragColor = vec4(mix(uHor, vec3(0.2, 0.21, 0.2) * (uHor + 0.05), smoothstep(0.0, 0.25, -d.y)), 0.0); }`;
 const DOMO = `varying vec3 vD; uniform sampler2D uPano; ${GLSL_PANO}
 void main(){ vec3 d = normalize(vD); d.y += uAlto; d = normalize(d); vec3 c;
@@ -77,7 +77,7 @@ export class Cielo {
     /* la textura la comparten todos los materiales: sin esto three.js no deja copiar su uniforme */
     const t = this.rt.texture; t.isRenderTargetTexture = false; t.clone = function () { return this; };
     if (LUZ.uCielo) LUZ.uCielo.value = t;
-    const ruido = this.ruido = LUZ.ruido || blanco(), u = this.u = { uSol: { value: LUZ.sol }, uAire: { value: LUZ.aire }, uArriba: { value: LUZ.arriba }, uHor: { value: LUZ.horizonte }, uSolC: { value: LUZ.solC }, uRuido: { value: ruido }, uAlto: { value: 0 } }, defines = { PASOS: nivel > 1 ? 18 : nivel ? 10 : 5 };
+    const ruido = this.ruido = LUZ.ruido || blanco(), u = this.u = { uSol: { value: LUZ.sol }, uAire: { value: LUZ.aire }, uArriba: { value: LUZ.arriba }, uHor: { value: LUZ.horizonte }, uSolC: { value: LUZ.solC }, uRuido: { value: ruido }, /* el mundo es redondo: el horizonte se ve más abajo que en uno plano, y la bóveda baja con él */ uAlto: { value: MUNDO_CURVO > 0 ? 0.2 : 0.02 } }, defines = { PASOS: nivel > 1 ? 18 : nivel ? 10 : 5 };
     this.matP = new THREE.ShaderMaterial({ uniforms: u, defines, vertexShader: VERT, fragmentShader: COMUN + PANO, depthTest: false, depthWrite: false });
     this.escP = new THREE.Scene(); const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), this.matP); q.frustumCulled = false; this.escP.add(q); this.camP = new THREE.Camera();
     /* la bóveda va pegada al fondo (z = 1) y al final de lo opaco: solo se pinta donde no hay ciudad */

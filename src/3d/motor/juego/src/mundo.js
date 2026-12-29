@@ -125,7 +125,7 @@ function materialAgua(opciones) {
 #ifdef RC_LUZ
 	/* las cáusticas: el sol se dobla en cada ola y dibuja en el fondo una telaraña de luz. Son dos redes que se cruzan: brilla donde coinciden */
 	{ vec2 q = vAguaMundo.xz / 7.5; float t = uTiempo * 0.035, k = min(texture2D(rcRuido, q + vec2(t, t * 0.6)).g, texture2D(rcRuido, q * 1.13 - vec2(t * 0.7, t) + 0.37).g);
-	  diffuseColor.rgb *= vec3(0.62, 0.74, 0.78); diffuseColor.rgb += vec3(0.75, 1.0, 0.85) * k * 0.55 * rcSol.w * (1.0 - rcAire.w); }
+	  diffuseColor.rgb *= vec3(0.62, 0.74, 0.78); diffuseColor.rgb += vec3(0.75, 1.0, 0.85) * k * k * 0.4 * rcSol.w * (1.0 - rcAire.w); }
 #endif`)
       .replace('#include <opaque_fragment>', `
 #ifdef RC_LUZ
@@ -223,7 +223,7 @@ function materialVia(tex, fija = 0) {
 	  diffuseColor.rgb *= mix(1.0, f, det);
 #ifdef RC_LUZ
 	  float capa = k > 1.5 && k < 2.5 ? 1.0 : k > 2.5 ? 3.0 : 0.0, esc = capa > 0.5 && capa < 1.5 ? 1.6 : capa > 2.5 ? 2.0 : 3.0, dr = 1.0 - smoothstep(45.0, 170.0, length(vViewPosition));
-	  if (dr > 0.02) { vec4 s = texture(rcRelieve, vec3(p / esc, capa)); rcMicro = vec3(s.x - 0.5, 0.0, s.y - 0.5) * 1.5 * dr; rcRug = mix(0.84, s.z, dr); rcOcl = mix(1.0, s.w, dr); diffuseColor.rgb *= mix(1.0, 0.8 + 0.2 * s.w, dr); }
+	  if (dr > 0.02) { vec4 s = texture(rcRelieve, vec3(p / esc, capa)); rcMicro = vec3(s.x - 0.5, 0.0, s.y - 0.5) * (capa < 0.5 ? 0.55 : 1.5) * dr; rcRug = mix(0.84, s.z, dr); rcOcl = mix(1.0, s.w, dr); diffuseColor.rgb *= mix(1.0, 0.8 + 0.2 * s.w, dr); }
 #endif
 	}`);
   };

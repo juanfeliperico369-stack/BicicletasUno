@@ -46,7 +46,7 @@ const Viaje1 = JE.viaje1 = {
   P.prestar = function (s) {
     const R = this.ride, p = R.p, st = this.sim.st[s.i]; if (st && st.bikes < 1) return UI.toast('Aquí no quedan bicis. Prueba en otra estación.');
     this.ownBike = false; this.sinBici = false; JE.ownBike = false; R.parked = null; p.veh = 'bike'; p.v = 0; this.rate = .55; this.loan0 = this.clock; this.svc = Cal.service(this.fecha); this.told50 = this.told60 = 0; this.takeBike(s);
-    Snd.sfx('coin'); R.float('¡A pedalear!', PAL.vd1); UI.toast(Idioma.f('Bici prestada en {0}. Plazo: {1} minutos.', s.name, this.plazo())); Viaje1.presto(this);
+    Snd.sfx('coin'); R.float('¡A pedalear!', PAL.vd1); if (Viaje1.M !== this) UI.toast(Idioma.f('Bici prestada en {0}. Plazo: {1} minutos.', s.name, this.plazo())); Viaje1.presto(this);
   };
   P.miBici = function () { const p = this.ride.p; this.ownBike = true; this.sinBici = false; JE.ownBike = true; this.ride.ebike = false; this.ride.parked = null; p.veh = 'bike'; p.v = 0; this.rate = .9; Snd.sfx('coin'); this.ride.float('¡A pedalear!', PAL.vd1); };
   const _dev = ModeUsuario.prototype.devolver;
