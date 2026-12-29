@@ -80,6 +80,7 @@ float rcRug = 0.88; float rcF0 = 0.035; float rcOcl = 1.0; float rcHoja = 0.0; f
 uniform sampler2D rcRuido; uniform sampler2D rcCielo; uniform mediump sampler2DArray rcRelieve;
 ${GLSL_PANO}
 #endif
+float rcP5(float x){ float q = x * x; return q * q * x; }
 vec3 rcAlMundo(vec3 v){ return (vec4(v, 0.0) * viewMatrix).xyz; }
 `;
 const DIRECTA = `void RE_Direct_Lambert( const in IncidentLight directLight, const in vec3 geometryPosition, const in vec3 geometryNormal, const in vec3 geometryViewDir, const in vec3 geometryClearcoatNormal, const in LambertMaterial material, inout ReflectedLight reflectedLight ) {
@@ -87,14 +88,14 @@ const DIRECTA = `void RE_Direct_Lambert( const in IncidentLight directLight, con
 	/* la luz atraviesa las hojas y la piel: envuelve el borde de la sombra y, a contraluz, sale por el otro lado más saturada */
 	float env = rcHoja * 0.45, cara = saturate( ( nl + env ) / ( 1.0 + env ) );
 	reflectedLight.directDiffuse += cara * luz * BRDF_Lambert( material.diffuseColor );
-	if ( rcHoja > 0.01 ) { float tras = pow( saturate( dot( geometryViewDir, - normalize( directLight.direction + geometryNormal * 0.35 ) ) ), 3.0 ) + 0.22 * saturate( - nl );
+	if ( rcHoja > 0.01 ) { float tz = saturate( dot( geometryViewDir, - normalize( directLight.direction + geometryNormal * 0.35 ) ) ), tras = tz * tz * tz + 0.22 * saturate( - nl );
 		reflectedLight.directDiffuse += tras * rcHoja * luz * material.diffuseColor * material.diffuseColor * vec3( 1.25, 1.1, 0.6 ) * 0.55; }
 #ifdef RC_LUZ
 	/* el brillo del sol según la rugosidad (GGX) */
 	if ( nl > 0.0 && rcRug < 0.86 ) {
 		vec3 h = normalize( directLight.direction + geometryViewDir ); float nh = saturate( dot( geometryNormal, h ) ), vh = saturate( dot( geometryViewDir, h ) ), nv = saturate( dot( geometryNormal, geometryViewDir ) ) + 0.05;
 		float a = rcRug * rcRug, a2 = a * a + 0.0004, q = nh * nh * ( a2 - 1.0 ) + 1.0, D = a2 / ( PI * q * q ), k = a * 0.5 + 0.02, G = 0.25 / ( ( nl * ( 1.0 - k ) + k ) * ( nv * ( 1.0 - k ) + k ) );
-		reflectedLight.directSpecular += luz * nl * min( D * G, 14.0 ) * ( rcF0 + ( 1.0 - rcF0 ) * pow( 1.0 - vh, 5.0 ) ); }
+		reflectedLight.directSpecular += luz * nl * min( D * G, 14.0 ) * ( rcF0 + ( 1.0 - rcF0 ) * rcP5( 1.0 - vh ) ); }
 #endif
 }`;
 /* la superficie: se decide después de leer su color y antes de alumbrarla */
@@ -112,7 +113,7 @@ const SUPERFICIE = `
 `;
 /* después de la luz: el cielo reflejado, la oclusión y el borde a contraluz */
 const SALIDA = `vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse * rcOcl + totalEmissiveRadiance;
-	{ float nv = saturate( dot( normal, normalize( vViewPosition ) ) ), fr = pow( 1.0 - nv, 5.0 );
+	{ float nv = saturate( dot( normal, normalize( vViewPosition ) ) ), fr = rcP5( 1.0 - nv );
 #ifdef RC_LUZ
 	  outgoingLight += reflectedLight.directSpecular;
 	  if ( rcRug < 0.8 ) { vec3 r = reflect( - rcV, rcN ); r.y = abs( r.y ) + 0.02;
@@ -120,19 +121,21 @@ const SALIDA = `vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLig
 	    outgoingLight += c * ( rcF0 + ( max( 1.0 - rcRug, rcF0 ) - rcF0 ) * fr ) * rcOcl * ( 1.0 - rcRefl * rcPost.x ); }
 #endif
 	  /* el borde encendido: el cielo que rodea la silueta, y el sol cuando está detrás */
-	  float bo = pow( 1.0 - nv, 3.5 ) * smoothstep( - 0.3, 0.6, rcN.y ) * rcBorde * ( 1.0 - 0.75 * rcAire.w );
-	  float contra = pow( saturate( - dot( rcV, rcSol.xyz ) * 0.5 + 0.5 ), 4.0 ) * rcSol.w;
-	  outgoingLight += bo * ( mix( rcHorizonte, rcArriba, 0.35 ) * 0.16 + vec3( 1.0, 0.78, 0.46 ) * contra * 0.5 ) * ( 0.35 + diffuseColor.rgb ); }`;
+	  if ( nv < 0.75 ) { float bo = 1.0 - nv; bo = bo * bo * bo * sqrt( bo ) * smoothstep( - 0.3, 0.6, rcN.y ) * rcBorde * ( 1.0 - 0.75 * rcAire.w );
+	  float contra = saturate( - dot( rcV, rcSol.xyz ) * 0.5 + 0.5 ); contra *= contra; contra *= contra * rcSol.w;
+	  outgoingLight += bo * ( mix( rcHorizonte, rcArriba, 0.35 ) * 0.16 + vec3( 1.0, 0.78, 0.46 ) * contra * 0.5 ) * ( 0.35 + diffuseColor.rgb ); } }`;
 
-/* la sombra suave: el disco del sol visto desde el piso. Primero se busca quién tapa; mientras más lejos esté, más se abre el borde */
-const SOMBRA = nivel => `#if defined( SHADOWMAP_TYPE_PCF )
-			vec2 tx = vec2( 1.0 ) / shadowMapSize; float giro = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) * 6.2831853, ab = 1.5;
-${nivel > 1 ? `			{ float sb = 0.0, nb = 0.0; for ( int i = 0; i < 5; i ++ ) { float a = giro + float( i ) * 2.39996, r = sqrt( ( float( i ) + 0.5 ) / 5.0 ) * 7.0; float z = unpackRGBAToDepth( texture2D( shadowMap, shadowCoord.xy + vec2( cos( a ), sin( a ) ) * r * tx ) ); if ( z < shadowCoord.z ) { sb += z; nb += 1.0; } }
+/* la sombra suave: el disco del sol visto desde el piso. Primero se busca quién tapa; mientras más lejos esté, más se abre el borde. Los
+   puntos del disco vienen calculados: en cada píxel solo se giran, con un seno y un coseno para todos */
+const disco = (n, f) => Array.from({ length: n }, (_, i) => { const a = i * 2.39996, r = Math.sqrt((i + 0.5) / n); return f(`vec2( ${(Math.cos(a) * r).toFixed(5)}, ${(Math.sin(a) * r).toFixed(5)} )`); }).join('\n');
+const SOMBRA = nivel => { const n = nivel > 1 ? 9 : 5; return `#if defined( SHADOWMAP_TYPE_PCF )
+			vec2 tx = vec2( 1.0 ) / shadowMapSize; float giro = fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) * 6.2831853, ab = 1.5; vec2 gi = vec2( cos( giro ), sin( giro ) ); mat2 mg = mat2( gi.x * tx.x, gi.y * tx.y, - gi.y * tx.x, gi.x * tx.y );
+${nivel > 1 ? `			{ float sb = 0.0, nb = 0.0, z; ${disco(5, v => `z = unpackRGBAToDepth( texture2D( shadowMap, shadowCoord.xy + mg * ( ${v} * 7.0 ) ) ); if ( z < shadowCoord.z ) { sb += z; nb += 1.0; }`)}
 			  if ( nb > 0.5 ) ab = clamp( ( shadowCoord.z - sb / nb ) * 120.0, 1.1, 6.0 ); }` : ''}
-			shadow = 0.0;
-			for ( int i = 0; i < ${nivel > 1 ? 9 : 6}; i ++ ) { float a = giro + float( i ) * 2.39996, r = sqrt( ( float( i ) + 0.5 ) / ${nivel > 1 ? '9.0' : '6.0'} ) * ab; shadow += texture2DCompare( shadowMap, shadowCoord.xy + vec2( cos( a ), sin( a ) ) * r * tx, shadowCoord.z ); }
-			shadow /= ${nivel > 1 ? '9.0' : '6.0'};
-		`;
+			shadow = 0.0; mg *= ab;
+			${disco(n, v => `shadow += texture2DCompare( shadowMap, shadowCoord.xy + mg * ${v}, shadowCoord.z );`)}
+			shadow /= ${n}.0;
+		`; };
 /* la curva de cine ACES (el ajuste de Narkowicz), con el gris medio en su sitio: las luces fuertes se doblan en vez de cortarse */
 export const GLSL_ACES = `vec3 rcACES( vec3 x ) { x *= 0.82; vec3 y = clamp( ( x * ( 2.51 * x + 0.03 ) ) / ( x * ( 2.43 * x + 0.59 ) + 0.14 ), 0.0, 1.0 ); float l = dot( x, vec3( 0.2126, 0.7152, 0.0722 ) ), m = ( l * ( 2.51 * l + 0.03 ) ) / ( l * ( 2.43 * l + 0.59 ) + 0.14 ); return clamp( mix( y, x * ( m / max( l, 1e-4 ) ), 0.35 ), 0.0, 1.0 ); }`;
 

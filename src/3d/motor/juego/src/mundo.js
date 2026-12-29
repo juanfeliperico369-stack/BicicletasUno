@@ -175,8 +175,8 @@ function conCorte(mat, fantasma, liso = false, descarte = true) {
 	    rcMicro = - rcAlMundo((T * i.x + B * i.y) * k); rcRug = mix(0.88, s.z, cerca); rcOcl = mix(1.0, s.w, cerca); rcF0 = mix(0.035, 0.2, vid * cerca); }
 #endif
 	}`)
-        .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance = vec3(1.0, 0.66, 0.3) * rcLuz * uNoche * 0.85;
-	totalEmissiveRadiance += vLiso.y * uNoche * vec3( 0.86, 0.6, 0.34 );`);
+        .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance = vec3(1.0, 0.66, 0.3) * rcLuz * uNoche * ${fantasma ? '0.1' : '0.85'};   // en la silueta del que tapa, las ventanas no quedan flotando
+	totalEmissiveRadiance += vLiso.y * uNoche * vec3( 0.86, 0.6, 0.34 )${fantasma ? ' * 0.1' : ''};`);
     }
     sh.vertexShader = 'varying vec3 vMundo;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n#ifdef USE_INSTANCING\n\tvMundo = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n#else\n\tvMundo = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#endif');
     if (!sh.vertexShader.includes('vMundo = (')) sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n#ifdef USE_INSTANCING\n\tvMundo = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n#else\n\tvMundo = (modelMatrix * vec4(transformed, 1.0)).xyz;\n#endif');
@@ -1801,7 +1801,7 @@ export class MundoOrbe {
       } }
       for (let j = 0; j < r.nz - 1; j++) for (let i = 0; i < r.nx - 1; i++) { const a = j * r.nx + i, b = a + 1, c = a + r.nx, d = c + 1; idx.push(a, b, c, b, d, c); }
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3)); geo.setIndex(idx); geo.computeVertexNormals(); geo.computeBoundingSphere();
-      const m = new THREE.Mesh(geo, this.mat.terreno); m.name = 'relieve'; m.receiveShadow = true; g.add(m);
+      const m = new THREE.Mesh(geo, this.mat.terreno); m.name = 'relieve'; m.renderOrder = 2; m.receiveShadow = true; g.add(m);
     }
     if (performance.now() - tPaso > 6) { this._sectorConstruyendo = null; yield; tPaso = performance.now(); this._sectorConstruyendo = id; }
     /* 2. el agua: el río (con su nivel y su ancho), los canales y las lagunas */
@@ -1898,7 +1898,7 @@ export class MundoOrbe {
       claseHasta(out, 3);
       for (const k of Object.keys(out)) if (Array.isArray(lineas[k])) for (let i = 0; i < lineas[k].length; i++) out[k].push(lineas[k][i]);
       claseHasta(out, 0);
-      if (out.pos.length) { const m = new THREE.Mesh(geometriaDe(out), this.mat.via); m.name = 'vias'; m.receiveShadow = true; g.add(m); }
+      if (out.pos.length) { const m = new THREE.Mesh(geometriaDe(out), this.mat.via); m.name = 'vias'; m.renderOrder = 1; m.receiveShadow = true; g.add(m); }
       this._puentes(g, decks, s, R);
     }
     if (performance.now() - tPaso > 6) { this._sectorConstruyendo = null; yield; tPaso = performance.now(); this._sectorConstruyendo = id; }

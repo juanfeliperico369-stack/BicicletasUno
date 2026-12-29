@@ -76,8 +76,7 @@ void main() {
     float disp = 1.0 - exp(-leja * 0.00042); c = mix(c, uHor * (0.75 + 0.25 * dia) + uSolC * uSol.w * pow(m, 6.0) * 0.4 * dia, disp * 0.75);
     /* los rayos: de día el sol entre los edificios; de noche, el halo de los postes en la niebla */
     c += uSolC * uSol.w * dia * lz.b * (0.05 + 0.3 * pow(m, 4.0)) + vec3(1.0, 0.74, 0.42) * uAire.w * lz.b * 0.55;
-    /* el resplandor: cuatro anchos, del filo al halo */
-    vec3 br = textureLod(tBrillo, vUv, 0.0).rgb * 0.35; for (int i = 1; i < 5; i++) { float l = float(i); vec2 o2 = uTexL * exp2(l) * 1.1; br += (textureLod(tBrillo, vUv + vec2(o2.x, o2.y * 0.4), l).rgb + textureLod(tBrillo, vUv + vec2(-o2.x * 0.4, o2.y), l).rgb + textureLod(tBrillo, vUv - vec2(o2.x, o2.y * 0.4), l).rgb + textureLod(tBrillo, vUv + vec2(o2.x * 0.4, -o2.y), l).rgb) * 0.06; }
+    vec3 br = texture2D(tBrillo, vUv).rgb;
     c += br * (0.35 + 0.65 * uAire.w);
   }
 #endif
@@ -152,6 +151,10 @@ const BRILLO_FRAG = `
 uniform sampler2D tColor; uniform vec2 uTexel; uniform float uUmbral; varying vec2 vUv;
 vec3 br(vec2 q){ vec3 c = min(texture2D(tColor, q).rgb, vec3(12.0)); float l = max(c.r, max(c.g, c.b)); return c * smoothstep(uUmbral, uUmbral * 1.9, l) / (1.0 + l * 0.35); }
 void main(){ vec2 o = uTexel; gl_FragColor = vec4((br(vUv + vec2(o.x, o.y)) + br(vUv + vec2(-o.x, o.y)) + br(vUv + vec2(o.x, -o.y)) + br(vUv - o)) * 0.25, 1.0); }`;
+/* sus cuatro anchos, del filo al halo, sumados a un cuarto de resolución: la imagen final solo lo lee una vez */
+const ANCHOS_FRAG = `
+uniform sampler2D tBrillo; uniform vec2 uTexL; varying vec2 vUv;
+void main(){ vec3 br = textureLod(tBrillo, vUv, 0.0).rgb * 0.35; for (int i = 1; i < 5; i++) { float l = float(i); vec2 o = uTexL * exp2(l) * 1.1; br += (textureLod(tBrillo, vUv + vec2(o.x, o.y * 0.4), l).rgb + textureLod(tBrillo, vUv + vec2(-o.x * 0.4, o.y), l).rgb + textureLod(tBrillo, vUv - vec2(o.x, o.y * 0.4), l).rgb + textureLod(tBrillo, vUv + vec2(o.x * 0.4, -o.y), l).rgb) * 0.06; } gl_FragColor = vec4(br, 1.0); }`;
 const VERT = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 
 /* las firmas (14‑dic). tinta: su color, fuerza (0,5 era la de antes), propia (cuánto toma del color de lo que bordea) y grosor (en
@@ -200,22 +203,24 @@ export class Acabado {
   _ponerLuz(lienzo) {
     const alta = this.fx > 1, T = THREE, op = { type: T.HalfFloatType, depthBuffer: false, magFilter: T.LinearFilter }, N = alta ? 10 : 6;
     this.rtL = new T.WebGLRenderTarget(2, 2, { ...op, minFilter: T.LinearFilter }); this.rtB = new T.WebGLRenderTarget(2, 2, { ...op, minFilter: T.LinearMipmapLinearFilter, generateMipmaps: true });
+    this.rtB2 = new T.WebGLRenderTarget(2, 2, { ...op, minFilter: T.LinearFilter });
     const dt = this.rt.depthTexture, m4 = () => ({ value: new T.Matrix4() }), PI = m4(), P = m4(), CW = m4(), aire = { value: LUZ.aire }, ruido = { value: LUZ.ruido };
     this.uL = { tDepth: { value: dt }, tSombra: { value: null }, tRuido: ruido, uPI: PI, uP: P, uCW: CW, uSM: m4(), uTexD: { value: new T.Vector2() }, uHaySombra: { value: 0 }, uPiso: { value: 0 }, uAire: aire, uLamp: { value: Array.from({ length: N }, () => new T.Vector4()) }, uNL: { value: 0 }, uFar: this.mat.uniforms.uFar };
     const quieto = { depthTest: false, depthWrite: false, blending: T.NoBlending };
     this.escL = lienzo(new T.ShaderMaterial({ uniforms: this.uL, defines: { N_AO: alta ? 10 : 6, N_RAYO: alta ? 12 : 6, N_LAMP: N }, vertexShader: VERT, fragmentShader: LUZ_FRAG, ...quieto }));
     this.escB = lienzo(new T.ShaderMaterial({ uniforms: { tColor: { value: this.rt.texture }, uTexel: this.mat.uniforms.uTexel, uUmbral: this.uUmbral = { value: 0.9 } }, vertexShader: VERT, fragmentShader: BRILLO_FRAG, ...quieto }));
-    Object.assign(this.mat.uniforms, { uFx: { value: 1 }, tLuz: { value: this.rtL.texture }, tBrillo: { value: this.rtB.texture }, tPano: LUZ.uCielo, tRuido: ruido, uTexL: { value: new T.Vector2() }, uPI: PI, uP: P, uCW: CW, uPrevVP: m4(), uJug: { value: this.jug }, uMov: { value: 0 }, uSol: { value: LUZ.sol }, uAire: aire, uSolC: { value: LUZ.solC }, uHor: { value: LUZ.horizonte } });
+    const texL = { value: new T.Vector2() }; this.escA = lienzo(new T.ShaderMaterial({ uniforms: { tBrillo: { value: this.rtB.texture }, uTexL: texL }, vertexShader: VERT, fragmentShader: ANCHOS_FRAG, ...quieto }));
+    Object.assign(this.mat.uniforms, { uFx: { value: 1 }, tLuz: { value: this.rtL.texture }, tBrillo: { value: this.rtB2.texture }, tPano: LUZ.uCielo, tRuido: ruido, uTexL: texL, uPI: PI, uP: P, uCW: CW, uPrevVP: m4(), uJug: { value: this.jug }, uMov: { value: 0 }, uSol: { value: LUZ.sol }, uAire: aire, uSolC: { value: LUZ.solC }, uHor: { value: LUZ.horizonte } });
     this.mat.defines = { RC_FX: 1, N_MOV: alta ? 7 : 4, N_REF: alta ? 14 : 8 }; this._vp = new T.Matrix4();
   }
   /* los pasos de la luz y del resplandor, con la escena ya dibujada */
   _luz(camara, W, H) {
     const r = this.r, u = this.uL, m = this.mat.uniforms, l = (a, k) => Math.max(1, Math.round(a / k)), wl = l(W, 2), hl = l(H, 2);
-    if (this.rtL.width !== wl || this.rtL.height !== hl) { this.rtL.setSize(wl, hl); this.rtB.setSize(l(W, 4), l(H, 4)); u.uTexD.value.set(1.5 / W, 1.5 / H); m.uTexL.value.set(1 / wl, 1 / hl); }
+    if (this.rtL.width !== wl || this.rtL.height !== hl) { this.rtL.setSize(wl, hl); this.rtB.setSize(l(W, 4), l(H, 4)); this.rtB2.setSize(l(W, 4), l(H, 4)); u.uTexD.value.set(1.5 / W, 1.5 / H); m.uTexL.value.set(1 / wl, 1 / hl); }
     u.uPI.value.copy(camara.projectionMatrixInverse); u.uP.value.copy(camara.projectionMatrix); u.uCW.value.copy(camara.matrixWorld); u.uPiso.value = this.piso;
     const s = this.sol && this.sol.castShadow && this.sol.shadow, map = s && s.map && s.map.texture; u.uHaySombra.value = map && LUZ.aire.w < 0.6 ? 1 : 0; if (map) { u.tSombra.value = map; u.uSM.value.copy(s.matrix); }
     const c = camara.position; let n = 0; if (LUZ.aire.w > 0.05) for (const q of this.lamparas) { if (n >= u.uLamp.value.length) break; const dx = q[0] - c.x, dz = q[2] - c.z; u.uLamp.value[n++].set(q[0], q[1] - MUNDO_CURVO * (dx * dx + dz * dz), q[2], q[3] * LUZ.aire.w); } u.uNL.value = n;
-    r.setRenderTarget(this.rtL); r.render(this.escL, this.cam); this.uUmbral.value = 1.15 - 0.6 * LUZ.aire.w; r.setRenderTarget(this.rtB); r.render(this.escB, this.cam);
+    r.setRenderTarget(this.rtL); r.render(this.escL, this.cam); this.uUmbral.value = 1.15 - 0.6 * LUZ.aire.w; r.setRenderTarget(this.rtB); r.render(this.escB, this.cam); r.setRenderTarget(this.rtB2); r.render(this.escA, this.cam);
     /* el movimiento: la cámara de este cuadro contra la del anterior; en un salto (otro sitio), no hay */
     const vp = this._vp2 || (this._vp2 = new THREE.Matrix4()); vp.multiplyMatrices(camara.projectionMatrix, camara.matrixWorldInverse); const t = performance.now(), dt = t - (this._tVP || 0);
     m.uMov.value = this._tVP && dt < 120 && this._cAnt.distanceTo(c) < 12 ? this.mov * Math.min(1, 33 / Math.max(dt, 8)) : 0; m.uPrevVP.value.copy(this._vp); this._vp.copy(vp); this._tVP = t; (this._cAnt || (this._cAnt = new THREE.Vector3())).copy(c);
@@ -301,7 +306,7 @@ export class Acabado {
     v.sort((x, y) => x - y); const mediana = v[v.length >> 1]; v.length = 0;
     if (mediana <= (this.fx ? 36 : 45)) return;
     /* lo primero que suelta son los pasos de la luz (sin recompilar nada: es un interruptor); la tinta y el color se quedan */
-    if (this.fx) { this.fx = 0; this.mat.uniforms.uFx.value = 0; this.rtL.dispose(); this.rtB.dispose(); this.paso = 'sin pasos de luz'; return; }
+    if (this.fx) { this.fx = 0; this.mat.uniforms.uFx.value = 0; this.rtL.dispose(); this.rtB.dispose(); this.rtB2.dispose(); this.paso = 'sin pasos de luz'; return; }
     if (this.rt.samples > 0) { this.rt.samples = 0; this.rt.dispose(); this.paso = 'sin antialias'; }
     else this._aDirecto = true;   // (14‑dic, A8) se apaga cuando sus sombreadores para la pantalla estén listos (_prepararDirecto)
   }

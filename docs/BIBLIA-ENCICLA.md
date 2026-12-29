@@ -1,6 +1,6 @@
 # La biblia de EnCicla
 
-> **Versión 5.0.1 · 26‑dic‑2026.** Juega EnCicla en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
+> **Versión 5.1.0 · 29‑dic‑2026.** Juega EnCicla en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
 > **Todo junto, con el código:** `node tools/biblia.mjs` arma un MD y un HTML únicos en `dist/biblia/`.
 > Quien lleva el proyecto empieza por aquí: las reglas en el § 6 y lo que falta en el § 9. Si algo de aquí choca con un pedido del autor, manda el pedido.
 
@@ -72,7 +72,8 @@ Los propósitos, como los presentó el 16‑dic:
 - **Los turnos** van por fases con la hora del día comprimida: tareas en el mapa con hora límite y minijuegos a pantalla completa.
 - **Las mejoras:** al aprobar un turno se elige una de tres (máximo tres); al fallar se pierden. La **novedad del día** cambia el turno: tráfico, lluvia, ciclovía, partido, Flores, Alumbrados.
 - **Los minijuegos** salen de la operación real: la ventanilla del anfitrión con el sillín a la estatura, el diagnóstico del mecánico, el ensamble, la bodega en cuatro pasos, las tulas, el conteo, las llamadas, los tótems y las luces, la descarga del camión con equilibrio, entre otros.
-- **El modo libre:** el valle abierto, con préstamo de verdad (renovar cada hora, sanciones), misiones del día, energía, fotos, postales de 45 lugares, placas de lo poco conocido, la brigada de limpieza, el paseo guiado, Metro, tranvía y cables, y el calendario real (festivos, ciclovía, festividades).
+- **El primer viaje:** quien empieza sale a pie en Laureles con Santi, presta una bici, rueda hasta la estación vecina y la devuelve. Dura dos minutos y no obliga: se puede ir por otro lado (`99zz8f-prestar.js`).
+- **El modo libre:** el valle abierto, con préstamo de verdad (prestar y devolver en cualquier estación abierta, renovar cada hora, sanciones; los festivos no hay servicio y se sale en bici propia), misiones del día, energía, fotos, postales de 45 lugares, placas de lo poco conocido, la brigada de limpieza, el paseo guiado, Metro, tranvía y cables, y el calendario real (festivos, ciclovía, festividades).
 - **Las carreras:** la Carrera de postales (contra el bot o en red), la de la ciclorruta y **Run EnCicla**, el sin fin.
 - **La historia:** un capítulo por turno, con su elenco, retratos, logros y la tarjeta para compartir.
 - **El personaje:** creador de avatar, vehículos (bici, eléctrica, patinete, monopatín, patines, a pie), música por estilos.
@@ -97,7 +98,7 @@ Los propósitos, como los presentó el 16‑dic:
 
 | Capa | Tecnología |
 |---|---|
-| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 112 archivos en `src/js` (≈20.600 líneas) que se unen en un solo `<script>` |
+| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 114 archivos en `src/js` (≈20.700 líneas) que se unen en un solo `<script>` |
 | Datos | `src/data` (`valle.bin`, `vias.bin` y sus JSON), `contenido/guion` (los textos) |
 | El mapa 3D | `src/3d` (8 módulos propios) sobre el motor 3D del repositorio (`src/3d/motor`) con three.js y WebGL |
 | Mapas | Python (`motor-valle/geo`), solo para preparar los datos |
@@ -124,6 +125,7 @@ Los propósitos, como los presentó el 16‑dic:
 - `mundo3d.js`: el valle en un lienzo WebGL debajo del de la interfaz;
 - `actores.js`: tú, el tráfico, la gente, las estaciones y los chevrones de la guía;
 - `camara.js`, `fisica3d.js`, `carrera3d.js` y `sinfin3d.js`: la cámara, la física, la carrera de la ciclorruta y Run EnCicla;
+- `motor/juego/src/luz.js`, `cielo.js`, `particulas.js` y `acabado.js`: la luz del valle. `luz.js` amplía una sola vez el sombreado que comparten todos los materiales (relieve fino, rugosidad, oclusión, piel y hojas, borde a contraluz, piso mojado, sombra suave); `cielo.js` pinta la panorámica con nubes; `acabado.js` hace la oclusión, los rayos, el resplandor, los reflejos, el movimiento y el color, y encima la tinta;
 - `motor/`: el motor 3D propio (three.js, el valle, los modelos y sus datos); `motor/ORIGEN.json` dice de qué commit de Run City nació.
 
 **Comandos:**
@@ -134,6 +136,8 @@ node tests/run.js --n=100           # pruebas: sintaxis, 100 partidas con el bot
 node tools/app.mjs                  # el juego dentro de la app de Android (app/www)
 node tools/paquete-pc.mjs           # el paquete para computador (necesita esbuild)
 node tests/encicla3d.mjs            # el mapa 3D y el cambio de mapa (--solo-mapa, --solo-fisica, --solo-bici, --solo-carreras)
+node tests/auditoria.mjs            # lo que arregló la auditoría y la luz del 3D (--solo-juego, --solo-luz)
+node tests/sin-internet.mjs         # la web abre y se juega sin conexión
 node tools/comentarios-tragados.mjs # ningún comentario que se trague código
 node tools/biblia.mjs               # esta biblia con todo, en dist/biblia/
 ```
