@@ -164,7 +164,8 @@ const PlanRed = JE.planRed = {
   },
   decidir() {
     const P = this.d(); let L = this.DECIDE.map((_, i) => i).filter(i => !P.dec.includes(i)); if (!L.length) { P.dec = []; L = this.DECIDE.map((_, i) => i); } const i = L[Math.floor(Math.random() * L.length)], [ic, t, d, op] = this.DECIDE[i]; P.dec.push(i);
-    UI.modal(`<h2>${ic} ${esc(t)}</h2><p>${esc(d)}</p><div class="col">${op.map((o, k) => `<button class="btn ${k ? '' : 'pri'}" data-dec="${k}">${esc(o[0])}${o[1] ? ' · ' + this.mill(o[1]) : ''}</button>`).join('')}</div>`, () => {
+    UI.modal(`<h2>${ic} ${esc(t)}</h2><p>${esc(d)}</p><div class="col">${op.map((o, k) => `<button class="btn ${k ? '' : 'pri'}" data-dec="${k}">${esc(o[0])}${o[1] ? ' · ' + this.mill(o[1]) : ''}</button>`).join('')}${op.every(o => o[1]) ? '<button class="btn gh" id="deNo">Aplazarlo: hoy no hay plata</button>' : ''}</div>`, () => {
+      const no = $('#deNo'); if (no) no.onclick = () => { P.animo = clamp(P.animo - 3, 0, 100); UI.closeModal(); this.tocar(); UI.toast('Queda pendiente. La gente esperaba más.'); };
       $$('[data-dec]').forEach(b => b.onclick = () => { const o = op[+b.dataset.dec]; if (o[1] && !this.paga(o[1])) return; P.animo = clamp(P.animo + o[2], 0, 100); UI.closeModal(); this.tocar(); UI.toast(o[3]); });
     });
   },

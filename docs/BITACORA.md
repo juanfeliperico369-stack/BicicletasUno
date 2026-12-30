@@ -1,5 +1,46 @@
 # BITÁCORA · Juega EnCicla
 
+## 29-dic-2026 · v5.1.0 (versionCode 50100) · la luz del valle y la auditoría
+| Pedido | Estado |
+|---|---|
+| Los recursos de renderizado en el mapa 3D, sin perder la propuesta de arte | **Completado** (falta verlo en teléfonos de verdad) |
+| Aplicar la auditoría externa de la 5.0.1 (PR 53) | **En proceso**: 19 de 23 con arreglo completo; faltan E‑012, E‑013, E‑016 y E‑022 (`docs/entregas/ENTREGA-VERSION-DEFINITIVA-5.1.0-2026-12-29.md`, § 4) |
+| Dejar la versión definitiva y entregarla | **Completado** |
+| Entrega de cierre para la IA central | **Completado**: `docs/entregas/` |
+
+**La luz del valle** (`luz.js`, `cielo.js`, `particulas.js`, `acabado.js`). Todo se calcula al arrancar o en cada cuadro: no se agregó ninguna imagen de terceros.
+| Recurso pedido | Dónde quedó |
+|---|---|
+| Ruido procedural | Una textura que se repite sin costura: nubes, manchas, agua, polvo |
+| Mapas de normales, rugosidad y oclusión · texturas PBR | Trece fachadas, asfalto, baldosa, pasto y pintura, con brillo GGX. El material de fondo sigue siendo Lambert, para que corra en celulares |
+| Oclusión ambiental | La de cada material y la de pantalla (rincones y pie de los edificios) |
+| Cielo y paisajes HDRI | Panorámica de alto rango calculada (no es una foto): cerros, nubes, sol, luna y estrellas; el vidrio y el agua la reflejan |
+| Sombras suaves y direccionales | El borde se abre con la distancia |
+| Reflejos planar | Río y charcos, en espacio de pantalla |
+| Dispersión subsuperficial · borde fresnel | Piel y hojas · silueta a contraluz |
+| Partículas | Pétalos de guayacán, polvo, luciérnagas, gotas y salpicaduras |
+| Luz volumétrica, niebla y ciclo de día y noche | Rayos entre edificios, halos de los postes, sol y luna según el reloj |
+| Motion blur | La cámara; el ciclista queda nítido |
+| Etalonaje · ACES · resplandor | Color por hora, curva de cine y brillo de ventanas y faroles |
+| Dispersión atmosférica · nubes volumétricas · cáusticas | A lo lejos · en la panorámica, con su sombra en el piso · en el río |
+| Geometría procedural | La ciudad, los árboles, las bicis y la gente ya se arman por código; la bóveda del cielo y las partículas se suman |
+
+- **Falla vieja arreglada:** la ciudad nunca había proyectado sombra. La cámara del sol se quedaba en 10 m y la curvatura del mundo hundía los edificios en el mapa de sombras.
+- **Rendimiento:** el suelo se dibuja después de los edificios que lo tapan, y el resplandor se suma a un cuarto de tamaño. El nivel bajo cuesta lo mismo que en la 5.0.1. El medio cuesta alrededor de 1,6 veces (medido en computador, sin tarjeta gráfica), porque ahora sí hay sombras. Si el cuadro típico pasa de 36 ms, el juego suelta solo los pasos de la luz.
+
+**La auditoría:**
+- **Partidas:** una dañada se aparta y se avisa, en vez de borrarse; la importada se revisa campo por campo.
+- **Primer viaje** en dos minutos con Santi, y «Prestar», «Devolver» y «Mi bici» en el modo libre, sin volver al menú (`99zz8f-prestar.js`).
+- **Reglas oficiales:** los festivos no hay servicio; el plazo es de 60 minutos y de 30 en la eléctrica.
+- **El reto del día** es igual para todos. El simulador de la red ofrece aplazar cuando no alcanza la plata.
+- **El botón atrás** pausa en vez de cerrar la app. Se retiró el aviso de donaciones. Rótulos y ayudas según sea dedo o teclado.
+- **Web:** cada publicación comprueba los íconos y que la página abra y se juegue sin internet.
+- **Idiomas:** más de 50 textos nuevos en los diez.
+- **Repositorio:** se fueron 5.900 archivos repetidos del motor 3D (`src/3d/rc`), que nadie usaba.
+- **Pruebas nuevas:** `tests/auditoria.mjs` y `tests/sin-internet.mjs`, en cada PR.
+- **La prueba de física** mide el tiempo para llegar con el reloj del juego: en el servidor sin tarjeta gráfica se quedaba a mitad de camino sin haberse atascado, y frenó la primera publicación.
+- **No depende del código:** autorización de la marca, lista oficial de estaciones, revisión de traducciones por nativos y prueba en teléfonos.
+
 ## 26-dic-2026 · v5.0.1 (versionCode 50001) · fallas de los controles y de los puentes
 - **[Completado] El joystick se quedaba muerto:** si otro dedo tocaba el mapa con el pulgar puesto (por ejemplo, un poco por fuera de Pedalear), el juego lo tomaba como el gesto de zoom y no devolvía el joystick hasta levantar el pulgar. Ahora, si ese dedo solo tocó, el joystick vuelve (`88-camara.js`, `devolver`).
 - **[Completado] Los botones de la bici desaparecían con un tirón** de más de 0,4 s y soltaban lo oprimido. Ahora se cuentan cuadros, no tiempo (`src/3d/bici3d.js`, `quietos`).

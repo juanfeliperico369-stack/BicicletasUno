@@ -8,7 +8,7 @@
   try { PortadaViva.empezar(); } catch (e) { console.warn('portada viva', e); }
   await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
   const t0 = performance.now(); A.mapa0 = Math.round(t0); try { await JE.map.load(); } catch (e) { JE.errors.push('mapa: ' + e.message); console.error(e); } JE.mapMs = Math.round(performance.now() - t0);
-  UI.init(); bindCanvas(); A.ui = Math.round(performance.now());
+  try { UI.init(); } catch (e) { JE.errors.push('inicio: ' + e.message); console.error(e); return UI.rescate(e); } bindCanvas(); A.ui = Math.round(performance.now());
   try { PortadaViva.terminar(); } catch (e) { console.warn('portada viva', e); }
   const q = new URLSearchParams(location.search);
   if (q.get('unlock')) JE.debugUnlock = true;

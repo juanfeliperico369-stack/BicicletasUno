@@ -234,8 +234,10 @@ export async function probarFisica({ p, ctx, ok, espera, foto, Z_NORTE, log = co
     let s = 0, mejorS = 0, tMejor = Date.now(), peor = 0, llego = false, lejos = 0, soltar = false, tRastro = 0, desvio = null, vueltas = 0; const rastro = [];
     await dedo('touchStart', O.x, O.y);
     const toma = await espera(() => Input.joy.on, null, 3000);
-    while (Date.now() - t0 < maxS * 1000) {
-      const e = await estado(); if (!e) break;
+    /* el tiempo para llegar es del reloj del juego, no del de pared: un servidor sin tarjeta gráfica corre la partida a un tercio y se quedaba
+       a mitad de camino sin haberse atascado. Quedar quieto se sigue midiendo aparte (peorSinAvanzar) */
+    while (Date.now() - t0 < 360000) {
+      const e = await estado(); if (!e || e.t - c0.t > maxS) break;
       if (e.modal) { await dedo('touchEnd'); soltar = true; const b = await p.$('#modal button'); if (b) await b.click().catch(() => {}); await espera(() => !document.getElementById('modal').offsetParent, null, 5000); continue; }
       if (e.pausa) { tMejor = Date.now(); await espera(() => !Game.paused, null, 30000); continue; }
       if (soltar || !e.joy) { soltar = false; await dedo('touchStart', O.x, O.y); }
@@ -284,7 +286,7 @@ export async function probarFisica({ p, ctx, ok, espera, foto, Z_NORTE, log = co
     }
     await dedo('touchEnd');
     const c1 = await estado();
-    const r = { llego, s: Math.round(mejorS), total: Math.round(total), seg: +((Date.now() - t0) / 1000).toFixed(1), peorSinAvanzar: +peor.toFixed(1), lejosDeLaRuta: +lejos.toFixed(1), vueltas, choques: c1.choques - c0.choques, muros: c1.muros - c0.muros, liberados: c1.liberados - c0.liberados, empujes: c1.empujes - c0.empujes, desatascos: c1.desatascos - c0.desatascos, toma, ...(llego && vueltas < 6 ? {} : { rastro: rastro.slice(-25) }) };
+    const r = { llego, s: Math.round(mejorS), total: Math.round(total), seg: +((Date.now() - t0) / 1000).toFixed(1), segJuego: +(c1.t - c0.t).toFixed(1), peorSinAvanzar: +peor.toFixed(1), lejosDeLaRuta: +lejos.toFixed(1), vueltas, choques: c1.choques - c0.choques, muros: c1.muros - c0.muros, liberados: c1.liberados - c0.liberados, empujes: c1.empujes - c0.empujes, desatascos: c1.desatascos - c0.desatascos, toma, ...(llego && vueltas < 6 ? {} : { rastro: rastro.slice(-25) }) };
     log('     ' + nombre + ': ' + JSON.stringify(r));
     return r;
   }

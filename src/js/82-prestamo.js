@@ -30,16 +30,16 @@ ModeUsuarioR.prototype.libreInit = function (now) {
 };
 ModeUsuarioR.prototype.renovar = function () {
   const lm = this.loanMin(), sv = this.svc; if (this.clock >= sv.lend) return JE.ui && JE.ui.toast('Ya no se prestan bicis: devuélvela en una estación');
-  if (lm > 60) Cuenta.tarde(lm - 60, this); else { Snd.sfx('ok'); this.ride.float('¡Renovado!', PAL.vd1); }
-  this.loan0 = this.clock; this.told50 = this.told60 = false; Save.data.stats.trips++; JE.ui && JE.ui.toast('✅ Préstamo renovado: tienes otra hora');
+  const pz = this.plazo(); if (lm > pz) Cuenta.tarde(lm - pz, this); else { Snd.sfx('ok'); this.ride.float('¡Renovado!', PAL.vd1); }
+  this.loan0 = this.clock; this.told50 = this.told60 = false; Save.data.stats.trips++; JE.ui && JE.ui.toast('✅ Préstamo renovado: tienes otros ' + pz + ' minutos');
 };
 const _tick82 = ModeUsuarioR.prototype.tick;
 ModeUsuarioR.prototype.tick = function (dt) {
-  _tick82.call(this, dt); if (!enPrestamo(this) || this.done || this.endT != null) return; const lm = this.loanMin(), sv = this.svc, R = this.ride, P = R.p;
-  if (lm >= 50 && !this.told50) { this.told50 = 1; JE.ui && JE.ui.toast('⏰ Te quedan 10 minutos: renueva en una estación'); }
-  if (lm > 60 && !this.told60) { this.told60 = 1; JE.ui && JE.ui.toast('⚠️ Se pasó la hora: renueva ya o gastas un strike'); }
+  _tick82.call(this, dt); if (!enPrestamo(this) || this.done || this.endT != null) return; const lm = this.loanMin(), sv = this.svc, R = this.ride, P = R.p, pz = this.plazo();
+  if (lm >= pz - 10 && !this.told50) { this.told50 = 1; JE.ui && JE.ui.toast('⏰ Te quedan 10 minutos: renueva en una estación'); }
+  if (lm > pz && !this.told60) { this.told60 = 1; JE.ui && JE.ui.toast('⚠️ Se pasó el plazo: renueva ya o gastas un strike'); }
   // al cierre la bici ya debía estar devuelta
-  if (this.clock >= sv.close) { Cuenta.tarde(Math.max(1, lm - 60), this); JE.ui && JE.ui.toast('🕙 EnCicla cerró y no devolviste la bici'); this.endT = 3.2; return; }
+  if (this.clock >= sv.close) { Cuenta.tarde(Math.max(1, lm - pz), this); JE.ui && JE.ui.toast('🕙 EnCicla cerró y no devolviste la bici'); this.endT = 3.2; return; }
   // bici abandonada: si te alejas, alguien puede reportarla
   const pk = R.parked;
   if (pk && (!pk.veh || pk.veh === 'bike') && P.veh === 'walk' && dist(pk.x, pk.y, P.x, P.y) > 30 * WK) {
@@ -50,13 +50,13 @@ ModeUsuarioR.prototype.tick = function (dt) {
 const _act82 = ModeUsuarioR.prototype.actions;
 ModeUsuarioR.prototype.actions = function () {
   const a = _act82.call(this); if (!enPrestamo(this) || this.sub) return a; const d = a.find(x => x.id === 'dock');
-  if (d) { const f = d.fn; d.fn = () => { const lm = this.loanMin(); if (lm > 60) Cuenta.tarde(lm - 60, this); f(); }; if (this.clock < this.svc.lend && this.ride.p.veh === 'bike') a.splice(a.indexOf(d), 0, { id: 'renovar', icon: 'estacion', label: 'Renovar', fn: () => this.renovar() }); }
+  if (d) { const f = d.fn; d.fn = () => { const lm = this.loanMin(), pz = this.plazo(); if (lm > pz) Cuenta.tarde(lm - pz, this); f(); }; if (this.clock < this.svc.lend && this.ride.p.veh === 'bike') a.splice(a.indexOf(d), 0, { id: 'renovar', icon: 'estacion', label: 'Renovar', fn: () => this.renovar() }); }
   return a;
 };
 const _info82 = ModeUsuarioR.prototype.info;
 ModeUsuarioR.prototype.info = function () {
   const i = _info82.call(this); if (!enPrestamo(this)) return i; const lm = this.loanMin();
-  i.chips = [{ t: '⏱ ' + lm + '/60 min', c: lm > 60 ? 'bad' : lm >= 45 ? 'warn' : '' }].concat(i.chips.filter(c => c.t !== 'EnCicla')); return i;
+  i.chips = [{ t: '⏱ ' + lm + '/' + this.plazo() + ' min', c: lm > this.plazo() ? 'bad' : lm >= this.plazo() * .75 ? 'warn' : '' }].concat(i.chips.filter(c => c.t !== 'EnCicla')); return i;
 };
 /* ficha del modo libre: estado de la cuenta y bici de EnCicla bloqueada si hay suspensión */
 const _brief82 = UI.brief;
