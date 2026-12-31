@@ -119,8 +119,9 @@ export class Mundo3D {
   /* los postes más cercanos al foco, prendidos de noche: [x, y, z de la escena, fuerza]. La lista se rehace cada medio segundo */
   _postes(x, zv) {
     const t = performance.now(); if (LUZ.aire.w < 0.05 || t - (this._tPo || 0) < 500) return; this._tPo = t; const F = this.mundo && this.mundo.faroles; if (!F) return;
+    const mios = this.farolesDelBarrio || [];   // los que pidieron los vecinos (hibrido.js), siempre primero
     const c = []; for (const f of F.values()) { const d = (f[0] - x) ** 2 + (f[2] - zv) ** 2; if (d < 8100) c.push([d, f]); } c.sort((a, b) => a[0] - b[0]);
-    this.acabado.lamparas = c.slice(0, 10).map(([d, f]) => [f[0] - 1.35 * Math.cos(f[3]), f[1] + 3.95, -f[2] + 1.35 * Math.sin(f[3]), 1 - (d / 8100) ** 2]);
+    this.acabado.lamparas = [...mios.map(f => [0, f]), ...c].slice(0, 10).map(([d, f]) => [f[0] - 1.35 * Math.cos(f[3]), f[1] + 3.95, -f[2] + 1.35 * Math.sin(f[3]), 1 - (d / 8100) ** 2]);
   }
   tam(ancho, alto) {
     const r = this.render, s = r.getSize(this._v2 || (this._v2 = new THREE.Vector2()));

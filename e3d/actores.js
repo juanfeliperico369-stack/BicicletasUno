@@ -10,7 +10,7 @@
      llevado a EnCicla: la losa nivelada, los anclajes, la cubierta translúcida que deja ver las bicis desde arriba, el panel y la señal.
    - Los semáforos de EnCicla, en poste, con la luz de su fase (y un halo para verla desde arriba).
    - Las metas: una columna de luz del color de la meta (el destino, además, con una flecha que baja). Nada se pinta en el suelo.
-   - Las hojas que se recogen, los conos de la ciclovía, los trenes del metro y el tranvía, el Metroplús y las cabinas del cable.
+   - Los conos de la ciclovía, los trenes del metro y el tranvía, el Metroplús y las cabinas del cable.
    Todo va en mallas instanciadas por tipo (pocas llamadas de dibujo) y solo lo que está cerca. */
 import { THREE, Z_NORTE } from './mundo3d.js';
 import { crearPersonaje, VESTUARIO_BASE } from '../motor/comun/modelos/personaje.js';
@@ -163,7 +163,6 @@ function flecha() { const m = new Malla(); m.en(0, 1.0, 0, 0, Math.PI, 0, 1, 1, 
 function chevron() { const m = new Malla(); m.en(-0.3, 0, -0.12, 0, -0.72, 0, 1, 1, 1, q => q.caja(0, 0, 0, 0.26, 0.14, 0.95, '#ffffff', 1)); m.en(0.3, 0, -0.12, 0, 0.72, 0, 1, 1, 1, q => q.caja(0, 0, 0, 0.26, 0.14, 0.95, '#ffffff', 1)); return m; }
 /* el halo de un semáforo, para leer su luz desde arriba: un disco delgado sobre la caja */
 function halo() { const m = new Malla(); m.cilindro(0, 0, 0, 0.6, 0.04, 16, '#ffffff', 1); return m; }
-function hoja() { const m = new Malla(); m.quad([0, 0.02, -0.55], [0.3, 0.02, 0], [0, 0.02, 0.55], [-0.3, 0.02, 0], '#7cc242', 0.6); m.caja(0, 0.03, 0.15, 0.04, 0.03, 0.8, '#3f7a1f', 0.3); return m; }
 function semaforoE3D() { return CIUDAD.semaforo(); }
 function lampara() { const m = new Malla(); m.ico(0, 0, 0, 0.13, '#ffffff', 1); return m; }
 /* la cabina del cable (como las de EnCicla: 2,6 × 2,2 m, a 14 m del suelo) */
@@ -198,12 +197,11 @@ export class Actores {
     this.postes = R(g(semaforoE3D()), 160, { nombre: 'semaforos' });
     this.lamparas = R(g(lampara()), 480, { color: true, sombra: false, brillo: true, nombre: 'lamparas' });
     this.halos = R(g(halo()), 160, { color: true, sombra: false, brillo: true, nombre: 'halos' });
-    /* las metas, las hojas, los conos y el transporte */
+    /* las metas, los conos y el transporte (las hojas y lo demás de pixel, en hibrido.js) */
     this.matColumna = materialColumna();
     this.columnas = new Rebano(escena, columnaLuz(), this.matColumna, 40, { color: true, sombra: false, nombre: 'metas' }); this.columnas.m.renderOrder = 5;
     this.flechas = R(g(flecha()), 6, { color: true, sombra: false, brillo: true, nombre: 'flecha-destino' });
     this.guia = R(g(chevron()), 16, { color: true, sombra: false, brillo: true, nombre: 'guia-camino' });
-    this.hojas = R(g(hoja()), 120, { sombra: false, brillo: true, nombre: 'hojas' });
     this.conos = R(g(CIUDAD.cono()), 200, { nombre: 'conos' });
     const cl = typeof SIS !== 'undefined' ? SIS : { metro: { carL: 22, W: 3 }, tram: { carL: 19.5, W: 3 }, cable: { z: 14 } };
     this.SIS = cl;
@@ -214,8 +212,8 @@ export class Actores {
     this.ventas = [0, 1, 2].map(v => R(g(GENTE_CALLE.venta(v)), 8, { nombre: 'venta-' + v }));
     this.palomas = R(g(paloma()), 120, { sombra: false, nombre: 'palomas' });
 
-    this.todos = [...this.ventas, this.carros, this.taxis, this.buses, this.brt, this.motos, this.camiones, this.ciclistas, this.gente, this.totems, this.luzTotem, this.bicis, this.postes, this.lamparas, this.halos, this.columnas, this.flechas, this.guia, this.hojas, this.conos, this.vagones, this.tranvia, this.cabinas, this.franjas, this.palomas];
-    this.jug = null; this.jugY = null; this.otros = new Map();
+    this.todos = [...this.ventas, this.carros, this.taxis, this.buses, this.brt, this.motos, this.camiones, this.ciclistas, this.gente, this.totems, this.luzTotem, this.bicis, this.postes, this.lamparas, this.halos, this.columnas, this.flechas, this.guia, this.conos, this.vagones, this.tranvia, this.cabinas, this.franjas, this.palomas];
+    this.tableros = []; this.jug = null; this.jugY = null; this.otros = new Map();
     /* la ciudad va a tamaño real; la gente, un poco más grande para que se lea desde arriba (como en los juegos de mundo abierto
        vistos desde arriba): tú y los otros ciclistas con cuerpo 1,3 veces (1,5 con la cámara alejada y 1 bien cerca); la gente de los
        andenes y los ciclistas del tráfico, 1,15 (de 1,3 a 1). Lo ajusta _escalas cada cuadro */
@@ -257,7 +255,7 @@ export class Actores {
     J.modelo.posar({ rapidez, fase: J.fase, tiempo: this.t, enSuelo, frenando: agachado, empujando: rapidez > 0.3, giro: 0, dt, caida });
   }
   /* nada de la ciudad (en la Carrera 3D la calle es de la carrera) */
-  vaciar() { for (const r of this.todos) { r.empezar(); r.terminar(); } for (const O of this.otros.values()) O.modelo.raiz.visible = false; }
+  vaciar() { if (this.m3 && window.ENCICLA3D && ENCICLA3D.hibrido) ENCICLA3D.hibrido.vaciar(); for (const r of this.todos) { r.empezar(); r.terminar(); } for (const O of this.otros.values()) O.modelo.raiz.visible = false; }
   _jugador(R, dt) {
     const P = R.p, veh = VEH[P.veh] || 'bike', J = this._modelo(veh), [x, zv] = aValle(P.x, P.y), arriba = (P.lvl || 0) > 0 || !!R._puente3D, y0 = typeof R.alturaValle === 'function' ? R.alturaValle() : this.y(x, zv, arriba);   // la altura de la física: el puente del valle o la losa de una pieza (fisica3d.js)
     this.jugY = this.jugY == null || Math.abs(this.jugY - y0) > 6 ? y0 : this.jugY + (y0 - this.jugY) * Math.min(1, dt * 14);
@@ -296,7 +294,7 @@ export class Actores {
       ['las ventas', () => this._ventas(R, cerca, alc)],
       ['las metas', () => this._metas(R, cerca)],
       ['la guía del camino', () => this._guia(R)],
-      ['las hojas y los conos', () => this._cosas(R, cerca, alc)],
+      ['los conos', () => this._cosas(R, cerca, alc)],
       ['el transporte', () => this._transporte(R, cerca, alc)]
     ];
     for (const [k, f] of tramos) try { f(); } catch (e) { this._err(k, e); }
@@ -356,7 +354,7 @@ export class Actores {
     if (red) for (const [id, o] of Object.entries(red)) { if (!o || o.x == null || !cerca(o.x, o.y, alc)) continue; this._otro('red' + id, o, dt, { camisa: o.shirt || '#56c7ff', casco: '#ffffff', pintura: '#7ab800' }); }
   }
   _estaciones(R, cerca, alc) {
-    const M = R.map; if (!M || !M.stations) return;
+    this.tableros.length = 0; const M = R.map; if (!M || !M.stations) return;
     const t = performance.now() / 1000, { xa, xb, piso } = EST;
     for (const s of M.stations) {
       if (!cerca(s.x, s.y, alc)) continue;
@@ -369,6 +367,7 @@ export class Actores {
       const dT = L / 2 + 0.7, tx = x + ux * dT + px * xa, tz = z + uz * dT + pz * xa, rt = ry - Math.PI / 2;
       this.totems.poner(tx, yp, tz, rt);
       const col = R.sim && R.sim.ratioCol && ss ? R.sim.ratioCol(ss) : '#7ab800', apagada = ss && (ss.broken || !ss.open);
+      this.tableros.push([x - ux * (L / 2 + 0.9) + px * xa, y, z - uz * (L / 2 + 0.9) + pz * xa, bicis, apagada]);   // la otra punta es la del tablero de pixel (hibrido.js)
       this.luzTotem.poner(tx, yp, tz, rt, 1, apagada && (t * 3 | 0) % 2 ? '#3a3f44' : col);
       /* las bicis de la simulación, cada una con la rueda de adelante en su anclaje */
       const paso = (L - 1.4) / cap;
@@ -442,8 +441,6 @@ export class Actores {
     }
   }
   _cosas(R, cerca, alc) {
-    const t = this.t;
-    for (const l of R.leaves || []) { if (l.got || !cerca(l.x, l.y, alc)) continue; const [x, zv] = aValle(l.x, l.y); this.hojas.poner(x, this.y(x, zv) + 1.0 + Math.sin(t * 3 + l.x) * 0.25, -zv, t * 1.5 + l.x, 1.3, null, 0.35, 0); }
     const M = R.map, WKk = typeof WK !== 'undefined' ? WK : 1;
     if (R.mode && R.mode.mods && R.mode.mods.ciclovia && M && M.lanesNear) for (const ln of M.lanesNear(R.cam.x, R.cam.y)) {
       if (!ln.cv || ln.dir < 0) continue;

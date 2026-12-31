@@ -1,6 +1,6 @@
 {
- "version": "6.0.0",
- "capa": "valle3d-capa-109bc30a",
+ "version": "6.1.0",
+ "capa": "valle3d-capa-845d52d1",
  "datos": "valle3d-datos-9cefc7d3",
  "motor": {
   "origen": {
@@ -9,7 +9,7 @@
    "fecha": "2026-12-22"
   }
  },
- "modulos": 51,
+ "modulos": 52,
  "sectores": 5789,
- "bytes": 167764619
+ "bytes": 167792955
 }
