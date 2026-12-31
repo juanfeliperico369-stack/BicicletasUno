@@ -286,3 +286,124 @@ septiembre|September|setembro|septembre|September|settembre|9月|9月|сентя
 octubre|October|outubro|octobre|Oktober|ottobre|10月|10月|октября|10월
 noviembre|November|novembro|novembre|November|novembre|11月|11月|ноября|11월
 diciembre|December|dezembro|décembre|Dezember|dicembre|12月|12月|декабря|12월
+La rodada|The Long Ride|A pedalada|La balade|Die Tour|La pedalata|のんびりライド|漫漫骑行|Покатушка|느긋한 라이딩
+Tu ciclista recorre las estaciones del valle mientras haces otra cosa. Toca a tiempo para saltar los huecos o avisar con el timbre.|Your cyclist rides past every station in the valley while you do something else. Tap in time to jump potholes or ring the bell.|Seu ciclista percorre as estações do vale enquanto você faz outra coisa. Toque na hora certa para pular os buracos ou tocar a campainha.|Ton cycliste parcourt les stations de la vallée pendant que tu fais autre chose. Touche au bon moment pour sauter les trous ou sonner.|Dein Radler fährt alle Stationen im Tal ab, während du etwas anderes machst. Tippe rechtzeitig, um über Schlaglöcher zu springen oder zu klingeln.|Il tuo ciclista percorre le stazioni della valle mentre fai altro. Tocca al momento giusto per saltare le buche o suonare il campanello.|ほかのことをしている間に、サイクリストが谷のステーションを巡ります。タイミングよくタップして穴を跳び越え、ベルを鳴らそう。|你做别的事时，骑手会骑过山谷里的每个站点。及时点按，跳过坑洞或按铃提醒。|Твой велосипедист объезжает станции долины, пока ты занят другим. Нажимай вовремя, чтобы перепрыгнуть яму или позвонить.|다른 일을 하는 동안 라이더가 계곡의 정류소를 돌아요. 제때 눌러 구덩이를 뛰어넘거나 벨을 울리세요.
+En la app de Android también se juega desde las notificaciones, y en el computador, sobre la barra de tareas.|In the Android app you can also play from the notifications, and on a computer, above the taskbar.|No app de Android também dá para jogar pelas notificações e, no computador, sobre a barra de tarefas.|Dans l’appli Android, on joue aussi depuis les notifications et, sur ordinateur, au-dessus de la barre des tâches.|In der Android-App spielst du auch in den Benachrichtigungen, am Computer über der Taskleiste.|Nell’app Android si gioca anche dalle notifiche e, sul computer, sopra la barra delle applicazioni.|Androidアプリでは通知から、パソコンではタスクバーの上でも遊べます。|在安卓应用里可以从通知栏玩，在电脑上可以在任务栏上方玩。|В приложении для Android можно играть прямо из уведомлений, а на компьютере — над панелью задач.|안드로이드 앱에서는 알림에서, 컴퓨터에서는 작업 표시줄 위에서도 즐길 수 있어요.
+Dejarla sobre la barra de tareas|Keep it above the taskbar|Deixar sobre a barra de tarefas|La garder au-dessus de la barre des tâches|Über der Taskleiste behalten|Tienila sopra la barra delle applicazioni|タスクバーの上に置く|放在任务栏上方|Оставить над панелью задач|작업 표시줄 위에 두기
+Dejar siempre visible|Keep always visible|Deixar sempre visível|Garder toujours visible|Immer sichtbar lassen|Tieni sempre visibile|常に表示|始终可见|Всегда на виду|항상 보이기
+Seguir en la barra de tareas|Continue above the taskbar|Continuar na barra de tarefas|Continuer sur la barre des tâches|Über der Taskleiste weiter|Continua sulla barra delle applicazioni|タスクバーで続ける|在任务栏继续|Продолжить над панелью задач|작업 표시줄에서 계속
+Seguir en ventana flotante|Continue in a floating window|Continuar em janela flutuante|Continuer dans une fenêtre flottante|Im schwebenden Fenster weiter|Continua in finestra mobile|フローティング画面で続ける|在悬浮窗继续|Продолжить в плавающем окне|플로팅 창에서 계속
+Jugar en las notificaciones|Play in the notifications|Jogar nas notificações|Jouer dans les notifications|In den Benachrichtigungen spielen|Gioca nelle notifiche|通知で遊ぶ|在通知栏玩|Играть в уведомлениях|알림에서 플레이
+Quitar de las notificaciones|Remove from the notifications|Tirar das notificações|Retirer des notifications|Aus den Benachrichtigungen entfernen|Togli dalle notifiche|通知から外す|从通知栏移除|Убрать из уведомлений|알림에서 제거
+En las notificaciones rodaste|In the notifications you rode|Nas notificações você pedalou|Dans les notifications, tu as roulé|In den Benachrichtigungen gefahren:|Nelle notifiche hai percorso|通知での走行|在通知栏骑了|В уведомлениях ты проехал|알림에서 달린 거리
+Saltar o timbrar, según lo que venga|Jump or ring, depending on what’s ahead|Pular ou tocar a campainha, conforme o que vier|Sauter ou sonner, selon ce qui arrive|Springen oder klingeln, je nachdem, was kommt|Salta o suona, a seconda di cosa arriva|前方に合わせてジャンプかベル|根据前方情况跳跃或按铃|Прыгнуть или позвонить — смотря что впереди|앞 상황에 따라 점프하거나 벨 울리기
+Abrir el juego|Open the game|Abrir o jogo|Ouvrir le jeu|Spiel öffnen|Apri il gioco|ゲームを開く|打开游戏|Открыть игру|게임 열기
+Mejoras|Upgrades|Melhorias|Améliorations|Upgrades|Miglioramenti|強化|升级|Улучшения|업그레이드
+Canasta|Basket|Cesta|Panier|Korb|Cestino|かご|车筐|Корзина|바구니
+Al máximo|Maxed out|No máximo|Au maximum|Maximum|Al massimo|最大|已满级|Максимум|최대
+Mientras no estabas|While you were away|Enquanto você estava fora|Pendant ton absence|Während du weg warst|Mentre non c’eri|留守の間|你不在时|Пока тебя не было|자리를 비운 사이
+¡Nuevo en tu canasta!|New in your basket!|Novo na sua cesta!|Nouveau dans ton panier !|Neu in deinem Korb!|Nuovo nel tuo cestino!|かごに新しい物！|车筐里有新收获！|Новинка в корзине!|바구니에 새로운 물건!
+Piernas|Legs|Pernas|Jambes|Beine|Gambe|脚力|腿力|Ноги|다리 힘
+Termo|Flask|Garrafa térmica|Thermos|Thermoskanne|Thermos|水筒|保温壶|Термос|보온병
+Parche|Crew|Turma|Bande|Clique|Compagnia|仲間|伙伴|Компания|친구들
+Más rapidez|More speed|Mais velocidade|Plus de vitesse|Mehr Tempo|Più velocità|スピードアップ|速度更快|Больше скорости|더 빠르게
+Más hallazgos|More finds|Mais achados|Plus de trouvailles|Mehr Fundstücke|Più ritrovamenti|発見が増える|发现更多|Больше находок|더 많은 발견
+Rueda más rato sin ti|Rides longer without you|Pedala mais tempo sem você|Roule plus longtemps sans toi|Fährt länger ohne dich|Pedala più a lungo senza di te|留守中も長く走る|离开后骑得更久|Дольше едет без тебя|혼자서 더 오래 달려요
+Alguien más rueda contigo|Someone else rides with you|Mais alguém pedala com você|Quelqu’un d’autre roule avec toi|Noch jemand fährt mit|Qualcun altro pedala con te|仲間が一緒に走る|又有人和你同行|С тобой едет ещё кто-то|함께 달리는 친구가 생겨요
+Común|Common|Comum|Commun|Gewöhnlich|Comune|ふつう|普通|Обычная|일반
+Poco común|Uncommon|Pouco comum|Peu commun|Ungewöhnlich|Non comune|めずらしい|少见|Необычная|고급
+Raro|Rare|Raro|Rare|Selten|Raro|レア|稀有|Редкая|희귀
+Único|One of a kind|Único|Unique|Einzigartig|Unico|唯一|独一无二|Уникальная|유일
+¡A tiempo!|Right on time!|Na hora!|Pile à temps !|Genau rechtzeitig!|Giusto in tempo!|ナイス！|刚刚好！|Вовремя!|딱 맞췄어요!
+¡Uy, el hueco!|Oops, the pothole!|Opa, o buraco!|Oups, le trou !|Hoppla, das Schlagloch!|Ops, la buca!|おっと、穴だ！|哎呀，坑！|Ой, яма!|앗, 구덩이!
+¡Salpicó!|Splash!|Molhou!|Ça éclabousse !|Platsch!|Splash!|バシャッ！|溅水了！|Плюх!|첨벙!
+Vas despacio|You’re going slowly|Você está devagar|Tu roules doucement|Du fährst langsam|Vai piano|ゆっくり走行中|你骑得很慢|Ты едешь медленно|천천히 가는 중
+Viene un hueco|Pothole ahead|Vem um buraco|Un trou arrive|Schlagloch voraus|Arriva una buca|前方に穴|前方有坑|Впереди яма|앞에 구덩이
+Hay un charco adelante|Puddle ahead|Tem uma poça à frente|Une flaque devant|Pfütze voraus|C’è una pozzanghera|前方に水たまり|前方有水坑|Впереди лужа|앞에 물웅덩이
+Alguien va a cruzar|Someone is about to cross|Alguém vai atravessar|Quelqu’un va traverser|Jemand will hinüber|Qualcuno sta per attraversare|人が渡ります|有人要过路|Кто-то переходит дорогу|누군가 건너려 해요
+Un perro en la vía|A dog on the road|Um cachorro na pista|Un chien sur la voie|Ein Hund auf dem Weg|Un cane sulla strada|道に犬がいる|路上有只狗|На дороге собака|길에 개가 있어요
+Vía libre|All clear|Caminho livre|Voie libre|Freie Bahn|Via libera|進路クリア|道路畅通|Путь свободен|길이 비었어요
+Empieza la loma|The climb begins|Começa a ladeira|La montée commence|Der Anstieg beginnt|Inizia la salita|上り坂です|开始爬坡|Начинается подъём|오르막 시작
+Llegaste a #|You reached #|Você chegou a #|Arrivée à #|Angekommen: #|Sei arrivato a #|#に到着|到达#|Прибытие: #|# 도착
+Encontraste: #|You found: #|Você achou: #|Trouvé : #|Gefunden: #|Hai trovato: #|発見：#|你找到了：#|Находка: #|발견: #
+Siguiente: #|Next: #|Próxima: #|Prochaine : #|Nächste: #|Prossima: #|次：#|下一站：#|Следующая: #|다음: #
+Pedalear|Pedal|Pedalar|Pédaler|Treten|Pedala|こぐ|骑行|Крутить|페달 밟기
+Hallazgo de La rodada|Found on The Long Ride|Achado da pedalada|Trouvaille de la balade|Fundstück der Tour|Ritrovamento della pedalata|のんびりライドの発見|漫漫骑行的发现|Находка покатушки|느긋한 라이딩의 발견
+Guayaba|Guava|Goiaba|Goyave|Guave|Guava|グアバ|番石榴|Гуава|구아바
+Mango biche|Green mango|Manga verde|Mangue verte|Grüne Mango|Mango acerbo|青マンゴー|青芒果|Зелёное манго|풋망고
+Buñuelo|Cheese fritter|Bolinho de queijo|Beignet au fromage|Käsebällchen|Frittella al formaggio|チーズ揚げ|奶酪炸球|Сырный пончик|치즈 튀김빵
+Hoja de yarumo|Yarumo leaf|Folha de embaúba|Feuille de yarumo|Yarumo-Blatt|Foglia di yarumo|ヤルモの葉|号角树叶|Лист ярумо|야루모 잎
+Botella para reciclar|Bottle to recycle|Garrafa para reciclar|Bouteille à recycler|Flasche zum Recyceln|Bottiglia da riciclare|リサイクルのボトル|可回收瓶子|Бутылка на переработку|재활용할 병
+Flor de guayacán|Guayacán blossom|Flor de ipê|Fleur de guayacan|Guayacán-Blüte|Fiore di guayacán|グアヤカンの花|风铃木花|Цветок гуаякана|과야칸 꽃
+Cometa|Kite|Pipa|Cerf-volant|Drachen|Aquilone|凧|风筝|Воздушный змей|연
+Trompo|Spinning top|Pião|Toupie|Kreisel|Trottola|こま|陀螺|Волчок|팽이
+Sombrilla|Umbrella|Sombrinha|Ombrelle|Schirm|Ombrello|傘|雨伞|Зонтик|우산
+Libro de poemas|Book of poems|Livro de poemas|Livre de poèmes|Gedichtband|Libro di poesie|詩集|诗集|Сборник стихов|시집
+Balón de barrio|Neighborhood football|Bola do bairro|Ballon du quartier|Bolzplatzball|Pallone di quartiere|街のサッカーボール|街区足球|Дворовый мяч|동네 축구공
+Silleta en miniatura|Miniature flower frame|Silleta em miniatura|Silleta miniature|Mini-Blumentrage|Silleta in miniatura|花飾りのミニチュア|迷你花架|Мини-силлета|미니 꽃지게
+Disco de salsa|Salsa record|Disco de salsa|Disque de salsa|Salsa-Platte|Disco di salsa|サルサのレコード|萨尔萨唱片|Пластинка сальсы|살사 레코드
+Mapa hecho a mano|Hand-drawn map|Mapa feito à mão|Carte faite main|Handgezeichnete Karte|Mappa fatta a mano|手描きの地図|手绘地图|Рисованная карта|손으로 그린 지도
+Casete de Amparo|Amparo’s cassette|Fita cassete da Amparo|Cassette d’Amparo|Amparos Kassette|Cassetta di Amparo|アンパロのカセット|安帕罗的磁带|Кассета Ампаро|암파로의 카세트
+Campana de tranvía|Tram bell|Sino de bonde|Cloche de tramway|Straßenbahnglocke|Campana del tram|路面電車の鐘|有轨电车铃|Трамвайный колокол|전차 종
+Encuentra los 16 hallazgos de La rodada|Find all 16 items on The Long Ride|Encontre os 16 achados da pedalada|Trouve les 16 trouvailles de la balade|Finde alle 16 Fundstücke der Tour|Trova i 16 ritrovamenti della pedalata|のんびりライドの16個の発見を集める|找齐漫漫骑行的16件发现|Найди все 16 находок покатушки|느긋한 라이딩의 발견 16개를 모으기
+De sur a norte|From south to north|De sul a norte|Du sud au nord|Von Süd nach Nord|Da sud a nord|南から北へ|从南到北|С юга на север|남쪽에서 북쪽으로
+Rueda 50 km en La rodada|Ride 50 km on The Long Ride|Pedale 50 km na pedalada|Roule 50 km dans la balade|Fahre 50 km auf der Tour|Percorri 50 km nella pedalata|のんびりライドで50 km走る|在漫漫骑行中骑50公里|Проедь 50 км в покатушке|느긋한 라이딩에서 50 km 달리기
+De la loma al río|From the hills to the river|Do morro ao rio|De la colline à la rivière|Vom Hang zum Fluss|Dalla collina al fiume|丘から川へ|从山坡到河边|С холма к реке|언덕에서 강까지
+Termina las seis bajadas de barrio|Finish all six neighborhood descents|Termine as seis descidas de bairro|Termine les six descentes de quartier|Beende alle sechs Abfahrten|Completa le sei discese di quartiere|6つの街ダウンヒルを完走する|完成六条街区下坡|Пройди все шесть спусков|동네 내리막 여섯 곳 완주하기
+Bajadas de barrio|Neighborhood descents|Descidas de bairro|Descentes de quartier|Abfahrten durchs Viertel|Discese di quartiere|街のダウンヒル|街区下坡|Спуски по районам|동네 내리막
+Baja # metros hasta la meta. Frena antes de las curvas.|Drop # meters to the finish. Brake before the bends.|Desça # metros até a chegada. Freie antes das curvas.|Descends de # mètres jusqu’à l’arrivée. Freine avant les virages.|# Meter hinab bis ins Ziel. Brems vor den Kurven.|Scendi di # metri fino al traguardo. Frena prima delle curve.|ゴールまで#メートル下る。カーブの前でブレーキを。|下降#米到终点。转弯前先刹车。|Спуск # метров до финиша. Тормози перед поворотами.|결승선까지 #미터 내려가요. 커브 전에 브레이크!
+Bronce|Bronze|Bronze|Bronze|Bronze|Bronzo|銅|铜牌|Бронза|동
+Plata|Silver|Prata|Argent|Silber|Argento|銀|银牌|Серебро|은
+Oro|Gold|Ouro|Or|Gold|Oro|金|金牌|Золото|금
+menos de #|under #|menos de #|moins de #|unter #|meno di #|#未満|少于#|меньше #|# 미만
+menos de # s|under # s|menos de # s|moins de # s|unter # s|meno di # s|#秒未満|少于#秒|меньше # с|#초 미만
+oro #|gold #|ouro #|or #|Gold #|oro #|金 #|金牌 #|золото #|금 #
+oro # s|gold # s|ouro # s|or # s|Gold # s|oro # s|金 # s|金牌 # s|золото # с|금 #초
+Tu marca|Your best|Sua marca|Ton record|Deine Bestzeit|Il tuo record|自己ベスト|你的纪录|Твой рекорд|내 기록
+tu marca #|your best #|sua marca #|ton record #|deine Bestzeit #|il tuo record #|自己ベスト #|你的纪录 #|твой рекорд #|내 기록 #
+tu marca # s|your best # s|sua marca # s|ton record # s|deine Bestzeit # s|il tuo record # s|自己ベスト # s|你的纪录 #秒|твой рекорд # с|내 기록 #초
+Tu primera marca|Your first time|Sua primeira marca|Ton premier temps|Deine erste Zeit|Il tuo primo tempo|最初の記録|你的首个纪录|Твоё первое время|첫 기록
+Nueva marca|New best|Nova marca|Nouveau record|Neue Bestzeit|Nuovo record|記録更新|新纪录|Новый рекорд|새 기록
+contra el reloj|against the clock|contra o relógio|contre la montre|gegen die Uhr|contro il tempo|タイムアタック|计时赛|на время|타임 어택
+Impulso|Boost|Impulso|Élan|Schub|Scatto|ブースト|冲刺|Рывок|부스트
+Frenar|Brake|Frear|Freiner|Bremsen|Frena|ブレーキ|刹车|Тормоз|브레이크
+Impulso. Se carga rodando bien; sostenlo para ir más rápido|Boost. It charges when you ride well; hold it to go faster|Impulso. Carrega pedalando bem; segure para ir mais rápido|Élan. Il se charge en roulant bien ; maintiens-le pour aller plus vite|Schub. Lädt sich bei guter Fahrt auf; halten für mehr Tempo|Scatto. Si carica pedalando bene; tienilo premuto per andare più veloce|ブースト。うまく走るとたまり、長押しで加速|冲刺。骑得好就会充能，按住加速|Рывок. Копится, когда едешь хорошо; удерживай, чтобы ускориться|부스트. 잘 달리면 충전되고, 길게 누르면 빨라져요
+Se carga por la ciclorruta, timbrando a quien cruza, con hojas y trucos. Sostenlo para ir más rápido.|It charges on the bike lane, by ringing at people crossing, with leaves and tricks. Hold it to go faster.|Carrega na ciclovia, tocando a campainha para quem atravessa, com folhas e manobras. Segure para ir mais rápido.|Il se charge sur la piste cyclable, en sonnant pour ceux qui traversent, avec les feuilles et les figures. Maintiens-le pour accélérer.|Lädt sich auf dem Radweg, durch Klingeln, Blätter und Tricks auf. Halten für mehr Tempo.|Si carica sulla ciclabile, suonando a chi attraversa, con foglie e acrobazie. Tienilo premuto per accelerare.|自転車道、横断者へのベル、葉っぱ、トリックでたまる。長押しで加速。|在自行车道骑行、向过路人按铃、收集叶子和做特技都能充能。按住加速。|Копится на велодорожке, от звонка пешеходам, листьев и трюков. Удерживай, чтобы ускориться.|자전거 도로, 건너는 사람에게 벨 울리기, 나뭇잎, 묘기로 충전돼요. 길게 누르면 빨라져요.
+Sostenlo hasta parar. En la ciudad 3D, con el manubrio de lado, derrapa.|Hold it until you stop. In the 3D city, with the handlebar turned, it skids.|Segure até parar. Na cidade 3D, com o guidão virado, derrapa.|Maintiens jusqu’à l’arrêt. Dans la ville 3D, guidon tourné, ça dérape.|Halten bis zum Stillstand. In der 3D-Stadt driftest du mit eingeschlagenem Lenker.|Tienilo fino a fermarti. Nella città 3D, con il manubrio girato, derapa.|止まるまで長押し。3Dの街ではハンドルを切るとドリフト。|按住直到停下。在3D城市里转动车把会漂移。|Удерживай до остановки. В 3D-городе с повёрнутым рулём — занос.|멈출 때까지 누르세요. 3D 도시에서 핸들을 꺾으면 드리프트해요.
+Arrastra el manubrio hacia donde quieres ir, o cualquier parte de la pantalla. La flecha de afuera marca la ruta y el aro, la velocidad.|Drag the handlebar where you want to go, or drag anywhere on the screen. The outer arrow shows the route and the ring, your speed.|Arraste o guidão para onde quer ir, ou qualquer parte da tela. A seta de fora marca a rota e o aro, a velocidade.|Fais glisser le guidon vers où tu veux aller, ou n’importe où sur l’écran. La flèche extérieure indique la route et l’anneau, la vitesse.|Zieh den Lenker in deine Richtung oder zieh irgendwo auf dem Bildschirm. Der äußere Pfeil zeigt die Route, der Ring das Tempo.|Trascina il manubrio dove vuoi andare, o un punto qualsiasi dello schermo. La freccia esterna indica il percorso e l’anello la velocità.|行きたい方向へハンドルか画面をドラッグ。外側の矢印がルート、輪が速度を示します。|把车把拖向你想去的方向，或拖动屏幕任意位置。外圈箭头指示路线，圆环显示速度。|Тяни руль туда, куда хочешь ехать, или веди пальцем в любом месте экрана. Стрелка снаружи — маршрут, кольцо — скорость.|가고 싶은 쪽으로 핸들이나 화면 아무 곳을 끌어요. 바깥 화살표는 경로, 고리는 속도예요.
+Manubrio|Handlebar|Guidão|Guidon|Lenker|Manubrio|ハンドル|车把|Руль|핸들
+Teclado|Keyboard|Teclado|Clavier|Tastatur|Tastiera|キーボード|键盘|Клавиатура|키보드
+Flechas o WASD|Arrows or WASD|Setas ou WASD|Flèches ou WASD|Pfeiltasten oder WASD|Frecce o WASD|矢印キー／WASD|方向键或WASD|Стрелки или WASD|방향키 또는 WASD
+Espacio|Space|Espaço|Espace|Leertaste|Spazio|スペース|空格|Пробел|스페이스
+Mover|Move|Mover|Se déplacer|Bewegen|Muovi|移動|移动|Движение|이동
+Pedaleo fijo|Steady pedaling|Pedalada fixa|Pédalage continu|Dauertreten|Pedalata fissa|自動ペダル|自动骑行|Постоянный ход|자동 페달
+Control de consola|Game controller|Controle de videogame|Manette|Gamepad|Controller|ゲームコントローラー|游戏手柄|Геймпад|게임패드
+Palanca izquierda|Left stick|Alavanca esquerda|Stick gauche|Linker Stick|Levetta sinistra|左スティック|左摇杆|Левый стик|왼쪽 스틱
+Palanca derecha|Right stick|Alavanca direita|Stick droit|Rechter Stick|Levetta destra|右スティック|右摇杆|Правый стик|오른쪽 스틱
+Gatillo derecho|Right trigger|Gatilho direito|Gâchette droite|Rechter Trigger|Grilletto destro|右トリガー|右扳机|Правый курок|오른쪽 트리거
+Gatillo izquierdo o B|Left trigger or B|Gatilho esquerdo ou B|Gâchette gauche ou B|Linker Trigger oder B|Grilletto sinistro o B|左トリガー／B|左扳机或B|Левый курок или B|왼쪽 트리거 또는 B
+La acción del momento|The current action|A ação do momento|L’action du moment|Die aktuelle Aktion|L’azione del momento|その場のアクション|当前动作|Действие по ситуации|지금 할 수 있는 동작
+Cámara, velocidad e ideas|Camera, speed and ideas|Câmera, velocidade e ideias|Caméra, vitesse et idées|Kamera, Tempo und Ideen|Camera, velocità e idee|カメラ・速度・アイデア|视角、速度与建议|Камера, скорость и идеи|카메라, 속도, 아이디어
+la casa invita|it’s on the house|por conta da casa|offert par la maison|geht aufs Haus|offre la casa|お店のおごり|本店请客|за счёт заведения|가게에서 쏩니다
+Volver al juego|Back to the game|Voltar ao jogo|Retour au jeu|Zurück zum Spiel|Torna al gioco|ゲームに戻る|返回游戏|Вернуться в игру|게임으로 돌아가기
+Salir del turno|Leave the shift|Sair do turno|Quitter le service|Schicht verlassen|Esci dal turno|シフトを終える|退出班次|Закончить смену|근무 끝내기
+Rápido|Fast|Rápido|Rapide|Schnell|Veloce|はやい|快速|Быстро|빠름
+# de # hallazgos|# of # finds|# de # achados|# trouvailles sur #|# von # Fundstücken|# ritrovamenti su #|発見 #／#|发现 #／#|# из # находок|발견 #/#
+Doña Luz, usuaria desde 2011|Doña Luz, rider since 2011|Doña Luz, usuária desde 2011|Doña Luz, usagère depuis 2011|Doña Luz, Nutzerin seit 2011|Doña Luz, utente dal 2011|ドニャ・ルス（2011年からの利用者）|露丝女士，2011年起的用户|Донья Лус, пользуется с 2011 года|도냐 루스, 2011년부터 이용자
+Santi, anfitrión de estación|Santi, station host|Santi, anfitrião de estação|Santi, hôte de station|Santi, Stationsbetreuer|Santi, addetto di stazione|サンティ（ステーション係）|桑蒂，站点接待员|Санти, дежурный на станции|산티, 정류소 안내원
+Don Jairo, mecánico del taller|Don Jairo, workshop mechanic|Don Jairo, mecânico da oficina|Don Jairo, mécanicien de l’atelier|Don Jairo, Mechaniker in der Werkstatt|Don Jairo, meccanico dell’officina|ドン・ハイロ（工房の整備士）|海罗先生，车间修理工|Дон Хайро, механик мастерской|돈 하이로, 정비소 정비사
+Yuli, jefa de bodega|Yuli, head of the warehouse|Yuli, chefe do depósito|Yuli, cheffe d’entrepôt|Yuli, Lagerleiterin|Yuli, capo magazzino|ユリ（倉庫長）|尤莉，仓库主管|Юли, заведующая складом|율리, 창고 책임자
+Kevin, apoyo en ruta|Kevin, road support|Kevin, apoio na rota|Kevin, assistance sur la route|Kevin, Unterstützung unterwegs|Kevin, supporto su strada|ケビン（ルート支援）|凯文，路线支援|Кевин, поддержка на маршруте|케빈, 도로 지원
+Doña Marta, brigada de limpieza|Doña Marta, cleaning crew|Doña Marta, equipe de limpeza|Doña Marta, équipe de nettoyage|Doña Marta, Reinigungsteam|Doña Marta, squadra pulizie|ドニャ・マルタ（清掃班）|玛尔塔女士，清洁队|Донья Марта, бригада уборки|도냐 마르타, 청소팀
+Ing. Paola, técnica de estaciones|Paola, station engineer|Eng. Paola, técnica de estações|Paola, technicienne de stations|Ing. Paola, Stationstechnikerin|Ing. Paola, tecnica delle stazioni|パオラ技師（ステーション技術者）|保拉工程师，站点技术员|Инженер Паола, техник станций|파올라 기사, 정류소 기술자
+Jhon, rescate de bicis|Jhon, bike rescue|Jhon, resgate de bicicletas|Jhon, sauvetage de vélos|Jhon, Fahrradrettung|Jhon, recupero bici|ジョン（自転車の回収）|约翰，单车救援|Джон, спасение велосипедов|존, 자전거 구조
+Wilson, conductor de balance|Wilson, rebalancing driver|Wilson, motorista de balanceamento|Wilson, chauffeur du rééquilibrage|Wilson, Umverteilungsfahrer|Wilson, autista del bilanciamento|ウィルソン（再配置ドライバー）|威尔逊，调度司机|Вильсон, водитель перевозки|윌슨, 재배치 기사
+Cata, sala de control|Cata, control room|Cata, sala de controle|Cata, salle de contrôle|Cata, Leitstelle|Cata, sala di controllo|カタ（管制室）|卡塔，控制室|Ката, диспетчерская|카타, 관제실
+Don Rubén, supervisor|Don Rubén, supervisor|Don Rubén, supervisor|Don Rubén, superviseur|Don Rubén, Aufseher|Don Rubén, supervisore|ドン・ルベン（監督）|鲁文先生，主管|Дон Рубен, супервайзер|돈 루벤, 감독관
+# automáticas y la tuya|# automatic ones and yours|# automáticas e a sua|# automatiques et la tienne|# automatische und deine|# automatiche e la tua|自動#か所と自分の駅|#个自动站和你的站|# автоматических и твоя|자동 #곳과 내 정류소
+# a. m.: el supervisor te entregó la tula (llaves y celular). Abre # estaciones automáticas y la tuya antes de las #.|# a.m.: the supervisor gave you the bag (keys and phone). Open # automatic stations and yours before #.|#: o supervisor entregou a bolsa (chaves e celular). Abra # estações automáticas e a sua antes das #.|# : le superviseur t’a remis le sac (clés et téléphone). Ouvre # stations automatiques et la tienne avant #.|# Uhr: Der Aufseher gab dir die Tasche (Schlüssel und Handy). Öffne # automatische Stationen und deine vor #.|Ore #: il supervisore ti ha dato la borsa (chiavi e telefono). Apri # stazioni automatiche e la tua prima delle #.|午前#：監督からバッグ（鍵と携帯）を受け取った。自動駅#か所と自分の駅を#までに開けよう。|早上#：主管把包（钥匙和手机）交给了你。在#前打开#个自动站和你的站。|#: супервайзер выдал сумку (ключи и телефон). Открой # автоматических станций и свою до #.|오전 #: 감독관이 가방(열쇠와 휴대폰)을 줬어요. 자동 정류소 #곳과 내 정류소를 #까지 여세요.
+Zona {0}: abre sus {1} estaciones automáticas antes de las 5:30 a. m.|{0} zone: open its {1} automatic stations before 5:30 a.m.|Zona {0}: abra as {1} estações automáticas antes das 5h30.|Zone {0} : ouvre ses {1} stations automatiques avant 5 h 30.|Zone {0}: Öffne ihre {1} automatischen Stationen vor 5:30 Uhr.|Zona {0}: apri le sue {1} stazioni automatiche prima delle 5:30.|{0}エリア：自動駅{1}か所を午前5時30分までに開けよう。|{0}片区：在5:30前打开{1}个自动站。|Зона {0}: открой {1} автоматических станций до 5:30.|{0} 구역: 자동 정류소 {1}곳을 5시 30분 전에 여세요.
+Abrir tu estación: {0}|Open your station: {0}|Abrir sua estação: {0}|Ouvrir ta station : {0}|Deine Station öffnen: {0}|Apri la tua stazione: {0}|自分の駅を開ける：{0}|打开你的站：{0}|Открыть свою станцию: {0}|내 정류소 열기: {0}
+Apertura de estación|Station opening|Abertura da estação|Ouverture de la station|Stationsöffnung|Apertura della stazione|ステーションの開場|开站|Открытие станции|정류소 열기
+Bici reportada por la Policía|Bike reported by the police|Bicicleta informada pela polícia|Vélo signalé par la police|Von der Polizei gemeldetes Rad|Bici segnalata dalla polizia|警察から報告の自転車|警方报告的单车|Велосипед, о котором сообщила полиция|경찰이 신고한 자전거
+Bici en un andén|Bike on a sidewalk|Bicicleta em uma calçada|Vélo sur un trottoir|Rad auf einem Gehweg|Bici su un marciapiede|歩道の自転車|人行道上的单车|Велосипед на тротуаре|인도 위 자전거

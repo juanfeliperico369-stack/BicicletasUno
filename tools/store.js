@@ -3,7 +3,7 @@
    Requisitos: dist/web con el mapa 3D (node tools/build.js) y dist/web/icons/icon-512.png (node tools/assets.js).
    Uso: node tools/store.js
    Salida:
-     dist/store/phone-1..7.png    capturas de teléfono 1080x1920 (360x640 CSS a 3x) para la ficha de Play
+     dist/store/phone-1..8.png    capturas de teléfono 1080x1920 (360x640 CSS a 3x) para la ficha de Play
      dist/store/feature.png       gráfico de funciones 1024x500
      dist/store/icon-512.png      ícono 512x512 (copia de dist/web/icons/icon-512.png)
      landing/capturas/*.png       las mismas capturas a 540x960 (1.5x) para landing/pagina.html
@@ -61,8 +61,9 @@ const ESCENAS = [
       await p.evaluate(() => JE.game.mode.sub && JE.game.mode.sub.serve()); await pausa(p, 400);
     }
   },
-  { id: 'carrera', run: async p => { await iniciar(p, 'carrera', 2); await pausa(p, 6500); } },
-  { id: 'noche', run: async p => { await enElValle(p, 1190, 'Laureles', 0.8, true); } }
+  { id: 'carrera', run: async p => { await p.evaluate(() => { if (Game.mode) Game.stop(); Pistas.correr(Marcas.BAJADAS[5]); }); await pausa(p, 6500); } },   // una bajada de barrio
+  { id: 'noche', run: async p => { await enElValle(p, 1190, 'Laureles', 0.8, true); } },
+  { id: 'rodada', run: async p => { await p.evaluate(() => { clearInterval(window._cam); Game.stop(); UI.go('sCover'); Object.assign(Rodada.d(), { m: 21400 }); Rodada.abrir(); }); await pausa(p, 2500); } }
 ];
 
 

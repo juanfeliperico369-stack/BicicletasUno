@@ -1,7 +1,7 @@
 # Publicar Juega EnCicla en Google Play
 
 > Guía práctica para la ficha de Play, los formularios de la Consola y la firma del AAB.
-> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 29 de diciembre de 2026 (versión 5.1.0).
+> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 31 de diciembre de 2026 (versión 6.0.0).
 > Es una sola app con los tres mapas. La de `com.juanfeliperico.juegaencicla3d` se retiró en la 5.0.0 y no se sube.
 > Las reglas de Play cambian seguido: si la Consola dice algo distinto a esta guía, manda la Consola.
 
@@ -141,7 +141,7 @@ El juego está pensado para todas las edades, pero **incluir menores de 13 años
 - **Opción B (más adelante): agregar 6 a 8 y 9 a 12 (público mixto) y cumplir Familias.**
   Antes de elegirla:
   - Sin anuncios ni SDK de terceros: ✔ (no hay).
-  - No recopilar datos de menores ni identificadores (Android ID, ID de publicidad, etc.): ✔. El manifiesto pide internet, cámara y Bluetooth, y la política explica para qué.
+  - No recopilar datos de menores ni identificadores (Android ID, ID de publicidad, etc.): ✔. El manifiesto pide internet, cámara, Bluetooth y notificaciones (La rodada, solo si la persona la enciende), y la política explica para qué.
   - Política de privacidad pública que hable de menores: ✔ (`privacidad.html`, sección 7).
   - **Pendiente:** la Carrera en red permite intercambiar un apodo de texto libre con otra persona. Para menores, Play pide una acción
     de un adulto (por ejemplo, «Pídele a un adulto que escriba el resultado de 7 × 8») antes de crear o unirse a una sala, o bien limitar
@@ -253,7 +253,7 @@ jarsigner -verify app/android/app/build/outputs/bundle/release/app-release.aab  
 2. Completa **Contenido de la app** (secciones 3 a 5) y la **ficha de Play Store** (secciones 1 y 2).
 3. **Pruebas → Prueba interna → Testers**: crea una lista de correos (hasta 100) y copia el enlace de participación.
 4. **Prueba interna → Crear versión**. La primera vez, acepta la **Firma de apps de Play** (llave generada por Google).
-5. Sube `JuegaEnCicla-v5.1.0.aab`. Nombre de la versión: `5.1.0 (50100)`. Notas de la versión en `es-419`, por ejemplo:
+5. Sube `JuegaEnCicla-v6.0.0.aab`. Nombre de la versión: `6.0.0 (60000)`. Notas de la versión en `es-419`, por ejemplo:
    `<es-419>Primera versión de prueba: campaña, 12 oficios, mundo libre en 3D, dibujado o pixel, y Planea la red.</es-419>`
 6. **Guardar → Revisar versión → Iniciar lanzamiento en Prueba interna.** Los testers abren el enlace, aceptan y la instalan desde Play
    (suele estar disponible en minutos).

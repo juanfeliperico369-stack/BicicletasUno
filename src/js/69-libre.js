@@ -150,7 +150,7 @@ class ModeUsuarioR extends ModeUsuario {
   }
   libreInit(now) {
     const R = this.ride, home = this.home = homeStation(); this.fecha = now; this.clock = Cal.min(now); this.rate = .9; this.energy = 100; this.greets = 0; this.cvDist = 0; this.misiones = [];
-    const v0 = enCalle(home.x, home.y); R.p.x = v0 ? v0.x : home.x; R.p.y = v0 ? v0.y : home.y + 10 * WK; if (v0) R.p.a = v0.a; R.cam.x = R.p.x; R.cam.y = R.p.y; if (R.blocked(R.p.x, R.p.y, 2.5)) { const n = JE.map.nearestOpen(Math.floor(R.p.x / TS), Math.floor(R.p.y / TS), false); R.p.x = n.x * TS + TS / 2; R.p.y = n.y * TS + TS / 2; }
+    const v0 = enCalle(home.x, home.y) || enCalle(home.x, home.y, 45); R.p.x = v0 ? v0.x : home.x; R.p.y = v0 ? v0.y : home.y + 10 * WK; if (v0) R.p.a = v0.a; R.cam.x = R.p.x; R.cam.y = R.p.y; if (R.blocked(R.p.x, R.p.y, 2.5)) { const n = JE.map.nearestOpen(Math.floor(R.p.x / TS), Math.floor(R.p.y / TS), false); R.p.x = n.x * TS + TS / 2; R.p.y = n.y * TS + TS / 2; }
     const open = Cal.open(now); this.ownBike = this.opt.bici === 'propia' || !open; JE.ownBike = this.ownBike;
     if (Cal.cicloviaNow(now)) { this.mods.ciclovia = true; this.mods.traffic = .5; R.traffic = .5; }
     const day = (Save.data.dia && Save.data.dia.k === Cal.key(now)) ? Save.data.dia : (Save.data.dia = { k: Cal.key(now), done: [] });

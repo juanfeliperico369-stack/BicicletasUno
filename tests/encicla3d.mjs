@@ -56,7 +56,9 @@ const aLaVista = () => p.evaluate(() => /Orbe|Run City/i.test(document.body.inne
 const tam = sel => p.evaluate(s => { const e = document.querySelector(s); if (!e) return null; const r = e.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), visible: !!e.offsetParent }; }, sel);
 /* salir por la pausa (⏸ → Terminar): vuelves a los menús de siempre y el valle se esconde */
 const salir = async () => {
-  await p.click('#bPause'); await p.click('#pEnd');
+  /* si la carrera se acaba sola justo al ir a pausar, ya no hay pausa que oprimir: vale solo si de verdad está el resultado en pantalla */
+  const acabada = () => p.evaluate(() => !Game.mode && !!document.getElementById('sResult').offsetParent);
+  if (!(await acabada())) try { await p.click('#bPause', { timeout: 10000 }); await p.click('#pEnd', { timeout: 10000 }); } catch (e) { if (!(await acabada())) throw e; }
   return espera(() => !ENCICLA3D.activo && !document.getElementById('sGame').offsetParent && !!(document.getElementById('sResult').offsetParent || document.getElementById('sHome').offsetParent), null, 20000);
 };
 /* esquivar como una persona: mira lo que viene por su carril en la Carrera de la ciclorruta (lo malo: todo salvo hojas, regalos y

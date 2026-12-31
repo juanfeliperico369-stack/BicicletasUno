@@ -195,6 +195,8 @@ class Ride {
     if (this.map.fv(D, c.x, c.y) >= 1e9) { const n = this.map.nearestOpen(c.x, c.y, vehVia(this.p.veh)); c = n; }
     for (let i = 0; i < 90; i++) { const n = this.map.nextStep(D, c.x, c.y, i < 10 ? (this.p.lvl || 0) : 0); if (!n) break; c = n; if (i % 2 === 1) this.gps.push({ x: c.x * TS + TS / 2, y: c.y * TS + TS / 2 }); }
     this.flowD = D;
+    /* al empezar, quieto en la calle, se mira hacia donde sale la ruta y no hacia atrás */
+    if (!this._mira && this.gps.length > 4) { this._mira = 1; const g = this.gps[4]; if (this.stats.dist < 6 && this.p.v < 4 && Math.abs(angDiff(this.p.a, Math.atan2(g.y - this.p.y, g.x - this.p.x))) > Math.PI / 2) this.p.a += this.p.a > 0 ? -Math.PI : Math.PI; }
   }
   /* ---- tráfico: carros por las vías principales reales ---- */
   updCars(dt) {
@@ -465,7 +467,7 @@ class Ride {
     }
     // controles (flechas o joystick fijo) y joystick
     if (!this.big) Ctrl.draw(V);
-    const j = Input.joy; if (j.on) { c.globalAlpha = .55; c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(j.ox, j.oy, 46, 0, TAU); c.stroke(); const dx = j.x - j.ox, dy = j.y - j.oy, l = Math.hypot(dx, dy), k2 = l > 46 ? 46 / l : 1; c.fillStyle = PAL.vd; c.beginPath(); c.arc(j.ox + dx * k2, j.oy + dy * k2, 20, 0, TAU); c.fill(); c.globalAlpha = 1; }
+    const j = Input.joy; if (j.on) Ctrl.palanca(V, j);   // el manubrio bajo el dedo (99zz9d-manubrio.js)
     if (this.big) { if (!MapView.open) MapView.show(this); MapView.draw(V); } else if (MapView.open && MapView.ride === this) MapView.hide();
   }
   inMini(x, y) { const r = this.mmRect; return r && x > r.x - 8 && x < r.x + r.w + 8 && y > r.y - 8 && y < r.y + r.h + 24; }

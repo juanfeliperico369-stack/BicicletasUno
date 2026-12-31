@@ -16,6 +16,8 @@
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
+            android:supportsPictureInPicture="true"
+            android:resizeableActivity="true"
             android:exported="true">
 
             <intent-filter>
@@ -24,6 +26,9 @@
             </intent-filter>
 
         </activity>
+
+        <!-- los botones de la notificación de La rodada -->
+        <receiver android:name=".RodadaReceiver" android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -38,6 +43,8 @@
 
     <!-- Permissions -->
 
+    <!-- jugar La rodada desde las notificaciones: se pide solo cuando la persona lo activa -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Salas por Bluetooth entre celulares emparejados -->

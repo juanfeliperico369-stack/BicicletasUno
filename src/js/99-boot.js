@@ -3,6 +3,8 @@
    ===================================================================== */
 (async function boot() {
   const A = JE.arranque; A.boot = Math.round(performance.now());
+  /* ?barra=1: solo la franja de La rodada (99zz9c-rodada-ventanas.js), sin armar el mapa */
+  if (new URLSearchParams(location.search).get('barra')) { await new Promise(r => setTimeout(r, 0)); Save.load(); return Rodada.pagina(); }
   Save.load(); document.body.classList.toggle('big', !!Save.data.settings.big); View.init();
   /* 3.9.1: la portada se anima desde el primer instante (98z-portada-viva.js); el mapa se arma después de pintar un cuadro */
   try { PortadaViva.empezar(); } catch (e) { console.warn('portada viva', e); }

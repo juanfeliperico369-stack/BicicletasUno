@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v5.1.0 · compilado el 2026-12-29.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v6.0.0 · compilado el 2026-12-31.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v5.1.0)
+## 2.3 Estado actual (v6.0.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-29 | Claude Code | documento creado (v5.1.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-31 | Claude Code | documento creado (v6.0.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2265,12 +2265,37 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 
 ## BITÁCORA · Juega EnCicla
 
+### 31-dic-2026 · v6.0.0 (versionCode 60000) · jugar mientras haces otra cosa
+| Pedido | Estado |
+|---|---|
+| Volver a las referencias, mirando partidas de verdad | **Completado**: `docs/archivo/REFERENCIAS-DE-JUGABILIDAD-2026-12-30.md` |
+| Controles más detallados, originales e intuitivos | **Completado** (falta la mano de un jugador en un teléfono) |
+| Jugar desde la barra de tareas del computador | **Completado** |
+| Jugar desde las notificaciones del celular | **Completado** en Android; falta probarlo en un teléfono de verdad. En iPhone no existe esa posibilidad |
+| Mecánicas nuevas | **Completado**: La rodada, Impulso, Bajadas de barrio, Tu marca y control de consola |
+| Lo que faltaba de la auditoría (E‑012, E‑013, E‑016, E‑022) | **Completado** |
+| Reporte completo del videojuego | **Completado**: `docs/REPORTE-COMPLETO-DEL-VIDEOJUEGO.md` |
+| Actividades en grupo personalizables · avatar más completo | **No completado**: siguen en la biblia, § 9 |
+
+**La rodada** (`99zz9b-rodada.js`, `99zz9c-rodada-ventanas.js`): la ciclista recorre las 133 estaciones de sur a norte. Un solo botón salta o timbra, según lo que venga; si nadie toca, ella se cuida sola. Hay 16 hallazgos, cuatro mejoras que se pagan con hojas y un tope de 60 hojas al día. Se juega en la portada, en una ventana siempre visible (Chrome y Edge), en una ventana pequeña abajo de la pantalla y en Android dentro de la notificación o en ventana flotante. `?barra=1` abre solo la franja, sin cargar el mapa.
+
+**El manubrio** (`99zz9d-manubrio.js`): el control es un manubrio con el aro de velocidad y la flecha de la ruta. Del otro lado van **Impulso** y **Frenar**. La columna de la izquierda se guarda en «Opciones». Teclas K y B, y control de consola en el juego y en los menús.
+
+**Bajadas de barrio y Tu marca** (`99zz9e-bajadas.js`): seis descensos de entre 150 y 417 metros de desnivel, con bronce, plata y oro. En cualquier pista queda tu mejor recorrido, que rueda contigo la siguiente vez.
+
+- **Al empezar**, la bici queda en una calle y mirando hacia la ruta. Los botones ya no tapan el nombre de la estación.
+- **Idiomas:** 115 textos nuevos en los diez. También se traducen las frases recortadas.
+- **Guardado:** dos claves nuevas y opcionales, `rodada` y `marcas`. No cambió ninguna anterior.
+- **Paquete de computador:** «La rodada en Windows.bat» y «La rodada en Mac.command».
+- **Pruebas nuevas:** `tests/rodada.mjs` (37 comprobaciones), en cada PR y antes de publicar, y `RodadaReglasTest` en Java.
+
 ### 29-dic-2026 · v5.1.0 (versionCode 50100) · la luz del valle y la auditoría
 | Pedido | Estado |
 |---|---|
 | Los recursos de renderizado en el mapa 3D, sin perder la propuesta de arte | **Completado** (falta verlo en teléfonos de verdad) |
-| Aplicar la auditoría externa de la 5.0.1 (PR 53) | **Completado** en lo que depende del código |
+| Aplicar la auditoría externa de la 5.0.1 (PR 53) | **En proceso**: 19 de 23 con arreglo completo; faltan E‑012, E‑013, E‑016 y E‑022 (`docs/entregas/ENTREGA-VERSION-DEFINITIVA-5.1.0-2026-12-29.md`, § 4) |
 | Dejar la versión definitiva y entregarla | **Completado** |
+| Entrega de cierre para la IA central | **Completado**: `docs/entregas/` |
 
 **La luz del valle** (`luz.js`, `cielo.js`, `particulas.js`, `acabado.js`). Todo se calcula al arrancar o en cada cuadro: no se agregó ninguna imagen de terceros.
 | Recurso pedido | Dónde quedó |
@@ -2302,6 +2327,7 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 - **Idiomas:** más de 50 textos nuevos en los diez.
 - **Repositorio:** se fueron 5.900 archivos repetidos del motor 3D (`src/3d/rc`), que nadie usaba.
 - **Pruebas nuevas:** `tests/auditoria.mjs` y `tests/sin-internet.mjs`, en cada PR.
+- **La prueba de física** mide el tiempo para llegar con el reloj del juego: en el servidor sin tarjeta gráfica se quedaba a mitad de camino sin haberse atascado, y frenó la primera publicación.
 - **No depende del código:** autorización de la marca, lista oficial de estaciones, revisión de traducciones por nativos y prueba en teléfonos.
 
 ### 26-dic-2026 · v5.0.1 (versionCode 50001) · fallas de los controles y de los puentes
