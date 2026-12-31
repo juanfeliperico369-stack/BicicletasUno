@@ -14,7 +14,7 @@ const Idioma = JE.idioma = {
     this.id = this.L[id] ? id : 'es'; this.memo.clear(); this.D = null; if (this.id === 'es') return; const D = this.D = new Map();
     for (const t of Object.values(IDIOMAS)) { const F = t.split('\n'), cab = F[0].split('|'), a = cab.indexOf(this.id), b = cab.indexOf('en'); for (const f of F.slice(1)) { const c = f.split('|'), v = c[a] || c[b]; if (v) { D.set(c[0], v); const k = c[0].toLowerCase(); if (!D.has(k)) D.set(k, v); } } }
     this.H = []; for (const [k, v] of D) if (/\{\d\}/.test(k) && k.replace(/\{\d\}/g, '').length > 9) this.H.push([new RegExp('^' + k.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{\d\}/g, '(.+?)') + '$'), v]);
-    this.Pre = [...D.keys()].filter(k => k.length > 6 && / (en|a|al|de|del|la|las|los|el|con|desde|hasta|por|tu|nivel)$/.test(k) && !/[{#]/.test(k)).sort((a, b) => b.length - a.length);
+    this.Pre = [...D.keys()].filter(k => k === 'Abrir' || k.length > 6 && / (en|a|al|de|del|la|las|los|el|con|desde|hasta|por|tu|nivel)$/.test(k) && !/[{#]/.test(k)).sort((a, b) => b.length - a.length);
   },
   /* una frase suelta: exacta, sin mayúsculas, o con los números cambiados por # */
   una(s) {
@@ -27,7 +27,9 @@ const Idioma = JE.idioma = {
   parte(s) {
     const x = s.match(/^(\d+[.)] |[^\p{L}\p{N}¿¡«+]*)([\s\S]*?)(\s*)$/u), a = x[1], c = x[2], z = x[3]; if (!/\p{L}{2}/u.test(c)) return s; let v = this.una(c) || this.una(c.replace(/\s+/g, ' ')); if (v) return a + v + z;
     const q = c.match(/^«([\s\S]+)»([\s.]*)$/u); if (q) { const w = this.parte(q[1]); if (w !== q[1]) return a + '«' + w + '»' + q[2] + z; }
-    const y = c.match(/^([\s\S]*?)([\s.…:!›▶✓]+)$/u); if (y && (v = this.una(y[1]))) return a + v + y[2] + z;
+    const y = c.match(/^([\s\S]*?)([\s.…:!›▶✓·]+)$/u); if (y && (v = this.una(y[1]))) return a + v + y[2] + z;
+    /* una frase recortada con «…»: se busca la completa y se recorta igual */
+    if (c.endsWith('…') && c.length > 12) { const i = c.slice(0, -1).trimEnd(); for (const [k, w] of this.D) if (k.length > i.length && k.startsWith(i)) return a + (w.length > c.length ? w.slice(0, c.length - 1).trimEnd() + '…' : w) + z; }
     for (const [re, v] of this.H) { const m = c.match(re); if (m) return a + v.replace(/\{(\d)\}/g, (_, i) => this.t(m[+i + 1])) + z; }
     for (const k of this.Pre) if (c.startsWith(k + ' ')) return a + this.D.get(k) + ' ' + this.t(c.slice(k.length + 1)) + z;
     for (const sep of [' · ', ': ', ' (']) { const i = c.indexOf(sep); if (i > 0) { const p = this.parte(c.slice(0, i)), q = this.parte(c.slice(i + sep.length)); if (p !== c.slice(0, i) || q !== c.slice(i + sep.length)) return a + p + sep + q + z; } }

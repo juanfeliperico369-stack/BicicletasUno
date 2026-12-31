@@ -195,6 +195,8 @@ class Ride {
     if (this.map.fv(D, c.x, c.y) >= 1e9) { const n = this.map.nearestOpen(c.x, c.y, vehVia(this.p.veh)); c = n; }
     for (let i = 0; i < 90; i++) { const n = this.map.nextStep(D, c.x, c.y, i < 10 ? (this.p.lvl || 0) : 0); if (!n) break; c = n; if (i % 2 === 1) this.gps.push({ x: c.x * TS + TS / 2, y: c.y * TS + TS / 2 }); }
     this.flowD = D;
+    /* al empezar, quieto en la calle, se mira hacia donde sale la ruta y no hacia atrás */
+    if (!this._mira && this.gps.length > 4) { this._mira = 1; const g = this.gps[4]; if (this.stats.dist < 6 && this.p.v < 4 && Math.abs(angDiff(this.p.a, Math.atan2(g.y - this.p.y, g.x - this.p.x))) > Math.PI / 2) this.p.a += this.p.a > 0 ? -Math.PI : Math.PI; }
   }
   /* ---- tráfico: carros por las vías principales reales ---- */
   updCars(dt) {

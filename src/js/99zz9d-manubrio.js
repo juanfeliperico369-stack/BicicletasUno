@@ -89,7 +89,7 @@ const Manetas = JE.manetas = {
     Impulso.paso(this, dt); const P = this.p, d3 = document.body.classList.contains('b3d-on');
     if (Impulso.R === this && !d3 && Manetas.freno) { P.v = Math.max(0, P.v - 95 * dt * (typeof VEL !== 'undefined' ? VEL : 1)); dir = P.v < 2 ? { x: 0, y: 0, m: 0 } : { x: dir && dir.m ? dir.x : Math.cos(P.a), y: dir && dir.m ? dir.y : Math.sin(P.a), m: .02 }; }
     else if (Impulso.R === this && Impulso.activo() && !(dir && dir.m > .05)) dir = { x: Math.cos(P.a), y: Math.sin(P.a), m: 1 };
-    const r = up0.call(this, dt, dir); if (Impulso.R === this && Impulso.activo() && P.v > 20 && Math.random() < dt * 14 && this.fx) this.fx.push && this.puff && this.puff(P.x, P.y); return r;
+    const r = up0.call(this, dt, dir); if (Impulso.R === this && Impulso.activo() && P.v > 20 && Math.random() < dt * 14) JE.efx.polvo(P.x, P.y, 1, '#e8eef2', .8); return r;
   };
   const dr0 = Game.draw; Game.draw = function () { const r = dr0.apply(this, arguments); try { Manetas.tick(); } catch (e) { if (!Manetas._e) { Manetas._e = 1; JE.errors.push('manetas: ' + e.message); } } return r; };
   for (const k of ['stop', 'finish', 'pause']) { const f = Game[k]; Game[k] = function () { Manetas.soltar(); document.body.classList.remove('mnt-on'); Manetas.ver = null; return f.apply(this, arguments); }; }
@@ -105,7 +105,7 @@ const Manetas = JE.manetas = {
   };
   Cam.lugar = function () {
     const bar = $('#camBar'); if (!bar || bar.hidden) return; const V = [...bar.children].filter(b => !b.hidden && getComputedStyle(b).display !== 'none'), n = V.length; if (!n) return; const bw = V[0].offsetHeight || 44, bh = n * bw + (n - 1) * 8, top = (View.top || 60) + 4, izq = Ctrl.pad() && Ctrl.side() === 'izq';
-    const bot = izq ? Ctrl.anchor().y - (40 + 46 * Ctrl.size()) - 12 : View.h - (Manetas.ver ? (View.h <= 720 ? 26 + 66 : 84 + 76) + (document.body.classList.contains('b3d-on') ? 62 : 0) + 10 : 84), fila = bh > bot - top, ty = Math.round(fila ? top + 21 : clamp(View.h * .46, top + bh / 2, bot - bh / 2)) + 'px', fd = fila ? 'row' : ''; if (bar.style.top !== ty) bar.style.top = ty; if (bar.style.flexDirection !== fd) bar.style.flexDirection = fd;
+    const bot = izq ? Ctrl.anchor().y - (40 + 46 * Ctrl.size()) - 12 : View.h - (Manetas.ver ? (View.h <= 720 ? 26 + 66 : 84 + 76) + (document.body.classList.contains('b3d-on') ? 62 : 0) + 10 : 84), fila = bh > bot - top, ty = Math.round(fila ? top + 21 : clamp(View.h * .36, top + bh / 2, bot - bh / 2)) + 'px', fd = fila ? 'row' : ''; if (bar.style.top !== ty) bar.style.top = ty; if (bar.style.flexDirection !== fd) bar.style.flexDirection = fd;
   };
 
   /* ---------- el control de consola o de computador ---------- */

@@ -114,6 +114,9 @@ Object.assign(Rodada, {
   }
 });
 (function () {
+  /* en la portada, al lado del reto del día */
+  const portada = () => { const r = $('#bReto'); if (!r || $('#bRodada')) return; const f = document.createElement('div'); f.className = 'rd-port'; f.style.cssText = 'display:flex;gap:10px'; r.style.flex = '1 1 0'; r.before(f); f.appendChild(r); const b = document.createElement('button'); b.className = 'btn'; b.id = 'bRodada'; b.style.flex = '1 1 0'; b.textContent = '🧺 La rodada'; b.onclick = () => { Snd.init(); Snd.sfx('tap'); Rodada.abrir(); }; f.appendChild(b); };
+  const in0 = UI.init; UI.init = function () { const r = in0.apply(this, arguments); portada(); return r; };
   Campana.MENU.push(['rodada', '🧺', 'La rodada', () => Rodada.distintos() + ' de ' + Rodada.HALL.length + ' hallazgos', () => Rodada.abrir()]);
   /* la franja del menú se apaga con su ventana */
   const cm = UI.closeModal; UI.closeModal = function () { if (Rodada.franja && !Rodada.pip && !Rodada.sola && !document.getElementById('rdFlota')) Rodada.soltar(); return cm.apply(this, arguments); };

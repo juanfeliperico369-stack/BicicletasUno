@@ -1,5 +1,29 @@
 # BITÁCORA · Juega EnCicla
 
+## 31-dic-2026 · v6.0.0 (versionCode 60000) · jugar mientras haces otra cosa
+| Pedido | Estado |
+|---|---|
+| Volver a las referencias, mirando partidas de verdad | **Completado**: `docs/archivo/REFERENCIAS-DE-JUGABILIDAD-2026-12-30.md` |
+| Controles más detallados, originales e intuitivos | **Completado** (falta la mano de un jugador en un teléfono) |
+| Jugar desde la barra de tareas del computador | **Completado** |
+| Jugar desde las notificaciones del celular | **Completado** en Android; falta probarlo en un teléfono de verdad. En iPhone no existe esa posibilidad |
+| Mecánicas nuevas | **Completado**: La rodada, Impulso, Bajadas de barrio, Tu marca y control de consola |
+| Lo que faltaba de la auditoría (E‑012, E‑013, E‑016, E‑022) | **Completado** |
+| Reporte completo del videojuego | **Completado**: `docs/REPORTE-COMPLETO-DEL-VIDEOJUEGO.md` |
+| Actividades en grupo personalizables · avatar más completo | **No completado**: siguen en la biblia, § 9 |
+
+**La rodada** (`99zz9b-rodada.js`, `99zz9c-rodada-ventanas.js`): la ciclista recorre las 133 estaciones de sur a norte. Un solo botón salta o timbra, según lo que venga; si nadie toca, ella se cuida sola. Hay 16 hallazgos, cuatro mejoras que se pagan con hojas y un tope de 60 hojas al día. Se juega en la portada, en una ventana siempre visible (Chrome y Edge), en una ventana pequeña abajo de la pantalla y en Android dentro de la notificación o en ventana flotante. `?barra=1` abre solo la franja, sin cargar el mapa.
+
+**El manubrio** (`99zz9d-manubrio.js`): el control es un manubrio con el aro de velocidad y la flecha de la ruta. Del otro lado van **Impulso** y **Frenar**. La columna de la izquierda se guarda en «Opciones». Teclas K y B, y control de consola en el juego y en los menús.
+
+**Bajadas de barrio y Tu marca** (`99zz9e-bajadas.js`): seis descensos de entre 150 y 417 metros de desnivel, con bronce, plata y oro. En cualquier pista queda tu mejor recorrido, que rueda contigo la siguiente vez.
+
+- **Al empezar**, la bici queda en una calle y mirando hacia la ruta. Los botones ya no tapan el nombre de la estación.
+- **Idiomas:** 115 textos nuevos en los diez. También se traducen las frases recortadas.
+- **Guardado:** dos claves nuevas y opcionales, `rodada` y `marcas`. No cambió ninguna anterior.
+- **Paquete de computador:** «La rodada en Windows.bat» y «La rodada en Mac.command».
+- **Pruebas nuevas:** `tests/rodada.mjs` (37 comprobaciones), en cada PR y antes de publicar, y `RodadaReglasTest` en Java.
+
 ## 29-dic-2026 · v5.1.0 (versionCode 50100) · la luz del valle y la auditoría
 | Pedido | Estado |
 |---|---|

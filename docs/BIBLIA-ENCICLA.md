@@ -1,6 +1,6 @@
 # La biblia de EnCicla
 
-> **Versión 5.1.0 · 29‑dic‑2026.** Juega EnCicla en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
+> **Versión 6.0.0 · 31‑dic‑2026.** Juega EnCicla en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
 > **Todo junto, con el código:** `node tools/biblia.mjs` arma un MD y un HTML únicos en `dist/biblia/`.
 > Quien lleva el proyecto empieza por aquí: las reglas en el § 6 y lo que falta en el § 9. Si algo de aquí choca con un pedido del autor, manda el pedido.
 
@@ -52,6 +52,9 @@ Los propósitos, como los presentó el 16‑dic:
 - **Planea la red y Propón tu estación:** simulador y consulta (`SIMULADOR-DE-RED.md`).
 - **Tus carreras:** editor de pistas sobre las calles reales, con código para compartir.
 - **Con amigos:** cuatro historias en equipo con votación, además de las carreras.
+- **La rodada** (6.0): la ciclista cruza el valle sola mientras haces otra cosa. Se juega sobre la barra de tareas del computador o en las notificaciones de Android, con un solo toque.
+- **Bajadas de barrio y Tu marca** (6.0): seis descensos por calles reales, y tu mejor recorrido rodando a tu lado en cualquier pista.
+- **El manubrio** (6.0): dirección, velocidad y ruta en un solo control, con Impulso y Frenar del otro lado. También con teclado y control de consola.
 - **Idiomas:** la interfaz en diez; la campaña en español, inglés y portugués.
 
 **El escalafón:** doce oficios y 22 turnos. Cada turno tiene tres metas, la primera obligatoria, y las estrellas abren lo siguiente (máximo 66).
@@ -80,7 +83,7 @@ Los propósitos, como los presentó el 16‑dic:
 - **La historia:** un capítulo por turno, con su elenco, retratos, logros y la tarjeta para compartir.
 - **El personaje:** creador de avatar, vehículos (bici, eléctrica, patinete, monopatín, patines, a pie), música por estilos.
 - **El multijugador:** salas de hasta cuatro con WebRTC y códigos QR, sin servidor. En la misma Wi‑Fi funciona sin internet; entre redes usa STUN y puede necesitar TURN (no configurado). Bluetooth solo en la app Android. Hay turno en equipo (Monitoreo con camiones invitados) y mundo libre en red.
-- **Los controles:** en el celular, arrastrar, joystick o flechas, con tamaño y lado elegibles e inclinación del teléfono; en PC, flechas o WASD. Ritmo tranquilo, normal o arcade; tutor opcional; modo para daltonismo.
+- **Los controles:** en el celular, el manubrio (se arrastra ahí o en cualquier parte), joystick o flechas, con tamaño y lado elegibles e inclinación del teléfono, y al otro lado Impulso y Frenar; en PC, flechas o WASD, K para Impulso y B para frenar, o un control de consola. Ritmo tranquilo, normal o arcade; tutor opcional; modo para daltonismo.
 - **La guía del camino:** flechas verdes sobre la ruta y el aviso del próximo giro; sin giro cerca, la tarjeta de «sigue derecho» con la meta y la distancia.
 
 ---
@@ -100,7 +103,7 @@ Los propósitos, como los presentó el 16‑dic:
 
 | Capa | Tecnología |
 |---|---|
-| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 114 archivos en `src/js` (≈20.700 líneas) que se unen en un solo `<script>` |
+| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 118 archivos en `src/js` (≈21.300 líneas) que se unen en un solo `<script>` |
 | Datos | `src/data` (`valle.bin`, `vias.bin` y sus JSON), `contenido/guion` (los textos) |
 | El mapa 3D | `src/3d` (8 módulos propios) sobre el motor 3D del repositorio (`src/3d/motor`) con three.js y WebGL |
 | Mapas | Python (`motor-valle/geo`), solo para preparar los datos |
@@ -119,6 +122,7 @@ Los propósitos, como los presentó el 16‑dic:
 - `70-net.js`, `72-qr.js`, `76-red-libre.js`, `77-piloto.js`: la red, los QR, el mundo en red y Bluetooth;
 - `99zz3-agenda.js`, `99zz3-tiendas.js` y `99zz4-canchas.js`: la agenda, las ventas y las canchas del valle;
 - `99zz9a-mapa.js`: el mapa a escoger (3D, dibujado o pixel): lo que se guarda, el cambio en plena partida, la descarga del 3D y la espera;
+- `99zz9b-rodada.js`, `99zz9c-rodada-ventanas.js`, `99zz9d-manubrio.js` y `99zz9e-bajadas.js`: La rodada y sus ventanas, el manubrio con Impulso y control de consola, y las bajadas con Tu marca;
 - `88-camara.js`: la cámara; `90-bot.js`: el bot que juega las pruebas; `99-boot.js`: el arranque.
 
 **`src/3d`:**
@@ -138,6 +142,8 @@ node tests/run.js --n=100           # pruebas: sintaxis, 100 partidas con el bot
 node tools/app.mjs                  # el juego dentro de la app de Android (app/www)
 node tools/paquete-pc.mjs           # el paquete para computador (necesita esbuild)
 node tests/encicla3d.mjs            # el mapa 3D y el cambio de mapa (--solo-mapa, --solo-fisica, --solo-bici, --solo-carreras)
+node tests/rodada.mjs               # La rodada, el manubrio, el control de consola y Tu marca (menos de un minuto)
+node tools/rodada-android.mjs       # los dibujos de La rodada para la notificación de Android
 node tests/auditoria.mjs            # lo que arregló la auditoría y la luz del 3D (--solo-juego, --solo-luz)
 node tests/sin-internet.mjs         # la web abre y se juega sin conexión
 node tools/comentarios-tragados.mjs # ningún comentario que se trague código
@@ -189,6 +195,8 @@ En el navegador: `?unlock=1` abre todos los oficios; `window.JE` expone el mapa,
 4. **[En proceso] Idiomas:** la interfaz está en diez, la campaña en tres y los textos de la ciudad en español e inglés. Falta la revisión de una persona nativa.
 5. **[No completado] La consulta ciudadana:** quién recibe los códigos y cómo se publica (`docs/SIMULADOR-DE-RED.md`).
 6. **[En proceso] Google Play:** listos el paquete AAB firmado, Android 16 (API 36), la ficha, las imágenes y la política (`docs/PLAY_STORE.md`). Falta la cuenta de desarrollador, el permiso de la marca y la prueba cerrada.
+7. **[No completado] La rodada en teléfonos reales:** la notificación y la ventana flotante compilan y sus reglas están probadas, pero falta verlas en varias marcas de Android.
+8. **[No completado] Actividades en grupo personalizables** (crear un recorrido o un reto e invitar a otros) y **un avatar más completo**.
 
 ---
 
