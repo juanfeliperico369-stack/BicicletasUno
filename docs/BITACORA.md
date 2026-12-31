@@ -19,7 +19,7 @@
 **Bajadas de barrio y Tu marca** (`99zz9e-bajadas.js`): seis descensos de entre 150 y 417 metros de desnivel, con bronce, plata y oro. En cualquier pista queda tu mejor recorrido, que rueda contigo la siguiente vez.
 
 - **Al empezar**, la bici queda en una calle y mirando hacia la ruta. Los botones ya no tapan el nombre de la estación.
-- **Idiomas:** 115 textos nuevos en los diez. También se traducen las frases recortadas.
+- **Idiomas:** 121 textos nuevos en los diez. También se traducen las frases recortadas.
 - **Guardado:** dos claves nuevas y opcionales, `rodada` y `marcas`. No cambió ninguna anterior.
 - **Paquete de computador:** «La rodada en Windows.bat» y «La rodada en Mac.command».
 - **Pruebas nuevas:** `tests/rodada.mjs` (37 comprobaciones), en cada PR y antes de publicar, y `RodadaReglasTest` en Java.
