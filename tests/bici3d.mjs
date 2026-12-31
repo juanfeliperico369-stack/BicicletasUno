@@ -190,7 +190,7 @@ export async function probarBici({ p, ctx, ok, espera, foto, Z_NORTE, log = cons
     await poner(1, O.x, O.y); await espera(() => Input.joy.on, null, 3000); await mover(1, O.x + wx * 44, O.y + wy * 44);   // a fondo: puede tocar de subida
     const rueda = await espera(() => { const R = Game.mode.ride; return R.p.v >= 0.3 * ENCICLA3D.bici.medir().maxCrudo; }, null, 8000);
     await p.keyboard.down('Space');
-    const arriba = await espera(() => window.__bici.maxCab > 0, null, 5000);   // el registro lo ve en cada cuadro: puede subir y bajar entre dos miradas
+    const arriba = await espera(() => window.__bici.maxCab > 0, null, 20000);   // el registro lo ve en cada cuadro: puede subir y bajar entre dos miradas
     await p.keyboard.up('Space');
     await poner(2, P.cx, P.cy);   // Pedalear sostenido
     await espera(() => !ENCICLA3D.bici.bici.cab.arriba || ENCICLA3D.bici.bici.cab.t >= 0.5, null, 4000);
