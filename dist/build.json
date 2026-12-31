@@ -1,7 +1,7 @@
 {
- "version": "5.1.0",
- "hash": "f487e530",
- "cache": "juega-encicla-v5.1.0-f487e530",
+ "version": "6.0.0",
+ "hash": "e3af0e15",
+ "cache": "juega-encicla-v6.0.0-e3af0e15",
  "files": [
   "00-core.js",
   "00b-sonido-guardian.js",
@@ -116,11 +116,15 @@
   "99zz8e-cuidados.js",
   "99zz8f-prestar.js",
   "99zz9-idioma.js",
-  "99zz9a-mapa.js"
+  "99zz9a-mapa.js",
+  "99zz9b-rodada.js",
+  "99zz9c-rodada-ventanas.js",
+  "99zz9d-manubrio.js",
+  "99zz9e-bajadas.js"
  ],
  "bytes": {
-  "single": 11073356,
-  "web": 11074380,
-  "js": 10677524
+  "single": 11149834,
+  "web": 11150858,
+  "js": 10754002
  }
 }

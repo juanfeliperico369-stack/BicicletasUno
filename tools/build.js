@@ -77,6 +77,7 @@ const hash = crypto.createHash('sha1').update(web).digest('hex').slice(0, 8);
 fs.writeFileSync(path.join(WEB, 'manifest.webmanifest'), JSON.stringify({
   name: 'Juega EnCicla', short_name: 'EnCicla', description: 'Videojuego arcade del sistema de bicicletas públicas EnCicla (Valle de Aburrá). Funciona sin internet.',
   lang: 'es-CO', id: './', start_url: './', scope: './', display: 'standalone', orientation: 'any', background_color: '#0a2342', theme_color: '#0a2342', categories: ['games', 'education'],
+  shortcuts: [{ name: 'La rodada', short_name: 'La rodada', description: 'Tu ciclista recorre el valle sobre la barra de tareas', url: './?barra=1', icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }] }],
   icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'icons/icon-maskable-192.png', sizes: '192x192', type: 'image/png', purpose: 'maskable' }]
 }, null, 1));
 const CACHE = `juega-encicla-v${version}-${hash}`;

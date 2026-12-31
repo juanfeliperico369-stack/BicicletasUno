@@ -1,5 +1,6 @@
 package com.juanfeliperico.juegaencicla;
 
+import android.content.res.Configuration;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -28,6 +29,7 @@ public class MainActivity extends BridgeActivity {
             getWindow().setAttributes(lp);
         }
         registerPlugin(BluetoothPlugin.class);
+        registerPlugin(RodadaPlugin.class);
         super.onCreate(savedInstanceState);
 
         WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
@@ -56,6 +58,11 @@ public class MainActivity extends BridgeActivity {
        Capacitor no pausa el WebView por su cuenta, así que antes la música seguía sonando con la app afuera. */
     @Override
     public void onPause() {
+        /* en la ventana flotante el juego sigue a la vista: la franja de La rodada no se detiene */
+        if (Build.VERSION.SDK_INT >= 26 && isInPictureInPictureMode()) {
+            super.onPause();
+            return;
+        }
         WebView w = getBridge() != null ? getBridge().getWebView() : null;
         if (w != null) {
             w.evaluateJavascript("window.dispatchEvent(new Event('app:pausa'))", null);
@@ -72,6 +79,31 @@ public class MainActivity extends BridgeActivity {
             w.onResume();
             w.evaluateJavascript("window.dispatchEvent(new Event('app:sigue'))", null);
         }
+    }
+
+    @Override
+    public void onPictureInPictureModeChanged(boolean on, Configuration cfg) {
+        super.onPictureInPictureModeChanged(on, cfg);
+        WebView w = getBridge() != null ? getBridge().getWebView() : null;
+        if (w != null) w.evaluateJavascript("window.dispatchEvent(new CustomEvent('app:ventana',{detail:{on:" + on + "}}))", null);
+    }
+
+    /* La rodada en las notificaciones: sale al dejar el juego y se guarda al volver */
+    @Override
+    public void onStop() {
+        super.onStop();
+        WebView w = getBridge() != null ? getBridge().getWebView() : null;
+        if (w != null) {   /* al cerrar la ventana flotante no pasa por onPause */
+            w.evaluateJavascript("window.dispatchEvent(new Event('app:pausa'))", null);
+            w.onPause();
+        }
+        if (!isFinishing()) RodadaAviso.mostrar(getApplicationContext());
+    }
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        RodadaAviso.quitar(getApplicationContext());
     }
 
     @Override

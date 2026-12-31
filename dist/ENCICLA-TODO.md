@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v5.1.0 · compilado el 2026-12-29.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v6.0.0 · compilado el 2026-12-31.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v5.1.0)
+## 2.3 Estado actual (v6.0.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-29 | Claude Code | documento creado (v5.1.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-31 | Claude Code | documento creado (v6.0.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2269,8 +2269,9 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 | Pedido | Estado |
 |---|---|
 | Los recursos de renderizado en el mapa 3D, sin perder la propuesta de arte | **Completado** (falta verlo en teléfonos de verdad) |
-| Aplicar la auditoría externa de la 5.0.1 (PR 53) | **Completado** en lo que depende del código |
+| Aplicar la auditoría externa de la 5.0.1 (PR 53) | **En proceso**: 19 de 23 con arreglo completo; faltan E‑012, E‑013, E‑016 y E‑022 (`docs/entregas/ENTREGA-VERSION-DEFINITIVA-5.1.0-2026-12-29.md`, § 4) |
 | Dejar la versión definitiva y entregarla | **Completado** |
+| Entrega de cierre para la IA central | **Completado**: `docs/entregas/` |
 
 **La luz del valle** (`luz.js`, `cielo.js`, `particulas.js`, `acabado.js`). Todo se calcula al arrancar o en cada cuadro: no se agregó ninguna imagen de terceros.
 | Recurso pedido | Dónde quedó |
@@ -2302,6 +2303,7 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 - **Idiomas:** más de 50 textos nuevos en los diez.
 - **Repositorio:** se fueron 5.900 archivos repetidos del motor 3D (`src/3d/rc`), que nadie usaba.
 - **Pruebas nuevas:** `tests/auditoria.mjs` y `tests/sin-internet.mjs`, en cada PR.
+- **La prueba de física** mide el tiempo para llegar con el reloj del juego: en el servidor sin tarjeta gráfica se quedaba a mitad de camino sin haberse atascado, y frenó la primera publicación.
 - **No depende del código:** autorización de la marca, lista oficial de estaciones, revisión de traducciones por nativos y prueba en teléfonos.
 
 ### 26-dic-2026 · v5.0.1 (versionCode 50001) · fallas de los controles y de los puentes
