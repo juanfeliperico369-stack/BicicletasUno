@@ -15,6 +15,7 @@
 import { Mundo3D, Z_NORTE } from './mundo3d.js';
 import { CamaraE3D } from './camara.js';
 import { Actores, aValle } from './actores.js';
+import { Hibrido } from './hibrido.js';
 import { instalarCarrera } from './carrera3d.js';
 import { instalarFisica } from './fisica3d.js';
 import { instalarBici } from './bici3d.js';
@@ -34,7 +35,7 @@ try { instalar(); JE.mapa.puesta(null); }
 catch (e) { E3D.error = String((e && e.message) || e); console.error('El mapa 3D:', e); JE.mapa.puesta(E3D.error); }
 
 function instalar() {
-  const M3 = E3D.mundo = new Mundo3D({ calidad }), cam = E3D.camara = new CamaraE3D(M3.camara), act = E3D.actores = new Actores(M3.escena, M3);
+  const M3 = E3D.mundo = new Mundo3D({ calidad }), cam = E3D.camara = new CamaraE3D(M3.camara), act = E3D.actores = new Actores(M3.escena, M3), hib = E3D.hibrido = new Hibrido(M3.escena, act, M3, calidad);
   const estado = E3D.estado = { capa: null };   // la capa 3D de este cuadro: 'ciudad', 'carrera' o ninguna
   estilos(); const carga = JE.mapa.carga;
   let ultimoT = performance.now(), focoActual = null, esperando = false, pausaMia = false;
@@ -150,7 +151,7 @@ function instalar() {
       focoActual = [fx, focoActual ? focoActual[1] + (fy - focoActual[1]) * Math.min(1, dt * 6) : fy, -fzv];
       M3.tam(V.w, V.h);
       cam.poner({ foco: focoActual, pxm: V.s * (typeof PXM !== 'undefined' ? PXM : 1.6) * cam.cerca, rot: V.giro ? V.rot || 0 : 0, til: this.til || 0, zoom: V.zf || 1, ancho: V.w, alto: V.h });
-      M3.niebla(cam.D);
+      hib.paso(this, M3.camara, dt); act.gente.terminar(); M3.niebla(cam.D);
       const min = this.min || (this.mode && this.mode.clock) || 600, cie = Art.sky ? Art.sky(min) : null;
       M3.luz(cie && cie[0], cie && cie[1], Art.night ? Art.night(min) : 0, min, this.mode.mods && this.mode.mods.rain ? 1 : 0);
       if (E3D.calle) { const [jx, jzv] = aValle(this.p.x, this.p.y); E3D.calle.paso(Game.paused ? 0 : dt, { x: jx, z: jzv, velocidad: Math.max(0, this.p.v || 0) / (typeof PXM !== 'undefined' ? PXM : 1.6), enSuelo: true }, { hora: (min / 60) % 24, lluvia: this.mode.mods && this.mode.mods.rain ? 1 : 0 }, { hablar: false }); }

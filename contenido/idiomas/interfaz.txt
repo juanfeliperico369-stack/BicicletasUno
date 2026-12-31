@@ -231,9 +231,6 @@ Dibujado|Illustrated|Ilustrado|Illustré|Gezeichnet|Illustrata|イラスト|手�
 Pixel|Pixel|Pixel|Pixel|Pixel|Pixel|ドット絵|像素|Пиксели|픽셀
 Mapa y cámara|Map and camera|Mapa e câmera|Carte et caméra|Karte und Kamera|Mappa e visuale|マップとカメラ|地图与镜头|Карта и камера|지도와 카메라
 Preparando el valle|Getting the valley ready|Preparando o vale|Préparation de la vallée|Das Tal wird vorbereitet|Preparazione della valle|谷を準備中|正在准备山谷|Готовим долину|계곡 준비 중
-Seguir con el mapa dibujado|Keep playing on the illustrated map|Continuar com o mapa ilustrado|Continuer avec la carte illustrée|Mit der gezeichneten Karte weiterspielen|Continua con la mappa illustrata|イラストマップで続ける|继续使用手绘地图|Продолжить с рисованной картой|일러스트 지도로 계속
-No se pudo abrir el mapa 3D: sigues con el dibujado|The 3D map could not open: you keep playing on the illustrated one|Não foi possível abrir o mapa 3D: você continua no ilustrado|Impossible d'ouvrir la carte 3D : tu continues sur la carte illustrée|Die 3D-Karte ließ sich nicht öffnen: Du spielst auf der gezeichneten weiter|Impossibile aprire la mappa 3D: continui con quella illustrata|3Dマップを開けませんでした。イラストマップで続けます|无法打开3D地图，将继续使用手绘地图|Не удалось открыть 3D-карту: играем на рисованной|3D 지도를 열 수 없어 일러스트 지도로 계속합니다
-Detalle del 3D|3D detail|Detalhe do 3D|Détail de la 3D|3D-Details|Dettaglio del 3D|3Dの細かさ|3D细节|Детализация 3D|3D 디테일
 Bajo|Low|Baixo|Bas|Niedrig|Basso|低|低|Низкая|낮음
 Medio|Medium|Médio|Moyen|Mittel|Medio|中|中|Средняя|중간
 Alto|High|Alto|Élevé|Hoch|Alto|高|高|Высокая|높음
@@ -407,3 +404,20 @@ Abrir tu estación: {0}|Open your station: {0}|Abrir sua estação: {0}|Ouvrir t
 Apertura de estación|Station opening|Abertura da estação|Ouverture de la station|Stationsöffnung|Apertura della stazione|ステーションの開場|开站|Открытие станции|정류소 열기
 Bici reportada por la Policía|Bike reported by the police|Bicicleta informada pela polícia|Vélo signalé par la police|Von der Polizei gemeldetes Rad|Bici segnalata dalla polizia|警察から報告の自転車|警方报告的单车|Велосипед, о котором сообщила полиция|경찰이 신고한 자전거
 Bici en un andén|Bike on a sidewalk|Bicicleta em uma calçada|Vélo sur un trottoir|Rad auf einem Gehweg|Bici su un marciapiede|歩道の自転車|人行道上的单车|Велосипед на тротуаре|인도 위 자전거
+Detalle del valle|Valley detail|Detalhe do vale|Détail de la vallée|Detailgrad des Tals|Dettaglio della valle|谷の細かさ|山谷细节|Детализация долины|계곡 디테일
+Ahorro|Saver|Economia|Économie|Sparmodus|Risparmio|省電力|省电|Экономия|절전
+Ahorrar batería|Save battery|Economizar bateria|Économiser la batterie|Akku sparen|Risparmia batteria|バッテリーを節約|节省电量|Экономить заряд|배터리 절약
+El valle en plano, sin volumen|The valley shown flat|O vale plano, sem volume|La vallée à plat, sans volume|Das Tal flach, ohne Volumen|La valle in piano, senza volume|立体なしの平面表示|平面显示山谷|Долина на плоскости, без объёма|입체 없이 평면으로 표시
+Seguir en modo ahorro|Continue in saver mode|Continuar no modo economia|Continuer en mode économie|Im Sparmodus weiterspielen|Continua in modalità risparmio|省電力モードで続ける|以省电模式继续|Продолжить в режиме экономии|절전 모드로 계속
+No se pudo abrir el valle 3D: sigues en modo ahorro|The 3D valley could not open: you keep playing in saver mode|Não foi possível abrir o vale 3D: você continua no modo economia|Impossible d'ouvrir la vallée 3D : tu continues en mode économie|Das 3D-Tal ließ sich nicht öffnen: Du spielst im Sparmodus weiter|Impossibile aprire la valle 3D: continui in modalità risparmio|3Dの谷を開けませんでした。省電力モードで続けます|无法打开3D山谷，将以省电模式继续|Не удалось открыть 3D-долину: играем в режиме экономии|3D 계곡을 열 수 없어 절전 모드로 계속합니다
+Conversar|Talk|Conversar|Parler|Reden|Parla|話す|交谈|Поговорить|대화하기
+Después|Later|Depois|Plus tard|Später|Dopo|あとで|稍后|Позже|나중에
+Seguir pedaleando|Keep riding|Continuar pedalando|Continuer à pédaler|Weiterradeln|Continua a pedalare|走り続ける|继续骑行|Ехать дальше|계속 달리기
+Jardín|Garden|Jardim|Jardin|Garten|Giardino|庭|花园|Сад|정원
+Banca|Bench|Banco|Banc|Bank|Panchina|ベンチ|长椅|Скамейка|벤치
+Bebedero|Drinking fountain|Bebedouro|Fontaine à eau|Trinkbrunnen|Fontanella|水飲み場|饮水台|Питьевой фонтан|음수대
+Poste de taller|Repair post|Poste de oficina|Borne de réparation|Reparatursäule|Colonnina di riparazione|修理スタンド|维修柱|Ремонтная стойка|수리대
+Farol|Street lamp|Poste de luz|Réverbère|Straßenlaterne|Lampione|街灯|路灯|Фонарь|가로등
+Estante de libros|Bookshelf|Estante de livros|Étagère à livres|Bücherregal|Scaffale di libri|本棚|书架|Книжная полка|책장
+Mural|Mural|Mural|Fresque|Wandbild|Murale|壁画|壁画|Мурал|벽화
+Dejar la conversación|Leave the conversation|Sair da conversa|Quitter la conversation|Gespräch verlassen|Lascia la conversazione|会話を終える|离开对话|Закончить разговор|대화 나가기

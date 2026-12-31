@@ -102,20 +102,19 @@ const Z_NORTE = (6.46 - 6.015) * 110574;   // el norte del valle (src/3d/mundo3d
 
 /* el mapa se cambia en la pausa y la partida sigue: el mismo modo, el mismo puntaje y el mismo sitio */
 async function probarMapas() {
-  console.log('3b) Cambiar de mapa en plena partida');
+  console.log('3b) Ahorrar batería en plena partida: el mismo valle, en plano');
   const donde = () => p.evaluate(() => { const M = Game.mode, P = M.ride.p; M._marca = M._marca || Math.random(); return { marca: M._marca, x: P.x / PXM, y: P.y / PXM, choca: M.ride.blocked(P.x, P.y, M.ride.stats_().r), capa: ENCICLA3D.estado.capa, valle: getComputedStyle(document.getElementById('e3d')).display, gfx: GFX() }; });
-  const cambiar = async k => { await p.click('#bPause'); await p.click('#pMapa [data-mapa="' + k + '"]'); await p.click('#pGo'); await espera(m => !Game.paused && Mapa.modo() === m && (m === '3d') === (ENCICLA3D.estado.capa === 'ciudad'), k, 60000); return donde(); };
-  const a = await donde(), d = await cambiar('2d'), x = await cambiar('pixel'), t = await cambiar('3d'), cerca = (q, w) => Math.hypot(q.x - w.x, q.y - w.y) < 110;
-  ok(d.marca === a.marca && d.capa === null && d.valle === 'none' && d.gfx === '3d' && !d.choca && cerca(a, d), 'de 3D a dibujado: la misma partida, sin quedar metido en una pared', d);
-  ok(x.marca === a.marca && x.gfx === 'pixel' && x.valle === 'none', 'a pixel', { gfx: x.gfx });
+  const cambiar = async k => { await p.click('#bPause'); await p.click('#pAhorro'); await p.click('#pGo'); await espera(m => !Game.paused && Mapa.modo() === m && (m === '3d') === (ENCICLA3D.estado.capa === 'ciudad'), k, 60000); return donde(); };
+  const a = await donde(), d = await cambiar('2d'), t = await cambiar('3d'), cerca = (q, w) => Math.hypot(q.x - w.x, q.y - w.y) < 110;
+  ok(d.marca === a.marca && d.capa === null && d.valle === 'none' && d.gfx === '3d' && !d.choca && cerca(a, d), 'del 3D al ahorro: la misma partida, sin quedar metido en una pared', d);
   ok(t.marca === a.marca && t.capa === 'ciudad' && t.valle === 'block' && cerca(d, t), 'y de vuelta al 3D', { capa: t.capa });
-  /* otra persona, con el mapa dibujado: no se pide ni un archivo del 3D; y si el 3D no llega, se sigue jugando en el dibujado */
+  /* otra persona, en ahorro: no se pide ni un archivo del 3D; y si el 3D no llega, se sigue jugando en el dibujado */
   const c2 = await b.newContext({ viewport: { width: 412, height: 860 }, serviceWorkers: 'block' }), q = await c2.newPage(), n0 = pedidos.length;
   await q.goto(URL0 + '?mapa=2d'); await q.waitForFunction(() => window.JE && JE.ready); await q.click('#bPlay'); await q.waitForFunction(() => Game.mode && Game.mode.t > 0.5);
-  ok(pedidos.length === n0 && await q.evaluate(() => !window.ENCICLA3D), 'con el mapa dibujado no se descarga nada del 3D');
+  ok(pedidos.length === n0 && await q.evaluate(() => !window.ENCICLA3D), 'en ahorro no se descarga nada del 3D');
   sin3D = true; await q.evaluate(() => Mapa.poner('3d')); const t1 = await q.evaluate(() => Game.mode.t);
   const sigue = await q.waitForFunction(t => Mapa.estado === 'falla' && Mapa.modo() === '2d' && !Game.paused && Game.mode.t > t + 0.3, t1, { timeout: 20000 }).then(() => true, () => false);
-  ok(sigue, 'si los archivos del 3D no llegan, la partida sigue en el mapa dibujado'); sin3D = false;
+  ok(sigue, 'si los archivos del 3D no llegan, la partida sigue en ahorro'); sin3D = false;
   await q.evaluate(() => Mapa.poner('3d')); ok(await q.waitForFunction(() => window.ENCICLA3D && ENCICLA3D.estado.capa === 'ciudad' && !Game.paused, null, { timeout: 120000 }).then(() => true, () => false), 'y al escogerlo otra vez, entra');
   await c2.close();
 }
@@ -126,8 +125,8 @@ try {
      su municipio, donde hay rejas de colegio cerca */
   if (!SOLO_MAPA && !SOLO_CARRERAS) await p.addInitScript(() => { try { if (!localStorage.getItem('juegaencicla.v1')) localStorage.setItem('juegaencicla.v1', JSON.stringify({ v: 1, settings: { seen: { profile: 1, viaje1: 1 } } })); } catch { } });
   await p.goto(URL0 + '3d/'); ok(await espera(() => window.JE && JE.ready, null, 90000), 'la dirección de antes (/3d/) abre el juego con el 3D escogido (' + seg() + ')', p.url().replace(URL0, '/'));
-  const portada = await p.evaluate(() => ({ titulo: document.title, h1: [...document.querySelectorAll('#sCover h1')].map(h => h.textContent).join(' '), visible: !!document.getElementById('sCover').offsetParent, mapas: [...document.querySelectorAll('#mapaPortada [data-mapa]')].map(b => b.textContent + (b.classList.contains('on') ? '*' : '')).join(' ') }));
-  ok(portada.visible && portada.titulo === 'Juega EnCicla' && portada.mapas === '3D* Dibujado Pixel', 'la portada deja escoger el mapa: 3D, dibujado o pixel', portada);
+  const portada = await p.evaluate(() => ({ titulo: document.title, h1: [...document.querySelectorAll('#sCover h1')].map(h => h.textContent).join(' '), visible: !!document.getElementById('sCover').offsetParent, mapas: document.querySelectorAll('[data-mapa]').length + '|' + Mapa.modo() + '|' + Mapa.nivel() }));
+  ok(portada.visible && portada.titulo === 'Juega EnCicla' && portada.mapas === '0|3d|', 'un solo valle: la portada no pregunta por el mapa y el detalle es automático', portada);
   const play = await tam('#bPlay'), esc = await tam('#bOficios');
   ok(play && play.visible && esc && esc.visible && Math.min(play.h, esc.h) >= 44, '▶ Jugar y 🏆 Escalafón en la portada, de 44 px o más', { play, esc });
   ok(!(await aLaVista()), 'sin «Orbe» ni «Run City» en la portada');

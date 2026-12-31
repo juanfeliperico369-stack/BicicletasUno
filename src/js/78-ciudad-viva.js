@@ -105,12 +105,10 @@ const MapView = JE.mapView = {
   draw(V, ready) {
     const c = V.ctx, R = this.ride, M = JE.map, z = this.z, zr = z * MS, top = (View.hudB || 50) + 6, X = x => (x - this.cx) * z + V.w / 2, Y = y => (y - this.cy) * z + V.h / 2;
     c.fillStyle = '#0b1a30'; c.fillRect(0, 0, V.w, V.h);
-    // base: plano general suavizado o, de cerca, la ciudad real
-    const x0 = this.cx - V.w / 2 / z, y0 = this.cy - V.h / 2 / z, x1 = this.cx + V.w / 2 / z, y1 = this.cy + V.h / 2 / z, S = CH * TS;
-    if (z < .95 || ready) { const mk = M.miniK * TS; c.imageSmoothingEnabled = true; c.globalAlpha = .9; c.drawImage(M.mini, X(0), Y(0), M.mini.width * mk * z, M.mini.height * mk * z); c.globalAlpha = 1; }
-    if (z >= .95 || ready) { c.imageSmoothingEnabled = true; const L = ready || []; if (!ready) for (let cy = Math.max(0, Math.floor(y0 / S)); cy <= Math.floor(y1 / S); cy++) for (let cx = Math.max(0, Math.floor(x0 / S)); cx <= Math.floor(x1 / S); cx++) if (cx * CH < MW && cy * CH < MH) L.push([cx, cy]); for (const [cx, cy] of L) c.drawImage(M.chunkG(cx, cy), X(cx * S), Y(cy * S), S * z + .5, S * z + .5); }
+    // base: el plano (99zz9h-plano.js); de muy lejos, el plano pequeño con las vías encima
+    const x0 = this.cx - V.w / 2 / z, y0 = this.cy - V.h / 2 / z, x1 = this.cx + V.w / 2 / z, y1 = this.cy + V.h / 2 / z; Plano.dib(c, 0, 0, V.w, V.h, x0, y0, z, V.dpr || 1);
     const vis = (x, y, m = 20) => x > x0 - m / z && x < x1 + m / z && y > y0 - m / z && y < y1 + m / z, line = (pts, w, col) => { c.strokeStyle = col; c.lineWidth = w; c.lineJoin = c.lineCap = 'round'; c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(X(p.x), Y(p.y)) : c.moveTo(X(p.x), Y(p.y))); c.stroke(); };
-    if (zr < .5) {   // vías principales y río, nítidos de lejos
+    if (z * TS * (V.dpr || 1) < .7) {   // vías principales y río, nítidos de lejos
       line(M.river.pts, Math.max(2, 22 * z), '#3f86c8');
       const seen = new Set(); for (const ln of M.lanes) { if (seen.has(ln.pts)) continue; seen.add(ln.pts); const a = ln.pts[0], b = ln.pts[ln.pts.length - 1]; if (!vis(a.x, a.y, 4000) && !vis(b.x, b.y, 4000)) continue; line(ln.pts, Math.max(1, (ln.cls === 't' ? 20 : 13) * z), ln.cls === 't' ? '#f0d27a' : '#e6e2d6'); }
     }

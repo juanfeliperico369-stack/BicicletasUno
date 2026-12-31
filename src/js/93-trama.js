@@ -208,9 +208,11 @@ Ride.prototype.hudLife = function (V, sx, sy, W) {
   _hudLife93.call(this, V, sx, sy, W);
   if (!this.mode || !this.mode.free) return;
   const c = V.ctx, P = this.p, E = Trama.estado();
+  /* en el valle 3D los vecinos y los fragmentos son parte del mundo (src/3d/hibrido.js): aquí queda solo el nombre */
+  const en3D = !!(window.ENCICLA3D && ENCICLA3D.activo);
   /* Marcadores de fragmentos de El Metro cercanos */
   for (const f of Trama.fragmentos()) {
-    if (E.frags.includes(f.id)) continue;
+    if (en3D || E.frags.includes(f.id)) continue;
     const d = dist(P.x, P.y, f.x, f.y); if (d > 260 * WK) continue;
     const q = W(f.x, f.y); if (q.x < -30 || q.x > V.w + 30 || q.y < 40 || q.y > V.h - 40) continue;
     c.save(); c.fillStyle = '#1c5c9c'; c.strokeStyle = '#fff'; c.lineWidth = 2;
@@ -218,22 +220,18 @@ Ride.prototype.hudLife = function (V, sx, sy, W) {
     V.text('🚇', q.x, q.y + 4, { size: 11, align: 'center' });
     c.restore();
   }
-  /* Personajes compartidos de EnCicla y El Metro con etiqueta y bocadillo de saludo al acercarse */
+  /* Personajes compartidos de EnCicla y El Metro con su nombre (lo que dicen sale en su tarjeta, 98u-caras.js) */
   for (const p of Trama.personajes()) {
     const d = dist(P.x, P.y, p.x, p.y); if (d > 220 * WK) continue;
     const q = W(p.x, p.y); if (q.x < -50 || q.x > V.w + 50 || q.y < 45 || q.y > V.h - 45) continue;
-    c.save();
+    if (!en3D) { c.save();
     c.fillStyle = p.shirt || PAL.vd; c.strokeStyle = '#0a2342'; c.lineWidth = 2;
     c.beginPath(); c.arc(q.x, q.y - 4, 6, 0, TAU); c.fill(); c.stroke();
     c.fillStyle = SKINS[p.skin | 0] || '#f0c090';
     c.beginPath(); c.arc(q.x, q.y - 11, 4.2, 0, TAU); c.fill(); c.stroke();
-    c.restore();
+    c.restore(); } else if (d > 110 * WK) continue;
     const tag = (p.juego === 'El Metro' ? '🚇 ' : '🚲 ') + p.name;
-    V.text(tag, q.x, q.y - 20, { size: 11, align: 'center', color: '#fff', bg: p.juego === 'El Metro' ? '#1c5c9cdd' : '#0a2342dd', pad: 2 });
-    if (d < 55 * WK) {
-      const short = p.saludo.length > 54 ? p.saludo.slice(0, 52) + '…' : p.saludo;
-      V.text('«' + short + '»', q.x, q.y - 36, { size: 11, align: 'center', color: '#0a2342', bg: '#fff8dc', pad: 3, border: '#0a2342', body: true });
-    }
+    V.text(tag, q.x, q.y + (en3D ? 30 : -20), { size: 11, align: 'center', color: '#fff', bg: p.juego === 'El Metro' ? '#1c5c9cdd' : '#0a2342dd', pad: 2 });
   }
 };
 

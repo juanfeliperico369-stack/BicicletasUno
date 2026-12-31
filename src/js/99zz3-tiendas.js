@@ -83,9 +83,9 @@ const Tiendas = JE.tiendas = {
       c.fillStyle = '#f7efe0'; c.fillRect(-11, -9, 22, 11); c.strokeRect(-11, -9, 22, 11); c.fillStyle = col; c.fillRect(-11, -4, 22, 6);
       c.fillStyle = '#5a4630'; c.fillRect(-12, -22, 2, 14); c.fillRect(10, -22, 2, 14);
       for (let i = 0; i < 6; i++) { c.fillStyle = i & 1 ? '#fff' : col; c.beginPath(); c.moveTo(-15 + i * 5, -27); c.lineTo(-10 + i * 5, -27); c.lineTo(-10 + i * 5, -20); c.arc(-12.5 + i * 5, -20, 2.5, 0, Math.PI); c.closePath(); c.fill(); }
-      c.strokeRect(-15, -27, 30, 7); c.restore(); V.text(t.ic, q.x, q.y - 8, { size: 11, align: 'center' });
+      c.strokeRect(-15, -27, 30, 7); c.restore(); Signos.dib(c, t.clase, q.x, q.y - 40, 24);
     }
-    if (cerca) V.text(t.ic + ' ' + t.name, q.x, q.y - 34, { size: 12, align: 'center', color: '#fff', bg: '#0a2342dd', pad: 3 });
+    if (cerca) V.text(t.ic + ' ' + t.name, q.x, q.y - (en3D ? 34 : 58), { size: 12, align: 'center', color: '#fff', bg: '#0a2342dd', pad: 3 });
   }
 };
 LOGROS.push({ id: 'ventas5', name: 'Cliente de la casa', desc: 'Toma algo en 5 ventas distintas del valle', icon: 'estrella', test: S => !!(S.tiendas && S.tiendas.vistas && S.tiendas.vistas.length >= 5) });

@@ -1,4 +1,4 @@
-/* Paquete para computador (Windows, Mac y Linux): el juego completo, con sus tres mapas, sin internet, sin instalar y sin servidor.
+/* Paquete para computador (Windows, Mac y Linux): el juego completo,, sin internet, sin instalar y sin servidor.
    Se abre con doble clic. Un navegador no deja que una página abierta desde el disco importe módulos ni pida datos, así que aquí la
    capa 3D va en un solo archivo (esbuild) y cada sector del valle va como un guion que se entrega a sí mismo cuando el juego lo pide.
      Juega-EnCicla.html     la misma página del juego

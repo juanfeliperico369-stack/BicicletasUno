@@ -218,8 +218,8 @@ LOGROS.push({ id: 'copabarrios', name: 'Copa de los Barrios', desc: 'Gana la tan
   /* un aviso flotante sobre las canchas cercanas: se sabe que se juegan antes de llegar */
   const _hl = Ride.prototype.hudLife;
   Ride.prototype.hudLife = function (V, sx, sy, W) {
-    _hl.call(this, V, sx, sy, W); const M = this.mode; if (!M || !M.free || M.net || !W || this.big) return; const P = this.p, D = Canchas.d();
-    for (const k of Canchas.lista()) { if (Math.abs(k.x - P.x) > 170 * WK || Math.abs(k.y - P.y) > 170 * WK) continue; const q = W(k.x, k.y); if (q.x < 20 || q.x > V.w - 20 || q.y < 80 || q.y > V.h - 60) continue; V.text(D.ids.includes(k.id) ? '⚽ 🏆' : '⚽', q.x, q.y + Math.sin((M.t || 0) * 3 + k.i) * 3, { size: 20, align: 'center', stroke: '#0a2342', sw: 3, color: '#fff' }); }
+    _hl.call(this, V, sx, sy, W); const M = this.mode; if (!M || !M.free || M.net || !W || this.big || (window.ENCICLA3D && ENCICLA3D.activo)) return; const P = this.p, D = Canchas.d();
+    for (const k of Canchas.lista()) { if (Math.abs(k.x - P.x) > 170 * WK || Math.abs(k.y - P.y) > 170 * WK) continue; const q = W(k.x, k.y); if (q.x < 20 || q.x > V.w - 20 || q.y < 80 || q.y > V.h - 60) continue; const yb = q.y + Math.sin((M.t || 0) * 3 + k.i) * 3; Signos.dib(V.ctx, 'cancha', q.x, yb, 30); if (D.ids.includes(k.id)) V.text('🏆', q.x + 20, yb + 5, { size: 15, align: 'center' }); }
   };
   if (typeof Hoy !== 'undefined') Hoy.fuentes.push((M, add) => {
     const P = M.ride.p, D = Canchas.d(); let b = null, bd = 2500 * PXM; for (const c of Canchas.lista()) { if (D.ids.includes(c.id)) continue; const d = dist(c.x, c.y, P.x, P.y); if (d < bd) { bd = d; b = c; } }

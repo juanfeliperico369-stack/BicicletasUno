@@ -115,7 +115,7 @@ const Manetas = JE.manetas = {
     ctx() { const b = $('#actBar .abtn.ctx') || $('#actBar .abtn[data-i]'); if (b && b.offsetParent) { b.click(); return true; } return false; },
     /* moverse por los menús con la cruceta: al botón más cercano en esa dirección */
     mueve(dx, dy) {
-      const caja = $('#modal') && !$('#modal').hidden ? $('#modal') : $('.scr.on') || document.body, L = [...caja.querySelectorAll('button,a[href],input,select')].filter(b => b.offsetParent && !b.disabled), a = document.activeElement; if (!L.length) return; document.body.classList.add('mando');
+      const caja = $('#modal') && !$('#modal').hidden ? $('#modal') : $('#chV:not([hidden])') || $('.scr.on') || document.body, L = [...caja.querySelectorAll('button,a[href],input,select')].filter(b => b.offsetParent && !b.disabled), a = document.activeElement; if (!L.length) return; document.body.classList.add('mando');
       if (!L.includes(a)) { (caja.querySelector('.btn.pri') || L[0]).focus(); return; } const r = a.getBoundingClientRect(), cx = r.x + r.width / 2, cy = r.y + r.height / 2; let m = null, md = 1e9;
       for (const b of L) { if (b === a) continue; const q = b.getBoundingClientRect(), x = q.x + q.width / 2 - cx, y = q.y + q.height / 2 - cy, al = x * dx + y * dy, la = Math.abs(x * dy) + Math.abs(y * dx); if (al < 6) continue; const d = al + la * 2.2; if (d < md) { md = d; m = b; } } if (m) { m.focus(); m.scrollIntoView({ block: 'nearest' }); Snd.sfx('tap'); }
     },

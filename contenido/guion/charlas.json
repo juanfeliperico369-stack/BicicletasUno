@@ -1,0 +1,66 @@
+[
+ {"id":"luz-anden","quien":"luz","titulo":"El pedazo de andén","nodos":{
+  "inicio":{"dice":"Mijo, junto a mi estación sobró un pedazo de andén. La cuadra me pidió que decidiera, y yo prefiero que decida alguien que sí pasa por aquí en bici.","op":[
+   {"t":"¿Quién lo usaría más?","a":"quien"},{"t":"Que sea un jardín de guayacán y sanjoaquines","a":"jardin","ef":{"huella":"jardin"}},{"t":"Que sea una banca con sombra","a":"banca","ef":{"huella":"banca"}}]},
+  "quien":{"dice":"Por la mañana, los que esperan bici y no tienen dónde sentarse. Por la tarde, las abejas y los niños del colegio, que se quedan mirando las flores.","op":[
+   {"t":"Entonces, un jardín","a":"jardin","ef":{"huella":"jardin"}},{"t":"Entonces, una banca","a":"banca","ef":{"huella":"banca"}}]},
+  "jardin":{"dice":"¡Qué belleza! Mañana mismo traigo las semillas. Cuando pase por aquí, llévese unas hojitas.","fin":1},
+  "banca":{"dice":"Así me gusta: que la gente descanse. Siéntese cuando venga, que esa banca también es suya.","fin":1}},
+  "luego":{"jardin":"¡Mire cómo prendieron las matas que usted escogió! Hasta colibríes vienen.","banca":"Esa banca no se desocupa nunca, mijo. Buena idea la suya."}},
+ {"id":"marleny-agua","quien":"marleny","titulo":"Sed en San Javier","nodos":{
+  "inicio":{"dice":"La gente baja del cable y sube de la loma con la lengua afuera. Tengo para arreglar una sola cosa en la cuadra. ¿Qué me aconseja?","op":[
+   {"t":"Un bebedero para todo el mundo","a":"bebedero","ef":{"huella":"bebedero"}},{"t":"Una huerta de aromáticas compartida","a":"jardin","ef":{"huella":"jardin"}},{"t":"¿Y si pongo hojas mías para el bebedero?","a":"doble","si":{"hojas":6},"ef":{"hojas":-6,"huella":"bebedero","rep":6}}]},
+  "bebedero":{"dice":"Eso es: el agua no se le niega a nadie. Tome usted de primero.","fin":1},
+  "jardin":{"dice":"Cidrón, menta y yerbabuena. El que la cuide se lleva su ramita.","fin":1},
+  "doble":{"dice":"¿De su bolsillo? Con lo que me sobra pinto la baranda. Usted aquí ya es de la casa.","fin":1}},
+  "luego":{"bebedero":"Con este calor, el bebedero no para. ¡Tome, tome!","jardin":"Huela esa menta. La sembró la cuadra entera.","doble":"Ese bebedero lo pagamos entre los dos. A todo el que pregunta le cuento."}},
+ {"id":"jairo-taller","quien":"jairo","titulo":"La herramienta prestada","nodos":{
+  "inicio":{"dice":"Un muchacho me pide la herramienta todas las tardes. Se la presto y a veces vuelve incompleta. ¿Le digo que no, o me invento algo?","op":[
+   {"t":"¿Qué arregla con ella?","a":"que"},{"t":"Deje las llaves amarradas en un poste, para todos","a":"taller","ef":{"huella":"taller"}},{"t":"Que venga los sábados y aprenda con usted","a":"libros","ef":{"huella":"libros","rep":3}}]},
+  "que":{"dice":"Las bicis de los vecinos. Cobra lo que puedan pagarle. El pelado es juicioso; lo que le falta es orden.","op":[
+   {"t":"Un poste de reparación en la calle","a":"taller","ef":{"huella":"taller"}},{"t":"Enséñele a llevar la cuenta y préstele los manuales","a":"libros","ef":{"huella":"libros","rep":3}}]},
+  "taller":{"dice":"Con guaya de acero, para que ninguna se pierda. Y le queda sirviendo a cualquiera que se vare.","fin":1},
+  "libros":{"dice":"Tiene razón: la herramienta se acaba, lo aprendido no. Voy a sacar los manuales al andén.","fin":1}},
+  "luego":{"taller":"El poste ya salvó como veinte cadenas. ¿Le doy una apretadita a la suya?","libros":"El muchacho ya cuadra una rueda solo. Y no se me ha perdido ni una llave."}},
+ {"id":"santi-oscuro","quien":"santi","titulo":"La cuadra oscura","nodos":{
+  "inicio":{"dice":"Parce, después de las siete por esta cuadra no pasa nadie: está muy oscura. La junta nos da para una sola cosa.","op":[
+   {"t":"Una luz que alumbre la ciclorruta","a":"farol","ef":{"huella":"farol"}},{"t":"Un mural: donde hay color, la gente se queda","a":"mural","ef":{"huella":"mural"}},{"t":"¿Qué dicen los que pasan por aquí?","a":"dicen"}]},
+  "dicen":{"dice":"Una señora me dijo que lo que asusta no es la oscuridad, sino que no haya nadie. Un domiciliario me dijo que él solo pide ver los huecos.","op":[
+   {"t":"Primero que se vean los huecos: la luz","a":"farol","ef":{"huella":"farol"}},{"t":"Primero que haya gente: el mural","a":"mural","ef":{"huella":"mural"}}]},
+  "farol":{"dice":"¡Hágale! De noche va a parecer otra cuadra. Pase y la ve.","fin":1},
+  "mural":{"dice":"Uf, ya sé a quién llamar. Va a quedar para foto.","fin":1}},
+  "luego":{"farol":"Desde que alumbra, hasta las diez hay gente en bici por aquí.","mural":"La gente viene a tomarse fotos con el mural y se queda conversando. Funcionó, parce."}},
+ {"id":"paola-dato","quien":"paola","titulo":"El dato que no cuadra","nodos":{
+  "inicio":{"dice":"Necesito otra cabeza. El tótem dice que hay tres bicis y en la estación no hay ninguna. Pasó tres veces este mes. ¿Qué revisamos primero?","op":[
+   {"t":"¿Qué días pasó?","a":"dias"},{"t":"¿Alguien devolvió bicis a esa hora?","a":"dev"}]},
+  "dias":{"dice":"El 4, el 11 y el 19. Y mire esto: los tres días cayó un aguacero. Los demás días el conteo sale perfecto.","op":[
+   {"t":"¿Alguien devolvió bicis a esa hora?","a":"dev"},{"t":"Es el sensor: se moja y se queda pegado","a":"bien","ef":{"huella":"farol","rep":8,"hojas":6}},{"t":"Se están llevando las bicis","a":"mal","ef":{"huella":"banca"}}]},
+  "dev":{"dice":"Sí: tres personas, y las tres se fueron con otra bici a los diez minutos. El préstamo quedó bien. Lo que no bajó fue la cuenta del anclaje.","op":[
+   {"t":"¿Qué días pasó?","a":"dias"},{"t":"Es el sensor: se moja y se queda pegado","a":"bien","ef":{"huella":"farol","rep":8,"hojas":6}},{"t":"Se están llevando las bicis","a":"mal","ef":{"huella":"banca"}}]},
+  "bien":{"dice":"¡Eso! Lluvia y anclaje: el empaque está vencido. Con lo que ahorramos en revisiones ponemos una luz junto a la estación.","fin":1},
+  "mal":{"dice":"Lo revisé con las cuentas y no falta ninguna bici: era un sensor mojado. Tranquilo, así se investiga, descartando. Y de paso pedí una banca para esperar.","fin":1}},
+  "luego":{"bien":"Cambiamos el empaque y el conteo no volvió a fallar. Ojalá todos preguntaran antes de acusar.","mal":"Desde ese día, antes de pensar en un robo miro si llovió. Aprendimos los dos."}},
+ {"id":"cata-foto","quien":"cata","titulo":"La foto del barrio","nodos":{
+  "inicio":{"dice":"Tomé la foto más linda del mes: una abuela enseñándole a montar a la nieta. La quiero grande en una pared, pero ellas no saben que la tomé.","op":[
+   {"t":"Búscalas y pídeles permiso","a":"permiso","ef":{"huella":"mural","rep":6}},{"t":"Guárdala y arma un álbum que la gente pueda hojear","a":"album","ef":{"huella":"libros"}},{"t":"Publícala: es muy linda","a":"duda"}]},
+  "duda":{"dice":"Lo pensé, y me dio cosa. Si fuera tu abuela, ¿te gustaría encontrártela en una pared sin saberlo?","op":[
+   {"t":"No. Primero, el permiso","a":"permiso","ef":{"huella":"mural","rep":6}},{"t":"Mejor el álbum, y que cada quien decida","a":"album","ef":{"huella":"libros"}}]},
+  "permiso":{"dice":"¡Dijeron que sí! Y la niña pidió salir con la bici roja. La pared va a quedar preciosa.","fin":1},
+  "album":{"dice":"Me gusta: un estante en la calle, y cada familia pega la foto que quiera.","fin":1}},
+  "luego":{"permiso":"La abuela pasa todos los días a saludarse en el mural. ¿Ves por qué se pregunta?","album":"El álbum del estante ya va por el segundo tomo."}},
+ {"id":"efrain-tiquetes","quien":"efrain","titulo":"La caja de tiquetes","nodos":{
+  "inicio":{"dice":"Tengo en la casa una caja con tiquetes del viejo ferrocarril. Mis hijos dicen que es papel. Yo digo que es memoria. ¿Qué hago con ella?","op":[
+   {"t":"Póngala donde la gente la pueda leer","a":"libros","ef":{"huella":"libros"}},{"t":"Que se vuelva un mural del tren","a":"mural","ef":{"huella":"mural"}},{"t":"Cuénteme el tiquete que más quiere","a":"cual"}]},
+  "cual":{"dice":"Uno de 1947. Mi mamá viajó con él a conocer el mar. Nunca lo usó de vuelta: volvió en carro, casada con mi papá.","op":[
+   {"t":"Esa historia hay que escribirla","a":"libros","ef":{"huella":"libros","rep":3}},{"t":"Esa historia hay que pintarla","a":"mural","ef":{"huella":"mural","rep":3}}]},
+  "libros":{"dice":"Entonces escribo cada historia al respaldo. Que se las lleven, siempre que traigan otra.","fin":1},
+  "mural":{"dice":"Con el tren entrando al valle y mi mamá en la ventanilla. Ya me la imagino.","fin":1}},
+  "luego":{"libros":"Cambié doce tiquetes por doce historias. Salí ganando yo.","mural":"Todo el que pasa pregunta quién es la señora de la ventanilla. Y yo, feliz, les cuento."}},
+ {"id":"jhon-patio","quien":"jhon","titulo":"Lo que falta en el patio","nodos":{
+  "inicio":{"dice":"En el patio donde practicamos sobra energía y falta todo. Reuní a los parceros y quedamos empatados. Usted desempata.","op":[
+   {"t":"Agua: así practican más rato","a":"bebedero","ef":{"huella":"bebedero"}},{"t":"Herramienta: así nadie se queda a pie","a":"taller","ef":{"huella":"taller"}},{"t":"Yo pongo hojas y sale una de las dos hoy mismo","a":"hoy","si":{"hojas":5},"ef":{"hojas":-5,"huella":"taller","rep":5}}]},
+  "bebedero":{"dice":"¡Listo! Ya no hay que gastarse lo del pasaje en agua.","fin":1},
+  "taller":{"dice":"De una. El primer día aprieto yo las ruedas de todos.","fin":1},
+  "hoy":{"dice":"¿En serio? Voy por los tornillos. Usted, cuando quiera, pase y se le engrasa la cadena.","fin":1}},
+  "luego":{"bebedero":"Desde que hay agua, los entrenos duran el doble.","taller":"Cinco tablas y once bicis arregladas esta semana. ¡Anote!","hoy":"Los pelados le pusieron su nombre a la llave más grande."}}
+]

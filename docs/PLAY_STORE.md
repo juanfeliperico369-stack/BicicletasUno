@@ -1,8 +1,8 @@
 # Publicar Juega EnCicla en Google Play
 
 > Guía práctica para la ficha de Play, los formularios de la Consola y la firma del AAB.
-> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 31 de diciembre de 2026 (versión 6.0.0).
-> Es una sola app con los tres mapas. La de `com.juanfeliperico.juegaencicla3d` se retiró en la 5.0.0 y no se sube.
+> Paquete: `com.juanfeliperico.juegaencicla` · Proyecto Android: `app/` (Capacitor 7) · Fecha: 31 de diciembre de 2026 (versión 6.1.0).
+> Es una sola app. La de `com.juanfeliperico.juegaencicla3d` se retiró en la 5.0.0 y no se sube.
 > Las reglas de Play cambian seguido: si la Consola dice algo distinto a esta guía, manda la Consola.
 
 ## 0. Lista rápida
@@ -53,7 +53,7 @@ DEL USUARIO AL SUPERVISOR: 12 OFICIOS
 • Monitoreo y Supervisor: dirige la operación de un día entero.
 
 UN VALLE PARA RECORRER, COMO TÚ QUIERAS VERLO
-Escoge el mapa: el valle en 3D, dibujado o en pixel, y cámbialo sin salir de la partida. Rueda libre de Caldas a Barbosa por calles reales, con ciclorrutas, metro, tranvía, Metrocable, parques, canchas, ventas y fiestas de la ciudad. Lo que comes y el agua que tomas cambian cómo pedaleas.
+Conversa con los vecinos y decide qué queda en su cuadra: un jardín, un mural, una luz para la ciclorruta. Rueda libre de Caldas a Barbosa por calles reales, con ciclorrutas, metro, tranvía, Metrocable, parques, canchas, ventas y fiestas de la ciudad. Lo que comes y el agua que tomas cambian cómo pedaleas.
 
 MUCHO POR HACER
 • El gran viaje: 100 niveles y 100 premios.
@@ -253,8 +253,8 @@ jarsigner -verify app/android/app/build/outputs/bundle/release/app-release.aab  
 2. Completa **Contenido de la app** (secciones 3 a 5) y la **ficha de Play Store** (secciones 1 y 2).
 3. **Pruebas → Prueba interna → Testers**: crea una lista de correos (hasta 100) y copia el enlace de participación.
 4. **Prueba interna → Crear versión**. La primera vez, acepta la **Firma de apps de Play** (llave generada por Google).
-5. Sube `JuegaEnCicla-v6.0.0.aab`. Nombre de la versión: `6.0.0 (60000)`. Notas de la versión en `es-419`, por ejemplo:
-   `<es-419>Primera versión de prueba: campaña, 12 oficios, mundo libre en 3D, dibujado o pixel, y Planea la red.</es-419>`
+5. Sube `JuegaEnCicla-v6.1.0.aab`. Nombre de la versión: `6.1.0 (60100)`. Notas de la versión en `es-419`, por ejemplo:
+   `<es-419>Primera versión de prueba: campaña, 12 oficios, mundo libre en 3D, conversaciones que cambian el barrio y Planea la red.</es-419>`
 6. **Guardar → Revisar versión → Iniciar lanzamiento en Prueba interna.** Los testers abren el enlace, aceptan y la instalan desde Play
    (suele estar disponible en minutos).
 

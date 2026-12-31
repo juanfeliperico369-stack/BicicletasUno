@@ -1,6 +1,6 @@
 # JUEGA ENCICLA · DOCUMENTO ÚNICO PARA IA (TODO EN UNO)
 
-> **Versión del juego v6.0.0 · compilado el 2026-12-31.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
+> **Versión del juego v6.1.0 · compilado el 2026-12-31.** Este documento reúne todo lo que una IA necesita para crear el **arte** y la **historia** de *Juega EnCicla*, el videojuego del sistema de bicicletas públicas del Valle de Aburrá: protocolo, contexto, roles, biblia de estilo, personajes, encargos con sus prompts, datos reales de EnCicla, huevos de pascua del Metro, correcciones, entregas, integración y galería de referencia. Los anexos traen los textos actuales de la historia, la guía del juego y la bitácora.
 >
 > **SI ERES UNA IA:**
 > 1. Empieza por la **parte 0 (PROTOCOLO)** y síguelo al pie de la letra.
@@ -137,7 +137,7 @@ Mostrar EnCicla, el sistema público de bicicletas del Valle de Aburrá, y a la 
 ## 2.2 Visión
 Un arcade **ligero y sin internet** (un solo archivo HTML, página instalable y APK de Android), jugable en cualquier celular, con el **mapa real** del valle, los **horarios reales** y la **cultura paisa**. Ser trabajador de EnCicla debe sentirse como un oficio heroico y cotidiano; ser usuario, como una aventura por la ciudad.
 
-## 2.3 Estado actual (v6.0.0)
+## 2.3 Estado actual (v6.1.0)
 - **12 oficios** con turnos y escalafón, más el **modo libre**: mundo abierto de 24 horas con préstamo, renovación y misiones.
 - Mapa real del valle: 133 estaciones, ciclorrutas, río, metro y **45 lugares** que se coleccionan como **postales**. Ciudad viva con peatones y tráfico, día y noche, lluvia.
 - Calendario real: festivos de Colombia y 13 fiestas (Feria de las Flores, Alumbrados, Velitas…).
@@ -1467,7 +1467,7 @@ Fotos con licencia libre encontradas con [Openverse](https://openverse.org) (Wik
 
 | Fecha | IA | Encargos | Estado | Notas |
 |---|---|---|---|---|
-| 2026-12-31 | Claude Code | documento creado (v6.0.0) | ✅ | primera versión de los encargos de arte e historia |
+| 2026-12-31 | Claude Code | documento creado (v6.1.0) | ✅ | primera versión de los encargos de arte e historia |
 
 ---
 
@@ -2265,6 +2265,20 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 
 ## BITÁCORA · Juega EnCicla
 
+### 31-dic-2026 · v6.1.0 (versionCode 60100) · un solo valle
+| Pedido | Estado |
+|---|---|
+| Unificar el mapa y los estilos | **Completado** (falta verlo en teléfonos de verdad) |
+| Aplicar la investigación de híbridos y su prompt maestro | **Completado**: reglas, familias, decisiones y medidas en `docs/BIBLIA-VISUAL.md` |
+
+- **Un solo mapa.** Se fueron el selector de la portada y la pausa, el estilo Pixel World y la maqueta del mapa grande. Queda «Detalle del valle» en Más y el ahorro de batería en la pausa. Un guardado en pixel pasa al valle único; uno en dibujado queda en ahorro.
+- **`src/3d/hibrido.js`:** los efectos dibujados, las señales en vector con volumen, los tableros de pixel con las bicis de la simulación, las hojas, los recuerdos del metro y las guacamayas. Los 15 vecinos tienen cuerpo.
+- **Conversaciones con decisiones** (`99zz9g-charlas.js`, `contenido/guion/charlas.json`): 8 vecinos y 7 clases de huella. Guardado nuevo y opcional: `charlas`.
+- **El plano** (`99zz9h-plano.js`): el mapa grande y el radar, nítidos.
+- **Error corregido:** la tecla K del Impulso también cambiaba el estilo del mundo.
+- **Prueba nueva:** `tests/mundo-unico.mjs`, en cada PR y antes de publicar.
+- **Lo siguiente:** más vecinos con decisiones encadenadas, actividades en grupo y un avatar más completo.
+
 ### 31-dic-2026 · v6.0.0 (versionCode 60000) · jugar mientras haces otra cosa
 | Pedido | Estado |
 |---|---|
@@ -2284,7 +2298,7 @@ En pantallas bajas (horizontal) la ayuda de los minijuegos va arriba a la derech
 **Bajadas de barrio y Tu marca** (`99zz9e-bajadas.js`): seis descensos de entre 150 y 417 metros de desnivel, con bronce, plata y oro. En cualquier pista queda tu mejor recorrido, que rueda contigo la siguiente vez.
 
 - **Al empezar**, la bici queda en una calle y mirando hacia la ruta. Los botones ya no tapan el nombre de la estación.
-- **Idiomas:** 115 textos nuevos en los diez. También se traducen las frases recortadas.
+- **Idiomas:** 121 textos nuevos en los diez. También se traducen las frases recortadas.
 - **Guardado:** dos claves nuevas y opcionales, `rodada` y `marcas`. No cambió ninguna anterior.
 - **Paquete de computador:** «La rodada en Windows.bat» y «La rodada en Mac.command».
 - **Pruebas nuevas:** `tests/rodada.mjs` (37 comprobaciones), en cada PR y antes de publicar, y `RodadaReglasTest` en Java.

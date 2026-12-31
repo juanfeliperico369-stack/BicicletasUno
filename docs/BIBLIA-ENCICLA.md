@@ -1,6 +1,6 @@
 # La biblia de EnCicla
 
-> **Versión 6.0.0 · 31‑dic‑2026.** Juega EnCicla en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
+> **Versión 6.1.0 · 31‑dic‑2026.** Juega EnCicla en un solo documento: qué es, cómo se juega, cómo está hecho, cómo se publica, las reglas y lo que falta.
 > **Todo junto, con el código:** `node tools/biblia.mjs` arma un MD y un HTML únicos en `dist/biblia/`.
 > Quien lleva el proyecto empieza por aquí: las reglas en el § 6 y lo que falta en el § 9. Si algo de aquí choca con un pedido del autor, manda el pedido.
 
@@ -12,7 +12,7 @@
 
 **Juega EnCicla** es un videojuego arcade sobre el sistema de bicicletas públicas del Valle de Aburrá. El jugador recorre el camino de quienes lo hacen funcionar, del **Usuario** al **Supervisor**: presta y devuelve bicicletas, abre y cierra estaciones, repara, balancea con el camión y vigila desde la sala de control, en un mapa jugable del valle hecho con datos abiertos. Hay modo libre, carreras, minijuegos, historia, álbum y multijugador sin servidor.
 
-**Es un solo juego con tres mapas para escoger: 3D, dibujado y pixel.** Desde la 5.0.0 no hay ediciones aparte: una página, una app, un guardado. El mapa se cambia en la portada, en la pausa (sin salir de la partida) o en Más › Mapa y cámara.
+**Es un solo juego con un solo mapa.** En el mismo valle conviven el 3D, el dibujo a mano, el vector, el pixel y el texto, y cada técnica tiene su oficio (`docs/BIBLIA-VISUAL.md`). No se escoge entre mapas: en Más › Detalle del valle se ajusta cuánto trabaja el equipo, y «Ahorro» lo muestra en plano.
 
 | | |
 |---|---|
@@ -103,9 +103,9 @@ Los propósitos, como los presentó el 16‑dic:
 
 | Capa | Tecnología |
 |---|---|
-| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 118 archivos en `src/js` (≈21.300 líneas) que se unen en un solo `<script>` |
+| Interfaz y juego | HTML5, CSS y JavaScript sin librerías: 121 archivos en `src/js` (≈21.300 líneas) que se unen en un solo `<script>` |
 | Datos | `src/data` (`valle.bin`, `vias.bin` y sus JSON), `contenido/guion` (los textos) |
-| El mapa 3D | `src/3d` (8 módulos propios) sobre el motor 3D del repositorio (`src/3d/motor`) con three.js y WebGL |
+| El mapa 3D | `src/3d` (9 módulos propios) sobre el motor 3D del repositorio (`src/3d/motor`) con three.js y WebGL |
 | Mapas | Python (`motor-valle/geo`), solo para preparar los datos |
 | Android | Capacitor, Java y Gradle (`app/`). Una sola app: `com.juanfeliperico.juegaencicla` |
 | Pruebas | Node y Playwright con Chromium |
@@ -121,15 +121,17 @@ Los propósitos, como los presentó el 16‑dic:
 - `69-libre.js`, `82-prestamo.js`: el modo libre y el préstamo;
 - `70-net.js`, `72-qr.js`, `76-red-libre.js`, `77-piloto.js`: la red, los QR, el mundo en red y Bluetooth;
 - `99zz3-agenda.js`, `99zz3-tiendas.js` y `99zz4-canchas.js`: la agenda, las ventas y las canchas del valle;
-- `99zz9a-mapa.js`: el mapa a escoger (3D, dibujado o pixel): lo que se guarda, el cambio en plena partida, la descarga del 3D y la espera;
+- `99zz9a-mapa.js`: el valle único: su nivel de detalle, el ahorro en plena partida, la descarga del 3D y la espera;
+- `99zz9f-signos.js`, `99zz9g-charlas.js` y `99zz9h-plano.js`: las señales en vector, las conversaciones con decisiones y el plano (mapa grande y radar);
 - `99zz9b-rodada.js`, `99zz9c-rodada-ventanas.js`, `99zz9d-manubrio.js` y `99zz9e-bajadas.js`: La rodada y sus ventanas, el manubrio con Impulso y control de consola, y las bajadas con Tu marca;
 - `88-camara.js`: la cámara; `90-bot.js`: el bot que juega las pruebas; `99-boot.js`: el arranque.
 
 **`src/3d`:**
 - `bici3d.js`: la bici de mundo abierto (toques, saltos, caballito, derrape y caídas);
-- `encicla3d.js`: la entrada. Envuelve el dibujo y la física del juego y deja pasar al original cuando el mapa escogido no es el 3D (`E3D.elegido()`);
+- `encicla3d.js`: la entrada. Envuelve el dibujo y la física del juego y deja pasar al original en ahorro (`E3D.elegido()`);
 - `mundo3d.js`: el valle en un lienzo WebGL debajo del de la interfaz;
 - `actores.js`: tú, el tráfico, la gente, las estaciones y los chevrones de la guía;
+- `hibrido.js`: lo dibujado, lo vectorial y lo de pixel dentro del valle, más los vecinos y las huellas de las decisiones;
 - `camara.js`, `fisica3d.js`, `carrera3d.js` y `sinfin3d.js`: la cámara, la física, la carrera de la ciclorruta y Run EnCicla;
 - `motor/juego/src/luz.js`, `cielo.js`, `particulas.js` y `acabado.js`: la luz del valle. `luz.js` amplía una sola vez el sombreado que comparten todos los materiales (relieve fino, rugosidad, oclusión, piel y hojas, borde a contraluz, piso mojado, sombra suave); `cielo.js` pinta la panorámica con nubes; `acabado.js` hace la oclusión, los rayos, el resplandor, los reflejos, el movimiento y el color, y encima la tinta;
 - `motor/`: el motor 3D propio (three.js, el valle, los modelos y sus datos); `motor/ORIGEN.json` dice de qué commit de Run City nació.
@@ -137,11 +139,12 @@ Los propósitos, como los presentó el 16‑dic:
 **Comandos:**
 
 ```bash
-node tools/build.js                 # todo: dist/web/ (con sus tres mapas) y dist/juega-encicla.html
+node tools/build.js                 # todo: dist/web/ (con el valle 3D) y dist/juega-encicla.html
 node tests/run.js --n=100           # pruebas: sintaxis, 100 partidas con el bot, interfaz y rendimiento con CPU 4×
 node tools/app.mjs                  # el juego dentro de la app de Android (app/www)
 node tools/paquete-pc.mjs           # el paquete para computador (necesita esbuild)
-node tests/encicla3d.mjs            # el mapa 3D y el cambio de mapa (--solo-mapa, --solo-fisica, --solo-bici, --solo-carreras)
+node tests/encicla3d.mjs            # el valle 3D y el ahorro (--solo-mapa, --solo-fisica, --solo-bici, --solo-carreras)
+node tests/mundo-unico.mjs          # las cinco técnicas en un cuadro, las conversaciones, el plano y los guardados viejos
 node tests/rodada.mjs               # La rodada, el manubrio, el control de consola y Tu marca (menos de un minuto)
 node tools/rodada-android.mjs       # los dibujos de La rodada para la notificación de Android
 node tests/auditoria.mjs            # lo que arregló la auditoría y la luz del 3D (--solo-juego, --solo-luz)
@@ -154,9 +157,9 @@ En el navegador: `?unlock=1` abre todos los oficios; `window.JE` expone el mapa,
 ---
 
 ## 5. Cómo se publica
-- **La web:** `publicar.yml`, en cada push a `main`: construye el juego, corre las pruebas (las del 3D, en cuatro máquinas a la vez) y, solo si pasan, publica en `gh-pages`. `/3d/` queda como una página que lleva al juego con el 3D escogido. Conserva `/metro/`, `/descargas/` y `CNAME`, y lo comprueba por huella.
+- **La web:** `publicar.yml`, en cada push a `main`: construye el juego, corre las pruebas (las del 3D, en cinco máquinas a la vez) y, solo si pasan, publica en `gh-pages`. `/3d/` queda como una página que lleva al juego. Conserva `/metro/`, `/descargas/` y `CNAME`, y lo comprueba por huella.
 - **La app y el paquete de computador:** `android.yml`, con una etiqueta `v<versión>` o a mano. Salen *debug* hasta que esté la llave propia.
-- **El archivo suelto:** `dist/juega-encicla.html`, el juego en un solo HTML sin internet, con los mapas dibujado y pixel. El 3D pesa unos 160 MB y no cabe ahí: va en la web, en la app y en el paquete de computador, que se abre con doble clic.
+- **El archivo suelto:** `dist/juega-encicla.html`, el juego en un solo HTML sin internet, con el valle en plano. El 3D pesa unos 160 MB y no cabe ahí: va en la web, en la app y en el paquete de computador, que se abre con doble clic.
 - **Google Play:** la ficha, la clasificación y la seguridad de datos están en `docs/PLAY_STORE.md`.
 
 ---
@@ -165,8 +168,8 @@ En el navegador: `?unlock=1` abre todos los oficios; `window.JE` expone el mapa,
 - **Nadie sube directo a `main`:** rama, PR y pruebas en verde. Nunca se fuerza un push ni se reescribe la historia.
 - **No se publica en rojo**, y al publicar se conservan `/metro/`, `/descargas/` y `CNAME`.
 - **El guardado no se rompe:** `juegaencicla.v1`. Lo nuevo va con valores por omisión.
-- **Es un solo juego (el autor, 26‑dic).** No se vuelven a separar ediciones: el tipo de mapa es una opción. Las reglas, los textos, la interfaz y el guardado son los mismos en los tres mapas, y lo nuevo se hace para todos.
-- **El 3D nunca es obligatorio:** se descarga solo al escogerlo, y si no hay WebGL o no llega, se sigue en el mapa dibujado.
+- **Un solo juego y un solo mapa (el autor, 26 y 31‑dic).** No se vuelven a separar ediciones ni estilos. Lo nuevo entra en el valle con la técnica que le toca (`docs/BIBLIA-VISUAL.md`) y se entiende también en ahorro.
+- **El 3D nunca bloquea:** si no hay WebGL o no llega, se sigue en ahorro con la misma partida.
 - **Una sola cámara y nada pintado en el suelo:** la guía del camino son chevrones en el aire.
 - **Lo que ve el jugador:** español de Colombia y todo público, sin nombres de IA ni notas de trabajo.
 - **Un solo HTML, sin internet ni librerías,** para el juego. El mapa 3D va al lado, con three.js y sus sectores incluidos en el proyecto.
