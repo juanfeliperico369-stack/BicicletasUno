@@ -10,7 +10,6 @@
      1,9 se va detrás del rumbo; al alejarte vuelve a la cenital pura. El 🎥 pasa por cuatro acercamientos: de lejos, cenital,
      de cerca y casi tercera persona.
    - Los miradores (🔭) conservan su vista contemplativa mientras dura la visita: es un momento del juego, no una cámara.
-   - El estilo Pixel World sigue en Más › Gráficos: es un estilo, no una cámara.
    Archivo aditivo y el último en cargar: envuelve Vistas (99o), Cam.tick (88) y Game.start, sin reescribirlos.
    ===================================================================== */
 (function () {

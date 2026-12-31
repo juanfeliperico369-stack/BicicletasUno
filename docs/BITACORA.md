@@ -1,5 +1,19 @@
 # BITÁCORA · Juega EnCicla
 
+## 31-dic-2026 · v6.1.0 (versionCode 60100) · un solo valle
+| Pedido | Estado |
+|---|---|
+| Unificar el mapa y los estilos | **Completado** (falta verlo en teléfonos de verdad) |
+| Aplicar la investigación de híbridos y su prompt maestro | **Completado**: reglas, familias, decisiones y medidas en `docs/BIBLIA-VISUAL.md` |
+
+- **Un solo mapa.** Se fueron el selector de la portada y la pausa, el estilo Pixel World y la maqueta del mapa grande. Queda «Detalle del valle» en Más y el ahorro de batería en la pausa. Un guardado en pixel pasa al valle único; uno en dibujado queda en ahorro.
+- **`src/3d/hibrido.js`:** los efectos dibujados, las señales en vector con volumen, los tableros de pixel con las bicis de la simulación, las hojas, los recuerdos del metro y las guacamayas. Los 15 vecinos tienen cuerpo.
+- **Conversaciones con decisiones** (`99zz9g-charlas.js`, `contenido/guion/charlas.json`): 8 vecinos y 7 clases de huella. Guardado nuevo y opcional: `charlas`.
+- **El plano** (`99zz9h-plano.js`): el mapa grande y el radar, nítidos.
+- **Error corregido:** la tecla K del Impulso también cambiaba el estilo del mundo.
+- **Prueba nueva:** `tests/mundo-unico.mjs`, en cada PR y antes de publicar.
+- **Lo siguiente:** más vecinos con decisiones encadenadas, actividades en grupo y un avatar más completo.
+
 ## 31-dic-2026 · v6.0.0 (versionCode 60000) · jugar mientras haces otra cosa
 | Pedido | Estado |
 |---|---|

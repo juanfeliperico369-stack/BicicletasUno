@@ -3,6 +3,7 @@
 > **Protocolo del autor (vale para toda IA y manda sobre lo viejo): `PROTOCOLO-AUTOR.md`.** Las skills del ecosistema están en `.claude/skills/` y `.agents/skills/`; cómo instalarlas en cada IA: `docs/SKILLS-ECOSISTEMA.md`.
 
 > **Lo vigente (25‑dic‑2026), manda sobre todo lo de abajo:** EnCicla tiene su sección propia (el autor, 15‑dic).
+> - **Un solo mapa (el autor, 31‑dic):** 3D, dibujo, vector, pixel y texto conviven en el mismo valle. El oficio de cada uno: `docs/BIBLIA-VISUAL.md`.
 > - **Empieza por `docs/BIBLIA-ENCICLA.md`**: el juego entero, las reglas (§ 6) y lo que falta, en orden (§ 9). Con todo el código: `node tools/biblia.mjs` → `dist/biblia/`.
 > - **La ficha técnica al día:** `docs/FICHA-TECNICA-ENCICLA.md` (la entregada a TI el 17‑dic: `docs/DOCUMENTACION-DEL-VIDEOJUEGO-ENCICLA-2026-12-17.md`).
 > - Lo de abajo y las rondas de noviembre son historia donde choquen con la biblia. Siguen en pie el pedido del 25‑nov sobre la cámara y el arte, y las reglas de publicación.

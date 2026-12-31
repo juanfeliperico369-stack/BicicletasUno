@@ -42,13 +42,18 @@ const Efx = JE.efx = {
     if (JE.headless || Math.hypot(x2 - x1, y2 - y1) > 12) return; const m = { x1, y1, x2, y2, w, a, t0: this.t };
     if (this.M.length >= this.MAXM) { this._im = (this._im + 1) % this.MAXM; this.M[this._im] = m; } else this.M.push(m);
   },
+  /* el viento que se ve al ir a toda, las ondas del timbre y un gracias */
+  viento(x, y, a, k = 1) { for (let i = this.n(1); i-- > 0;) { const d = (Math.random() < .5 ? -1 : 1) * (3 + Math.random() * 5), q = this._p('viento', x - Math.sin(a) * d + Math.cos(a) * 8, y + Math.cos(a) * d + Math.sin(a) * 8, -Math.cos(a) * 26 * k, -Math.sin(a) * 26 * k, .34, 4 + Math.random() * 2, '#ffffff', 1.4); q.rot = a; } },
+  timbre(x, y) { if (!JE.headless) this._p('onda', x, y, 0, 0, .55, 7, '#ffe14a', 2.6); },
+  gracias(x, y) { for (let i = this.n(5); i-- > 0;) { const a = Math.random() * TAU; this._p('gracias', x + Math.cos(a) * 5, y + Math.sin(a) * 5, 0, 0, 1 + Math.random() * .6, 2.4, '#ff5b8a', 3, 3 + Math.random() * 3); } },
   limpiar() { this.P.length = 0; this.M.length = 0; },
   /* ---------- física: gravedad en z, roce en el piso ---------- */
   actualizar(dt) {
     this.t += dt; const G = 60;
     for (const p of this.P) {
       if (p.t >= p.vida) continue; p.t += dt;
-      if (p.tipo === 'aro') continue;
+      if (p.tipo === 'aro' || p.tipo === 'onda') continue;
+      if (p.tipo === 'viento' || p.tipo === 'gracias') { p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; continue; }
       if (p.tipo === 'hoja') { p.z = Math.max(0, p.z - dt * (2.2 + Math.sin(p.t * 5) * 1.2)); p.x += (p.vx + Math.sin(p.t * 3 + p.rot) * 4) * dt; p.y += p.vy * dt; p.vx *= 1 - dt * 1.5; p.vy *= 1 - dt * 1.5; p.rot += p.vr * dt * .4; continue; }
       if (p.tipo === 'polvo') { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 1 - dt * 3; p.vy *= 1 - dt * 3; p.z += p.vz * dt; p.vz *= 1 - dt * 2; continue; }
       p.vz -= G * dt; p.z += p.vz * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
@@ -75,6 +80,9 @@ const Efx = JE.efx = {
         case 'pedazo': c.globalAlpha = (f > .8 ? (1 - f) * 5 : 1) * osc + (1 - osc) * .5; c.fillStyle = p.col; c.save(); c.translate(x, y); c.rotate(p.rot); c.fillRect(-p.r, -p.r * .6, p.r * 2, p.r * 1.2); c.restore(); break;
         case 'hoja': c.globalAlpha = f > .75 ? (1 - f) * 4 : 1; c.fillStyle = p.col; c.save(); c.translate(x, y); c.rotate(p.rot); c.beginPath(); c.ellipse(0, 0, p.r, p.r * .45, 0, 0, TAU); c.fill(); c.restore(); break;
         case 'gota': c.globalAlpha = .75 * (1 - f); c.fillStyle = p.col; c.fillRect(x - .4, y - .4, .8, .8); break;
+        case 'viento': c.globalAlpha = .6 * (1 - f); c.strokeStyle = p.col; c.lineWidth = .7; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(p.rot) * p.r * 1.6, y + Math.sin(p.rot) * p.r * 1.6); c.stroke(); break;
+        case 'onda': c.globalAlpha = .9 * (1 - f); c.strokeStyle = p.col; c.lineWidth = 1; for (const s of [0, Math.PI]) { c.beginPath(); c.arc(x, y, p.r * (.4 + f), s - .6, s + .6); c.stroke(); } break;
+        case 'gracias': c.globalAlpha = f > .7 ? (1 - f) / .3 : 1; c.fillStyle = p.col; c.beginPath(); c.moveTo(x, y + p.r); c.bezierCurveTo(x - p.r * 1.8, y - p.r * .4, x - p.r * .7, y - p.r * 1.3, x, y - p.r * .4); c.bezierCurveTo(x + p.r * .7, y - p.r * 1.3, x + p.r * 1.8, y - p.r * .4, x, y + p.r); c.fill(); break;
         case 'aro': c.globalAlpha = .55 * (1 - f); c.strokeStyle = p.col; c.lineWidth = .8; c.beginPath(); c.arc(x, y, p.r * (.3 + f), 0, TAU); c.stroke(); break;
       }
     }
@@ -94,6 +102,9 @@ const Efx = JE.efx = {
   /* cada partida empieza limpia */
   const _start = Game.start;
   Game.start = function () { Efx.limpiar(); return _start.apply(this, arguments); };
+  /* el timbre se ve, y el viento también cuando vas cerca del tope */
+  const _bell = Ride.prototype.bell; Ride.prototype.bell = function () { const n = this.stats.bells, r = _bell.apply(this, arguments); if (this.stats.bells > n) Efx.timbre(this.p.x, this.p.y); return r; };
+  const _uv = Ride.prototype.update; Ride.prototype.update = function (dt, dir) { const r = _uv.call(this, dt, dir), P = this.p; if (!JE.headless && Game.mode && Game.mode.ride === this && P.v > 30) { const f = P.v / Math.max(1, this.stats_().max); this._tv = (this._tv || 0) - dt; if (f > .93 && this._tv <= 0) { this._tv = .16; Efx.viento(P.x, P.y, P.a, f); } } return r; };
   /* el choque con un carro: un aro en el piso y un poco de polvo (sin sangre ni nada feo: la bici se tambalea) */
   const _crash = Ride.prototype.crash;
   Ride.prototype.crash = function (c) { const P = this.p; Efx.aro(P.x, P.y, 10, '#ffffff'); Efx.polvo(P.x, P.y, 5, '#d9d2c2'); return _crash.call(this, c); };

@@ -1,20 +1,20 @@
 # Juega EnCicla · ficha técnica
 
-**Autor:** Juan Felipe Rico Vieira · **versión:** 6.0.0 · **corte:** 31 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
+**Autor:** Juan Felipe Rico Vieira · **versión:** 6.1.0 · **corte:** 31 de diciembre de 2026 · **código:** [BicicletasUno](https://github.com/juanfeliperico369-stack/BicicletasUno)
 
 > Es una demostración independiente y no oficial. Los datos y los procedimientos deben contrastarse con la operación antes de un uso institucional. La ficha que se entregó a TI el 17 de diciembre (3.17.1) se conserva aparte, como registro.
 
 ## Qué es
-Un videojuego gratuito, sin anuncios, compras ni cuentas, sobre la bicicleta pública del Valle de Aburrá. Es un solo juego con tres mapas para escoger: el valle en 3D, dibujado o en pixel. Se cambia en la portada o en la pausa, y la partida sigue donde iba.
+Un videojuego gratuito, sin anuncios, compras ni cuentas, sobre la bicicleta pública del Valle de Aburrá. Todo pasa en un solo valle 3D donde también hay dibujo a mano, señales en vector, máquinas en pixel y conversaciones con decisiones. Un nivel de ahorro lo muestra en plano para equipos sencillos.
 
 ## Dónde está
 | Dónde | Enlace o archivo |
 |---|---|
 | Web | [Jugar](https://juanfeliperico369-stack.github.io/BicicletasUno/) |
-| Android | `JuegaEnCicla-v6.0.0` (APK) |
-| Computador | `Juega-EnCicla-6.0.0-PC.zip` (Windows, Mac y Linux) |
+| Android | `JuegaEnCicla-v6.1.0` (APK) |
+| Computador | `Juega-EnCicla-6.1.0-PC.zip` (Windows, Mac y Linux) |
 
-Los tres traen los tres mapas y están en la [publicación 6.0.0](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v6.0.0). La dirección de la antigua edición 3D (`/3d/`) lleva al mismo juego. El HTML suelto (`dist/juega-encicla.html`) trae el dibujado y el pixel.
+Los tres traen el valle completo y están en la [publicación 6.1.0](https://github.com/juanfeliperico369-stack/BicicletasUno/releases/tag/v6.1.0). La dirección de la antigua edición 3D (`/3d/`) lleva al mismo juego. El HTML suelto (`dist/juega-encicla.html`) trae el valle en plano.
 
 ## Qué trae
 - **Doce oficios y 22 turnos**, del Usuario al Supervisor, con tres metas cada uno.
@@ -57,7 +57,7 @@ El detalle tiene tres niveles (Más › Detalle del 3D). El bajo deja lo que cas
 
 ## Cómo revisarlo
 ```bash
-node tools/build.js                 # el juego con sus tres mapas
+node tools/build.js                 # el juego con el valle 3D
 node tests/run.js                   # reglas, 100 partidas con el bot, interfaz y rendimiento
 node tests/tiendas-canchas.mjs      # ventas y canchas
 node tests/encicla3d.mjs            # el mapa 3D y el cambio de mapa

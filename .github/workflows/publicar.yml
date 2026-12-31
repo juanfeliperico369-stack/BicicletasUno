@@ -67,7 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        parte: [mapa, fisica, bici, carreras]
+        parte: [mapa, fisica, bici, carreras, mundo]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -80,7 +80,7 @@ jobs:
       - name: Compilar
         run: node tools/build.js
       - name: Jugar el mapa 3D
-        run: node tests/encicla3d.mjs --solo-${{ matrix.parte }}
+        run: node tests/${{ matrix.parte == 'mundo' && 'mundo-unico.mjs' || format('encicla3d.mjs --solo-{0}', matrix.parte) }}
   publicar:
     needs: [comprobar, mapa3d]
     runs-on: ubuntu-latest

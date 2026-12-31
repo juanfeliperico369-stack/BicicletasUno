@@ -449,10 +449,10 @@ class Ride {
     // minimapa
     if (!opts.noMini) {
       // radar: ventana del mapa alrededor del jugador (el valle completo se ve tocándolo)
-      const w = Math.round(Math.min(84, V.w * .21) * (JE.tam ? JE.tam.k() : 1)), h = Math.round(w * 1.55), x = V.w - w - 10, y = (View.hudB || 50) + 8, WT = 160 * MS, HT = Math.round(WT * h / w), MK = this.map.miniK;
+      const w = Math.round(Math.min(84, V.w * .21) * (JE.tam ? JE.tam.k() : 1)), h = Math.round(w * 1.55), x = V.w - w - 10, y = (View.hudB || 50) + 8, WT = 160 * MS, HT = Math.round(WT * h / w);
       const t0x = clamp(P.x / TS - WT / 2, 0, MW - WT), t0y = clamp(P.y / TS - HT / 2, 0, MH - HT), k = w / (WT * TS), ox0 = t0x * TS, oy0 = t0y * TS;
       this.mmRect = { x, y, w, h };
-      c.fillStyle = '#0a2342'; c.fillRect(x - 3, y - 3, w + 6, h + 6); c.imageSmoothingEnabled = false; c.drawImage(this.map.mini, t0x / MK, t0y / MK, WT / MK, HT / MK, x, y, w, h);
+      c.fillStyle = '#0a2342'; c.fillRect(x - 3, y - 3, w + 6, h + 6); Plano.dib(c, x, y, w, h, ox0, oy0, k, V.dpr || 1, 2, true);
       c.strokeStyle = '#fff'; c.lineWidth = 2; c.strokeRect(x - 1, y - 1, w + 2, h + 2);
       c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
       const MX = px => x + (px - ox0) * k, MY = py => y + (py - oy0) * k;
@@ -481,7 +481,7 @@ function drawOverview(V, o) {
   const k = Math.min((V.w - 16) / cw, avail / chh), w = cw * k, h = chh * k, x = (V.w - w) / 2, y = top + (avail - h) / 2;
   o.rect = { x: x - cr.x0 * k, y: y - cr.y0 * k, k, w, h };
   if (!o.noBg) { c.fillStyle = '#0a2342f2'; c.fillRect(0, 0, V.w, V.h); }
-  const MK = JE.map.miniK; c.imageSmoothingEnabled = k * TS < 3; c.drawImage(JE.map.mini, cr.x0 / TS / MK, cr.y0 / TS / MK, cw / TS / MK, chh / TS / MK, x, y, w, h); c.imageSmoothingEnabled = false; c.strokeStyle = '#fff'; c.lineWidth = 2; c.strokeRect(x, y, w, h);
+  Plano.dib(c, x, y, w, h, cr.x0, cr.y0, k, V.dpr || 1); c.strokeStyle = '#fff'; c.lineWidth = 2; c.strokeRect(x, y, w, h);
   const X = px => x + (px - cr.x0) * k, Y = py => y + (py - cr.y0) * k;
   c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
   if (o.title) V.text(o.title, V.w / 2, top - 8, { size: 15, align: 'center', color: '#c4ec7c' });

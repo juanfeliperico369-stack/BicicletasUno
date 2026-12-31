@@ -72,8 +72,8 @@ LOGROS.push({ id: 'vallevecino', name: 'El valle es mi barrio', desc: 'Termina t
   /* ❗ sobre el vecino que tiene un encargo para ti */
   const _hl = Ride.prototype.hudLife;
   Ride.prototype.hudLife = function (V, sx, sy, W) {
-    _hl.call(this, V, sx, sy, W); if (!this.mode || !this.mode.free || typeof Trama === 'undefined' || !W) return; const P = this.p, D = Encargos.d();
-    for (const p of Trama.personajes()) { const d = dist(P.x, P.y, p.x, p.y); if (d > 220 * WK) continue; const E = Encargos.de(p.id); if (!E || D.activo && D.activo !== E.id) continue; const q = W(p.x, p.y); if (q.x < -40 || q.x > V.w + 40 || q.y < 60 || q.y > V.h - 40) continue; V.text(D.activo === E.id ? '💬' : '❗', q.x + 15, q.y - 2, { size: 13, align: 'center', bg: '#ffb300', color: '#0a2342', pad: 2 }); }   /* junto al cuerpo: el nombre va encima */
+    _hl.call(this, V, sx, sy, W); if (!this.mode || !this.mode.free || typeof Trama === 'undefined' || !W || (window.ENCICLA3D && ENCICLA3D.activo)) return; const P = this.p, D = Encargos.d();
+    for (const p of Trama.personajes()) { const d = dist(P.x, P.y, p.x, p.y); if (d > 220 * WK) continue; const E = Encargos.de(p.id); if (!E || D.activo && D.activo !== E.id) continue; const q = W(p.x, p.y); if (q.x < -40 || q.x > V.w + 40 || q.y < 60 || q.y > V.h - 40) continue; Signos.dib(V.ctx, D.activo === E.id ? 'charla' : 'quiere', q.x + 19, q.y - 8, 24); }   /* junto al cuerpo: el nombre va encima */
   };
   /* en «Hoy en el valle»: el paso activo primero; si no, el vecino que te necesita más cerca */
   if (typeof Hoy !== 'undefined') Hoy.fuentes.push((M, add) => {

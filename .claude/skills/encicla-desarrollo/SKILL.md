@@ -1,6 +1,6 @@
 ---
 name: encicla-desarrollo
-description: Cómo trabajar el código de Juega EnCicla (BicicletasUno), un solo juego con el mapa 3D, dibujado o pixel: estructura de un solo HTML sin librerías, módulos src/js y src/3d, compilación, comprobación rápida, pruebas largas solo cuando el autor las pide, APK por GitHub Actions y publicación protegida en gh-pages. Úsala siempre que leas, cambies, compiles o publiques EnCicla.
+description: Cómo trabajar el código de Juega EnCicla (BicicletasUno), un solo juego en un solo valle híbrido (3D, dibujo, vector, pixel y texto): estructura de un solo HTML sin librerías, módulos src/js y src/3d, compilación, comprobación rápida, pruebas largas solo cuando el autor las pide, APK por GitHub Actions y publicación protegida en gh-pages. Úsala siempre que leas, cambies, compiles o publiques EnCicla.
 ---
 # EnCicla · desarrollo
 
@@ -25,4 +25,4 @@ description: Cómo trabajar el código de Juega EnCicla (BicicletasUno), un solo
 - Versión: `src/js/00-core.js` (`JE.version`) y `app/android/app/build.gradle` (`versionCode`, `versionName`).
 
 ## Reglas
-Un solo juego y un solo guardado: lo nuevo se hace para los tres mapas · Un solo HTML, sin red ni librerías externas · español de Colombia, todo público · nada pintado en el suelo del mundo 3D · comentarios que explican el porqué, sin firmas de IA ni fechas de sesión · nunca subir llaves.
+Un solo juego y un solo guardado: un solo mapa: lo nuevo entra con la técnica que le toca (`docs/BIBLIA-VISUAL.md`) y se entiende también en ahorro · Un solo HTML, sin red ni librerías externas · español de Colombia, todo público · nada pintado en el suelo del mundo 3D · comentarios que explican el porqué, sin firmas de IA ni fechas de sesión · nunca subir llaves.

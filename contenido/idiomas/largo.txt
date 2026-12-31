@@ -1257,7 +1257,6 @@ Mi esquina cuenta|My corner counts
 Mirador Las Palmas|Las Palmas Viewpoint
 Mirador → La Piedra|Viewpoint → La Piedra
 Mirar al norte|Face north
-Mismo valle real en Cenital, Oblicua, #.ª/#.ª Persona, Panorámica #D, Maqueta # y Pixel World|The same real valley in Top view, Angled, #st/#rd person, #D Panorama, Model # and Pixel World
 Monitoreo #|Monitoring #
 Movidas: #|Moves: #
 Mucha gente pedalea hacia el Estadio.|Many people are riding to the Stadium.
@@ -2819,7 +2818,6 @@ Mismo mundo #D en perspectiva detrás de ti|The same #D world in perspective beh
 Mismo mundo #D desde el manubrio o cabina|The same #D world from the handlebar or cab
 Plataformas laterales sobre el relieve real|Side-view platforms over the real terrain
 Relieve isométrico vivo del Valle de Aburrá|Living isometric relief of the Aburrá Valley
-Estilo Pixel World activado (combinable con cualquier cámara #D/#D)|Pixel World style on (combines with any #D/#D camera)
 Cámaras (un solo mundo #D)|Cameras (a single #D world)
 Cambiar cámara / vista (|Change camera / view (
 Skatepark Ciudad del Río|Ciudad del Río Skatepark
@@ -3277,8 +3275,111 @@ Zona|Zone
 sábado # de diciembre|Saturday, December #
 # a. m. a # p. m. y recibe hasta las # p. m.|# a.m. to # p.m. and receives until # p.m.
 Calles, edificios y ciclorrutas en 3D|Streets, buildings and bike lanes in 3D
-Mapa dibujado. En la pausa puedes volver al 3D|Illustrated map. You can go back to 3D from the pause menu
-Es la misma partida con otro dibujo. El dibujado gasta menos batería y datos|The same game, drawn differently. The illustrated map uses less battery and data
-Este equipo no tiene WebGL, que el mapa 3D necesita|This device has no WebGL, which the 3D map needs
-El mapa 3D viene en la app y en la página del juego|The 3D map comes with the app and the game's website
-Bájalo si se siente lento. Al cambiarlo, el juego se vuelve a abrir|Lower it if the game feels slow. The game reopens when you change it
+El pedazo de andén|The patch of sidewalk
+Mijo, junto a mi estación sobró un pedazo de andén. La cuadra me pidió que decidiera, y yo prefiero que decida alguien que sí pasa por aquí en bici.|Dear, there's a patch of sidewalk left over next to my station. The block asked me to decide, and I'd rather leave it to someone who actually rides through here.
+¿Quién lo usaría más?|Who would use it most?
+Que sea un jardín de guayacán y sanjoaquines|Make it a garden of guayacán and busy lizzies
+Que sea una banca con sombra|Make it a bench with some shade
+Por la mañana, los que esperan bici y no tienen dónde sentarse. Por la tarde, las abejas y los niños del colegio, que se quedan mirando las flores.|In the morning, people waiting for a bike with nowhere to sit. In the afternoon, the bees and the school kids, who stop to look at the flowers.
+Entonces, un jardín|A garden, then
+Entonces, una banca|A bench, then
+¡Qué belleza! Mañana mismo traigo las semillas. Cuando pase por aquí, llévese unas hojitas.|How lovely! I'll bring the seeds tomorrow. When you ride by, take a few leaves with you.
+Así me gusta: que la gente descanse. Siéntese cuando venga, que esa banca también es suya.|That's what I like: people getting some rest. Sit down when you come, that bench is yours too.
+¡Mire cómo prendieron las matas que usted escogió! Hasta colibríes vienen.|Look how well the plants you chose have taken! Even hummingbirds come by.
+Esa banca no se desocupa nunca, mijo. Buena idea la suya.|That bench is never empty, dear. Good idea of yours.
+Sed en San Javier|Thirst in San Javier
+La gente baja del cable y sube de la loma con la lengua afuera. Tengo para arreglar una sola cosa en la cuadra. ¿Qué me aconseja?|People come down from the cable car and up the hill completely parched. I can afford to fix one single thing on the block. What do you suggest?
+Un bebedero para todo el mundo|A drinking fountain for everyone
+Una huerta de aromáticas compartida|A shared herb garden
+¿Y si pongo hojas mías para el bebedero?|What if I chip in my own leaves for the fountain?
+Eso es: el agua no se le niega a nadie. Tome usted de primero.|That's it: you never deny anyone water. You get the first sip.
+Cidrón, menta y yerbabuena. El que la cuide se lleva su ramita.|Lemon verbena, mint and spearmint. Whoever looks after it takes a sprig home.
+¿De su bolsillo? Con lo que me sobra pinto la baranda. Usted aquí ya es de la casa.|Out of your own pocket? With what's left over I'll paint the railing. You're family here now.
+Con este calor, el bebedero no para. ¡Tome, tome!|In this heat the fountain never stops. Drink up, drink up!
+Huela esa menta. La sembró la cuadra entera.|Smell that mint. The whole block planted it.
+Ese bebedero lo pagamos entre los dos. A todo el que pregunta le cuento.|You and I paid for that fountain together. I tell everyone who asks.
+La herramienta prestada|Borrowed tools
+Un muchacho me pide la herramienta todas las tardes. Se la presto y a veces vuelve incompleta. ¿Le digo que no, o me invento algo?|A kid asks me for the tools every afternoon. I lend them and sometimes they come back incomplete. Do I say no, or do I come up with something?
+¿Qué arregla con ella?|What does he fix with them?
+Deje las llaves amarradas en un poste, para todos|Leave the wrenches tied to a post, for everyone
+Que venga los sábados y aprenda con usted|Have him come on Saturdays and learn with you
+Las bicis de los vecinos. Cobra lo que puedan pagarle. El pelado es juicioso; lo que le falta es orden.|The neighbors' bikes. He charges what they can pay. He's a good kid; what he lacks is order.
+Un poste de reparación en la calle|A repair post on the street
+Enséñele a llevar la cuenta y préstele los manuales|Teach him to keep track, and lend him the manuals
+Con guaya de acero, para que ninguna se pierda. Y le queda sirviendo a cualquiera que se vare.|With steel cable, so none goes missing. And it'll help anyone who breaks down.
+Tiene razón: la herramienta se acaba, lo aprendido no. Voy a sacar los manuales al andén.|You're right: tools wear out, what you learn doesn't. I'll put the manuals out on the sidewalk.
+El poste ya salvó como veinte cadenas. ¿Le doy una apretadita a la suya?|That post has already saved about twenty chains. Shall I tighten yours a bit?
+El muchacho ya cuadra una rueda solo. Y no se me ha perdido ni una llave.|The kid can true a wheel on his own now. And I haven't lost a single wrench.
+La cuadra oscura|The dark block
+Parce, después de las siete por esta cuadra no pasa nadie: está muy oscura. La junta nos da para una sola cosa.|Man, after seven nobody comes through this block: it's really dark. The neighborhood board can pay for just one thing.
+Una luz que alumbre la ciclorruta|A light for the bike lane
+Un mural: donde hay color, la gente se queda|A mural: where there's color, people stay
+¿Qué dicen los que pasan por aquí?|What do the people who pass through say?
+Una señora me dijo que lo que asusta no es la oscuridad, sino que no haya nadie. Un domiciliario me dijo que él solo pide ver los huecos.|A lady told me it's not the dark that's scary, it's there being nobody around. A delivery rider told me he only asks to see the potholes.
+Primero que se vean los huecos: la luz|Seeing the potholes comes first: the light
+Primero que haya gente: el mural|Having people around comes first: the mural
+¡Hágale! De noche va a parecer otra cuadra. Pase y la ve.|Let's do it! At night it'll look like a different block. Come by and see it.
+Uf, ya sé a quién llamar. Va a quedar para foto.|Oh, I know just who to call. It'll be worth a photo.
+Desde que alumbra, hasta las diez hay gente en bici por aquí.|Since the light went up, there are people riding here until ten.
+La gente viene a tomarse fotos con el mural y se queda conversando. Funcionó, parce.|People come to take photos with the mural and stay to chat. It worked, man.
+El dato que no cuadra|The number that doesn't add up
+Necesito otra cabeza. El tótem dice que hay tres bicis y en la estación no hay ninguna. Pasó tres veces este mes. ¿Qué revisamos primero?|I need another pair of eyes. The totem says there are three bikes and the station is empty. It's happened three times this month. What do we check first?
+¿Qué días pasó?|Which days did it happen?
+¿Alguien devolvió bicis a esa hora?|Did anyone return bikes at that time?
+El #, el # y el #. Y mire esto: los tres días cayó un aguacero. Los demás días el conteo sale perfecto.|The #th, the #th and the #th. And look at this: it poured on all three days. On every other day the count is perfect.
+Es el sensor: se moja y se queda pegado|It's the sensor: it gets wet and sticks
+Se están llevando las bicis|Someone is taking the bikes
+Sí: tres personas, y las tres se fueron con otra bici a los diez minutos. El préstamo quedó bien. Lo que no bajó fue la cuenta del anclaje.|Yes: three people, and all three left on another bike ten minutes later. The loan was recorded fine. What didn't go down was the dock's count.
+¡Eso! Lluvia y anclaje: el empaque está vencido. Con lo que ahorramos en revisiones ponemos una luz junto a la estación.|That's it! Rain and dock: the seal has worn out. With what we save on inspections we'll put a light next to the station.
+Lo revisé con las cuentas y no falta ninguna bici: era un sensor mojado. Tranquilo, así se investiga, descartando. Y de paso pedí una banca para esperar.|I checked the numbers and no bike is missing: it was a wet sensor. No worries, that's how you investigate, by ruling things out. And while I was at it I asked for a bench to wait on.
+Cambiamos el empaque y el conteo no volvió a fallar. Ojalá todos preguntaran antes de acusar.|We changed the seal and the count never failed again. If only everyone asked before accusing.
+Desde ese día, antes de pensar en un robo miro si llovió. Aprendimos los dos.|Since that day, before thinking of theft I check whether it rained. We both learned something.
+La foto del barrio|The neighborhood photo
+Tomé la foto más linda del mes: una abuela enseñándole a montar a la nieta. La quiero grande en una pared, pero ellas no saben que la tomé.|I took the loveliest photo of the month: a grandmother teaching her granddaughter to ride. I want it big on a wall, but they don't know I took it.
+Búscalas y pídeles permiso|Find them and ask their permission
+Guárdala y arma un álbum que la gente pueda hojear|Keep it and make an album people can leaf through
+Publícala: es muy linda|Publish it: it's lovely
+Lo pensé, y me dio cosa. Si fuera tu abuela, ¿te gustaría encontrártela en una pared sin saberlo?|I thought about it, and it didn't feel right. If she were your grandmother, would you like to find her on a wall without knowing?
+No. Primero, el permiso|No. Permission first
+Mejor el álbum, y que cada quien decida|Better the album, and let each person decide
+¡Dijeron que sí! Y la niña pidió salir con la bici roja. La pared va a quedar preciosa.|They said yes! And the girl asked to appear with the red bike. The wall is going to look beautiful.
+Me gusta: un estante en la calle, y cada familia pega la foto que quiera.|I like it: a shelf on the street, and each family adds the photo they want.
+La abuela pasa todos los días a saludarse en el mural. ¿Ves por qué se pregunta?|The grandmother comes by every day to say hi to herself on the mural. See why you ask?
+El álbum del estante ya va por el segundo tomo.|The album on the shelf is already on its second volume.
+La caja de tiquetes|The box of tickets
+Tengo en la casa una caja con tiquetes del viejo ferrocarril. Mis hijos dicen que es papel. Yo digo que es memoria. ¿Qué hago con ella?|At home I have a box of tickets from the old railway. My children say it's paper. I say it's memory. What do I do with it?
+Póngala donde la gente la pueda leer|Put it where people can read it
+Que se vuelva un mural del tren|Turn it into a mural of the train
+Cuénteme el tiquete que más quiere|Tell me about the ticket you love most
+Uno de #. Mi mamá viajó con él a conocer el mar. Nunca lo usó de vuelta: volvió en carro, casada con mi papá.|One from #. My mother traveled with it to see the sea. She never used it to come back: she returned by car, married to my father.
+Esa historia hay que escribirla|That story has to be written down
+Esa historia hay que pintarla|That story has to be painted
+Entonces escribo cada historia al respaldo. Que se las lleven, siempre que traigan otra.|Then I'll write each story on the back. People can take them, as long as they bring another one.
+Con el tren entrando al valle y mi mamá en la ventanilla. Ya me la imagino.|With the train entering the valley and my mother at the window. I can already picture it.
+Cambié doce tiquetes por doce historias. Salí ganando yo.|I traded twelve tickets for twelve stories. I came out ahead.
+Todo el que pasa pregunta quién es la señora de la ventanilla. Y yo, feliz, les cuento.|Everyone who passes asks who the lady at the window is. And I gladly tell them.
+Lo que falta en el patio|What the yard is missing
+En el patio donde practicamos sobra energía y falta todo. Reuní a los parceros y quedamos empatados. Usted desempata.|The yard where we practice has energy to spare and lacks everything else. I got the crew together and it's a tie. You break it.
+Agua: así practican más rato|Water: that way they practice longer
+Herramienta: así nadie se queda a pie|Tools: that way nobody is left on foot
+Yo pongo hojas y sale una de las dos hoy mismo|I'll chip in leaves and one of the two gets done today
+¡Listo! Ya no hay que gastarse lo del pasaje en agua.|Done! No more spending bus money on water.
+De una. El primer día aprieto yo las ruedas de todos.|Right away. On the first day I'll tighten everyone's wheels.
+¿En serio? Voy por los tornillos. Usted, cuando quiera, pase y se le engrasa la cadena.|Seriously? I'll go get the bolts. Come by whenever you like and we'll oil your chain.
+Desde que hay agua, los entrenos duran el doble.|Since we've had water, practice lasts twice as long.
+Cinco tablas y once bicis arregladas esta semana. ¡Anote!|Five boards and eleven bikes fixed this week. Write that down!
+Los pelados le pusieron su nombre a la llave más grande.|The kids named the biggest wrench after you.
+Decide con # vecinos qué queda en su cuadra|Decide with # neighbors what stays on their block
+El barrio lo haces tú|You make the neighborhood
+{0} quiere tu opinión|{0} wants your opinion
+Queda en el barrio|Now in the neighborhood
+Bájalo si se siente lento. Ahorro lo muestra en plano: gasta menos batería y datos|Lower it if the game feels slow. Saver shows it flat: it uses less battery and data
+Este equipo no tiene WebGL: el valle se ve en plano|This device has no WebGL: the valley is shown flat
+Este archivo trae el valle en plano. El 3D viene en la app y en la página del juego|This file brings the valley in its flat version. The 3D comes with the app and the game's website
+Modo ahorro. En la pausa puedes volver al 3D|Saver mode. You can go back to 3D from the pause menu
++# hojas|+# leaves
++# de energía|+# energy
+agua completa|full water
+Impulso cargado|Boost charged
++# de experiencia|+# experience
+Decidiste con {0}|You decided with {0}

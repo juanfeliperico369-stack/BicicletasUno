@@ -83,7 +83,7 @@ const Maqueta = JE.maqueta = {
 MapView.isoZoom = function (f) { const c = this.icam; c.a = clamp(c.a * f, .02, 2.4); };
 const _draw86 = MapView.draw;
 MapView.draw = function (V, ready) {
-  if (!this.iso) { _draw86.call(this, V, ready); const top = (View.hudB || 50) + 6; this.btns.push({ x: V.w - 58, y: top + 208, w: 48, h: 44, fn: () => { this.iso = true; this.icam = { x: this.cx * M_PER_PX, y: this.cy * M_PER_PX, a: .5 }; this.isoKey = ''; } }); this.isoBtn(V, V.w - 58, top + 208, '⬢'); return; }
+  if (!this.iso) return _draw86.call(this, V, ready);   // el mapa grande es el plano (99zz9h-plano.js); la maqueta ya no tiene botón
   const c = V.ctx, R = this.ride, cam = this.icam, w = V.w, h = V.h, top = (View.hudB || 50) + 6, now = performance.now();
   c.fillStyle = '#9fc7e6'; c.fillRect(0, 0, w, h);
   const res = this.isoRes || 1, cw = Math.ceil(w * res), ch = Math.ceil(h * res), key = [cam.x | 0, cam.y | 0, cam.a.toFixed(4), Maqueta.rot, cw, ch].join();
@@ -103,4 +103,3 @@ MapView.draw = function (V, ready) {
   B(w - 58, top + 4, 48, 44, '✕', () => { this.iso = false; this.hide(); }, '#d6409fee'); B(w - 58, top + 56, 48, 44, '+', () => this.isoZoom(1.5)); B(w - 58, top + 104, 48, 44, '−', () => this.isoZoom(1 / 1.5));
   B(w - 58, top + 156, 48, 44, '◎', () => { cam.x = R.p.x * M_PER_PX; cam.y = R.p.y * M_PER_PX; }); B(w - 58, top + 208, 48, 44, '▦', () => { this.iso = false; this.cx = cam.x / M_PER_PX; this.cy = cam.y / M_PER_PX; this.clampC(); }, '#5e9a1eee'); B(w - 58, top + 260, 48, 44, '⟳', () => { Maqueta.rot = (Maqueta.rot + 1) % 4; this.isoKey = ''; });
 };
-MapView.isoBtn = function (V, x, y, t) { const c = V.ctx; c.fillStyle = '#5e9a1eee'; c.beginPath(); c.roundRect(x, y, 48, 44, 12); c.fill(); c.strokeStyle = '#ffffff55'; c.lineWidth = 1.5; c.stroke(); V.text(t, x + 24, y + 28, { size: 17, align: 'center', color: '#fff' }); };

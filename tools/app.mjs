@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* El juego que va dentro de la app de Android (app/www): la misma página de dist/web con sus tres mapas, sin lo que solo sirve en la
+/* El juego que va dentro de la app de Android (app/www): la misma página de dist/web, sin lo que solo sirve en la
    web (el service worker, la página de descarga y las imágenes para compartir). Los archivos del valle van enlazados si se puede.
    Uso: node tools/build.js && node tools/app.mjs   y luego, en app/: npx cap sync android */
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';

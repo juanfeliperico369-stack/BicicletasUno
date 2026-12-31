@@ -8,7 +8,6 @@
    4) 3D Primera Pers. · perspectiva REAL desde el manubrio EnCicla / cabina del camión
    5) Panorámica 2D    · vista lateral enriquecida con el relieve, edificios, estaciones y los 7 vehículos
    6) Maqueta 2:1      · proyección dimétrica viva siguiendo al jugador sobre el valle real
-   + Capa de estilo combinable «Pixel World» (compatible con TODAS las cámaras 3D y 2D).
    ===================================================================== */
 (function () {
   const VISTAS = [
@@ -62,17 +61,6 @@
       if (!quiet && JE.ui) JE.ui.toast(item.ic + ' Vista: ' + item.n);
       if (Game.mode) { Cam.barra(Game.mode); Game.layout(true); }
     },
-    togglePixel(quiet) {
-      const S = Save.data && Save.data.settings; if (!S) return;
-      S.gfx = S.gfx === 'pixel' ? '3d' : 'pixel';
-      document.body.classList.toggle('pixel3d', S.gfx === 'pixel');
-      Save.save();
-      if (typeof Art !== 'undefined' && Art.cache) Art.cache.clear();
-      if (typeof CityMap !== 'undefined' && CityMap.chunks2) CityMap.chunks2.clear();
-      View.apply();
-      if (!quiet && JE.ui) JE.ui.toast(S.gfx === 'pixel' ? '👾 Estilo Pixel World activado (combinable con cualquier cámara 3D/2D)' : '✨ Estilo 3D Detallado activado');
-      this.pintarPop();
-    },
     siguiente() {
       const cur = this.actual(), idx = VISTAS.findIndex(v => v.id === cur);
       const next = VISTAS[(idx + 1) % VISTAS.length];
@@ -84,14 +72,10 @@
     },
     pintarPop() {
       const p = $('#camPop'); if (!p) return;
-      const cur = this.actual(), px = this.esPixel();
+      const cur = this.actual();
       p.innerHTML = `<div class="cp-h">Cámaras (un solo mundo 3D)</div>` +
-        VISTAS.map(v => `<button data-v3="${v.id}" class="${cur === v.id ? 'on' : ''}"><span>${v.ic} ${v.n}</span><small>${cur === v.id ? '●' : ''}</small></button>`).join('') +
-        `<div class="cp-sep"></div><div class="cp-h">Estilo visual</div>` +
-        `<button data-vpx="1" class="${px ? 'on' : ''}"><span>👾 Pixel World</span><small>${px ? 'ON' : 'OFF'}</small></button>`;
+        VISTAS.map(v => `<button data-v3="${v.id}" class="${cur === v.id ? 'on' : ''}"><span>${v.ic} ${v.n}</span><small>${cur === v.id ? '●' : ''}</small></button>`).join('');
       p.querySelectorAll('[data-v3]').forEach(b => b.onclick = e => { e.stopPropagation(); Snd.sfx('tap'); this.poner(b.dataset.v3); });
-      const bp = p.querySelector('[data-vpx]');
-      if (bp) bp.onclick = e => { e.stopPropagation(); Snd.sfx('tap'); this.togglePixel(); };
     },
     togglePop() {
       let p = $('#camPop');
@@ -114,7 +98,7 @@
     if (p && !p.hidden && !e.target.closest('#camPop,#camBar')) p.hidden = true;
   }, true);
 
-  /* Atajos de teclado: 1-6 eligen vista, P alterna Pixel World, V cambia entre 3P/1P/Cenital */
+  /* Atajos de teclado: 1-6 eligen vista, V cambia entre 3P/1P/Cenital */
   window.addEventListener('keydown', e => {
     const M = Game.mode;
     if (!M || !M.ride || M.sub || Game.paused || (e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) return;
@@ -124,7 +108,6 @@
     else if (e.code === 'Digit4') Vistas.poner('1p');
     else if (e.code === 'Digit5') Vistas.poner('pano');
     else if (e.code === 'Digit6') Vistas.poner('maqueta');
-    else if ((e.code === 'Digit7' || e.code === 'KeyK') && !e.repeat) Vistas.togglePixel();
   });
 
   /* ---------- Conectar el botón 🎥 de #camBar al selector unificado ----------
