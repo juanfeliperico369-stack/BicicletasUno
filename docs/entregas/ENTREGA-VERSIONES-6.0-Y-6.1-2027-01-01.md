@@ -110,5 +110,5 @@ node tests/auditoria-antigravity.js     # la que falla
 ## 7. Para cerrar esta sesión
 - Sus ramas ya unidas se pueden borrar: `claude/revolucion-179868934010621`, `claude/mundo-unico-1798692238`, `claude/entrega-cierre-179858876611987` y la de este documento, cuando esté en `main`. Esta sesión no tiene permiso para borrarlas.
 - **No borres sin mirar** `claude/epic-darwin-sdneeh`: es de otra sesión y tiene cambios sin unir de la skill de Like Music.
-- Los documentos privados no están en el repositorio. El autor tiene su copia en PDF.
+- Los documentos privados no están en el repositorio. El autor los tiene, reunidos en un archivo de contexto para la auditoría.
 - No queda ninguna tarea programada de esta sesión.
